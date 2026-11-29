@@ -192,7 +192,10 @@ int B_Map::SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex)
     {
         return 0;
     }
-    this->elements[sectorIndex]->SetOnEnterFunc(func, sectorIndex);
+    this->elements[sectorIndex]->SetOnEnterFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
     return 1;
 }
 
@@ -209,7 +212,10 @@ int B_Map::SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex)
     {
         return 0;
     }
-    this->elements[sectorIndex]->SetOnLeaveFunc(func, sectorIndex);
+    this->elements[sectorIndex]->SetOnLeaveFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
     return 1;
 }
 
@@ -226,7 +232,10 @@ int B_Map::SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex)
     {
         return 0;
     }
-    this->elements[sectorIndex]->SetOnHitFunc(func, sectorIndex);
+    this->elements[sectorIndex]->SetOnHitFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
     return 1;
 }
 
