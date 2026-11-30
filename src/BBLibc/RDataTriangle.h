@@ -50,8 +50,6 @@ public:
     * VC++ mangling:          ??4B_RItem@@QAEAAV0@ABV0@@Z
     */
 
-    DEFAULT_COPY_ASSIGNMENT(B_RItem)
-
     unsigned long type;
 };
 
@@ -84,8 +82,6 @@ public:
     * Entry point:            0x10007F40
     * VC++ mangling:          ??4B_RDataTriangle@@QAEAAV0@ABV0@@Z
     */
-
-    DEFAULT_COPY_ASSIGNMENT(B_RDataTriangle)
 
     int unknownField004;
     void *vertices[3];
