@@ -30,10 +30,10 @@ static char gbl_empty_bmp_name[4];
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10040D58
-* VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_ModelTriangleData@@@Z
+* VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_MeshTriangleData@@@Z
 */
 
-B_IDataFile &operator >>(B_IDataFile &file, B_ModelTriangleData &data)
+B_IDataFile &operator >>(B_IDataFile &file, B_MeshTriangleData &data)
 {
     B_Name bmpName;
     file >> bmpName;
@@ -65,10 +65,10 @@ B_IDataFile &operator >>(B_IDataFile &file, B_ModelTriangleData &data)
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10040E61
-* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@ABVB_ModelTriangleData@@@Z
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@ABVB_MeshTriangleData@@@Z
 */
 
-B_ODataFile &operator <<(B_ODataFile &file, const B_ModelTriangleData &data)
+B_ODataFile &operator <<(B_ODataFile &file, const B_MeshTriangleData &data)
 {
     const char *bmpName = B_3D_raster_device->BmpName(data.bmpHandle);
     if (bmpName != nullptr)

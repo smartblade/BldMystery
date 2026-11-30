@@ -54,7 +54,7 @@ public:
 };
 
 
-class B_ModelTriangleData
+class B_MeshTriangleData
 {
 public:
     long bmpHandle;
@@ -62,8 +62,8 @@ public:
     float v[3];
 };
 
-B_IDataFile &operator >>(B_IDataFile &file, B_ModelTriangleData &data);
-B_ODataFile &operator <<(B_ODataFile &file, const B_ModelTriangleData &data);
+B_IDataFile &operator >>(B_IDataFile &file, B_MeshTriangleData &data);
+B_ODataFile &operator <<(B_ODataFile &file, const B_MeshTriangleData &data);
 
 
 class LIB_EXP B_RDataTriangle : public B_RItem
@@ -86,7 +86,7 @@ public:
     int unknownField004;
     void *vertices[3];
     long bmpHandle;
-    B_ModelTriangleData *data;
+    B_MeshTriangleData *data;
 };
 
 #endif  // B_RDataTriangle_H

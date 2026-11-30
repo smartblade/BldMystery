@@ -710,7 +710,7 @@
 				Name="RDataTriangle.h"
 				>
 				<File
-					RelativePath=".\BBLibc\RDataTriangle.h\ModelTriangleDataTests.cpp"
+					RelativePath=".\BBLibc\RDataTriangle.h\MeshTriangleDataTests.cpp"
 					>
 				</File>
 				<File

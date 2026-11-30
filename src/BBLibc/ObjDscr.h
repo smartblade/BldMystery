@@ -31,7 +31,7 @@ class B_ObjFace
 public:
     unsigned int vertices[3];
     unsigned int edges[3];
-    B_ModelTriangleData data;
+    B_MeshTriangleData data;
     unsigned long unknownField034;
 };
 
