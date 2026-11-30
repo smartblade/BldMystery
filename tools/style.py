@@ -8,14 +8,17 @@ Rules:
               'const char *)', not 'static_cast<B_Name*>', 'const char*)'
     braces    opening braces are on separate lines
     newline   files end with a single newline
+    wrap      a wrapped binary expression has the operator at the end of the
+              line, not at the start of the next one (only checked)
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
     python tools/style.py fix --rule RULE [PATH...]
 
 Options:
-    --rule RULE   the rule to check or apply: pointer, braces or newline
-                  ('check' checks all rules without it, 'fix' requires it)
+    --rule RULE   the rule to check or apply: pointer, braces, newline or
+                  wrap ('check' checks all rules without it, 'fix' requires
+                  it and doesn't apply wrap)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -47,7 +50,7 @@ IGNORED_PATHS = [
 # Directories with generated code
 IGNORED_DIRECTORY_NAMES = ["asm"]
 
-RULES = ("pointer", "braces", "newline")
+RULES = ("pointer", "braces", "newline", "wrap")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -331,10 +334,41 @@ def _fix_newline(lines):
     return lines
 
 
+# Rule 'wrap'
+
+# Binary operators followed by a space at the start of a line
+_LEADING_OPERATOR_REGEXP = re.compile(
+    r"(>>=?|<<=?|&&|\|\||[=!<>]=|[-+*/%|^&<>?])(?=[ \t])")
+# Ends of lines after which a line starts a new statement or an operand:
+# '*', '&', '-' and '+' at the start of an operand are unary operators
+_OPERAND_START_ENDINGS = (";", "{", "}", ":", ",", "(", "=", "[")
+
+
+def _check_wrap(lines):
+    """Lines starting with a binary operator which continue the expression
+    of the previous line: the operator is at the end of the previous line by
+    docs/code-style.md."""
+    previous = None
+    for index, line in enumerate(lines):
+        code = line.code.strip()
+        if not code:
+            continue
+        match = _LEADING_OPERATOR_REGEXP.match(code)
+        if (
+            match is not None and previous is not None and
+            not previous.endswith(_OPERAND_START_ENDINGS)
+        ):
+            yield index, (
+                "'{}' starts the line instead of ending the previous "
+                "one".format(match.group(1)))
+        previous = code
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
     "newline": _check_newline,
+    "wrap": _check_wrap,
 }
 _FIXES = {
     "pointer": _fix_pointer,
@@ -444,6 +478,8 @@ def main():
     if args.command == "fix":
         if args.rule is None:
             parser.error("fix applies one rule, --rule is required")
+        if args.rule not in _FIXES:
+            parser.error("the rule {} is only checked".format(args.rule))
         fix(args.rule, args.paths)
         return 0
     rules = [args.rule] if args.rule else list(RULES)
