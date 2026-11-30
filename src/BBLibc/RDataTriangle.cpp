@@ -45,13 +45,13 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MeshTriangleData &data)
     {
         data.bmpHandle = -1;
     }
-    file
-        >> data.u[0]
-        >> data.u[1]
-        >> data.u[2]
-        >> data.v[0]
-        >> data.v[1]
-        >> data.v[2];
+    file >>
+        data.u[0] >>
+        data.u[1] >>
+        data.u[2] >>
+        data.v[0] >>
+        data.v[1] >>
+        data.v[2];
     if (gbl_loading_packed == 0)
     {
         data.v[0] *= -1.0;
@@ -79,13 +79,13 @@ B_ODataFile &operator <<(B_ODataFile &file, const B_MeshTriangleData &data)
     {
         file << B_Name(gbl_empty_bmp_name);
     }
-    file
-        << data.u[0]
-        << data.u[1]
-        << data.u[2]
-        << data.v[0]
-        << data.v[1]
-        << data.v[2];
+    file <<
+        data.u[0] <<
+        data.u[1] <<
+        data.u[2] <<
+        data.v[0] <<
+        data.v[1] <<
+        data.v[2];
     return file;
 }
 
