@@ -94,7 +94,7 @@ void B_OpaqueSurface::unknown018()
 B_Surface *ReadSurface(B_IDataFile &file)
 {
     B_Surface *surface;
-    unsigned int classID;
+    unsigned long classID;
 
     file >> classID;
     switch (classID)
