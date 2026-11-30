@@ -11,7 +11,7 @@
 extern "C" {
 #endif
 
-    int gbl_loading_packed;
+int gbl_loading_packed;
 
 #ifdef __cplusplus
 }
