@@ -8,6 +8,7 @@ Rules:
               'const char *)', not 'static_cast<B_Name*>', 'const char*)'
     braces    opening braces are on separate lines
     newline   files end with a single newline
+    trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
               line, not at the start of the next one (only checked)
 
@@ -16,9 +17,9 @@ Usage:
     python tools/style.py fix --rule RULE [PATH...]
 
 Options:
-    --rule RULE   the rule to check or apply: pointer, braces, newline or
-                  wrap ('check' checks all rules without it, 'fix' requires
-                  it and doesn't apply wrap)
+    --rule RULE   the rule to check or apply: pointer, braces, newline,
+                  trailing or wrap ('check' checks all rules without it,
+                  'fix' requires it and doesn't apply wrap)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -50,7 +51,7 @@ IGNORED_PATHS = [
 # Directories with generated code
 IGNORED_DIRECTORY_NAMES = ["asm"]
 
-RULES = ("pointer", "braces", "newline", "wrap")
+RULES = ("pointer", "braces", "newline", "trailing", "wrap")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -334,6 +335,20 @@ def _fix_newline(lines):
     return lines
 
 
+# Rule 'trailing'
+
+def _check_trailing(lines):
+    for index, line in enumerate(lines):
+        if line.text != line.text.rstrip(" \t"):
+            yield index, "trailing spaces"
+
+
+def _fix_trailing(lines):
+    for line in lines:
+        line.text = line.text.rstrip(" \t")
+    return lines
+
+
 # Rule 'wrap'
 
 # Binary operators followed by a space at the start of a line
@@ -368,12 +383,14 @@ _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
     "newline": _check_newline,
+    "trailing": _check_trailing,
     "wrap": _check_wrap,
 }
 _FIXES = {
     "pointer": _fix_pointer,
     "braces": _fix_braces,
     "newline": _fix_newline,
+    "trailing": _fix_trailing,
 }
 
 
