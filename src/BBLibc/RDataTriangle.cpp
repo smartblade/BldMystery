@@ -22,13 +22,6 @@ extern "C" {
 
 /*
 * Module:                 BBLibc.dll
-* Data address:           0x1004BF70
-*/
-static char gbl_empty_bmp_name[4];
-
-
-/*
-* Module:                 BBLibc.dll
 * Entry point:            0x10040D58
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_MeshTriangleData@@@Z
 */
@@ -77,7 +70,7 @@ B_ODataFile &operator <<(B_ODataFile &file, const B_MeshTriangleData &data)
     }
     else
     {
-        file << B_Name(gbl_empty_bmp_name);
+        file << B_Name("");
     }
     file <<
         data.u[0] <<
