@@ -90,6 +90,37 @@
   }
   ```
 
+- Labels of `switch` are indented once more than the braces of `switch`,
+  the statements of a label once more than the label. A block after a
+  label has its braces at the level of the label:
+
+  ```cpp
+  switch (uMsg)
+  {
+      case WM_ACTIVATE:
+          this->ProcessEvents();
+          break;
+      case WM_SIZING:
+      {
+          PRECT rect = reinterpret_cast<PRECT>(lParam);
+          this->Resize(rect);
+          break;
+      }
+      default:
+          break;
+  }
+  ```
+
+- Declarations inside `extern "C" {` are not indented:
+
+  ```cpp
+  #ifdef __cplusplus
+  extern "C" {
+  #endif
+
+  LIB_EXP int SetBloodLevel(int blood_level);
+  ```
+
 - There are no blank lines inside procedures, including empty bodies and
   lines before `return`:
 
