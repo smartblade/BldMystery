@@ -263,7 +263,7 @@ B_Resource *B_ResourceManager::GetResource(
         return nullptr;
     }
 
-    return nullptr; 
+    return nullptr;
 }
 #endif
 

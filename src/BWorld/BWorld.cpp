@@ -827,7 +827,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
                                 light_t **elements = new light_t *[lights->num_alloc];
                                 for(unsigned int j = 0; j < lights->size; j++)
                                 {
-                                        elements[j] = lights->elements[j]; 
+                                        elements[j] = lights->elements[j];
                                 }
                                 delete lights->elements;
                                 lights->elements = elements;
