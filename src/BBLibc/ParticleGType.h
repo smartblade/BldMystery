@@ -42,12 +42,15 @@ class B_ParticleGType : public B_NamedObj
 {
 public:
     LIB_EXP virtual ~B_ParticleGType();
-    LIB_EXP B_ParticleGType() : duration(0), bmpHandle(-1), operation_type(0)
+    B_ParticleGType() : duration(0), bmpHandle(-1), operation_type(0)
     {
     }
     LIB_EXP B_ParticleGType(
-        const B_Name &new_type, const B_Name &parent_type,
-        unsigned long operation_type, unsigned int duration);
+        const B_Name &new_type,
+        const B_Name &parent_type,
+        unsigned long operation_type,
+        unsigned int duration
+    );
 
 public:
     array_t<B_ParticleElement> a00C;
@@ -56,7 +59,13 @@ public:
     int operation_type;
 };
 
-LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, B_ParticleGType &particleType);
-LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, const B_ParticleGType &particleType);
+LIB_EXP B_IDataFile &operator >>(
+    B_IDataFile &file,
+    B_ParticleGType &particleType
+);
+LIB_EXP B_ODataFile &operator <<(
+    B_ODataFile &file,
+    const B_ParticleGType &particleType
+);
 
 #endif /* B_PARTICLE_G_TYPE_H */

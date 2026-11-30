@@ -278,7 +278,19 @@
 					>
 				</File>
 				<File
+					RelativePath=".\Blade\BWorld\FrameListTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\ScheduledFuncTests.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\Blade\BWorld\SectorLightsTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\SectorFuncsTests.cpp"
 					>
 				</File>
 				<File
@@ -287,6 +299,10 @@
 				</File>
 				<File
 					RelativePath=".\Blade\BWorld\SubscriptionListTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\TimerListTests.cpp"
 					>
 				</File>
 				<File
@@ -458,6 +474,18 @@
 					</File>
 					<File
 						RelativePath=".\Blade\Physics\ContactList.h\ContactPointTests.cpp"
+						>
+					</File>
+				</Filter>
+				<Filter
+					Name="PhysicsManager.h"
+					>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsManager.h\PhysicsGroupTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsManager.h\PhysicsManagerTests.cpp"
 						>
 					</File>
 				</Filter>
