@@ -256,10 +256,10 @@ void B_OpaqueSurface::unknown014()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_OpaqueSurface &surface)
 {
-    file
-        >> static_cast<B_Surface &>(surface)
-        >> surface.mapTexture
-        >> surface.polygon;
+    file >>
+        static_cast<B_Surface &>(surface) >>
+        surface.mapTexture >>
+        surface.polygon;
     return file;
 }
 
@@ -404,10 +404,10 @@ void B_TransparentSurface::unknown018()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_TransparentSurface &surface)
 {
-    file
-        >> static_cast<B_Surface &>(surface)
-        >> surface.portal
-        >> surface.mapTexture;
+    file >>
+        static_cast<B_Surface &>(surface) >>
+        surface.portal >>
+        surface.mapTexture;
     return file;
 }
 
@@ -552,10 +552,10 @@ void B_SinglePortalSurface::unknown018()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_SinglePortalSurface &surface)
 {
-    file
-        >> static_cast<B_OpaqueSurface &>(surface)
-        >> surface.portal
-        >> surface.portalPlanes;
+    file >>
+        static_cast<B_OpaqueSurface &>(surface) >>
+        surface.portal >>
+        surface.portalPlanes;
     return file;
 }
 
