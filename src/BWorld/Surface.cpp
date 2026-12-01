@@ -8,7 +8,8 @@
 */
 
 B_Surface::B_Surface()
- : unknown024(0)
+:
+    unknown024(0)
 {
     unknown028 = NULL;
 }

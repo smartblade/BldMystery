@@ -19,7 +19,10 @@
 */
 
 B_EventFunc::B_EventFunc()
- : pyFunc(NULL), func(NULL), name(NULL)
+:
+    pyFunc(NULL),
+    func(NULL),
+    name(NULL)
 {
 }
 
