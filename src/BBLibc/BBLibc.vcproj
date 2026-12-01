@@ -367,14 +367,6 @@
 				>
 			</File>
 			<File
-				RelativePath=".\RDataLight.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RDataTriangle.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\Resource.cpp"
 				>
 			</File>
