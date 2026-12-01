@@ -11,6 +11,12 @@ Rules:
     trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
               line, not at the start of the next one (only checked)
+    indent    lines are indented by 4 spaces for each level of braces,
+              labels of switch once more than its braces and their
+              statements once more than the label, a block after a label
+              at the level of the label, declarations inside extern "C"
+              not indented; continuation lines of a statement are indented
+              more, by a multiple of 4 (only checked)
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -18,8 +24,8 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing or wrap ('check' checks all rules without it,
-                  'fix' requires it and doesn't apply wrap)
+                  trailing, wrap or indent ('check' checks all rules without
+                  it, 'fix' requires it and doesn't apply wrap and indent)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -51,7 +57,7 @@ IGNORED_PATHS = [
 # Directories with generated code
 IGNORED_DIRECTORY_NAMES = ["asm"]
 
-RULES = ("pointer", "braces", "newline", "trailing", "wrap")
+RULES = ("pointer", "braces", "newline", "trailing", "wrap", "indent")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -377,6 +383,116 @@ def _check_wrap(lines):
                 "'{}' starts the line instead of ending the previous "
                 "one".format(match.group(1)))
         previous = code
+# Rule 'indent'
+
+_LABEL_REGEXP = re.compile(r"^(case\b.*|default\s*):")
+_ACCESS_REGEXP = re.compile(r"^(public|protected|private)\s*:")
+_GOTO_LABEL_REGEXP = re.compile(r"^[A-Za-z_]\w*:(?!:)")
+_EXTERN_C_REGEXP = re.compile(r'extern\s+"C"\s*(\{|$)')
+# Ends of lines after which a line starts a new statement
+_STATEMENT_ENDINGS = (";", "{", "}")
+
+
+def _check_indent(lines):
+    """Lines indented by 4 spaces for each level of braces. Braces of
+    'extern "C"' don't indent, labels of switch indent their statements,
+    a block after a label is at the level of the label. A continuation
+    line of a statement is indented more, by a multiple of 4. Labels of
+    goto, preprocessor directives and comments are not checked."""
+    # Open braces: [kind, a label of switch seen inside]; kinds are
+    # 'block', 'extern' (not indenting) and 'label' (a block after a label,
+    # indented by the label)
+    braces = []
+    # The code and the text of the previous line of code
+    previous = previous_text = None
+    # Open parentheses: lines inside them continue a statement, e.g. the
+    # parts of the header of 'for' after ';'
+    parentheses = 0
+    for index, line in enumerate(lines):
+        code = line.code.strip()
+        if code:
+            indent = len(line.text) - len(line.text.lstrip(" \t"))
+            expected = 4 * _indent_level(braces, code, previous)
+            message = _indent_violation(
+                line.text[:indent], indent, expected, code, previous,
+                parentheses > 0)
+            if message is not None:
+                yield index, message
+            if _LABEL_REGEXP.match(code) and braces:
+                braces[-1][1] = True
+        for c in line.code:
+            if c == "{":
+                # 'extern "C" {' or 'extern "C"' followed by '{'
+                if _EXTERN_C_REGEXP.search(line.text) or (
+                    code == "{" and previous_text is not None and
+                    _EXTERN_C_REGEXP.search(previous_text)
+                ):
+                    kind = "extern"
+                elif previous is not None and (
+                    _LABEL_REGEXP.match(previous) and code == "{"
+                ):
+                    kind = "label"
+                else:
+                    kind = "block"
+                braces.append([kind, False])
+            elif c == "}" and braces:
+                braces.pop()
+            elif c == "(":
+                parentheses += 1
+            elif c == ")" and parentheses:
+                parentheses -= 1
+        if code:
+            previous = code
+            previous_text = line.text
+
+
+def _indent_level(braces, code, previous):
+    """Level of a line inside the open braces."""
+    closing = code.startswith("}")
+    count = len(braces) - 1 if closing else len(braces)
+    level = 0
+    for i in range(count):
+        kind, has_label = braces[i]
+        if kind == "block":
+            level += 1
+        is_innermost = i == count - 1
+        if has_label and not (
+            is_innermost and (
+                _LABEL_REGEXP.match(code) or
+                # The braces of a block after a label
+                code == "{" and _LABEL_REGEXP.match(previous or "")
+            )
+        ):
+            level += 1
+    if closing and count < len(braces) and braces[count][0] == "label":
+        # The closing brace of a block after a label is at its level
+        level -= 1
+    return level
+
+
+def _indent_violation(
+    leading, indent, expected, code, previous, in_parentheses
+):
+    if "\t" in leading:
+        return "tab in indentation"
+    if _ACCESS_REGEXP.match(code):
+        if indent in (expected, expected - 4):
+            return None
+    elif _GOTO_LABEL_REGEXP.match(code) and not _LABEL_REGEXP.match(code):
+        return None
+    elif in_parentheses or previous is not None and not (
+        previous.endswith(_STATEMENT_ENDINGS) or
+        _ACCESS_REGEXP.match(previous) or
+        _GOTO_LABEL_REGEXP.match(previous)
+    ):
+        # A continuation line of a statement
+        if indent >= expected and indent % 4 == 0:
+            return None
+        return "continuation line indented by {} spaces, expected {} or " \
+            "more by a multiple of 4".format(indent, expected)
+    elif indent == expected:
+        return None
+    return "indented by {} spaces, expected {}".format(indent, expected)
 
 
 _CHECKS = {
@@ -385,6 +501,7 @@ _CHECKS = {
     "newline": _check_newline,
     "trailing": _check_trailing,
     "wrap": _check_wrap,
+    "indent": _check_indent,
 }
 _FIXES = {
     "pointer": _fix_pointer,
