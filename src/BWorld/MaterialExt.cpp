@@ -66,7 +66,7 @@ int SetMaterialSoundProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -85,7 +85,7 @@ int GetMaterialSoundProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound **sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -104,7 +104,7 @@ int GetMaterialStringProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -123,7 +123,7 @@ int SetMaterialFloatProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -142,7 +142,7 @@ int GetMaterialFloatProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -160,7 +160,7 @@ int AddHitSoundComb(
 {
     int (*bld_proc)(
         material_t *material1, material_t *material2, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material1, material2, sound);
 }
 

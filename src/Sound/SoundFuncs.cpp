@@ -320,7 +320,7 @@ int CreateGhostSector(
     const char *ghost_sector_name, const char *group_name,
     double floor_height, double roof_height, int num_points,
     point_2d_t *points
-) = NULL;
+    ) = NULL;
     return bld_proc(ghost_sector_name, group_name, floor_height, roof_height, num_points, points);
 }
 #endif
@@ -357,7 +357,7 @@ int SetGhostSectorSound(
         const char *aghost_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double v_max_dist,
         double scale
-) = NULL;
+    ) = NULL;
     return bld_proc(aghost_name, file_name, volume, base_volume, min_dist, max_dist, v_max_dist, scale);
 }
 #endif
@@ -394,7 +394,7 @@ int SetGhostSectorGroupSound(
         const char *group_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double unknown,
         double scale
-) = NULL;
+    ) = NULL;
     return bld_proc(group_name, file_name, volume, base_volume, min_dist, max_dist, unknown, scale);
 }
 #endif
@@ -592,7 +592,7 @@ void SetSoundPitchVar(
     void (*bld_proc)(
         B_Sound *sound, int i_unknown, float f_unknown1, float f_unknown2,
         float f_unknown3, float f_unknown4
-) = NULL;
+    ) = NULL;
     bld_proc(sound, i_unknown, f_unknown1, f_unknown2, f_unknown3, f_unknown4);
 }
 #endif
@@ -688,7 +688,7 @@ int addMusicEventCD(
     int (*bld_proc)(
         const char *lpszEventName, int iTrack, double dFIn, double dFOut,
         float fVolume, float fPriority, int bBackGround, int iNext
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, iTrack, dFIn, dFOut, fVolume, fPriority, bBackGround, iNext);
 }
 #endif
@@ -714,7 +714,7 @@ int addMusicEventMP3(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif
@@ -740,7 +740,7 @@ int addMusicEventWAV(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int opened
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, opened);
 }
 #endif
@@ -766,7 +766,7 @@ int addMusicEventADPCM(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif

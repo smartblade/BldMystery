@@ -43,7 +43,7 @@ int AddMaterialStepSound(
 {
     int (*bld_proc)(
         const char *table, const char *material, const char *step_sound
-) = NULL;
+    ) = NULL;
     return bld_proc(table, material, step_sound);
 }
 #endif
@@ -87,7 +87,7 @@ int AddActionStepSound(
 {
     int (*bld_proc)(
         const char *table, const char *action, const char *step_sound_table
-) = NULL;
+    ) = NULL;
     return bld_proc(table, action, step_sound_table);
 }
 #endif
@@ -151,7 +151,7 @@ int ChangeAnimation(
 {
     int (*bld_proc)(
         int charID, const char *old_anm_name, const char *new_anm_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, old_anm_name, new_anm_name);
 }
 #endif
@@ -217,7 +217,7 @@ int AttackWindow(
     int (*bld_proc)(
         int charID, const char *anm_name, float window1, float window2,
         const char *window_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, window1, window2, window_name);
 }
 #endif
@@ -238,7 +238,7 @@ int AttackLevels(int charID, const char *anm_name, float level1, float level2)
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float level1, float level2
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, level1, level2);
 }
 #endif
@@ -259,7 +259,7 @@ int AttackEnergyLevel(int charID, const char *anm_name, float level)
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float  level
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, level);
 }
 #endif
@@ -327,7 +327,7 @@ int AllowAttack(
         int charID, const char *attack_name, const char *keys,
         const char *previous, const char *previous_negative,
         const char *window_name, const char *weapon_kind
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, attack_name, keys, previous, previous_negative, window_name, weapon_kind);
 }
 #endif
@@ -352,7 +352,7 @@ int MetaAttack(
 {
     int (*bld_proc)(
         int charID, const char *meta_attack_name, const char *attack_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, meta_attack_name, attack_name);
 }
 #endif
@@ -379,7 +379,7 @@ int AssignTrail(
     int (*bld_proc)(
         int charID, const char *attack_name, const char *unknown,
         const char *trail_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, attack_name, unknown, trail_name);
 }
 #endif
@@ -651,7 +651,7 @@ int GetTrailFloatProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -677,7 +677,7 @@ int SetTrailFloatProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -724,7 +724,7 @@ int GetTrailVectorProperty(
     int (*bld_proc)(
         int trailID, int property_kind, int index,
         double *x, double *y, double *z
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -770,7 +770,7 @@ int SetTrailVectorProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double x, double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -849,7 +849,7 @@ int GetInventoryStringProperty(
 {
     int (*bld_proc)(
     const char *name, int property_kind, const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -888,7 +888,7 @@ int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 {
     int (*bld_proc)(
         const char *name, int property_kind, int *value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -909,7 +909,7 @@ int SetInventoryIntProperty(const char *name, int property_kind, int value)
 {
     int (*bld_proc)(
         const char *name, int property_kind, int value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -1087,7 +1087,7 @@ int AddObject(
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, int unknown, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, unknown, obj_name);
 }
 #endif
@@ -1108,7 +1108,7 @@ int RemoveObject(const char *inv_name, int obj_type, const char *obj_name)
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1152,7 +1152,7 @@ const char *GetObjectByName(
 {
     const char *(*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1343,7 +1343,7 @@ int GetMaxNumberObjectsAt(const char *inv_name, int obj_type, int index)
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, int index
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif
