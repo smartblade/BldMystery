@@ -23,11 +23,11 @@ class B_ODataFile;
 extern "C" {
 #endif
 
-    /*
-    * Module:                 BBLibc.dll
-    * Data address:           0x1004BF6C
-    */
-    extern int gbl_loading_packed;
+/*
+* Module:                 BBLibc.dll
+* Data address:           0x1004BF6C
+*/
+extern int gbl_loading_packed;
 
 #ifdef __cplusplus
 }
