@@ -782,7 +782,7 @@ void B_App::LoadLevel(const char *script)
     {
         this->player1 = NULL;
         this->client = B_world.GetEntity(PLAYER);
-     }
+    }
     if (this->mode == "Game")
     {
         this->clock1->RestartTime();

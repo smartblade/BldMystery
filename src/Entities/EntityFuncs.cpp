@@ -818,7 +818,7 @@ B_Entity *SeverLimb(const char *entity_name, int limb)
 // TODO fix prototype
 void SetCombatGroup()
 {
-        assert("SetCombatGroup" == NULL);
+    assert("SetCombatGroup" == NULL);
 }
 #endif
 
@@ -2844,7 +2844,7 @@ int SetActionEventTable(
             {
                 table = new B_EventFuncs(table_name);
                 gbl_event_tables.Add(table);
-             }
+            }
             action->eventTable = table;
             return 1;
         }

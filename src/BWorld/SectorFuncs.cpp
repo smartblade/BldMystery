@@ -36,7 +36,7 @@ int GetSectorByIndex(int index)
 // TODO fix prototype
 void GetNumberOfSectors()
 {
-        assert("GetNumberOfSectors" == NULL);
+    assert("GetNumberOfSectors" == NULL);
 }
 #endif
 

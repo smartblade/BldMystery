@@ -279,7 +279,7 @@ int AttackEnergyLevel(int charID, const char *anm_name, float level)
 // TODO fix prototype
 void ForwardsOffset()
 {
-        assert("ForwardsOffset" == NULL);
+    assert("ForwardsOffset" == NULL);
 }
 #endif
 /*
@@ -609,7 +609,7 @@ int GetTrailByName(const char *name)
 // TODO fix prototype
 void GetTrailIntProperty()
 {
-        assert("GetTrailIntProperty" == NULL);
+    assert("GetTrailIntProperty" == NULL);
 }
 #endif
 /*
@@ -627,7 +627,7 @@ void GetTrailIntProperty()
 // TODO fix prototype
 void SetTrailIntProperty()
 {
-        assert("SetTrailIntProperty" == NULL);
+    assert("SetTrailIntProperty" == NULL);
 }
 #endif
 /*
@@ -697,7 +697,7 @@ int SetTrailFloatProperty(
 // TODO fix prototype
 void GetTrailStringProperty()
 {
-        assert("GetTrailStringProperty" == NULL);
+    assert("GetTrailStringProperty" == NULL);
 }
 #endif
 /*
@@ -744,7 +744,7 @@ int GetTrailVectorProperty(
 // TODO fix prototype
 void SetTrailFuncProperty()
 {
-        assert("SetTrailFuncProperty" == NULL);
+    assert("SetTrailFuncProperty" == NULL);
 }
 #endif
 /*
@@ -790,7 +790,7 @@ int SetTrailVectorProperty(
 // TODO fix prototype
 void GetInventory()
 {
-        assert("GetInventory" == NULL);
+    assert("GetInventory" == NULL);
 }
 #endif
 /*
@@ -808,7 +808,7 @@ void GetInventory()
 // TODO fix prototype
 void GetInventoryFloatProperty()
 {
-        assert("GetInventoryFloatProperty" == NULL);
+    assert("GetInventoryFloatProperty" == NULL);
 }
 #endif
 /*
@@ -826,7 +826,7 @@ void GetInventoryFloatProperty()
 // TODO fix prototype
 void SetInventoryFloatProperty()
 {
-        assert("SetInventoryFloatProperty" == NULL);
+    assert("SetInventoryFloatProperty" == NULL);
 }
 #endif
 /*
@@ -869,7 +869,7 @@ int GetInventoryStringProperty(
 // TODO fix prototype
 void SetInventoryStringProperty()
 {
-        assert("SetInventoryStringProperty" == NULL);
+    assert("SetInventoryStringProperty" == NULL);
 }
 #endif
 /*
@@ -1267,7 +1267,7 @@ const char *GetActiveWeapon(const char *inv_name)
 // TODO fix prototype
 void ActiveWeaponActive()
 {
-        assert("ActiveWeaponActive" == NULL);
+    assert("ActiveWeaponActive" == NULL);
 }
 #endif
 /*

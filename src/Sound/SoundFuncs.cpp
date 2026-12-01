@@ -538,7 +538,7 @@ char *GetSoundStringProperty(int property_kind, B_Sound *sound)
 // TODO fix prototype
 void SetSoundStringProperty()
 {
-        assert("SetSoundStringProperty" == NULL);
+    assert("SetSoundStringProperty" == NULL);
 }
 #endif
 
@@ -550,7 +550,7 @@ void SetSoundStringProperty()
 // TODO fix prototype
 void GetSoundIntProperty()
 {
-        assert("GetSoundIntProperty" == NULL);
+    assert("GetSoundIntProperty" == NULL);
 }
 #endif
 
@@ -605,7 +605,7 @@ void SetSoundPitchVar(
 // TODO fix prototype
 void GetSoundFuncProperty()
 {
-        assert("GetSoundFuncProperty" == NULL);
+    assert("GetSoundFuncProperty" == NULL);
 }
 #endif
 
@@ -617,7 +617,7 @@ void GetSoundFuncProperty()
 // TODO fix prototype
 void SetSoundFuncProperty()
 {
-        assert("SetSoundFuncProperty" == NULL);
+    assert("SetSoundFuncProperty" == NULL);
 }
 #endif
 

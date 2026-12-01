@@ -165,15 +165,15 @@ int LoadParticleSystemsData(const char *filename)
         return 0;
     if (gbl_particle_types.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_particle_types.size; i++)
-            {
-                    B_ParticleGType *p_type = gbl_particle_types.elements[i];
-                    delete p_type;
-            }
-            delete(gbl_particle_types.elements);
-            gbl_particle_types.elements = NULL;
-            gbl_particle_types.size = 0;
-            gbl_particle_types.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_particle_types.size; i++)
+        {
+            B_ParticleGType *p_type = gbl_particle_types.elements[i];
+            delete p_type;
+        }
+        delete(gbl_particle_types.elements);
+        gbl_particle_types.elements = NULL;
+        gbl_particle_types.size = 0;
+        gbl_particle_types.num_alloc = 0;
     }
     file >> gbl_particle_types.size;
     gbl_particle_types.num_alloc = ((gbl_particle_types.increment + gbl_particle_types.size - 1) / gbl_particle_types.increment) * gbl_particle_types.increment;
@@ -221,15 +221,15 @@ int LoadCombustionData(const char *file_name)
         return 0;
     if (gbl_combustion_data.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
-            {
-                    B_Combustion *comb = gbl_combustion_data.elements[i];
-                    delete comb;
-            }
-            delete(gbl_combustion_data.elements);
-            gbl_combustion_data.elements = NULL;
-            gbl_combustion_data.size = 0;
-            gbl_combustion_data.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
+        {
+            B_Combustion *comb = gbl_combustion_data.elements[i];
+            delete comb;
+        }
+        delete(gbl_combustion_data.elements);
+        gbl_combustion_data.elements = NULL;
+        gbl_combustion_data.size = 0;
+        gbl_combustion_data.num_alloc = 0;
     }
     file >> gbl_combustion_data.size;
     gbl_combustion_data.num_alloc = ((gbl_combustion_data.increment + gbl_combustion_data.size - 1) / gbl_combustion_data.increment) * gbl_combustion_data.increment;

@@ -102,12 +102,12 @@ public:
 
     int FindItemIndex(const B_Array<T> &items, const char *key)
     {
-         for(unsigned int i = 0; i < items.size; i++)
-         {
-             if (strcmp(key, items.elements[i]->Id().String()) == 0)
-                 return i;
-         }
-         return -1;
+        for(unsigned int i = 0; i < items.size; i++)
+        {
+            if (strcmp(key, items.elements[i]->Id().String()) == 0)
+                return i;
+        }
+        return -1;
     }
 
     unsigned int Size()

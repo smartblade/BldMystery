@@ -12,82 +12,82 @@ template<class TYPE>
 class array_t
 {
 public:
-        virtual ~array_t()
+    virtual ~array_t()
+    {
+        if (num_alloc != 0)
         {
-            if (num_alloc != 0)
-            {
-                delete [] elements;
-                elements = NULL;
-                size = 0;
-                num_alloc = 0;
-            }
-        }
-
-        array_t()
-        {
-            elements = NULL;
-            size = 0;
-            increment = 1;
-            num_alloc = 0;
-        }
-
-        TYPE &operator[](unsigned int index)
-        {
-            return elements[index];
-        }
-
-        void Clear()
-        {
-            if (num_alloc == 0)
-                return;
             delete [] elements;
             elements = NULL;
             size = 0;
             num_alloc = 0;
         }
+    }
 
-        void Resize(unsigned int newSize, int keepElements)
+    array_t()
+    {
+        elements = NULL;
+        size = 0;
+        increment = 1;
+        num_alloc = 0;
+    }
+
+    TYPE &operator[](unsigned int index)
+    {
+        return elements[index];
+    }
+
+    void Clear()
+    {
+        if (num_alloc == 0)
+            return;
+        delete [] elements;
+        elements = NULL;
+        size = 0;
+        num_alloc = 0;
+    }
+
+    void Resize(unsigned int newSize, int keepElements)
+    {
+        unsigned int minSize;
+        int newAlloc =
+            ((newSize + this->increment - 1) / this->increment) *
+                this->increment;
+        if (this->size < newSize)
         {
-            unsigned int minSize;
-            int newAlloc =
-                ((newSize + this->increment - 1) / this->increment) *
-                    this->increment;
-            if (this->size < newSize)
+            minSize = this->size;
+        }
+        else
+        {
+            minSize = newSize;
+        }
+        if (this->num_alloc != newAlloc)
+        {
+            TYPE *oldElements = this->elements;
+            this->num_alloc = newAlloc;
+            if (this->num_alloc != 0)
             {
-                minSize = this->size;
+                this->elements = new TYPE[this->num_alloc];
             }
             else
             {
-                minSize = newSize;
+                this->elements = NULL;
             }
-            if (this->num_alloc != newAlloc)
+            if (keepElements)
             {
-                TYPE *oldElements = this->elements;
-                this->num_alloc = newAlloc;
-                if (this->num_alloc != 0)
+                for (unsigned int i = 0; i < minSize; i++)
                 {
-                    this->elements = new TYPE[this->num_alloc];
+                    this->elements[i] = oldElements[i];
                 }
-                else
-                {
-                    this->elements = NULL;
-                }
-                if (keepElements)
-                {
-                    for (unsigned int i = 0; i < minSize; i++)
-                    {
-                        this->elements[i] = oldElements[i];
-                    }
-                }
-                delete [] oldElements;
             }
-            this->size = newSize;
+            delete [] oldElements;
         }
+        this->size = newSize;
+    }
 
-        TYPE *elements;
-        unsigned int size;
-        int increment;
-        unsigned int num_alloc;
+    TYPE *elements;
+    unsigned int size;
+    int increment;
+    unsigned int num_alloc;
 };
 
 template<class TYPE>
