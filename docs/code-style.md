@@ -193,6 +193,28 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
           matrix.m[3][0];
   ```
 
+- A long expression in brackets is between `(` and `)` on their own lines.
+  Its operands are not indented once more: the brackets indent them, like
+  a condition. Operands of nested expressions are indented as usual:
+
+  ```cpp
+  double cosHalf =
+      1.0 /
+          (
+              (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
+                  this->w *
+                  (
+                      (
+                          this->x * axis.x +
+                          this->y * axis.y +
+                          this->z * axis.z
+                      ) /
+                      this->w
+                  ) +
+              1.0
+          );
+  ```
+
 - Arguments of a long call are on separate lines, `)` or `);` is on its own
   line:
 
