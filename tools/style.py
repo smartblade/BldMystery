@@ -17,6 +17,8 @@ Rules:
               at the level of the label, declarations inside extern "C"
               not indented; continuation lines of a statement are indented
               more, by a multiple of 4 (only checked)
+    once      headers start with '#pragma once' followed by a blank line,
+              not with an include guard, except REPEATED_HEADERS
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -24,8 +26,9 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap or indent ('check' checks all rules without
-                  it, 'fix' requires it and doesn't apply wrap and indent)
+                  trailing, wrap, indent or once ('check' checks all rules
+                  without it, 'fix' requires it and doesn't apply wrap
+                  and indent)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -56,8 +59,13 @@ IGNORED_PATHS = [
 ]
 # Directories with generated code
 IGNORED_DIRECTORY_NAMES = ["asm"]
+# Headers included several times on purpose, without '#pragma once'
+REPEATED_HEADERS = [
+    "src/include/export.h",
+]
 
-RULES = ("pointer", "braces", "newline", "trailing", "wrap", "indent")
+RULES = (
+    "pointer", "braces", "newline", "trailing", "wrap", "indent", "once")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -495,6 +503,110 @@ def _indent_violation(
     return "indented by {} spaces, expected {}".format(indent, expected)
 
 
+# Rule 'once'
+
+_PRAGMA_ONCE = "#pragma once"
+_DIRECTIVE_REGEXP = re.compile(r"^\s*#\s*(?P<name>\w+)\s*(?P<argument>.*)$")
+
+
+def _directive(line):
+    """Name and argument of a preprocessor directive, without a comment."""
+    match = _DIRECTIVE_REGEXP.match(line.text)
+    if match is None:
+        return None, None
+    argument = re.sub(r"/\*.*?\*/|//.*$", "", match.group("argument"))
+    return match.group("name"), argument.strip()
+
+
+def _is_comment(line):
+    """A line of a comment only: not blank, without code and directives."""
+    return (
+        line.text.strip() != "" and not line.code.strip() and
+        _directive(line)[0] is None
+    )
+
+
+def _find_include_guard(lines):
+    """Indexes of '#ifndef NAME', '#define NAME' and of the '#endif' closing
+    the '#ifndef' if they enclose all code of the header (comments may
+    precede the guard), else None."""
+    indexes = [
+        index for index, line in enumerate(lines)
+        if line.text.strip() and not _is_comment(line)]
+    if len(indexes) < 3:
+        return None
+    ifndef, define, endif = indexes[0], indexes[1], indexes[-1]
+    name, macro = _directive(lines[ifndef])
+    if name != "ifndef" or re.match(r"^\w+$", macro) is None:
+        return None
+    name, argument = _directive(lines[define])
+    if name != "define" or argument.split(None, 1)[:1] != [macro]:
+        return None
+    # The '#endif' at the end closes the '#ifndef', not a nested '#if'
+    depth = 0
+    for index in range(ifndef, endif + 1):
+        name, _ = _directive(lines[index])
+        if name in ("if", "ifdef", "ifndef"):
+            depth += 1
+        elif name == "endif":
+            depth -= 1
+            if depth == 0 and index != endif:
+                return None
+    if depth != 0 or _directive(lines[endif])[0] != "endif":
+        return None
+    return ifndef, define, endif
+
+
+def _check_once(lines):
+    if not lines:
+        yield 0, "empty header without '{}'".format(_PRAGMA_ONCE)
+        return
+    if lines[0].text.strip() == _PRAGMA_ONCE:
+        if len(lines) > 1 and lines[1].text.strip():
+            yield 1, "no blank line after '{}'".format(_PRAGMA_ONCE)
+        return
+    guard = _find_include_guard(lines)
+    if guard is not None:
+        yield guard[0], "include guard instead of '{}'".format(_PRAGMA_ONCE)
+    else:
+        yield 0, "the header doesn't start with '{}'".format(_PRAGMA_ONCE)
+
+
+def _fix_once(lines):
+    """Replace the include guard by '#pragma once' at the start: the lines
+    of the guard are removed with the blank lines after '#ifndef' and
+    '#define' and before '#endif'."""
+    ending = "\r\n" if any(line.ending == "\r\n" for line in lines) else "\n"
+    guard = _find_include_guard(lines)
+    if guard is not None:
+        ifndef, define, endif = guard
+        removed = {ifndef, define, endif}
+        for start in (ifndef, define):
+            index = start + 1
+            while index < len(lines) and not lines[index].text.strip():
+                removed.add(index)
+                index += 1
+        index = endif - 1
+        while index >= 0 and not lines[index].text.strip():
+            removed.add(index)
+            index -= 1
+        lines = [
+            line for index, line in enumerate(lines)
+            if index not in removed]
+    lines = [
+        line for line in lines if line.text.strip() != _PRAGMA_ONCE]
+    while lines and not lines[0].text.strip():
+        lines.pop(0)
+    while lines and not lines[-1].text.strip():
+        lines.pop()
+    if lines:
+        lines[-1].ending = ending
+    head = [_Line(_PRAGMA_ONCE, ending, " " * len(_PRAGMA_ONCE))]
+    if lines:
+        head.append(_Line("", ending, ""))
+    return head + lines
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -502,13 +614,25 @@ _CHECKS = {
     "trailing": _check_trailing,
     "wrap": _check_wrap,
     "indent": _check_indent,
+    "once": _check_once,
 }
 _FIXES = {
     "pointer": _fix_pointer,
     "braces": _fix_braces,
     "newline": _fix_newline,
     "trailing": _fix_trailing,
+    "once": _fix_once,
 }
+
+
+def _is_rule_applied(rule, rel_path):
+    """Whether the rule is applied to the file: 'once' only to headers."""
+    if rule != "once":
+        return True
+    return (
+        rel_path.lower().endswith(".h") and
+        rel_path not in REPEATED_HEADERS
+    )
 
 
 def _is_ignored(rel_path):
@@ -555,6 +679,8 @@ def check(rules, paths, github):
         error = None
         try:
             for path, lines in files:
+                if not _is_rule_applied(rule, _relative(path)):
+                    continue
                 for index, message in _CHECKS[rule](lines):
                     num_violations += 1
                     _print_violation(
@@ -588,6 +714,8 @@ def _print_violation(rel_path, line_number, rule, message, github):
 def fix(rule, paths):
     num_files = 0
     for path in _source_files(paths):
+        if not _is_rule_applied(rule, _relative(path)):
+            continue
         lines = _read_lines(path)
         if not list(_CHECKS[rule](lines)):
             continue
