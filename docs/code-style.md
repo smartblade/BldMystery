@@ -215,6 +215,30 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
 - A long expression in brackets is between `(` and `)` on their own lines.
   Its operands are not indented once more: the brackets indent them, like
   a condition.
+- An operand of a long arithmetic expression which is an expression of
+  another operator and doesn't fit into a line is put in brackets on their
+  own lines too, even if the priorities don't need them. Its operands are
+  at one level then, the same parts are wrapped the same way:
+
+  ```cpp
+  double cosHalf =
+      1.0 /
+      (
+          (
+              (
+                  (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
+                  this->w
+              ) *
+              (
+                  (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
+                  this->w
+              )
+          ) +
+          1.0
+      );
+  ```
+
+  Operands of `&&` and `||` of a long condition aren't put in brackets.
 
 - Arguments of a long call are on separate lines, `)` or `);` is on its own
   line:
