@@ -70,6 +70,11 @@
   procedures of `OctTree.cpp` belongs to `OctTree.cpp` even if it is a
   method of another class (`B_BoundingBox::CollectIntersectingSectors`).
 - Lines don't have trailing spaces, a file ends with a newline.
+- A header starts with `#pragma once` followed by a blank line, not with
+  an include guard (`#ifndef NAME_H`, `#define NAME_H` ...
+  `#endif /* NAME_H */`). `include/export.h` has neither: it is included
+  several times on purpose and defines `LIB_EXP` by `BUILD_LIB` of each
+  including file.
 
 ## Layout
 
