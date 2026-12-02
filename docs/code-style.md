@@ -187,10 +187,21 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
       BuildNode(outBuffer, sizeThreshold, childBoundingBox);
   ```
 
+- A long returned binary expression is wrapped like an assigned value:
+  `return` is alone on its line, the expression is indented. A returned
+  call is wrapped inside its brackets, `return sqrt(`:
+
+  ```cpp
+  return
+      this->pyOnEnter == nullptr &&
+      this->pyOnLeave == nullptr &&
+      this->pyOnHit == nullptr;
+  ```
+
 - A long binary expression has an operand on each line, the operator is at
   the end of the line. The operands of an expression starting on its own
-  line, the value of an assignment or the content of brackets, are at one
-  level:
+  line, the value of an assignment, the expression of `return` or the
+  content of brackets, are at one level:
 
   ```cpp
   out.x =
