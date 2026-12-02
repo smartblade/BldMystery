@@ -48,7 +48,7 @@ public:
         unsigned int minSize;
         int newAlloc =
             ((newSize + this->increment - 1) / this->increment) *
-                this->increment;
+            this->increment;
         if (this->size < newSize)
         {
             minSize = this->size;

@@ -368,11 +368,11 @@ B_Matrix B_Matrix::Invert() const
     B_Matrix temp;
     double det =
         this->m[0][0] * this->m[1][1] * this->m[2][2] +
-            this->m[0][1] * this->m[1][2] * this->m[2][0] +
-            this->m[1][0] * this->m[2][1] * this->m[0][2] -
-            this->m[0][2] * this->m[1][1] * this->m[2][0] -
-            this->m[0][1] * this->m[1][0] * this->m[2][2] -
-            this->m[1][2] * this->m[2][1] * this->m[0][0];
+        this->m[0][1] * this->m[1][2] * this->m[2][0] +
+        this->m[1][0] * this->m[2][1] * this->m[0][2] -
+        this->m[0][2] * this->m[1][1] * this->m[2][0] -
+        this->m[0][1] * this->m[1][0] * this->m[2][2] -
+        this->m[1][2] * this->m[2][1] * this->m[0][0];
     temp.m[0][0] =
         (this->m[1][1] * this->m[2][2] - this->m[1][2] * this->m[2][1]) / det;
     temp.m[1][0] =
@@ -441,84 +441,84 @@ B_Matrix operator *(const B_Matrix &a, const B_Matrix &b)
     B_Matrix result;
     result.m[0][0] =
         a.m[0][0] * b.m[0][0] +
-            a.m[0][1] * b.m[1][0] +
-            a.m[0][2] * b.m[2][0] +
-            a.m[0][3] * b.m[3][0];
+        a.m[0][1] * b.m[1][0] +
+        a.m[0][2] * b.m[2][0] +
+        a.m[0][3] * b.m[3][0];
     result.m[0][1] =
         a.m[0][0] * b.m[0][1] +
-            a.m[0][1] * b.m[1][1] +
-            a.m[0][2] * b.m[2][1] +
-            a.m[0][3] * b.m[3][1];
+        a.m[0][1] * b.m[1][1] +
+        a.m[0][2] * b.m[2][1] +
+        a.m[0][3] * b.m[3][1];
     result.m[0][2] =
         a.m[0][0] * b.m[0][2] +
-            a.m[0][1] * b.m[1][2] +
-            a.m[0][2] * b.m[2][2] +
-            a.m[0][3] * b.m[3][2];
+        a.m[0][1] * b.m[1][2] +
+        a.m[0][2] * b.m[2][2] +
+        a.m[0][3] * b.m[3][2];
     result.m[0][3] =
         a.m[0][0] * b.m[0][3] +
-            a.m[0][1] * b.m[1][3] +
-            a.m[0][2] * b.m[2][3] +
-            a.m[0][3] * b.m[3][3];
+        a.m[0][1] * b.m[1][3] +
+        a.m[0][2] * b.m[2][3] +
+        a.m[0][3] * b.m[3][3];
     result.m[1][0] =
         a.m[1][0] * b.m[0][0] +
-            a.m[1][1] * b.m[1][0] +
-            a.m[1][2] * b.m[2][0] +
-            a.m[1][3] * b.m[3][0];
+        a.m[1][1] * b.m[1][0] +
+        a.m[1][2] * b.m[2][0] +
+        a.m[1][3] * b.m[3][0];
     result.m[1][1] =
         a.m[1][0] * b.m[0][1] +
-            a.m[1][1] * b.m[1][1] +
-            a.m[1][2] * b.m[2][1] +
-            a.m[1][3] * b.m[3][1];
+        a.m[1][1] * b.m[1][1] +
+        a.m[1][2] * b.m[2][1] +
+        a.m[1][3] * b.m[3][1];
     result.m[1][2] =
         a.m[1][0] * b.m[0][2] +
-            a.m[1][1] * b.m[1][2] +
-            a.m[1][2] * b.m[2][2] +
-            a.m[1][3] * b.m[3][2];
+        a.m[1][1] * b.m[1][2] +
+        a.m[1][2] * b.m[2][2] +
+        a.m[1][3] * b.m[3][2];
     result.m[1][3] =
         a.m[1][0] * b.m[0][3] +
-            a.m[1][1] * b.m[1][3] +
-            a.m[1][2] * b.m[2][3] +
-            a.m[1][3] * b.m[3][3];
+        a.m[1][1] * b.m[1][3] +
+        a.m[1][2] * b.m[2][3] +
+        a.m[1][3] * b.m[3][3];
     result.m[2][0] =
         a.m[2][0] * b.m[0][0] +
-            a.m[2][1] * b.m[1][0] +
-            a.m[2][2] * b.m[2][0] +
-            a.m[2][3] * b.m[3][0];
+        a.m[2][1] * b.m[1][0] +
+        a.m[2][2] * b.m[2][0] +
+        a.m[2][3] * b.m[3][0];
     result.m[2][1] =
         a.m[2][0] * b.m[0][1] +
-            a.m[2][1] * b.m[1][1] +
-            a.m[2][2] * b.m[2][1] +
-            a.m[2][3] * b.m[3][1];
+        a.m[2][1] * b.m[1][1] +
+        a.m[2][2] * b.m[2][1] +
+        a.m[2][3] * b.m[3][1];
     result.m[2][2] =
         a.m[2][0] * b.m[0][2] +
-            a.m[2][1] * b.m[1][2] +
-            a.m[2][2] * b.m[2][2] +
-            a.m[2][3] * b.m[3][2];
+        a.m[2][1] * b.m[1][2] +
+        a.m[2][2] * b.m[2][2] +
+        a.m[2][3] * b.m[3][2];
     result.m[2][3] =
         a.m[2][0] * b.m[0][3] +
-            a.m[2][1] * b.m[1][3] +
-            a.m[2][2] * b.m[2][3] +
-            a.m[2][3] * b.m[3][3];
+        a.m[2][1] * b.m[1][3] +
+        a.m[2][2] * b.m[2][3] +
+        a.m[2][3] * b.m[3][3];
     result.m[3][0] =
         a.m[3][0] * b.m[0][0] +
-            a.m[3][1] * b.m[1][0] +
-            a.m[3][2] * b.m[2][0] +
-            a.m[3][3] * b.m[3][0];
+        a.m[3][1] * b.m[1][0] +
+        a.m[3][2] * b.m[2][0] +
+        a.m[3][3] * b.m[3][0];
     result.m[3][1] =
         a.m[3][0] * b.m[0][1] +
-            a.m[3][1] * b.m[1][1] +
-            a.m[3][2] * b.m[2][1] +
-            a.m[3][3] * b.m[3][1];
+        a.m[3][1] * b.m[1][1] +
+        a.m[3][2] * b.m[2][1] +
+        a.m[3][3] * b.m[3][1];
     result.m[3][2] =
         a.m[3][0] * b.m[0][2] +
-            a.m[3][1] * b.m[1][2] +
-            a.m[3][2] * b.m[2][2] +
-            a.m[3][3] * b.m[3][2];
+        a.m[3][1] * b.m[1][2] +
+        a.m[3][2] * b.m[2][2] +
+        a.m[3][3] * b.m[3][2];
     result.m[3][3] =
         a.m[3][0] * b.m[0][3] +
-            a.m[3][1] * b.m[1][3] +
-            a.m[3][2] * b.m[2][3] +
-            a.m[3][3] * b.m[3][3];
+        a.m[3][1] * b.m[1][3] +
+        a.m[3][2] * b.m[2][3] +
+        a.m[3][3] * b.m[3][3];
     return result;
 }
 
@@ -579,84 +579,84 @@ void MatrixMultiply(B_Matrix &out, const B_Matrix &a, const B_Matrix &b)
 {
     out.m[0][0] =
         a.m[0][0] * b.m[0][0] +
-            a.m[0][1] * b.m[1][0] +
-            a.m[0][2] * b.m[2][0] +
-            a.m[0][3] * b.m[3][0];
+        a.m[0][1] * b.m[1][0] +
+        a.m[0][2] * b.m[2][0] +
+        a.m[0][3] * b.m[3][0];
     out.m[0][1] =
         a.m[0][0] * b.m[0][1] +
-            a.m[0][1] * b.m[1][1] +
-            a.m[0][2] * b.m[2][1] +
-            a.m[0][3] * b.m[3][1];
+        a.m[0][1] * b.m[1][1] +
+        a.m[0][2] * b.m[2][1] +
+        a.m[0][3] * b.m[3][1];
     out.m[0][2] =
         a.m[0][0] * b.m[0][2] +
-            a.m[0][1] * b.m[1][2] +
-            a.m[0][2] * b.m[2][2] +
-            a.m[0][3] * b.m[3][2];
+        a.m[0][1] * b.m[1][2] +
+        a.m[0][2] * b.m[2][2] +
+        a.m[0][3] * b.m[3][2];
     out.m[0][3] =
         a.m[0][0] * b.m[0][3] +
-            a.m[0][1] * b.m[1][3] +
-            a.m[0][2] * b.m[2][3] +
-            a.m[0][3] * b.m[3][3];
+        a.m[0][1] * b.m[1][3] +
+        a.m[0][2] * b.m[2][3] +
+        a.m[0][3] * b.m[3][3];
     out.m[1][0] =
         a.m[1][0] * b.m[0][0] +
-            a.m[1][1] * b.m[1][0] +
-            a.m[1][2] * b.m[2][0] +
-            a.m[1][3] * b.m[3][0];
+        a.m[1][1] * b.m[1][0] +
+        a.m[1][2] * b.m[2][0] +
+        a.m[1][3] * b.m[3][0];
     out.m[1][1] =
         a.m[1][0] * b.m[0][1] +
-            a.m[1][1] * b.m[1][1] +
-            a.m[1][2] * b.m[2][1] +
-            a.m[1][3] * b.m[3][1];
+        a.m[1][1] * b.m[1][1] +
+        a.m[1][2] * b.m[2][1] +
+        a.m[1][3] * b.m[3][1];
     out.m[1][2] =
         a.m[1][0] * b.m[0][2] +
-            a.m[1][1] * b.m[1][2] +
-            a.m[1][2] * b.m[2][2] +
-            a.m[1][3] * b.m[3][2];
+        a.m[1][1] * b.m[1][2] +
+        a.m[1][2] * b.m[2][2] +
+        a.m[1][3] * b.m[3][2];
     out.m[1][3] =
         a.m[1][0] * b.m[0][3] +
-            a.m[1][1] * b.m[1][3] +
-            a.m[1][2] * b.m[2][3] +
-            a.m[1][3] * b.m[3][3];
+        a.m[1][1] * b.m[1][3] +
+        a.m[1][2] * b.m[2][3] +
+        a.m[1][3] * b.m[3][3];
     out.m[2][0] =
         a.m[2][0] * b.m[0][0] +
-            a.m[2][1] * b.m[1][0] +
-            a.m[2][2] * b.m[2][0] +
-            a.m[2][3] * b.m[3][0];
+        a.m[2][1] * b.m[1][0] +
+        a.m[2][2] * b.m[2][0] +
+        a.m[2][3] * b.m[3][0];
     out.m[2][1] =
         a.m[2][0] * b.m[0][1] +
-            a.m[2][1] * b.m[1][1] +
-            a.m[2][2] * b.m[2][1] +
-            a.m[2][3] * b.m[3][1];
+        a.m[2][1] * b.m[1][1] +
+        a.m[2][2] * b.m[2][1] +
+        a.m[2][3] * b.m[3][1];
     out.m[2][2] =
         a.m[2][0] * b.m[0][2] +
-            a.m[2][1] * b.m[1][2] +
-            a.m[2][2] * b.m[2][2] +
-            a.m[2][3] * b.m[3][2];
+        a.m[2][1] * b.m[1][2] +
+        a.m[2][2] * b.m[2][2] +
+        a.m[2][3] * b.m[3][2];
     out.m[2][3] =
         a.m[2][0] * b.m[0][3] +
-            a.m[2][1] * b.m[1][3] +
-            a.m[2][2] * b.m[2][3] +
-            a.m[2][3] * b.m[3][3];
+        a.m[2][1] * b.m[1][3] +
+        a.m[2][2] * b.m[2][3] +
+        a.m[2][3] * b.m[3][3];
     out.m[3][0] =
         a.m[3][0] * b.m[0][0] +
-            a.m[3][1] * b.m[1][0] +
-            a.m[3][2] * b.m[2][0] +
-            a.m[3][3] * b.m[3][0];
+        a.m[3][1] * b.m[1][0] +
+        a.m[3][2] * b.m[2][0] +
+        a.m[3][3] * b.m[3][0];
     out.m[3][1] =
         a.m[3][0] * b.m[0][1] +
-            a.m[3][1] * b.m[1][1] +
-            a.m[3][2] * b.m[2][1] +
-            a.m[3][3] * b.m[3][1];
+        a.m[3][1] * b.m[1][1] +
+        a.m[3][2] * b.m[2][1] +
+        a.m[3][3] * b.m[3][1];
     out.m[3][2] =
         a.m[3][0] * b.m[0][2] +
-            a.m[3][1] * b.m[1][2] +
-            a.m[3][2] * b.m[2][2] +
-            a.m[3][3] * b.m[3][2];
+        a.m[3][1] * b.m[1][2] +
+        a.m[3][2] * b.m[2][2] +
+        a.m[3][3] * b.m[3][2];
     out.m[3][3] =
         a.m[3][0] * b.m[0][3] +
-            a.m[3][1] * b.m[1][3] +
-            a.m[3][2] * b.m[2][3] +
-            a.m[3][3] * b.m[3][3];
+        a.m[3][1] * b.m[1][3] +
+        a.m[3][2] * b.m[2][3] +
+        a.m[3][3] * b.m[3][3];
 }
 
 
@@ -703,19 +703,19 @@ void TransformPoint(B_Vector &out, const B_Vector &v, const B_Matrix &matrix)
 {
     out.x =
         v.x * matrix.m[0][0] +
-            v.y * matrix.m[1][0] +
-            v.z * matrix.m[2][0] +
-            matrix.m[3][0];
+        v.y * matrix.m[1][0] +
+        v.z * matrix.m[2][0] +
+        matrix.m[3][0];
     out.y =
         v.x * matrix.m[0][1] +
-            v.y * matrix.m[1][1] +
-            v.z * matrix.m[2][1] +
-            matrix.m[3][1];
+        v.y * matrix.m[1][1] +
+        v.z * matrix.m[2][1] +
+        matrix.m[3][1];
     out.z =
         v.x * matrix.m[0][2] +
-            v.y * matrix.m[1][2] +
-            v.z * matrix.m[2][2] +
-            matrix.m[3][2];
+        v.y * matrix.m[1][2] +
+        v.z * matrix.m[2][2] +
+        matrix.m[3][2];
 }
 
 
@@ -733,16 +733,16 @@ void Rotate(B_Vector &out, const B_Vector &v, const B_Matrix &rotateMatrix)
 {
     out.x =
         v.x * rotateMatrix.m[0][0] +
-            v.y * rotateMatrix.m[1][0] +
-            v.z * rotateMatrix.m[2][0];
+        v.y * rotateMatrix.m[1][0] +
+        v.z * rotateMatrix.m[2][0];
     out.y =
         v.x * rotateMatrix.m[0][1] +
-            v.y * rotateMatrix.m[1][1] +
-            v.z * rotateMatrix.m[2][1];
+        v.y * rotateMatrix.m[1][1] +
+        v.z * rotateMatrix.m[2][1];
     out.z =
         v.x * rotateMatrix.m[0][2] +
-            v.y * rotateMatrix.m[1][2] +
-            v.z * rotateMatrix.m[2][2];
+        v.y * rotateMatrix.m[1][2] +
+        v.z * rotateMatrix.m[2][2];
 }
 
 
@@ -786,21 +786,21 @@ void TransformPlane(B_Plane &out, const B_Plane &in, const B_Matrix &matrix)
 {
     out.normal.x =
         in.normal.x * matrix.m[0][0] +
-            in.normal.y * matrix.m[1][0] +
-            in.normal.z * matrix.m[2][0];
+        in.normal.y * matrix.m[1][0] +
+        in.normal.z * matrix.m[2][0];
     out.normal.y =
         in.normal.x * matrix.m[0][1] +
-            in.normal.y * matrix.m[1][1] +
-            in.normal.z * matrix.m[2][1];
+        in.normal.y * matrix.m[1][1] +
+        in.normal.z * matrix.m[2][1];
     out.normal.z =
         in.normal.x * matrix.m[0][2] +
-            in.normal.y * matrix.m[1][2] +
-            in.normal.z * matrix.m[2][2];
+        in.normal.y * matrix.m[1][2] +
+        in.normal.z * matrix.m[2][2];
     out.p =
         in.p -
-            out.normal.x * matrix.m[3][0] -
-            out.normal.y * matrix.m[3][1] -
-            out.normal.z * matrix.m[3][2];
+        out.normal.x * matrix.m[3][0] -
+        out.normal.y * matrix.m[3][1] -
+        out.normal.z * matrix.m[3][2];
 }
 
 
