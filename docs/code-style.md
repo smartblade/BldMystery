@@ -244,6 +244,11 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
   `this->x = sinHalf * axis.x;`, not
   `this->x = static_cast<float>(sinHalf * axis.x);`. A cast inside an
   expression changes the type of the operation and stays.
+- A division as an operand of a multiplication is in brackets on both
+  sides: `(x / w) * (y / w)`, `((a + b - 1) / c) * c`, not
+  `x / w * (y / w)`. Brackets of other operators of the same priority are
+  written only where the order of evaluation needs them: `a + (b - c)`,
+  `a * b / c`.
 - Loop counters are incremented with postfix `i++`.
 - Nested `if` statements without `else` are merged with `&&`:
   `if (bb.minCoords.z < 10.0 && this->children[0] != nullptr)`.
