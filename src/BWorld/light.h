@@ -1,7 +1,4 @@
-
-#ifndef LIGHT_H
-
-#define LIGHT_H
+#pragma once
 
 class light_t
 {
@@ -10,6 +7,3 @@ public:
     virtual void unknown004() = 0;
     virtual void unknown008() = 0;
 };
-
-
-#endif

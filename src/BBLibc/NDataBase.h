@@ -1,7 +1,4 @@
-
-#ifndef N_DATABASE_H
-
-#define N_DATABASE_H
+#pragma once
 
 #include "array.h"
 #include "Name.h"
@@ -36,5 +33,3 @@ public:
 extern LIB_EXP B_NDataBase<B_ElementCSV> B_csvs;
 
 LIB_EXP unsigned int ReadCSV(const char *file_name, B_NDataBase<B_ElementCSV> *csvs);
-
-#endif /* N_DATABASE_H */

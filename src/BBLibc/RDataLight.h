@@ -1,6 +1,4 @@
-#ifndef B_RDataLight_H
-#define B_RDataLight_H
-
+#pragma once
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -34,5 +32,3 @@ public:
 private:
 
 };
-
-#endif  // B_RDataLight_H

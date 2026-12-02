@@ -1,6 +1,4 @@
-#ifndef DECAL_ENTITY_H
-
-#define DECAL_ENTITY_H
+#pragma once
 
 #include <Entities/Entity.h>
 
@@ -16,5 +14,3 @@ public:
 
     char unknown_fields[0x264];
 };
-
-#endif /* DECAL_ENTITY_H */

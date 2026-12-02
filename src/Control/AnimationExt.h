@@ -1,6 +1,4 @@
-#ifndef ANIMATION_EXT_H
-
-#define ANIMATION_EXT_H
+#pragma once
 
 #include <export.h>
 
@@ -54,5 +52,3 @@ LIB_EXP int GiveAnims(const char *race_name);
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* ANIMATION_EXT_H */

@@ -1,7 +1,4 @@
-
-#ifndef ARRAY_H
-
-#define ARRAY_H
+#pragma once
 
 #include <bld_system.h>
 
@@ -337,5 +334,3 @@ public:
     {
     }
 };
-
-#endif /* ARRAY_H */

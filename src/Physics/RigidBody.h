@@ -1,6 +1,4 @@
-#ifndef RIGID_BODY_H
-
-#define RIGID_BODY_H
+#pragma once
 
 #include <bld_system.h>
 #include <AnalyticGeometry/Vector.h>
@@ -93,5 +91,3 @@ public:
     B_Vector previousCenterOfMass;
     B_Vector gravity;
 };
-
-#endif /* RIGID_BODY_H */

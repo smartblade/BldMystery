@@ -1,7 +1,4 @@
-
-#ifndef BOUNDING_BOX_H
-
-#define BOUNDING_BOX_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -32,5 +29,3 @@ public:
     B_Vector minCoords;
     B_Vector maxCoords;
 };
-
-#endif /* BOUNDING_BOX_H */

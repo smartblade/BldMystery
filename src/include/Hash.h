@@ -1,6 +1,4 @@
-#ifndef HASH_H
-
-#define HASH_H
+#pragma once
 
 template<class T>
 class B_Hash
@@ -120,5 +118,3 @@ public:
     int deleteItems;
     T *lastItem;
 };
-
-#endif /* HASH_H */

@@ -1,7 +1,4 @@
-
-#ifndef B_MESSAGE_CHANNEL_H
-
-#define B_MESSAGE_CHANNEL_H
+#pragma once
 
 #include <bld_system.h>
 #include "NamedObj.h"
@@ -101,5 +98,3 @@ public:
 private:
     unsigned int unknown0Ch;
 };
-
-#endif /* B_MESSAGE_CHANNEL_H */

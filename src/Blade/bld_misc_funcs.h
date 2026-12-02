@@ -1,3 +1,4 @@
+#pragma once
 
 #include <BWorld/BWorld.h>
 #include <AnalyticGeometry/Polygon.h>

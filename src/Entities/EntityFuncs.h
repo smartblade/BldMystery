@@ -1,7 +1,4 @@
-
-#ifndef ENTITY_FUNCS_H
-
-#define ENTITY_FUNCS_H
+#pragma once
 
 #include <bld_python.h>
 #include <AnalyticGeometry/Vector.h>
@@ -953,6 +950,3 @@ LIB_EXP void CleanArea(double x, double y, double z, float distance);
 #ifdef __cplusplus
 }
 #endif
-
-
-#endif /* ENTITY_FUNCS_H */

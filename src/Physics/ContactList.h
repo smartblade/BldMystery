@@ -1,6 +1,4 @@
-#ifndef CONTACT_LIST_H
-
-#define CONTACT_LIST_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -45,5 +43,3 @@ extern int newExclusionGroupId();
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* CONTACT_LIST_H */

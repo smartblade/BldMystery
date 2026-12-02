@@ -1,7 +1,4 @@
-
-#ifndef BLADE_EXT_H
-
-#define BLADE_EXT_H
+#pragma once
 
 #include <bld_python.h>
 #include <Point2D.h>
@@ -607,6 +604,3 @@ LIB_EXP void StartGSQR(void);
 #ifdef __cplusplus
 }
 #endif
-
-
-#endif /* BLADE_EXT_H */

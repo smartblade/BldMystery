@@ -1,7 +1,4 @@
-
-#ifndef OCT_TREE_H
-
-#define OCT_TREE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -180,6 +177,3 @@ public:
 
 
 extern B_OctantNodeBase *BuildNode(const B_Array<B_Sector> &, double sizeThreshold, const B_BoundingBox &);
-
-
-#endif /* OCT_TREE_H */

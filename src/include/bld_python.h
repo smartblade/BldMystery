@@ -1,8 +1,4 @@
-
-#ifndef BLD_PYTHON_H
-
-#define BLD_PYTHON_H
-
+#pragma once
 
 #ifdef __BORLANDC__
 
@@ -38,6 +34,3 @@
 #define INIT_PY_MODULE_FUNC void
 
 #endif
-
-
-#endif /* BLD_PYTHON_H */

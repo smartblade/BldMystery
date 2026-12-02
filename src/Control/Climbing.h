@@ -1,6 +1,4 @@
-#ifndef CLIMBING_H
-
-#define CLIMBING_H
+#pragma once
 
 #include <BBLibc/NamedObj.h>
 #include <AnalyticGeometry/Vector.h>
@@ -62,5 +60,3 @@ extern B_DataBase<B_ClimbingData> climbing_data_list;
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* CLIMBING_H */

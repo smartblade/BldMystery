@@ -1,6 +1,4 @@
-#ifndef PHYSIC_SI_ENTITY_H
-
-#define PHYSIC_SI_ENTITY_H
+#pragma once
 
 #include <Entities/ObjectEntity.h>
 #include <BBLibc/Name.h>
@@ -58,5 +56,3 @@ private:
     B_PhysicBody *rigidBody;
     char unknownFields1E4[0x8];
 };
-
-#endif /* PHYSIC_SI_ENTITY_H */

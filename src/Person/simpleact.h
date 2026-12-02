@@ -1,6 +1,4 @@
-#ifndef SIMPLEACT_H
-
-#define SIMPLEACT_H
+#pragma once
 
 class B_PersonStatus
 {
@@ -21,5 +19,3 @@ public:
     double unknownB4;
     char unknown_fieldsBC[0x18];
 };
-
-#endif /* SIMPLEACT_H */

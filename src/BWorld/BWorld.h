@@ -1,8 +1,4 @@
-
-#ifndef GAME_STATE_H
-
-#define GAME_STATE_H
-
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/Name.h>
@@ -278,6 +274,3 @@ extern B_World B_world;
 #ifdef __cplusplus
 }
 #endif
-
-
-#endif /* GAME_STATE_H */

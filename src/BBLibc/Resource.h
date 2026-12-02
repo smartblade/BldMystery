@@ -1,7 +1,4 @@
-
-#ifndef B_RESOURCE_H
-
-#define B_RESOURCE_H
+#pragma once
 
 #include <bld_system.h>
 #include "NamedObj.h"
@@ -59,5 +56,3 @@ class B_BitMapResource : public B_Resource
 public:
     void *data;
 };
-
-#endif /* B_RESOURCE_H */

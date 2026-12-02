@@ -1,8 +1,4 @@
-
-#ifndef LIB_NET_H
-
-#define LIB_NET_H
-
+#pragma once
 
 #include <bld_net_cb.h>
 
@@ -40,5 +36,3 @@ extern bool LoadNetModule(char *fileName);
 extern bool FreeNetData(bool freeNetLibrary);
 
 }
-
-#endif /* LIB_NET_H */

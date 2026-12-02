@@ -1,6 +1,4 @@
-#ifndef MATRIX_H
-
-#define MATRIX_H
+#pragma once
 
 class B_Vector;
 class B_Plane;
@@ -51,5 +49,3 @@ extern void TransformPlane(
 );
 extern B_IDataFile &operator >>(B_IDataFile &file, B_Matrix &matrix);
 extern B_ODataFile &operator <<(B_ODataFile &file, const B_Matrix &matrix);
-
-#endif

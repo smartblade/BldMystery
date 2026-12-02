@@ -1,6 +1,4 @@
-#ifndef ATMOSPHERE_H
-
-#define ATMOSPHERE_H
+#pragma once
 
 #include <BBLibc/Color.h>
 #include <BBLibc/NamedObj.h>
@@ -17,5 +15,3 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, atmosphere_t *atm);
-
-#endif /* ATMOSPHERE_H */

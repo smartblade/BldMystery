@@ -1,7 +1,4 @@
-#ifndef BLD_ABSTRACT_NET_H
-
-#define BLD_ABSTRACT_NET_H
-
+#pragma once
 
 #include <bld_server_info.h>
 
@@ -29,5 +26,3 @@ public:
     virtual bool join_session(int index, const char *player_name) = 0;
     virtual bool is_valid_protocol(bool tcp) = 0;
 };
-
-#endif /* BLD_ABSTRACT_NET_H */

@@ -1,6 +1,4 @@
-#ifndef EN_CONTROL_H
-
-#define EN_CONTROL_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <enemies/chartype.h>
@@ -40,5 +38,3 @@ private:
     char unknown_fields[0x3C];
     B_Array<B_CharType> charTypes;
 };
-
-#endif /* EN_CONTROL_H */

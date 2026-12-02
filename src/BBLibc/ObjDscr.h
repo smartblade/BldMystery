@@ -1,7 +1,4 @@
-
-#ifndef B_OBJ_DSCR_H
-
-#define B_OBJ_DSCR_H
+#pragma once
 
 #include "array.h"
 #include "MeshEdge.h"
@@ -102,6 +99,3 @@ public:
     B_Vector centerOfMass;
     B_Sphere boundingSphere;
 };
-
-
-#endif /* B_OBJ_DSCR_H */

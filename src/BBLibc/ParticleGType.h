@@ -1,7 +1,4 @@
-
-#ifndef B_PARTICLE_G_TYPE_H
-
-#define B_PARTICLE_G_TYPE_H
+#pragma once
 
 #include "array.h"
 #include "Name.h"
@@ -67,5 +64,3 @@ LIB_EXP B_ODataFile &operator <<(
     B_ODataFile &file,
     const B_ParticleGType &particleType
 );
-
-#endif /* B_PARTICLE_G_TYPE_H */

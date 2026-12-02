@@ -1,6 +1,4 @@
-#ifndef SOLID_MASK_H
-
-#define SOLID_MASK_H
+#pragma once
 
 #include <BBLibc/Name.h>
 #include <BBLibc/NamedObj.h>
@@ -18,5 +16,3 @@ public:
 
     int mask;
 };
-
-#endif /* SOLID_MASK_H */

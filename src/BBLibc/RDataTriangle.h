@@ -1,6 +1,4 @@
-#ifndef B_RDataTriangle_H
-#define B_RDataTriangle_H
-
+#pragma once
 
 #include <bld_system.h>
 
@@ -88,5 +86,3 @@ public:
     long bmpHandle;
     B_MeshTriangleData *data;
 };
-
-#endif  // B_RDataTriangle_H

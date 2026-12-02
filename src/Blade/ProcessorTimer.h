@@ -1,8 +1,4 @@
-
-#ifndef PROCESSOR_TIMER_H
-
-#define PROCESSOR_TIMER_H
-
+#pragma once
 
 class B_ProcessorTimer
 {
@@ -12,5 +8,3 @@ public:
 private:
     char unknown_fields[48];
 };
-
-#endif /* PROCESSOR_TIMER_H */

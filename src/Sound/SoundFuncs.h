@@ -1,6 +1,4 @@
-#ifndef SOUND_FUNCS_H
-
-#define SOUND_FUNCS_H
+#pragma once
 
 #include <Point2D.h>
 #include <export.h>
@@ -167,5 +165,3 @@ LIB_EXP int saveSoundDataBase(const char *file_name);
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* SOUND_FUNCS_H */

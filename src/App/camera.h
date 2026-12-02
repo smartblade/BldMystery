@@ -1,7 +1,4 @@
-#ifndef CAMERA_H
-
-#define CAMERA_H
-
+#pragma once
 
 #include <BWorld/BWorld.h>
 #include <Math/BSpline.h>
@@ -120,5 +117,3 @@ public:
     double curSourceTime;
     char unknownFields218[0x28];
 };
-
-#endif

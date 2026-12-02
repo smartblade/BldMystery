@@ -1,7 +1,4 @@
-
-#ifndef B_I_DATA_FILE_H
-
-#define B_I_DATA_FILE_H
+#pragma once
 
 #include <bld_system.h>
 
@@ -96,6 +93,3 @@ LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, unsigned long &l);
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, unsigned int &i);
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, float &f);
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, double &f);
-
-
-#endif /* B_I_DATA_FILE_H */

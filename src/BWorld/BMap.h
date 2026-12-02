@@ -1,7 +1,4 @@
-
-#ifndef BMAP_H
-
-#define BMAP_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/IDataFile.h>
@@ -154,5 +151,3 @@ private:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Map &map);
-
-#endif /* BMAP_H */

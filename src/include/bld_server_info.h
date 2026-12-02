@@ -1,6 +1,4 @@
-#ifndef BLD_SERVER_INFO_H
-
-#define BLD_SERVER_INFO_H
+#pragma once
 
 typedef struct
 {
@@ -8,5 +6,3 @@ typedef struct
     int num_players;
     int max_players;
 } bld_server_info;
-
-#endif /* BLD_SERVER_INFO_H */
