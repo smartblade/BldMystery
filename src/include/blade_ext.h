@@ -345,10 +345,17 @@ LIB_EXP int EndRecordingDemo(const char *name);
 LIB_EXP int PlayDemo(const char *name);
 LIB_EXP int OutSound(int soundId, double x, double y, double z, int unknown);
 LIB_EXP unsigned int ReadBitMap(const char *filename, const char *internalname);
-LIB_EXP unsigned int ReadAlphaBitMap(const char *filename, const char *internalname);
+LIB_EXP unsigned int ReadAlphaBitMap(
+    const char *filename,
+    const char *internalname
+);
 LIB_EXP void SetSun(int exists, double x, double y, double z);
 LIB_EXP int InsideAA(int AA, double x, double y, double z);
-LIB_EXP void AnmAddEvent(const char *anm_name, const char *event_name, double event_frame);
+LIB_EXP void AnmAddEvent(
+    const char *anm_name,
+    const char *event_name,
+    double event_frame
+);
 LIB_EXP void AnmDelEvent(const char *anm_name, const char *event_name);
 LIB_EXP void AnmClearEvents(const char *anm_name);
 LIB_EXP double AnmGetEventFrame(const char *anm_name, const char *event_name);
