@@ -1166,7 +1166,8 @@ int B_SectorFuncs::CallOnLeave(const B_Entity &entity)
 
 int B_SectorFuncs::IsEmpty()
 {
-    return this->pyOnEnter == nullptr &&
+    return
+        this->pyOnEnter == nullptr &&
         this->pyOnLeave == nullptr &&
         this->pyOnHit == nullptr &&
         this->pyOnWalkOn == nullptr &&
