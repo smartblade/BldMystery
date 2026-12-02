@@ -233,6 +233,12 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
 - Pointers are compared with `nullptr` explicitly:
   `this->children[0] != nullptr`, not `this->children[0]`.
 - Floating point literals have a fractional part: `0.0`, `1.0`, `0.5f`.
+- Conversions of `float` to `double` and of `double` to `float` are
+  implicit: `sqrt(x * x)` of a `float` x, a `double` value assigned to a
+  `float` variable or field, initializing it or returned as `float`,
+  `this->x = sinHalf * axis.x;`, not
+  `this->x = static_cast<float>(sinHalf * axis.x);`. A cast inside an
+  expression changes the type of the operation and stays.
 - Loop counters are incremented with postfix `i++`.
 - Nested `if` statements without `else` are merged with `&&`:
   `if (bb.minCoords.z < 10.0 && this->children[0] != nullptr)`.
