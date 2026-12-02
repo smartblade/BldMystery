@@ -188,37 +188,33 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
   ```
 
 - A long binary expression has an operand on each line, the operator is at
-  the end of the line, continuation lines are indented once more:
+  the end of the line. The operands of an expression starting on its own
+  line, the value of an assignment or the content of brackets, are at one
+  level:
 
   ```cpp
   out.x =
       v.x * matrix.m[0][0] +
-          v.y * matrix.m[1][0] +
-          v.z * matrix.m[2][0] +
-          matrix.m[3][0];
+      v.y * matrix.m[1][0] +
+      v.z * matrix.m[2][0] +
+      matrix.m[3][0];
+  ```
+
+  The continuation lines of an operand of another expression, of an
+  expression statement and of an argument of a call are indented once
+  more: they are told from the next operands, statements and arguments:
+
+  ```cpp
+  if (
+      static_cast<unsigned int>(position) > this->cacheBlockStartPos &&
+      static_cast<unsigned int>(position) <
+          this->cacheBlockStartPos + OFILE_CACHE_SIZE
+  )
   ```
 
 - A long expression in brackets is between `(` and `)` on their own lines.
   Its operands are not indented once more: the brackets indent them, like
-  a condition. Operands of nested expressions are indented as usual:
-
-  ```cpp
-  double cosHalf =
-      1.0 /
-          (
-              (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
-                  this->w *
-                  (
-                      (
-                          this->x * axis.x +
-                          this->y * axis.y +
-                          this->z * axis.z
-                      ) /
-                      this->w
-                  ) +
-              1.0
-          );
-  ```
+  a condition.
 
 - Arguments of a long call are on separate lines, `)` or `);` is on its own
   line:
