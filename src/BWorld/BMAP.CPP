@@ -1435,7 +1435,7 @@ int B_BreakSectorAux::SetPieceName(int index, const char *name)
     }
     if (index >= 0 && static_cast<unsigned int>(index) < this->names->size)
     {
-        *this->names->elements[index] = B_Name(name);
+        *this->names->elements[index] = name;
         return 1;
     }
     return 0;
