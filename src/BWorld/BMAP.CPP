@@ -137,11 +137,13 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 * Entry point:            0x00430281
 * VC++ mangling:          ??0B_Map@@QAE@XZ
 */
-#ifndef BLD_NATIVE
+
 B_Map::B_Map()
+:
+    unknown030(0)
 {
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -184,6 +186,25 @@ void B_Map::DeleteMap(int mode)
     }
 }
 
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00431B8B
+* VC++ mangling:          ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z
+*/
+#ifndef BLD_NATIVE
+void B_Map::unknown004(B_ViewPose *viewPose, void *cameraView)
+{
+}
+#endif
 
 /*
 ................................................................................

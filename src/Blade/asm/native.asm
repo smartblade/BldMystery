@@ -51604,47 +51604,7 @@ l004301D3 ENDP
 ;* Call:
 ; 00439A36 
 ;
-l00430281 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000008h
-           mov dword ptr [ebp-008h], ecx
-           mov eax, dword ptr [ebp-008h]
-           mov dword ptr [eax+004h], 000000000h
-           mov ecx, dword ptr [ebp-008h]
-           mov dword ptr [ecx+008h], 000000000h
-           mov edx, dword ptr [ebp-008h]
-           mov dword ptr [edx+00Ch], 000000010h
-           mov eax, dword ptr [ebp-008h]
-           mov dword ptr [eax+010h], 000000000h
-           mov ecx, dword ptr [ebp-008h]
-           mov dword ptr [ecx+014h], 000000001h
-           mov edx, dword ptr [ebp-008h]
-           mov dword ptr [edx], offset g005BDB7C
-           mov eax, dword ptr [ebp-008h]
-           add eax, 000000018h
-           mov dword ptr [ebp-004h], eax
-           mov ecx, dword ptr [ebp-004h]
-           mov dword ptr [ecx+004h], 000000000h
-           mov edx, dword ptr [ebp-004h]
-           mov dword ptr [edx+008h], 000000000h
-           mov eax, dword ptr [ebp-004h]
-           mov dword ptr [eax+00Ch], 000000010h
-           mov ecx, dword ptr [ebp-004h]
-           mov dword ptr [ecx+010h], 000000000h
-           mov edx, dword ptr [ebp-004h]
-           mov dword ptr [edx+014h], 000000001h
-           mov eax, dword ptr [ebp-004h]
-           mov dword ptr [eax], offset g005BDB78
-           mov ecx, dword ptr [ebp-008h]
-           mov dword ptr [ecx+030h], 000000000h
-           mov edx, dword ptr [ebp-008h]
-           mov dword ptr [edx], offset g005BDB70
-           mov eax, dword ptr [ebp-008h]
-           mov esp, ebp
-           pop ebp
-           ret
-l00430281 ENDP
+           call l00430281; Implemented in c++ code
 ;
 ;* Call:
 ; 004380EA, 00439BF0 

@@ -9,6 +9,7 @@
 struct PyObject;
 class B_Entity;
 class B_MapSector;
+class B_ViewPose;
 
 class unknown204
 {
@@ -195,6 +196,7 @@ public:
     B_Map();
     virtual ~B_Map();
     void DeleteMap(int mode);
+    virtual void unknown004(B_ViewPose *viewPose, void *cameraView);
     int SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex);

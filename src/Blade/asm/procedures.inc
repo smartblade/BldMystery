@@ -690,6 +690,8 @@ externdef ??1B_Map@@UAE@XZ: near
 l00430323 equ ??1B_Map@@UAE@XZ
 externdef ?DeleteMap@B_Map@@QAEXH@Z: near
 l0043051E equ ?DeleteMap@B_Map@@QAEXH@Z
+externdef ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z: near
+l00431B8B equ ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z: near
 l00432379 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z
 externdef ?SetSectorOnEnterFunc@B_Map@@QAEHPAUPyObject@@I@Z: near
