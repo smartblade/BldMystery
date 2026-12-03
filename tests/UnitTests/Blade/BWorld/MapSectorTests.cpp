@@ -12,6 +12,7 @@ TEST(MapSectorTests, SizeOf)
 TEST(MapSectorTests, Fields)
 {
     EXPECT_OFFSET_EQ(B_MapSector, funcs, 0x018);
+    EXPECT_OFFSET_EQ(B_MapSector, breakData, 0x01C);
     EXPECT_OFFSET_EQ(B_MapSector, groupId, 0x020);
     EXPECT_OFFSET_EQ(B_MapSector, lastQueryId, 0x054);
     EXPECT_OFFSET_EQ(B_MapSector, isActive, 0x058);

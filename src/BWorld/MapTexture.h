@@ -8,7 +8,7 @@ class B_IDataFile;
 class B_Texture
 {
 public:
-    long handle;
+    unsigned long handle;
     B_Vector xTransform;
     B_Vector yTransform;
     float xOffset;

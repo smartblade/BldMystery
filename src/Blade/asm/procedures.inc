@@ -790,6 +790,8 @@ externdef ?CallOnLeave@B_SectorFuncs@@QAEHABVB_Entity@@@Z: near
 l00433BC2 equ ?CallOnLeave@B_SectorFuncs@@QAEHABVB_Entity@@@Z
 externdef ?IsEmpty@B_SectorFuncs@@QAEHXZ: near
 l00433CC0 equ ?IsEmpty@B_SectorFuncs@@QAEHXZ
+externdef ?GetBreakData@B_MapSector@@QAEPAVB_BreakSectorAux@@XZ: near
+l00433D1D equ ?GetBreakData@B_MapSector@@QAEPAVB_BreakSectorAux@@XZ
 externdef ??0B_BreakSectorAux@@QAE@XZ: near
 l00433D2E equ ??0B_BreakSectorAux@@QAE@XZ
 externdef ??1B_BreakSectorAux@@QAE@XZ: near
@@ -812,6 +814,16 @@ externdef ?SetPieceName@B_BreakSectorAux@@QAEHHPBD@Z: near
 l00437A40 equ ?SetPieceName@B_BreakSectorAux@@QAEHHPBD@Z
 externdef ?SetPiecePosition@B_BreakSectorAux@@QAEHHPBVB_Vector@@@Z: near
 l00437AA8 equ ?SetPiecePosition@B_BreakSectorAux@@QAEHHPBVB_Vector@@@Z
+externdef ?InitBreak@B_MapSector@@QAEHH@Z: near
+l00437AEB equ ?InitBreak@B_MapSector@@QAEHH@Z
+externdef ?InitBreak@B_MapSector@@QAEHPBVB_Vector@@00PBDNH@Z: near
+l00437B82 equ ?InitBreak@B_MapSector@@QAEHPBVB_Vector@@00PBDNH@Z
+externdef ?DoBreak@B_MapSector@@QAEHPBVB_Vector@@00@Z: near
+l00437ED2 equ ?DoBreak@B_MapSector@@QAEHPBVB_Vector@@00@Z
+externdef ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z: near
+l00437F18 equ ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z
+externdef ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z: near
+l00437F67 equ ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z
 externdef ??0B_SubscriptionList@@QAE@XZ: near
 l004394B0 equ ??0B_SubscriptionList@@QAE@XZ
 externdef ??0B_SubscriptionList@@QAE@ABVB_Name@@@Z: near

@@ -147,9 +147,24 @@ public:
     PyObject *GetOnWalkOutFunc();
     PyObject *GetOnLeaveFunc();
     PyObject *GetOnHitFunc();
+    B_BreakSectorAux *GetBreakData();
+    int InitBreak(int numPieces);
+    int InitBreak(
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreak(
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
 
     B_SectorFuncs *funcs;
-    int unknownField01C;
+    B_BreakSectorAux *breakData;
     unsigned long groupId;
     double unknownField24;
     B_Plane unknown02C;
@@ -184,6 +199,21 @@ public:
     int ClearSectorOnEnterFunc(unsigned int sectorIndex);
     int ClearSectorOnLeaveFunc(unsigned int sectorIndex);
     int ClearSectorOnHitFunc(unsigned int sectorIndex);
+    int InitBreakSector(
+        unsigned int sectorIndex,
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreakSector(
+        unsigned int sectorIndex,
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
 
 private:
     B_Array<void> unknown018;

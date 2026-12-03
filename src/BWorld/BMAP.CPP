@@ -3,6 +3,7 @@
 #include <Raster/RasterDevice.h>
 #include <AnalyticGeometry/Polygon.h>
 #include <Entities/Entity.h>
+#include <BBLibc/MessageManager.h>
 #include <BBLibc/PythonCall.h>
 #include <bld_python.h>
 #include "bld_misc_funcs.h"
@@ -1185,6 +1186,18 @@ int B_SectorFuncs::IsEmpty()
 
 /*
 * Module:                 Blade.exe
+* Entry point:            0x00433D1D
+* VC++ mangling:          ?GetBreakData@B_MapSector@@QAEPAVB_BreakSectorAux@@XZ
+*/
+
+B_BreakSectorAux *B_MapSector::GetBreakData()
+{
+    return this->breakData;
+}
+
+
+/*
+* Module:                 Blade.exe
 * Entry point:            0x00433D2E
 * VC++ mangling:          ??0B_BreakSectorAux@@QAE@XZ
 */
@@ -1389,6 +1402,169 @@ int B_BreakSectorAux::SetPiecePosition(int index, const B_Vector *position)
         return 1;
     }
     return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437AEB
+* VC++ mangling:          ?InitBreak@B_MapSector@@QAEHH@Z
+*/
+
+int B_MapSector::InitBreak(int numPieces)
+{
+    if (this->breakData != nullptr)
+    {
+        mout <<
+            "Error B_MapSector::InitBreak() -> Can`t reinitialize a Break.\n";
+        return 0;
+    }
+    this->breakData = new B_BreakSectorAux();
+    if (this->breakData == nullptr)
+    {
+        mout << "Error B_MapSector::InitBreak() -> Can`t create BreakData.\n";
+        return 0;
+    }
+    this->breakData->SetNumPieces(numPieces);
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437B82
+* VC++ mangling:          ?InitBreak@B_MapSector@@QAEHPBVB_Vector@@00PBDNH@Z
+*/
+
+int B_MapSector::InitBreak(
+    const B_Vector *vec1,
+    const B_Vector *vec2,
+    const B_Vector *vec3,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
+)
+{
+    if (this->breakData != nullptr)
+    {
+        mout <<
+            "Error B_MapSector::InitBreak() -> Can`t reinitialize a Break.\n";
+        return 0;
+    }
+    this->breakData = new B_BreakSectorAux();
+    if (this->breakData == nullptr)
+    {
+        mout << "Error B_MapSector::InitBreak() -> Can`t create BreakData.\n";
+        return 0;
+    }
+    B_Texture frontTexture;
+    B_Texture backTexture;
+    B_Array<void> unknownArray;
+    int frontSurfaceIndex;
+    this->breakData->FindTextures(
+        this,
+        vec1,
+        &frontTexture,
+        &backTexture,
+        &frontSurfaceIndex
+    );
+    if (frontTexture.handle > 200)
+    {
+        frontTexture.handle = 0;
+    }
+    if (backTexture.handle > 200)
+    {
+        backTexture.handle = 0;
+    }
+    this->breakData->BreakSector(
+        this,
+        vec1,
+        vec2,
+        vec3,
+        &frontTexture,
+        &backTexture,
+        frontSurfaceIndex,
+        s_unknown,
+        d_unknown,
+        i_unknown
+    );
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437ED2
+* VC++ mangling:          ?DoBreak@B_MapSector@@QAEHPBVB_Vector@@00@Z
+*/
+
+int B_MapSector::DoBreak(
+    const B_Vector *impulse,
+    const B_Vector *hitPoint,
+    const B_Vector *origin
+)
+{
+    if (this->breakData != nullptr)
+    {
+        return this->breakData->DoBreak(impulse, hitPoint, origin);
+    }
+    mout <<
+        "Error B_MapSector::DoBreak() -> Can`t DoBreak() without "
+            "InitBreak().\n";
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437F18
+* VC++ mangling:          ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z
+*/
+
+int B_Map::InitBreakSector(
+    unsigned int sectorIndex,
+    const B_Vector *vec1,
+    const B_Vector *vec2,
+    const B_Vector *vec3,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
+)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    return this->elements[sectorIndex]->InitBreak(
+        vec1,
+        vec2,
+        vec3,
+        s_unknown,
+        d_unknown,
+        i_unknown
+    );
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437F67
+* VC++ mangling:          ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z
+*/
+
+int B_Map::DoBreakSector(
+    unsigned int sectorIndex,
+    const B_Vector *impulse,
+    const B_Vector *hitPoint,
+    const B_Vector *origin
+)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->isActive = 1;
+    return this->elements[sectorIndex]->DoBreak(impulse, hitPoint, origin);
 }
 
 
