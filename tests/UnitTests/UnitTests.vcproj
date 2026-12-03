@@ -294,7 +294,7 @@
 					>
 				</File>
 				<File
-					RelativePath=".\Blade\BWorld\SectorTests.cpp"
+					RelativePath=".\Blade\BWorld\MapSectorTests.cpp"
 					>
 				</File>
 				<File

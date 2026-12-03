@@ -30,7 +30,7 @@ public:
     void Clear();
 
     B_SharedPtrArray<B_ContactPoint> points;
-    B_SharedPtrArray<B_Sector> sectors;
+    B_SharedPtrArray<B_MapSector> sectors;
     int type;
 };
 
