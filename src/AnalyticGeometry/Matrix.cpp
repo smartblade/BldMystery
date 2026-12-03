@@ -1257,6 +1257,7 @@ B_Quaternion &Multiply(
 
 void B_Quaternion::SetTwist(const B_Vector &axis)
 {
+    B_Quaternion rot;
     double t = 1.0 / (
         (this->x * axis.x + this->y * axis.y + this->z * axis.z) / this->w *
         ((this->x * axis.x + this->y * axis.y + this->z * axis.z) / this->w) +
@@ -1268,11 +1269,6 @@ void B_Quaternion::SetTwist(const B_Vector &axis)
     this->x = s * axis.x;
     this->y = s * axis.y;
     this->z = s * axis.z;
-    {
-        // Unreferenced locals to fill the original stack slots [ebp-20h] to [ebp-11h]
-        double unused1;
-        double unused2;
-    }
 }
 
 
