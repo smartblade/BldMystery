@@ -59,11 +59,10 @@ Blade 00432379 DIFF ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z
 Blade 00439B9A DIFF ??1B_World@@QAE@XZ
 Blade 00440A5D DIFF ??5@YAAAVB_IDataFile@@AAV0@PAVB_World@@@Z
 Blade 0044D702 DIFF ??5@YAAAVB_IDataFile@@AAV0@AAVB_Texture@@@Z
-Blade 00450823 DIFF ?BuildNode@@YAPAVB_OctantNodeBase@@ABV?$B_Array@VB_Sector@@@@NABVB_BoundingBox@@@Z
+Blade 00450823 DIFF ?BuildNode@@YAPAVB_OctantNodeBase@@ABV?$B_Array@VB_MapSector@@@@NABVB_BoundingBox@@@Z
 Blade 00452388 DIFF ?CollectSectorsAtPoint@B_OctantNode@@UAEXABVB_Vector@@PAVB_OctTreeSectorsList@@N@Z
 Blade 0045327B DIFF ?BuildSurfaceCache@B_OctTreeSectorsList@@QAEHPAVB_GlobalSurfaceCache@@PBVB_Sphere@@@Z
 Blade 004798DC DIFF _TestClimb
-Blade 0048AEB2 DIFF ?AddFunc@B_EventFuncs@@QAEXIP6AHPAVB_Entity@@I@ZPBD@Z
 Blade 0048B30B DIFF ?CallFunc@B_EventFuncs@@QAEHPAVB_Entity@@I@Z
 Blade 004943A0 DIFF ??5@YAAAVB_IDataFile@@AAV0@AAVB_LightSource@@@Z
 Blade 004AB224 DIFF ?unknown_method010@B_RigidBody@@UAEHXZ

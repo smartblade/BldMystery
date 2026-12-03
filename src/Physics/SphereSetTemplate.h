@@ -27,7 +27,7 @@ public:
     virtual ~B_SphereSetTemplate();
     virtual int unknown_method008(B_PhysicsTemplateBase *other);
     virtual int DetectCollisions(
-        array_t<B_Sector *> *sectors,
+        array_t<B_MapSector *> *sectors,
         int unknown2,
         int unknown3
     );
