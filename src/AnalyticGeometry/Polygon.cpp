@@ -1,6 +1,7 @@
 #include <AnalyticGeometry/Polygon.h>
 
 #include <BBLibc/IDataFile.h>
+#include "bld_misc_funcs.h"
 
 
 /*
@@ -108,6 +109,53 @@ B_Polygon::~B_Polygon()
     delete [] this->vertices;
 }
 
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00409040
+* VC++ mangling:          ?ContainsPoint@B_Polygon@@QAEHABVB_Vector@@0@Z
+*/
+
+int B_Polygon::ContainsPoint(const B_Vector &point, const B_Vector &normal)
+{
+    unsigned int i;
+    for (i = 0; i < this->numVertices - 1; i++)
+    {
+        if (
+            (
+                (gbl_world_points.points[this->vertices[i]].v - point) ^
+                (
+                    gbl_world_points.points[this->vertices[i]].v -
+                    gbl_world_points.points[this->vertices[i + 1]].v
+                )
+            ) * normal > 0.0
+        )
+        {
+            return 0;
+        }
+    }
+    if (
+        (
+            (gbl_world_points.points[this->vertices[i]].v - point) ^
+            (
+                gbl_world_points.points[this->vertices[i]].v -
+                gbl_world_points.points[this->vertices[0]].v
+            )
+        ) * normal > 0.0
+    )
+    {
+        return 0;
+    }
+    return 1;
+}
 
 
 /*
