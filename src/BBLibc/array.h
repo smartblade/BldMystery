@@ -11,21 +11,19 @@ class array_t
 public:
     virtual ~array_t()
     {
-        if (num_alloc != 0)
+        if (this->num_alloc != 0)
         {
-            delete [] elements;
-            elements = NULL;
-            size = 0;
-            num_alloc = 0;
+            this->Clear();
         }
     }
 
-    array_t()
+    array_t(int increment = 1)
+    :
+        elements(NULL),
+        size(0),
+        increment(increment),
+        num_alloc(0)
     {
-        elements = NULL;
-        size = 0;
-        increment = 1;
-        num_alloc = 0;
     }
 
     TYPE &operator[](unsigned int index)
@@ -45,18 +43,10 @@ public:
 
     void Resize(unsigned int newSize, int keepElements)
     {
-        unsigned int minSize;
         int newAlloc =
             ((newSize + this->increment - 1) / this->increment) *
             this->increment;
-        if (this->size < newSize)
-        {
-            minSize = this->size;
-        }
-        else
-        {
-            minSize = newSize;
-        }
+        unsigned int minSize = this->size < newSize ? this->size : newSize;
         if (this->num_alloc != newAlloc)
         {
             TYPE *oldElements = this->elements;
@@ -64,6 +54,11 @@ public:
             if (this->num_alloc != 0)
             {
                 this->elements = new TYPE[this->num_alloc];
+                // the binary assigns the elements to themselves if new fails
+                if (this->elements == nullptr)
+                {
+                    this->elements = this->elements;
+                }
             }
             else
             {
@@ -76,7 +71,10 @@ public:
                     this->elements[i] = oldElements[i];
                 }
             }
-            delete [] oldElements;
+            if (oldElements != nullptr)
+            {
+                delete [] oldElements;
+            }
         }
         this->size = newSize;
     }
