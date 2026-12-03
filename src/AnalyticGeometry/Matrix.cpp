@@ -187,7 +187,7 @@ B_Matrix::B_Matrix(const B_Quaternion &q)
         double ax = 1.0;
         double ay = 0.0;
         double az = 0.0;
-        if (s > 0.000001)
+        if (s > 1e-06)
         {
             ax = q.x / s;
             ay = q.y / s;
@@ -935,7 +935,7 @@ B_Quaternion::B_Quaternion(const B_Matrix &matrix)
         double ax = sqrt(max((matrix.m[0][0] + 1.0) / 2.0, 0.0));
         double az = sqrt(max((matrix.m[2][2] + 1.0) / 2.0, 0.0));
         double ay = sqrt(max(matrix.m[1][1] + ax * ax + az * az, 0.0));
-        if (ax > 0.000001)
+        if (ax > 1e-06)
         {
             if (matrix.m[2][0] + matrix.m[0][2] < 0.0)
             {
@@ -1016,7 +1016,7 @@ B_Quaternion::B_Quaternion(float w, float x, float y, float z)
                 this->y * this->y +
                 this->z * this->z
         );
-    if (length > 0.000001)
+    if (length > 1e-06)
     {
         this->w /= length;
         this->x /= length;
@@ -1074,7 +1074,7 @@ B_Quaternion::B_Quaternion(
                 this->y * this->y +
                 this->z * this->z
         );
-    if (length > 0.000001)
+    if (length > 1e-06)
     {
         this->w /= length;
         this->x /= length;
@@ -1108,7 +1108,7 @@ void B_Quaternion::GetMatrix(B_Matrix &matrix) const
         double ax = 1.0;
         double ay = 0.0;
         double az = 0.0;
-        if (s > 0.000001)
+        if (s > 1e-06)
         {
             ax = this->x / s;
             ay = this->y / s;
