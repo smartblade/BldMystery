@@ -5,6 +5,7 @@
 #include <Entities/Entity.h>
 #include <BBLibc/MessageManager.h>
 #include <BBLibc/PythonCall.h>
+#include <BBLibc/Vararg.h>
 #include <bld_python.h>
 #include "bld_misc_funcs.h"
 
@@ -152,6 +153,37 @@ B_Map::~B_Map()
 {
 }
 #endif
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043051E
+* VC++ mangling:          ?DeleteMap@B_Map@@QAEXH@Z
+*/
+
+void B_Map::DeleteMap(int mode)
+{
+    switch (mode)
+    {
+        case 0:
+            this->unknown018.Clear(false);
+            this->Clear(true);
+            break;
+        case 1:
+            this->unknown018.Clear(false);
+            for (unsigned int i = 0; i < this->size; i++)
+            {
+                this->elements[i]->Reset();
+            }
+            break;
+        default:
+            mout << vararg(
+                "B_Map::DeleteMap() -> Unknown parameter %d.\n",
+                mode
+            );
+            break;
+    }
+}
+
 
 /*
 ................................................................................
@@ -1565,6 +1597,30 @@ int B_Map::DoBreakSector(
     }
     this->elements[sectorIndex]->isActive = 1;
     return this->elements[sectorIndex]->DoBreak(impulse, hitPoint, origin);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437FB9
+* VC++ mangling:          ?Reset@B_MapSector@@QAEXXZ
+*/
+
+void B_MapSector::Reset()
+{
+    this->isActive = 1;
+    this->unknownField08C = 0.0;
+    this->lights.unknownField004 = 0.0;
+    if (this->breakData != nullptr)
+    {
+        delete this->breakData;
+        this->breakData = nullptr;
+    }
+    if (this->funcs != nullptr)
+    {
+        delete this->funcs;
+        this->funcs = nullptr;
+    }
 }
 
 

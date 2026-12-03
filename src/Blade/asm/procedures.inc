@@ -688,6 +688,8 @@ externdef ??0B_Map@@QAE@XZ: near
 l00430281 equ ??0B_Map@@QAE@XZ
 externdef ??1B_Map@@UAE@XZ: near
 l00430323 equ ??1B_Map@@UAE@XZ
+externdef ?DeleteMap@B_Map@@QAEXH@Z: near
+l0043051E equ ?DeleteMap@B_Map@@QAEXH@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z: near
 l00432379 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z
 externdef ?SetSectorOnEnterFunc@B_Map@@QAEHPAUPyObject@@I@Z: near
@@ -824,6 +826,8 @@ externdef ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z: near
 l00437F18 equ ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z
 externdef ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z: near
 l00437F67 equ ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z
+externdef ?Reset@B_MapSector@@QAEXXZ: near
+l00437FB9 equ ?Reset@B_MapSector@@QAEXXZ
 externdef ??0B_SubscriptionList@@QAE@XZ: near
 l004394B0 equ ??0B_SubscriptionList@@QAE@XZ
 externdef ??0B_SubscriptionList@@QAE@ABVB_Name@@@Z: near

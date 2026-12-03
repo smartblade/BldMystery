@@ -21,7 +21,8 @@ public:
 class B_SectorLights
 {
 public:
-    char unknownFields[0x00C];
+    int unknownField000;
+    double unknownField004;
     B_AmbientLight ambient;
     B_FlatLight flat;
     char unknownFields0128[0x010];
@@ -162,6 +163,7 @@ public:
         const B_Vector *hitPoint,
         const B_Vector *origin
     );
+    void Reset();
 
     B_SectorFuncs *funcs;
     B_BreakSectorAux *breakData;
@@ -172,8 +174,7 @@ public:
     unsigned int lastQueryId;
     int isActive;
     B_BoundingBox boundingBox;
-    int unknownField08C;
-    int unknownField090;
+    double unknownField08C;
     char padding[0x10];
     int atmosphere;
     int unknownField0A8;
@@ -193,6 +194,7 @@ class B_Map : public B_Array<B_MapSector>
 public:
     B_Map();
     virtual ~B_Map();
+    void DeleteMap(int mode);
     int SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex);
