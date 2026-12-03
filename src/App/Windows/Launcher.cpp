@@ -2,10 +2,17 @@
 #include <App/Windows/Launcher.h>
 #include "BladeApp.h"
 #include <ddraw.h>
-#include <dshow.h>
+#include <strmif.h>
+#include <control.h>
+#include <uuids.h>
+#include <evcode.h>
 #include <stdio.h>
 #include <string.h>
 
+
+#ifndef OAFALSE
+#define OAFALSE 0
+#endif
 
 #define WM_GRAPHNOTIFY (WM_USER + 13)
 

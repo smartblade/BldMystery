@@ -1,7 +1,4 @@
-
-#ifndef LAUNCHER_H
-
-#define LAUNCHER_H
+#pragma once
 
 #include <bld_system.h>
 
@@ -25,5 +22,3 @@ extern int ShowStartupDialog(
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* LAUNCHER_H */
