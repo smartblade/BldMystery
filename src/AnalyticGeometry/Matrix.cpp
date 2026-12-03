@@ -180,40 +180,38 @@ B_Matrix::B_Matrix(const B_Quaternion &q)
             0.0, 0.0, 1.0, 0.0,
             0.0, 0.0, 0.0, 1.0
         )
+        return;
     }
-    else
+    double s = sqrt(q.x * q.x + q.y * q.y + q.z * q.z);
+    double ax = 1.0;
+    double ay = 0.0;
+    double az = 0.0;
+    if (s > 1e-06)
     {
-        double s = sqrt(q.x * q.x + q.y * q.y + q.z * q.z);
-        double ax = 1.0;
-        double ay = 0.0;
-        double az = 0.0;
-        if (s > 1e-06)
-        {
-            ax = q.x / s;
-            ay = q.y / s;
-            az = q.z / s;
-        }
-        double c = q.w * q.w - s * s;
-        s = 2.0f * q.w * s;
-        DEFINE_MATRIX(
-            ax * ax * (1.0 - c) + c,
-            ax * ay * (1.0 - c) + az * s,
-            ax * az * (1.0 - c) - ay * s,
-            0.0,
-            ax * ay * (1.0 - c) - az * s,
-            ay * ay + (ax * ax + az * az) * c,
-            ay * az * (1.0 - c) + ax * s,
-            0.0,
-            ax * az * (1.0 - c) + ay * s,
-            ay * az * (1.0 - c) - ax * s,
-            az * az * (1.0 - c) + c,
-            0.0,
-            0.0,
-            0.0,
-            0.0,
-            1.0
-        )
+        ax = q.x / s;
+        ay = q.y / s;
+        az = q.z / s;
     }
+    double c = q.w * q.w - s * s;
+    s = 2.0f * q.w * s;
+    DEFINE_MATRIX(
+        ax * ax * (1.0 - c) + c,
+        ax * ay * (1.0 - c) + az * s,
+        ax * az * (1.0 - c) - ay * s,
+        0.0,
+        ax * ay * (1.0 - c) - az * s,
+        ay * ay + (ax * ax + az * az) * c,
+        ay * az * (1.0 - c) + ax * s,
+        0.0,
+        ax * az * (1.0 - c) + ay * s,
+        ay * az * (1.0 - c) - ax * s,
+        az * az * (1.0 - c) + c,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+    )
 }
 
 
@@ -1099,40 +1097,36 @@ void B_Quaternion::GetMatrix(B_Matrix &matrix) const
     if (this->w > 0.999999)
     {
         matrix = B_Matrix();
+        return;
     }
-    else
+    double s = sqrt(this->x * this->x + this->y * this->y + this->z * this->z);
+    double ax = 1.0;
+    double ay = 0.0;
+    double az = 0.0;
+    if (s > 1e-06)
     {
-        double s = sqrt(
-            this->x * this->x + this->y * this->y + this->z * this->z
-        );
-        double ax = 1.0;
-        double ay = 0.0;
-        double az = 0.0;
-        if (s > 1e-06)
-        {
-            ax = this->x / s;
-            ay = this->y / s;
-            az = this->z / s;
-        }
-        double c = this->w * this->w - s * s;
-        s = 2.0f * this->w * s;
-        matrix.m[0][0] = ax * ax * (1.0 - c) + c;
-        matrix.m[0][1] = ax * ay * (1.0 - c) + az * s;
-        matrix.m[0][2] = ax * az * (1.0 - c) - ay * s;
-        matrix.m[0][3] = 0.0;
-        matrix.m[1][0] = ax * ay * (1.0 - c) - az * s;
-        matrix.m[1][1] = ay * ay + (ax * ax + az * az) * c;
-        matrix.m[1][2] = ay * az * (1.0 - c) + ax * s;
-        matrix.m[1][3] = 0.0;
-        matrix.m[2][0] = ax * az * (1.0 - c) + ay * s;
-        matrix.m[2][1] = ay * az * (1.0 - c) - ax * s;
-        matrix.m[2][2] = az * az * (1.0 - c) + c;
-        matrix.m[2][3] = 0.0;
-        matrix.m[3][0] = 0.0;
-        matrix.m[3][1] = 0.0;
-        matrix.m[3][2] = 0.0;
-        matrix.m[3][3] = 1.0;
+        ax = this->x / s;
+        ay = this->y / s;
+        az = this->z / s;
     }
+    double c = this->w * this->w - s * s;
+    s = 2.0f * this->w * s;
+    matrix.m[0][0] = ax * ax * (1.0 - c) + c;
+    matrix.m[0][1] = ax * ay * (1.0 - c) + az * s;
+    matrix.m[0][2] = ax * az * (1.0 - c) - ay * s;
+    matrix.m[0][3] = 0.0;
+    matrix.m[1][0] = ax * ay * (1.0 - c) - az * s;
+    matrix.m[1][1] = ay * ay + (ax * ax + az * az) * c;
+    matrix.m[1][2] = ay * az * (1.0 - c) + ax * s;
+    matrix.m[1][3] = 0.0;
+    matrix.m[2][0] = ax * az * (1.0 - c) + ay * s;
+    matrix.m[2][1] = ay * az * (1.0 - c) - ax * s;
+    matrix.m[2][2] = az * az * (1.0 - c) + c;
+    matrix.m[2][3] = 0.0;
+    matrix.m[3][0] = 0.0;
+    matrix.m[3][1] = 0.0;
+    matrix.m[3][2] = 0.0;
+    matrix.m[3][3] = 1.0;
 }
 
 
