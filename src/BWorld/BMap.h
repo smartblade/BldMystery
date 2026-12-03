@@ -8,20 +8,22 @@
 
 struct PyObject;
 class B_Entity;
-class B_Sector;
+class B_MapSector;
+class B_ViewPose;
 
 class unknown204
 {
 public:
     int InsideAA(int AA);
 
-    B_Sector *sector;
+    B_MapSector *sector;
 };
 
 class B_SectorLights
 {
 public:
-    char unknownFields[0x00C];
+    int unknownField000;
+    double unknownField004;
     B_AmbientLight ambient;
     B_FlatLight flat;
     char unknownFields0128[0x010];
@@ -83,11 +85,51 @@ public:
     int sectorIndex;
 };
 
-class B_Sector : public B_Array<B_Surface>
+class B_BreakSectorAux
 {
 public:
-    B_Sector();
-    virtual ~B_Sector();
+    B_BreakSectorAux();
+    ~B_BreakSectorAux();
+    void FindTextures(
+        B_MapSector *sector,
+        const B_Vector *direction,
+        B_Texture *frontTexture,
+        B_Texture *rearTexture,
+        int *surfaceIndex
+    );
+    void BreakSector(
+        B_MapSector *sector,
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        B_Texture *frontTexture,
+        B_Texture *rearTexture,
+        int surfaceIndex,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreak(
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
+    int GetNumPieces();
+    const char *GetPieceName(int index);
+    B_Vector *GetPiecePosition(int index);
+    void SetNumPieces(unsigned int numPieces);
+    int SetPieceName(int index, const char *name);
+    int SetPiecePosition(int index, const B_Vector *position);
+
+    array_t<B_Vector> positions;
+    B_Array<B_Name> *names;
+};
+
+class B_MapSector : public B_Array<B_Surface>
+{
+public:
+    B_MapSector();
+    virtual ~B_MapSector();
     void CalculateBoundingBox();
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
@@ -107,9 +149,25 @@ public:
     PyObject *GetOnWalkOutFunc();
     PyObject *GetOnLeaveFunc();
     PyObject *GetOnHitFunc();
+    B_BreakSectorAux *GetBreakData();
+    int InitBreak(int numPieces);
+    int InitBreak(
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreak(
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
+    void Reset();
 
     B_SectorFuncs *funcs;
-    int unknownField01C;
+    B_BreakSectorAux *breakData;
     unsigned long groupId;
     double unknownField24;
     B_Plane unknown02C;
@@ -117,8 +175,7 @@ public:
     unsigned int lastQueryId;
     int isActive;
     B_BoundingBox boundingBox;
-    int unknownField08C;
-    int unknownField090;
+    double unknownField08C;
     char padding[0x10];
     int atmosphere;
     int unknownField0A8;
@@ -131,19 +188,36 @@ public:
     char unknownFields208[24];
 };
 
-B_IDataFile &operator >>(B_IDataFile &file, B_Sector &sector);
+B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector);
 
-class B_Map : public B_Array<B_Sector>
+class B_Map : public B_Array<B_MapSector>
 {
 public:
     B_Map();
     virtual ~B_Map();
+    void DeleteMap(int mode);
+    virtual void unknown004(B_ViewPose *viewPose, void *cameraView);
     int SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex);
     int SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex);
     int ClearSectorOnEnterFunc(unsigned int sectorIndex);
     int ClearSectorOnLeaveFunc(unsigned int sectorIndex);
     int ClearSectorOnHitFunc(unsigned int sectorIndex);
+    int InitBreakSector(
+        unsigned int sectorIndex,
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreakSector(
+        unsigned int sectorIndex,
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
 
 private:
     B_Array<void> unknown018;
