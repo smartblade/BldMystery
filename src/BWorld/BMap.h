@@ -83,6 +83,46 @@ public:
     int sectorIndex;
 };
 
+class B_BreakSectorAux
+{
+public:
+    B_BreakSectorAux();
+    ~B_BreakSectorAux();
+    void FindTextures(
+        B_MapSector *sector,
+        const B_Vector *direction,
+        B_Texture *frontTexture,
+        B_Texture *backTexture,
+        int *frontSurfaceIndex
+    );
+    void BreakSector(
+        B_MapSector *sector,
+        const B_Vector *vec1,
+        const B_Vector *vec2,
+        const B_Vector *vec3,
+        B_Texture *frontTexture,
+        B_Texture *backTexture,
+        int frontSurfaceIndex,
+        const char *s_unknown,
+        double d_unknown,
+        int i_unknown
+    );
+    int DoBreak(
+        const B_Vector *impulse,
+        const B_Vector *hitPoint,
+        const B_Vector *origin
+    );
+    int GetNumPieces();
+    const char *GetPieceName(int index);
+    B_Vector *GetPiecePosition(int index);
+    void SetNumPieces(unsigned int numPieces);
+    int SetPieceName(int index, const char *name);
+    int SetPiecePosition(int index, const B_Vector *position);
+
+    array_t<B_Vector> positions;
+    B_Array<B_Name> *names;
+};
+
 class B_MapSector : public B_Array<B_Surface>
 {
 public:
