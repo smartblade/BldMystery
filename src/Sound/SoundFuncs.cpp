@@ -308,8 +308,11 @@ int SetSSSpeakerConfig(int config)
 */
 #ifndef BLD_NATIVE
 int CreateGhostSector(
-    const char *ghost_sector_name, const char *group_name,
-    double floor_height, double roof_height, int num_points,
+    const char *ghost_sector_name,
+    const char *group_name,
+    double floor_height,
+    double roof_height,
+    int num_points,
     point_2d_t *points
 )
 {
@@ -317,7 +320,7 @@ int CreateGhostSector(
     const char *ghost_sector_name, const char *group_name,
     double floor_height, double roof_height, int num_points,
     point_2d_t *points
-) = NULL;
+    ) = NULL;
     return bld_proc(ghost_sector_name, group_name, floor_height, roof_height, num_points, points);
 }
 #endif
@@ -340,16 +343,21 @@ int SetEAX(int eax_flag)
 */
 #ifndef BLD_NATIVE
 int SetGhostSectorSound(
-        const char *aghost_name, const char *file_name, double volume,
-        double base_volume, double min_dist, double max_dist, double v_max_dist,
-        double scale
+    const char *aghost_name,
+    const char *file_name,
+    double volume,
+    double base_volume,
+    double min_dist,
+    double max_dist,
+    double v_max_dist,
+    double scale
 )
 {
     int (*bld_proc)(
         const char *aghost_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double v_max_dist,
         double scale
-) = NULL;
+    ) = NULL;
     return bld_proc(aghost_name, file_name, volume, base_volume, min_dist, max_dist, v_max_dist, scale);
 }
 #endif
@@ -372,16 +380,21 @@ B_Sound *GetGhostSectorSound(const char *gs_name)
 */
 #ifndef BLD_NATIVE
 int SetGhostSectorGroupSound(
-        const char *group_name, const char *file_name, double volume,
-        double base_volume, double min_dist, double max_dist, double unknown,
-        double scale
+    const char *group_name,
+    const char *file_name,
+    double volume,
+    double base_volume,
+    double min_dist,
+    double max_dist,
+    double unknown,
+    double scale
 )
 {
     int (*bld_proc)(
         const char *group_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double unknown,
         double scale
-) = NULL;
+    ) = NULL;
     return bld_proc(group_name, file_name, volume, base_volume, min_dist, max_dist, unknown, scale);
 }
 #endif
@@ -525,7 +538,7 @@ char *GetSoundStringProperty(int property_kind, B_Sound *sound)
 // TODO fix prototype
 void SetSoundStringProperty()
 {
-        assert("SetSoundStringProperty" == NULL);
+    assert("SetSoundStringProperty" == NULL);
 }
 #endif
 
@@ -537,7 +550,7 @@ void SetSoundStringProperty()
 // TODO fix prototype
 void GetSoundIntProperty()
 {
-        assert("GetSoundIntProperty" == NULL);
+    assert("GetSoundIntProperty" == NULL);
 }
 #endif
 
@@ -568,14 +581,18 @@ int SetSoundIntProperty(int property_kind, B_Sound *sound, int value)
 */
 #ifndef BLD_NATIVE
 void SetSoundPitchVar(
-        B_Sound *sound, int i_unknown, float f_unknown1, float f_unknown2,
-        float f_unknown3, float f_unknown4
+    B_Sound *sound,
+    int i_unknown,
+    float f_unknown1,
+    float f_unknown2,
+    float f_unknown3,
+    float f_unknown4
 )
 {
     void (*bld_proc)(
         B_Sound *sound, int i_unknown, float f_unknown1, float f_unknown2,
         float f_unknown3, float f_unknown4
-) = NULL;
+    ) = NULL;
     bld_proc(sound, i_unknown, f_unknown1, f_unknown2, f_unknown3, f_unknown4);
 }
 #endif
@@ -588,7 +605,7 @@ void SetSoundPitchVar(
 // TODO fix prototype
 void GetSoundFuncProperty()
 {
-        assert("GetSoundFuncProperty" == NULL);
+    assert("GetSoundFuncProperty" == NULL);
 }
 #endif
 
@@ -600,7 +617,7 @@ void GetSoundFuncProperty()
 // TODO fix prototype
 void SetSoundFuncProperty()
 {
-        assert("SetSoundFuncProperty" == NULL);
+    assert("SetSoundFuncProperty" == NULL);
 }
 #endif
 
@@ -658,14 +675,20 @@ int exeMusicEvent(int unknown1, int unknown2)
 */
 #ifndef BLD_NATIVE
 int addMusicEventCD(
-        const char *lpszEventName, int iTrack, double dFIn, double dFOut,
-        float fVolume, float fPriority, int bBackGround, int iNext
+    const char *lpszEventName,
+    int iTrack,
+    double dFIn,
+    double dFOut,
+    float fVolume,
+    float fPriority,
+    int bBackGround,
+    int iNext
 )
 {
     int (*bld_proc)(
         const char *lpszEventName, int iTrack, double dFIn, double dFOut,
         float fVolume, float fPriority, int bBackGround, int iNext
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, iTrack, dFIn, dFOut, fVolume, fPriority, bBackGround, iNext);
 }
 #endif
@@ -676,16 +699,22 @@ int addMusicEventCD(
 */
 #ifndef BLD_NATIVE
 int addMusicEventMP3(
-        const char *lpszEventName, const char *lpszFile, double dFIn,
-        float fVolume, double dFOut, float fPriority, int bBackGround,
-        int iNext, int unknown
+    const char *lpszEventName,
+    const char *lpszFile,
+    double dFIn,
+    float fVolume,
+    double dFOut,
+    float fPriority,
+    int bBackGround,
+    int iNext,
+    int unknown
 )
 {
     int (*bld_proc)(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif
@@ -696,16 +725,22 @@ int addMusicEventMP3(
 */
 #ifndef BLD_NATIVE
 int addMusicEventWAV(
-        const char *lpszEventName, const char *lpszFile, double dFIn,
-        float fVolume, double dFOut, float fPriority, int bBackGround,
-        int iNext, int opened
+    const char *lpszEventName,
+    const char *lpszFile,
+    double dFIn,
+    float fVolume,
+    double dFOut,
+    float fPriority,
+    int bBackGround,
+    int iNext,
+    int opened
 )
 {
     int (*bld_proc)(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int opened
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, opened);
 }
 #endif
@@ -716,16 +751,22 @@ int addMusicEventWAV(
 */
 #ifndef BLD_NATIVE
 int addMusicEventADPCM(
-        const char *lpszEventName, const char *lpszFile, double dFIn,
-        float fVolume, double dFOut, float fPriority, int bBackGround,
-        int iNext, int unknown
+    const char *lpszEventName,
+    const char *lpszFile,
+    double dFIn,
+    float fVolume,
+    double dFOut,
+    float fPriority,
+    int bBackGround,
+    int iNext,
+    int unknown
 )
 {
     int (*bld_proc)(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif

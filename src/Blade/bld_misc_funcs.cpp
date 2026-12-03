@@ -378,20 +378,8 @@ B_PhysicsManager::B_PhysicsManager(double timeStep)
 
 
 
+/* File:                  Sound/YSound.cpp */
 /* Begin of file:         0x004C2160 */
-
-
-/*
-* Module:                 Blade.exe
-* Entry point:            0x004C21C6
-* VC++ mangling:          ??0B_YSoundDev@@QAE@XZ
-*/
-#ifdef BLD_NATIVE_CONSTRUCTOR
-B_YSoundDev::B_YSoundDev()
-{
-}
-#endif
-
 /* End of file:           0x004C5F40 */
 
 
@@ -443,9 +431,15 @@ bool GetCurrentDir(char *buffer, int bufferLength)
 */
 #ifndef BLD_NATIVE
 B_Combustion::B_Combustion(
-    const B_Name &object_kind, const B_Name &fire_kind, double upper_treshol,
-    double lower_treshold, double flame_height, double flame_size,
-    double speed, double livetime)
+    const B_Name &object_kind,
+    const B_Name &fire_kind,
+    double upper_treshol,
+    double lower_treshold,
+    double flame_height,
+    double flame_size,
+    double speed,
+    double livetime
+)
 {
 }
 #endif

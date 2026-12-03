@@ -1,7 +1,4 @@
-
-#ifndef BLADE_APP_H
-
-#define BLADE_APP_H
+#pragma once
 
 #include <App/Windows/WinApp.h>
 
@@ -22,5 +19,3 @@ extern B_WinApp *GetWinApplication();
 extern B_App *GetApplication();
 
 }
-
-#endif /* BLADE_APP_H */

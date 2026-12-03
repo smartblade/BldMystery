@@ -493,7 +493,11 @@ int B_World::GetScheduledFunc(
 */
 #ifndef BLD_NATIVE
 void B_World::Update(
-    B_ViewPose *viewPose, void *cameraView, double time, int updateRaster)
+    B_ViewPose *viewPose,
+    void *cameraView,
+    double time,
+    int updateRaster
+)
 {
 }
 #endif
@@ -528,8 +532,12 @@ void B_World::SetSun(int exists, const B_Vector &position)
 */
 #ifndef BLD_NATIVE
 void B_World::GetEnemiesVisibleFrom(
-    const B_Vector &position, double radius,
-    const B_Vector &direction, double angle, B_Array<B_Entity> *enemies)
+    const B_Vector &position,
+    double radius,
+    const B_Vector &direction,
+    double angle,
+    B_Array<B_Entity> *enemies
+)
 {
 }
 #endif
@@ -564,8 +572,13 @@ int B_World::FindSectorIndex(const B_Vector &point)
 */
 #ifndef BLD_NATIVE
 int B_World::IntersectSegment(
-    const B_Vector &startPoint, const B_Vector &endPoint,
-    const B_Vector &intersection, int flags, int, void *)
+    const B_Vector &startPoint,
+    const B_Vector &endPoint,
+    const B_Vector &intersection,
+    int flags,
+    int,
+    void *
+)
 {
     return 0;
 }
@@ -606,7 +619,8 @@ const char *B_World::GenerateEntityName(const char *prefix)
 */
 
 int B_World::SetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type,
+    const char *trigger_sector_name,
+    const char *func_type,
     PyObject *func
 )
 {
@@ -614,7 +628,7 @@ int B_World::SetTriggerSectorFunc(
         this->triggerSectors.Find(trigger_sector_name);
     if (triggerSector != nullptr)
     {
-        if (!strcmp(func_type, "OnEnter"))
+        if (strcmp(func_type, "OnEnter") == 0)
         {
             if (func != nullptr)
             {
@@ -629,7 +643,7 @@ int B_World::SetTriggerSectorFunc(
             }
             return 1;
         }
-        if (!strcmp(func_type, "OnLeave"))
+        if (strcmp(func_type, "OnLeave") == 0)
         {
             if (func != nullptr)
             {
@@ -718,15 +732,15 @@ double *B_World::GetTriggerSectorPoints(const char *trigger_sector_name)
     if (triggerSector != nullptr)
     {
         array_t<B_Vector> &points = triggerSector->points;
-        int numPoints = points.size;
+        int numPoints = static_cast<int>(points.size);
         double *coords = new double[2 * numPoints + 1];
         double *coord = coords + 1;
-        coords[0] = numPoints;
+        *coords = static_cast<double>(numPoints);
         for (int i = 0; i < numPoints; i++)
         {
-            *coord = points.elements[i].x;
+            *coord = points[i].x;
             coord++;
-            *coord = points.elements[i].z;
+            *coord = points[i].z;
             coord++;
         }
         return coords;
@@ -742,20 +756,21 @@ double *B_World::GetTriggerSectorPoints(const char *trigger_sector_name)
 */
 
 PyObject *B_World::GetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type
+    const char *trigger_sector_name,
+    const char *func_type
 )
 {
     B_TriggerSector *triggerSector =
         this->triggerSectors.Find(trigger_sector_name);
     if (triggerSector != nullptr)
     {
-        if (!strcmp(func_type, "OnEnter"))
+        if (strcmp(func_type, "OnEnter") == 0)
         {
             Py_XINCREF(triggerSector->onEnter);
             PyObject *onEnter = triggerSector->onEnter;
             return onEnter;
         }
-        if (!strcmp(func_type, "OnLeave"))
+        if (strcmp(func_type, "OnLeave") == 0)
         {
             Py_XINCREF(triggerSector->onLeave);
             PyObject *onLeave = triggerSector->onLeave;
@@ -773,7 +788,8 @@ PyObject *B_World::GetTriggerSectorFunc(
 */
 
 int B_World::SetTriggerSectorData(
-    const char *trigger_sector_name, PyObject *data
+    const char *trigger_sector_name,
+    PyObject *data
 )
 {
     B_TriggerSector *triggerSector =
@@ -900,106 +916,106 @@ const char *B_World::GetTriggerSectorName(int index)
 
 B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
 {
-        unsigned int num_lights;
-        unsigned int i;
+    unsigned int num_lights;
+    unsigned int i;
 
-        world->lastTime = 0;
-        B_Array<atmosphere_t> *atms = &world->atmospheres;
-        if (atms->num_alloc != 0)
+    world->lastTime = 0;
+    B_Array<atmosphere_t> *atms = &world->atmospheres;
+    if (atms->num_alloc != 0)
+    {
+        for (i = 0; i < atms->size; i++)
         {
-                for (i = 0; i < atms->size; i++)
-                {
-                        atmosphere_t *atm = atms->elements[i];
-                        delete atm;
-                }
-                delete(atms->elements);
-                atms->elements = NULL;
-                atms->size = 0;
-                atms->num_alloc = 0;
+            atmosphere_t *atm = atms->elements[i];
+            delete atm;
         }
-        file >> atms->size;
-        atms->num_alloc = ((atms->increment + atms->size - 1) / atms->increment) * atms->increment;
-        if (atms->num_alloc != 0)
-        {
-                atms->elements = new atmosphere_t *[atms->num_alloc];
-                for(i = 0; i < atms->size; i++)
-                {
-                        atms->elements[i] = new atmosphere_t();
-                        file >> atms->elements[i];
-                }
-        }
-
-        if (B_3D_raster_device)
-                B_3D_raster_device->unknown084();
-
+        delete(atms->elements);
+        atms->elements = NULL;
+        atms->size = 0;
+        atms->num_alloc = 0;
+    }
+    file >> atms->size;
+    atms->num_alloc = ((atms->increment + atms->size - 1) / atms->increment) * atms->increment;
+    if (atms->num_alloc != 0)
+    {
+        atms->elements = new atmosphere_t *[atms->num_alloc];
         for(i = 0; i < atms->size; i++)
         {
-                atmosphere_t *atm = (atmosphere_t *)atms->elements[i];
-                B_3D_raster_device->AddAtmosphere(atm->Id(), atm->color, atm->intensity);
+            atms->elements[i] = new atmosphere_t();
+            file >> atms->elements[i];
         }
+    }
 
-        file >> gbl_world_points;
-        file >> world->map;
+    if (B_3D_raster_device)
+        B_3D_raster_device->unknown084();
 
+    for(i = 0; i < atms->size; i++)
+    {
+        atmosphere_t *atm = (atmosphere_t *)atms->elements[i];
+        B_3D_raster_device->AddAtmosphere(atm->Id(), atm->color, atm->intensity);
+    }
+
+    file >> gbl_world_points;
+    file >> world->map;
+
+    B_Array<light_t> *lights = &world->lights;
+    if (lights->num_alloc != 0)
+    {
+        for (i = 0; i < lights->size; i++)
+        {
+            light_t *light = (light_t *)lights->elements[i];
+            delete light;
+        }
+        delete(lights->elements);
+        lights->elements = NULL;
+        lights->size = 0;
+        lights->num_alloc = 0;
+    }
+
+    file >> num_lights;
+
+    for(i = 0; i < num_lights; i++)
+    {
+        light_t *light = read_light(&file);
         B_Array<light_t> *lights = &world->lights;
-        if (lights->num_alloc != 0)
+        if (lights->num_alloc <= lights->size)
         {
-                for (i = 0; i < lights->size; i++)
+            lights->num_alloc += lights->increment;
+            if (lights->size != 0)
+            {
+                light_t **elements = new light_t *[lights->num_alloc];
+                for(unsigned int j = 0; j < lights->size; j++)
                 {
-                        light_t *light = (light_t *)lights->elements[i];
-                        delete light;
+                    elements[j] = lights->elements[j];
                 }
-                delete(lights->elements);
-                lights->elements = NULL;
-                lights->size = 0;
-                lights->num_alloc = 0;
+                delete lights->elements;
+                lights->elements = elements;
+            }
+            else
+            {
+                lights->elements = new light_t *[lights->num_alloc];
+            }
         }
+        lights->elements[i] = light;
+        lights->size++;
+    }
 
-        file >> num_lights;
+    for(i = 0; i < num_lights; i++)
+    {
+        light_t *light = world->lights.elements[i];
+        light->unknown008();
+    }
 
-        for(i = 0; i < num_lights; i++)
-        {
-                light_t *light = read_light(&file);
-                B_Array<light_t> *lights = &world->lights;
-                if (lights->num_alloc <= lights->size)
-                {
-                        lights->num_alloc += lights->increment;
-                        if (lights->size != 0)
-                        {
-                                light_t **elements = new light_t *[lights->num_alloc];
-                                for(unsigned int j = 0; j < lights->size; j++)
-                                {
-                                        elements[j] = lights->elements[j]; 
-                                }
-                                delete lights->elements;
-                                lights->elements = elements;
-                        }
-                        else
-                        {
-                                lights->elements = new light_t *[lights->num_alloc];
-                        }
-                }
-                lights->elements[i] = light;
-                lights->size++;
-        }
+    file >> world->initial_point_position >> world->initial_point_orientation;
 
-        for(i = 0; i < num_lights; i++)
-        {
-                light_t *light = world->lights.elements[i];
-                light->unknown008();
-        }
+    for(i = 0; i < world->map.size; i++)
+    {
+        B_Sector *sector = world->map.elements[i];
+        file >> sector->groupId;
+    }
 
-        file >> world->initial_point_position >> world->initial_point_orientation;
+    world->octTree.Build(world->map, 5000.0);
 
-        for(i = 0; i < world->map.size; i++)
-        {
-                B_Sector *sector = world->map.elements[i];
-                file >> sector->groupId;
-        }
-
-        world->octTree.Build(world->map, 5000.0);
-
-        return file;
+    return file;
 }
 
 /*

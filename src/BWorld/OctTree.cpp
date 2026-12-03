@@ -933,9 +933,9 @@ B_GlobalSurfaceCache::B_GlobalSurfaceCache()
 extern "C" {
 #endif
 
-    unsigned int gbl_node_count;
-    const B_BoundingBox *gbl_current_query_box;
-    unsigned int gbl_oct_tree_query_id;
+unsigned int gbl_node_count;
+const B_BoundingBox *gbl_current_query_box;
+unsigned int gbl_oct_tree_query_id;
 
 
 #ifdef __cplusplus

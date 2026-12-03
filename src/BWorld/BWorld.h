@@ -1,8 +1,4 @@
-
-#ifndef GAME_STATE_H
-
-#define GAME_STATE_H
-
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/Name.h>
@@ -187,19 +183,32 @@ public:
         double *time
     );
     void Update(
-        B_ViewPose *viewPose, void *cameraView, double time, int updateRaster);
+        B_ViewPose *viewPose,
+        void *cameraView,
+        double time,
+        int updateRaster
+    );
     void SetSun(int exists, const B_Vector &position);
     void GetEnemiesVisibleFrom(
-        const B_Vector &position, double radius,
-        const B_Vector &direction, double angle,
-        B_Array<B_Entity> *enemies);
+        const B_Vector &position,
+        double radius,
+        const B_Vector &direction,
+        double angle,
+        B_Array<B_Entity> *enemies
+    );
     int FindSectorIndex(const B_Vector &point);
     int IntersectSegment(
-        const B_Vector &startPoint, const B_Vector &endPoint,
-        const B_Vector &intersection, int flags, int, void *);
+        const B_Vector &startPoint,
+        const B_Vector &endPoint,
+        const B_Vector &intersection,
+        int flags,
+        int,
+        void *
+    );
     const char *GenerateEntityName(const char *prefix);
     int SetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type,
+        const char *trigger_sector_name,
+        const char *func_type,
         PyObject *func
     );
     int GetTriggerSectorFloorHeight(const char *trigger_sector_name);
@@ -207,11 +216,10 @@ public:
     const char *GetTriggerSectorGroup(const char *trigger_sector_name);
     double *GetTriggerSectorPoints(const char *trigger_sector_name);
     PyObject *GetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type
+        const char *trigger_sector_name,
+        const char *func_type
     );
-    int SetTriggerSectorData(
-        const char *trigger_sector_name, PyObject *data
-    );
+    int SetTriggerSectorData(const char *trigger_sector_name, PyObject *data);
     PyObject *GetTriggerSectorData(const char *trigger_sector_name);
     int SaveEntitiesData(const char *filename);
     int LoadEntitiesData(const char *filename);
@@ -283,6 +291,3 @@ extern B_World B_world;
 #ifdef __cplusplus
 }
 #endif
-
-
-#endif /* GAME_STATE_H */

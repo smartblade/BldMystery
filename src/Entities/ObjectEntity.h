@@ -1,6 +1,4 @@
-#ifndef OBJECT_ENTITY_H
-
-#define OBJECT_ENTITY_H
+#pragma once
 
 #include <Entities/Entity.h>
 
@@ -14,5 +12,3 @@ public:
     B_PhysicsTemplate *solid;
     char unknownFields1BC[0x4];
 };
-
-#endif /* OBJECT_ENTITY_H */

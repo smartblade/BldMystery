@@ -1,7 +1,4 @@
-
-#ifndef B_PAL_H
-
-#define B_PAL_H
+#pragma once
 
 #include <bld_system.h>
 
@@ -55,5 +52,3 @@ public:
 private:
     byte data[768];
 };
-
-#endif /* B_PAL_H */

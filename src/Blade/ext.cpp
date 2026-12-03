@@ -36,12 +36,14 @@ int AddStepSound(const char *name, B_Sound *sound)
 */
 #ifndef BLD_NATIVE
 int AddMaterialStepSound(
-        const char *table, const char *material, const char *step_sound
+    const char *table,
+    const char *material,
+    const char *step_sound
 )
 {
     int (*bld_proc)(
         const char *table, const char *material, const char *step_sound
-) = NULL;
+    ) = NULL;
     return bld_proc(table, material, step_sound);
 }
 #endif
@@ -78,12 +80,14 @@ int AddTextureMaterial(const char *texture, const char *material)
 */
 #ifndef BLD_NATIVE
 int AddActionStepSound(
-        const char *table, const char *action, const char *step_sound_table
+    const char *table,
+    const char *action,
+    const char *step_sound_table
 )
 {
     int (*bld_proc)(
         const char *table, const char *action, const char *step_sound_table
-) = NULL;
+    ) = NULL;
     return bld_proc(table, action, step_sound_table);
 }
 #endif
@@ -140,12 +144,14 @@ int LoadAllAnimations(int charID)
 */
 #ifndef BLD_NATIVE
 int ChangeAnimation(
-        int charID, const char *old_anm_name, const char *new_anm_name
+    int charID,
+    const char *old_anm_name,
+    const char *new_anm_name
 )
 {
     int (*bld_proc)(
         int charID, const char *old_anm_name, const char *new_anm_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, old_anm_name, new_anm_name);
 }
 #endif
@@ -201,14 +207,17 @@ int AddAttack(int charID, const char *attack_name, const char *anm_name)
 */
 #ifndef BLD_NATIVE
 int AttackWindow(
-        int charID, const char *anm_name, float window1, float window2,
-        const char *window_name
+    int charID,
+    const char *anm_name,
+    float window1,
+    float window2,
+    const char *window_name
 )
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float window1, float window2,
         const char *window_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, window1, window2, window_name);
 }
 #endif
@@ -225,13 +234,11 @@ int AttackWindow(
 * Entry point:            0x00585853
 */
 #ifndef BLD_NATIVE
-int AttackLevels(
-        int charID, const char *anm_name, float level1, float level2
-)
+int AttackLevels(int charID, const char *anm_name, float level1, float level2)
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float level1, float level2
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, level1, level2);
 }
 #endif
@@ -248,13 +255,11 @@ int AttackLevels(
 * Entry point:            0x0058589B
 */
 #ifndef BLD_NATIVE
-int AttackEnergyLevel(
-        int charID, const char *anm_name, float  level
-)
+int AttackEnergyLevel(int charID, const char *anm_name, float level)
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float  level
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, anm_name, level);
 }
 #endif
@@ -274,7 +279,7 @@ int AttackEnergyLevel(
 // TODO fix prototype
 void ForwardsOffset()
 {
-        assert("ForwardsOffset" == NULL);
+    assert("ForwardsOffset" == NULL);
 }
 #endif
 /*
@@ -309,16 +314,20 @@ int AttackTypeFlag(int charID, const char *attack_name, int flag)
 */
 #ifndef BLD_NATIVE
 int AllowAttack(
-        int charID, const char *attack_name, const char *keys,
-        const char *previous, const char *previous_negative,
-        const char *window_name, const char *weapon_kind
+    int charID,
+    const char *attack_name,
+    const char *keys,
+    const char *previous,
+    const char *previous_negative,
+    const char *window_name,
+    const char *weapon_kind
 )
 {
     int (*bld_proc)(
         int charID, const char *attack_name, const char *keys,
         const char *previous, const char *previous_negative,
         const char *window_name, const char *weapon_kind
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, attack_name, keys, previous, previous_negative, window_name, weapon_kind);
 }
 #endif
@@ -336,12 +345,14 @@ int AllowAttack(
 */
 #ifndef BLD_NATIVE
 int MetaAttack(
-        int charID, const char *meta_attack_name, const char *attack_name
+    int charID,
+    const char *meta_attack_name,
+    const char *attack_name
 )
 {
     int (*bld_proc)(
         int charID, const char *meta_attack_name, const char *attack_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, meta_attack_name, attack_name);
 }
 #endif
@@ -359,14 +370,16 @@ int MetaAttack(
 */
 #ifndef BLD_NATIVE
 int AssignTrail(
-        int charID, const char *attack_name, const char *unknown,
-        const char *trail_name
+    int charID,
+    const char *attack_name,
+    const char *unknown,
+    const char *trail_name
 )
 {
     int (*bld_proc)(
         int charID, const char *attack_name, const char *unknown,
         const char *trail_name
-) = NULL;
+    ) = NULL;
     return bld_proc(charID, attack_name, unknown, trail_name);
 }
 #endif
@@ -459,7 +472,12 @@ int SetCharIntProperty(int charID, int property_kind, int index, int value)
 * Entry point:            0x00585DB4
 */
 #ifndef BLD_NATIVE
-int GetCharFloatProperty(int charID, int property_kind, int index, double *value)
+int GetCharFloatProperty(
+    int charID,
+    int property_kind,
+    int index,
+    double *value
+)
 {
     int (*bld_proc)(int charID, int property_kind, int index, double *value) = NULL;
     return bld_proc(charID, property_kind, index, value);
@@ -497,7 +515,12 @@ int SetCharFloatProperty(int charID, int property_kind, int index, double value)
 * Entry point:            0x00586518
 */
 #ifndef BLD_NATIVE
-int GetCharStringProperty(int charID, int property_kind, int index, const char **value)
+int GetCharStringProperty(
+    int charID,
+    int property_kind,
+    int index,
+    const char **value
+)
 {
     int (*bld_proc)(int charID, int property_kind, int index, const char **value) = NULL;
     return bld_proc(charID, property_kind, index, value);
@@ -516,7 +539,12 @@ int GetCharStringProperty(int charID, int property_kind, int index, const char *
 * Entry point:            0x00586614
 */
 #ifndef BLD_NATIVE
-int SetCharStringProperty(int charID, int property_kind, int index, const char *value)
+int SetCharStringProperty(
+    int charID,
+    int property_kind,
+    int index,
+    const char *value
+)
 {
     int (*bld_proc)(int charID, int property_kind, int index, const char *value) = NULL;
     return bld_proc(charID, property_kind, index, value);
@@ -535,7 +563,12 @@ int SetCharStringProperty(int charID, int property_kind, int index, const char *
 * Entry point:            0x005867AB
 */
 #ifndef BLD_NATIVE
-int SetCharFuncProperty(int charID, int property_kind, int index, PyObject *func)
+int SetCharFuncProperty(
+    int charID,
+    int property_kind,
+    int index,
+    PyObject *func
+)
 {
     int (*bld_proc)(int charID, int property_kind, int index, PyObject *func) = NULL;
     return bld_proc(charID, property_kind, index, func);
@@ -576,7 +609,7 @@ int GetTrailByName(const char *name)
 // TODO fix prototype
 void GetTrailIntProperty()
 {
-        assert("GetTrailIntProperty" == NULL);
+    assert("GetTrailIntProperty" == NULL);
 }
 #endif
 /*
@@ -594,7 +627,7 @@ void GetTrailIntProperty()
 // TODO fix prototype
 void SetTrailIntProperty()
 {
-        assert("SetTrailIntProperty" == NULL);
+    assert("SetTrailIntProperty" == NULL);
 }
 #endif
 /*
@@ -610,12 +643,15 @@ void SetTrailIntProperty()
 */
 #ifndef BLD_NATIVE
 int GetTrailFloatProperty(
-        int trailID, int property_kind, int index, double *value
+    int trailID,
+    int property_kind,
+    int index,
+    double *value
 )
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -633,12 +669,15 @@ int GetTrailFloatProperty(
 */
 #ifndef BLD_NATIVE
 int SetTrailFloatProperty(
-        int trailID, int property_kind, int index, double value
+    int trailID,
+    int property_kind,
+    int index,
+    double value
 )
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -658,7 +697,7 @@ int SetTrailFloatProperty(
 // TODO fix prototype
 void GetTrailStringProperty()
 {
-        assert("GetTrailStringProperty" == NULL);
+    assert("GetTrailStringProperty" == NULL);
 }
 #endif
 /*
@@ -674,14 +713,18 @@ void GetTrailStringProperty()
 */
 #ifndef BLD_NATIVE
 int GetTrailVectorProperty(
-        int trailID, int property_kind, int index,
-        double *x, double *y, double *z
+    int trailID,
+    int property_kind,
+    int index,
+    double *x,
+    double *y,
+    double *z
 )
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index,
         double *x, double *y, double *z
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -701,7 +744,7 @@ int GetTrailVectorProperty(
 // TODO fix prototype
 void SetTrailFuncProperty()
 {
-        assert("SetTrailFuncProperty" == NULL);
+    assert("SetTrailFuncProperty" == NULL);
 }
 #endif
 /*
@@ -717,12 +760,17 @@ void SetTrailFuncProperty()
 */
 #ifndef BLD_NATIVE
 int SetTrailVectorProperty(
-        int trailID, int property_kind, int index, double x, double y, double z
+    int trailID,
+    int property_kind,
+    int index,
+    double x,
+    double y,
+    double z
 )
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double x, double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -742,7 +790,7 @@ int SetTrailVectorProperty(
 // TODO fix prototype
 void GetInventory()
 {
-        assert("GetInventory" == NULL);
+    assert("GetInventory" == NULL);
 }
 #endif
 /*
@@ -760,7 +808,7 @@ void GetInventory()
 // TODO fix prototype
 void GetInventoryFloatProperty()
 {
-        assert("GetInventoryFloatProperty" == NULL);
+    assert("GetInventoryFloatProperty" == NULL);
 }
 #endif
 /*
@@ -778,7 +826,7 @@ void GetInventoryFloatProperty()
 // TODO fix prototype
 void SetInventoryFloatProperty()
 {
-        assert("SetInventoryFloatProperty" == NULL);
+    assert("SetInventoryFloatProperty" == NULL);
 }
 #endif
 /*
@@ -794,12 +842,14 @@ void SetInventoryFloatProperty()
 */
 #ifndef BLD_NATIVE
 int GetInventoryStringProperty(
-    const char *name, int property_kind, const char **value
+    const char *name,
+    int property_kind,
+    const char **value
 )
 {
     int (*bld_proc)(
     const char *name, int property_kind, const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -819,7 +869,7 @@ int GetInventoryStringProperty(
 // TODO fix prototype
 void SetInventoryStringProperty()
 {
-        assert("SetInventoryStringProperty" == NULL);
+    assert("SetInventoryStringProperty" == NULL);
 }
 #endif
 /*
@@ -834,13 +884,11 @@ void SetInventoryStringProperty()
 * Entry point:            0x0059D93F
 */
 #ifndef BLD_NATIVE
-int GetInventoryIntProperty(
-        const char *name, int property_kind, int *value
-)
+int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 {
     int (*bld_proc)(
         const char *name, int property_kind, int *value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -857,13 +905,11 @@ int GetInventoryIntProperty(
 * Entry point:            0x0059DCFF
 */
 #ifndef BLD_NATIVE
-int SetInventoryIntProperty(
-        const char *name, int property_kind, int value
-)
+int SetInventoryIntProperty(const char *name, int property_kind, int value)
 {
     int (*bld_proc)(
         const char *name, int property_kind, int value
-) = NULL;
+    ) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -1033,12 +1079,15 @@ int AddWeapon(const char *inv_name, int flag, const char *weapon_name)
 */
 #ifndef BLD_NATIVE
 int AddObject(
-        const char *inv_name, int obj_type, int unknown, const char *obj_name
+    const char *inv_name,
+    int obj_type,
+    int unknown,
+    const char *obj_name
 )
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, int unknown, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, unknown, obj_name);
 }
 #endif
@@ -1055,13 +1104,11 @@ int AddObject(
 * Entry point:            0x0059F2C7
 */
 #ifndef BLD_NATIVE
-int RemoveObject(
-        const char *inv_name, int obj_type, const char *obj_name
-)
+int RemoveObject(const char *inv_name, int obj_type, const char *obj_name)
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1098,12 +1145,14 @@ const char *GetObject(const char *inv_name, int obj_type, int index)
 */
 #ifndef BLD_NATIVE
 const char *GetObjectByName(
-        const char *inv_name, int obj_type, const char *obj_name
+    const char *inv_name,
+    int obj_type,
+    const char *obj_name
 )
 {
     const char *(*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1218,7 +1267,7 @@ const char *GetActiveWeapon(const char *inv_name)
 // TODO fix prototype
 void ActiveWeaponActive()
 {
-        assert("ActiveWeaponActive" == NULL);
+    assert("ActiveWeaponActive" == NULL);
 }
 #endif
 /*
@@ -1290,13 +1339,11 @@ int GetNumberObjectsAt(const char *inv_name, int obj_type, int index)
 * Entry point:            0x0059F5E1
 */
 #ifndef BLD_NATIVE
-int GetMaxNumberObjectsAt(
-        const char *inv_name, int obj_type, int index
-)
+int GetMaxNumberObjectsAt(const char *inv_name, int obj_type, int index)
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, int index
-) = NULL;
+    ) = NULL;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif

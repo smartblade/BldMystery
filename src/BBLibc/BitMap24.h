@@ -1,7 +1,4 @@
-
-#ifndef B_BITMAP24_H
-
-#define B_BITMAP24_H
+#pragma once
 
 #include <bld_system.h>
 #include "array.h"
@@ -129,5 +126,3 @@ private:
 
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, B_BitMap24 &bitMap);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, B_BitMap24 const &bitMap);
-
-#endif /* B_BITMAP24_H */

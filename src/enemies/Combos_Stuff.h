@@ -1,7 +1,4 @@
-#ifndef COMBOS_STUFF_H
-
-#define COMBOS_STUFF_H
-
+#pragma once
 
 class B_PersonEntity;
 
@@ -12,5 +9,3 @@ public:
 
     char unknown_fields[0x6C];
 };
-
-#endif /* COMBOS_STUFF_H */

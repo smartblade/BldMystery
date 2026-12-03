@@ -22,11 +22,11 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Texture &texture)
     B_Name textureName;
     file >> textureName;
     texture.handle = B_3D_raster_device->BmpHandle(textureName);
-    file
-        >> texture.xTransform
-        >> texture.yTransform
-        >> texture.xOffset
-        >> texture.yOffset;
+    file >>
+        texture.xTransform >>
+        texture.yTransform >>
+        texture.xOffset >>
+        texture.yOffset;
     if (B_3D_raster_device->ClassId() == B_RASTER_CID_OPENGL)
     {
         texture.xTransform *= (1.0 / 256.0);
@@ -53,12 +53,12 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Texture &texture)
 
 B_IDataFile &operator >>(B_IDataFile &file, B_MapTexture &mapTexture)
 {
-    file
-        >> mapTexture.unknown000
-        >> mapTexture.fUnknown004
-        >> mapTexture.texture
-        >> mapTexture.fUnknown048
-        >> mapTexture.fUnknown04C;
+    file >>
+        mapTexture.unknown000 >>
+        mapTexture.fUnknown004 >>
+        mapTexture.texture >>
+        mapTexture.fUnknown048 >>
+        mapTexture.fUnknown04C;
     return file;
 }
 

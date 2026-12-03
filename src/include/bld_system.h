@@ -1,14 +1,10 @@
-
-#ifndef BLD_SYSTEM_H
-
-#define BLD_SYSTEM_H
-
+#pragma once
 
 #include <windows.h>
-#ifdef _MSC_VER
-    #include <bld_assert.h>
-#else
+#if defined(_MSC_VER) && _MSC_VER < 1300
     #include <assert.h>
+#else
+    #include <bld_assert.h>
 #endif
 
 
@@ -40,6 +36,3 @@ typedef UINT_PTR uintptr_t;
 #define nullptr NULL
 #define override
 #endif
-
-
-#endif /* BLD_SYSTEM_H */

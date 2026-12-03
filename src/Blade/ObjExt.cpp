@@ -165,15 +165,15 @@ int LoadParticleSystemsData(const char *filename)
         return 0;
     if (gbl_particle_types.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_particle_types.size; i++)
-            {
-                    B_ParticleGType *p_type = gbl_particle_types.elements[i];
-                    delete p_type;
-            }
-            delete(gbl_particle_types.elements);
-            gbl_particle_types.elements = NULL;
-            gbl_particle_types.size = 0;
-            gbl_particle_types.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_particle_types.size; i++)
+        {
+            B_ParticleGType *p_type = gbl_particle_types.elements[i];
+            delete p_type;
+        }
+        delete(gbl_particle_types.elements);
+        gbl_particle_types.elements = NULL;
+        gbl_particle_types.size = 0;
+        gbl_particle_types.num_alloc = 0;
     }
     file >> gbl_particle_types.size;
     gbl_particle_types.num_alloc = ((gbl_particle_types.increment + gbl_particle_types.size - 1) / gbl_particle_types.increment) * gbl_particle_types.increment;
@@ -221,15 +221,15 @@ int LoadCombustionData(const char *file_name)
         return 0;
     if (gbl_combustion_data.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
-            {
-                    B_Combustion *comb = gbl_combustion_data.elements[i];
-                    delete comb;
-            }
-            delete(gbl_combustion_data.elements);
-            gbl_combustion_data.elements = NULL;
-            gbl_combustion_data.size = 0;
-            gbl_combustion_data.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
+        {
+            B_Combustion *comb = gbl_combustion_data.elements[i];
+            delete comb;
+        }
+        delete(gbl_combustion_data.elements);
+        gbl_combustion_data.elements = NULL;
+        gbl_combustion_data.size = 0;
+        gbl_combustion_data.num_alloc = 0;
     }
     file >> gbl_combustion_data.size;
     gbl_combustion_data.num_alloc = ((gbl_combustion_data.increment + gbl_combustion_data.size - 1) / gbl_combustion_data.increment) * gbl_combustion_data.increment;
@@ -266,7 +266,7 @@ void ReassignCombustionData()
 #ifndef BLD_NATIVE
 int SaveAnmRaceData(const char *file_name, const char *race)
 {
-    int (*bld_proc)(const char *file_name, const char *race);
+    int (*bld_proc)(const char *file_name, const char *race) = NULL;
     return bld_proc(file_name, race);
 }
 #endif
@@ -278,7 +278,7 @@ int SaveAnmRaceData(const char *file_name, const char *race)
 #ifndef BLD_NATIVE
 int LoadAnmRaceData(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name);
+    int (*bld_proc)(const char *file_name) = NULL;
     return bld_proc(file_name);
 }
 #endif
@@ -317,7 +317,7 @@ const char *GetRaceName(int index)
 #ifndef BLD_NATIVE
 int SaveAnmSoundData(const char *file_name, const char *race)
 {
-    int (*bld_proc)(const char *file_name, const char *race);
+    int (*bld_proc)(const char *file_name, const char *race) = NULL;
     return bld_proc(file_name, race);
 }
 #endif
@@ -329,7 +329,7 @@ int SaveAnmSoundData(const char *file_name, const char *race)
 #ifndef BLD_NATIVE
 int LoadAnmSoundData(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name);
+    int (*bld_proc)(const char *file_name) = NULL;
     return bld_proc(file_name);
 }
 #endif
@@ -716,7 +716,11 @@ int ReadLevel(const char *filename)
 unsigned int ReadBitMap(const char *filename, const char *internalname)
 {
     assert(filename);
-    return B_resource_manager.LocateResourceIn(filename, &B_Name(internalname), 3);
+    return B_resource_manager.LocateResourceIn(
+        filename,
+        &B_Name(internalname),
+        B_CID_BMP
+    );
 }
 
 
@@ -728,7 +732,11 @@ unsigned int ReadBitMap(const char *filename, const char *internalname)
 unsigned int ReadAlphaBitMap(const char *filename, const char *internalname)
 {
     assert(filename);
-    return B_resource_manager.LocateResourceIn(filename, &B_Name(internalname), 4);
+    return B_resource_manager.LocateResourceIn(
+        filename,
+        &B_Name(internalname),
+        B_CID_ALPHABMP
+    );
 }
 
 
@@ -1622,14 +1630,18 @@ void RM_FreeResource(B_Resource *resource)
 B_BitMap *RM_GetResource(const char *name)
 {
     B_BitMapResource *resource;
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(2, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_BITMAP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap *bitMap = new B_BitMap((B_BitMap &)resource->data);
         B_resource_manager.FreeResource(resource);
         return bitMap;
     }
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(3, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_BMP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
@@ -1642,7 +1654,9 @@ B_BitMap *RM_GetResource(const char *name)
         B_resource_manager.FreeResource(resource);
         return bitMap;
     }
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(4, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_ALPHABMP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
@@ -1983,7 +1997,9 @@ int DrawBOD(
     int i_unknown
 )
 {
-    B_ObjDscr *bod = (B_ObjDscr *)B_resource_manager.GetResource(1, BODName);
+    B_ObjDscr *bod = static_cast<B_ObjDscr *>(
+        B_resource_manager.GetResource(B_CID_OBJDSCR, BODName)
+    );
     if (bod == NULL)
         return 0;
     bod->Draw(B_3D_raster_device, x, y, (x + w), (y + h), scale, i_unknown);

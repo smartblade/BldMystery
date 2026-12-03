@@ -1,6 +1,4 @@
-#ifndef EN_CONTROL_H
-
-#define EN_CONTROL_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <enemies/chartype.h>
@@ -14,8 +12,13 @@ public:
     int SetAnimationFactor(const char *mov, double new_speed_factor);
     int AddWatchAnim(const char *anim);
     int AddAnimFlags(
-        const char *anim, int wuea, int mdf_y, int solf, int copy_rot,
-        int bng_mov, int head_f
+        const char *anim,
+        int wuea,
+        int mdf_y,
+        int solf,
+        int copy_rot,
+        int bng_mov,
+        int head_f
     );
     int StartRecordingDemo();
     int EndRecordingDemo(const char *name);
@@ -35,5 +38,3 @@ private:
     char unknown_fields[0x3C];
     B_Array<B_CharType> charTypes;
 };
-
-#endif /* EN_CONTROL_H */
