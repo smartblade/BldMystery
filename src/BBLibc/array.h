@@ -47,9 +47,10 @@ public:
             ((newSize + this->increment - 1) / this->increment) *
             this->increment;
         unsigned int minSize = this->size < newSize ? this->size : newSize;
+        TYPE *previousElements;
         if (this->num_alloc != newAlloc)
         {
-            TYPE *oldElements = this->elements;
+            previousElements = this->elements;
             this->num_alloc = newAlloc;
             if (this->num_alloc != 0)
             {
@@ -68,12 +69,12 @@ public:
             {
                 for (unsigned int i = 0; i < minSize; i++)
                 {
-                    this->elements[i] = oldElements[i];
+                    this->elements[i] = previousElements[i];
                 }
             }
-            if (oldElements != nullptr)
+            if (previousElements != nullptr)
             {
-                delete [] oldElements;
+                delete [] previousElements;
             }
         }
         this->size = newSize;
