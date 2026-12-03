@@ -1,7 +1,4 @@
-
-#ifndef QUATERNION_H
-
-#define QUATERNION_H
+#pragma once
 
 class B_Vector;
 class B_Matrix;
@@ -39,5 +36,3 @@ extern B_Quaternion &Multiply(
 );
 extern B_IDataFile &operator >>(B_IDataFile &file, B_Quaternion &q);
 extern B_ODataFile &operator <<(B_ODataFile &file, const B_Quaternion &q);
-
-#endif /* QUATERNION_H */
