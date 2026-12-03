@@ -932,21 +932,9 @@ B_Quaternion::B_Quaternion(const B_Matrix &matrix)
     else if (c < -0.9999)
     {
         double sinHalf = 1.0;
-        double ax = sqrt(
-            (matrix.m[0][0] + 1.0) / 2.0 > 0.0 ?
-                (matrix.m[0][0] + 1.0) / 2.0 :
-                0.0
-        );
-        double az = sqrt(
-            (matrix.m[2][2] + 1.0) / 2.0 > 0.0 ?
-                (matrix.m[2][2] + 1.0) / 2.0 :
-                0.0
-        );
-        double ay = sqrt(
-            matrix.m[1][1] + ax * ax + az * az > 0.0 ?
-                matrix.m[1][1] + ax * ax + az * az :
-                0.0
-        );
+        double ax = sqrt(max((matrix.m[0][0] + 1.0) / 2.0, 0.0));
+        double az = sqrt(max((matrix.m[2][2] + 1.0) / 2.0, 0.0));
+        double ay = sqrt(max(matrix.m[1][1] + ax * ax + az * az, 0.0));
         if (ax > 0.000001)
         {
             if (matrix.m[2][0] + matrix.m[0][2] < 0.0)
