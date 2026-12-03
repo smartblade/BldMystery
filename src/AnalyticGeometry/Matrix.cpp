@@ -946,12 +946,9 @@ B_Quaternion::B_Quaternion(const B_Matrix &matrix)
                 ay *= -1.0;
             }
         }
-        else
+        else if (matrix.m[1][2] + matrix.m[2][1] < 0.0)
         {
-            if (matrix.m[1][2] + matrix.m[2][1] < 0.0)
-            {
-                az *= -1.0;
-            }
+            az *= -1.0;
         }
         this->w = 0.0f;
         this->x = ax * sinHalf;
