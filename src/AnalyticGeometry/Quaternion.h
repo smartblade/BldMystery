@@ -19,7 +19,11 @@ public:
     void GetMatrix(B_Matrix &matrix) const;
     B_Quaternion operator -() const;
     float SquaredDistance(const B_Quaternion &q) const;
-    void Interpolate(const B_Quaternion &a, float t, const B_Quaternion &b);
+    void Interpolate(
+        const B_Quaternion &a,
+        float weightA,
+        const B_Quaternion &b
+    );
     void SetTwist(const B_Vector &axis);
     void Conjugate();
 

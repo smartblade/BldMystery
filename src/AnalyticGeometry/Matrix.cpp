@@ -184,29 +184,29 @@ B_Matrix::B_Matrix(const B_Quaternion &q)
     else
     {
         double s = sqrt(q.x * q.x + q.y * q.y + q.z * q.z);
-        double x = 1.0;
-        double y = 0.0;
-        double z = 0.0;
+        double ax = 1.0;
+        double ay = 0.0;
+        double az = 0.0;
         if (s > 0.000001)
         {
-            x = q.x / s;
-            y = q.y / s;
-            z = q.z / s;
+            ax = q.x / s;
+            ay = q.y / s;
+            az = q.z / s;
         }
         double c = q.w * q.w - s * s;
         s = 2.0f * q.w * s;
         DEFINE_MATRIX(
-            x * x * (1.0 - c) + c,
-            x * y * (1.0 - c) + z * s,
-            x * z * (1.0 - c) - y * s,
+            ax * ax * (1.0 - c) + c,
+            ax * ay * (1.0 - c) + az * s,
+            ax * az * (1.0 - c) - ay * s,
             0.0,
-            x * y * (1.0 - c) - z * s,
-            y * y + (x * x + z * z) * c,
-            y * z * (1.0 - c) + x * s,
+            ax * ay * (1.0 - c) - az * s,
+            ay * ay + (ax * ax + az * az) * c,
+            ay * az * (1.0 - c) + ax * s,
             0.0,
-            x * z * (1.0 - c) + y * s,
-            y * z * (1.0 - c) - x * s,
-            z * z * (1.0 - c) + c,
+            ax * az * (1.0 - c) + ay * s,
+            ay * az * (1.0 - c) - ax * s,
+            az * az * (1.0 - c) + c,
             0.0,
             0.0,
             0.0,
@@ -900,12 +900,12 @@ B_ODataFile &operator <<(B_ODataFile &file, const B_Matrix &matrix)
 
 B_Quaternion::B_Quaternion(const B_Vector &axis, double angle)
 {
-    double sine = sin(angle / 2.0);
-    double cosine = cos(angle / 2.0);
-    this->w = cosine;
-    this->x = sine * axis.x;
-    this->y = sine * axis.y;
-    this->z = sine * axis.z;
+    double sinHalf = sin(angle / 2.0);
+    double cosHalf = cos(angle / 2.0);
+    this->w = cosHalf;
+    this->x = sinHalf * axis.x;
+    this->y = sinHalf * axis.y;
+    this->z = sinHalf * axis.z;
 }
 
 
@@ -931,76 +931,76 @@ B_Quaternion::B_Quaternion(const B_Matrix &matrix)
     }
     else if (c < -0.9999)
     {
-        double s = 1.0;
-        double x = sqrt(
+        double sinHalf = 1.0;
+        double ax = sqrt(
             (matrix.m[0][0] + 1.0) / 2.0 > 0.0 ?
                 (matrix.m[0][0] + 1.0) / 2.0 :
                 0.0
         );
-        double z = sqrt(
+        double az = sqrt(
             (matrix.m[2][2] + 1.0) / 2.0 > 0.0 ?
                 (matrix.m[2][2] + 1.0) / 2.0 :
                 0.0
         );
-        double y = sqrt(
-            matrix.m[1][1] + x * x + z * z > 0.0 ?
-                matrix.m[1][1] + x * x + z * z :
+        double ay = sqrt(
+            matrix.m[1][1] + ax * ax + az * az > 0.0 ?
+                matrix.m[1][1] + ax * ax + az * az :
                 0.0
         );
-        if (x > 0.000001)
+        if (ax > 0.000001)
         {
             if (matrix.m[2][0] + matrix.m[0][2] < 0.0)
             {
-                z *= -1.0;
+                az *= -1.0;
             }
             if (matrix.m[0][1] + matrix.m[1][0] < 0.0)
             {
-                y *= -1.0;
+                ay *= -1.0;
             }
         }
         else
         {
             if (matrix.m[1][2] + matrix.m[2][1] < 0.0)
             {
-                z *= -1.0;
+                az *= -1.0;
             }
         }
         this->w = 0.0f;
-        this->x = x * s;
-        this->y = y * s;
-        this->z = z * s;
-        double len = sqrt(
+        this->x = ax * sinHalf;
+        this->y = ay * sinHalf;
+        this->z = az * sinHalf;
+        double length = sqrt(
             this->w * this->w +
             this->x * this->x +
             this->y * this->y +
             this->z * this->z
         );
-        this->w /= len;
-        this->x /= len;
-        this->y /= len;
-        this->z /= len;
+        this->w /= length;
+        this->x /= length;
+        this->y /= length;
+        this->z /= length;
     }
     else
     {
-        double sine = sqrt((1.0 - c) / 2.0);
+        double sinHalf = sqrt((1.0 - c) / 2.0);
         double s = sqrt(1.0 - c * c);
-        double x = (matrix.m[1][2] - matrix.m[2][1]) / (2.0 * s);
-        double y = (matrix.m[2][0] - matrix.m[0][2]) / (2.0 * s);
-        double z = (matrix.m[0][1] - matrix.m[1][0]) / (2.0 * s);
+        double ax = (matrix.m[1][2] - matrix.m[2][1]) / (2.0 * s);
+        double ay = (matrix.m[2][0] - matrix.m[0][2]) / (2.0 * s);
+        double az = (matrix.m[0][1] - matrix.m[1][0]) / (2.0 * s);
         this->w = sqrt((1.0 + c) / 2.0);
-        this->x = x * sine;
-        this->y = y * sine;
-        this->z = z * sine;
-        double len = sqrt(
+        this->x = ax * sinHalf;
+        this->y = ay * sinHalf;
+        this->z = az * sinHalf;
+        double length = sqrt(
             this->w * this->w +
             this->x * this->x +
             this->y * this->y +
             this->z * this->z
         );
-        this->w /= len;
-        this->x /= len;
-        this->y /= len;
-        this->z /= len;
+        this->w /= length;
+        this->x /= length;
+        this->y /= length;
+        this->z /= length;
     }
 }
 
@@ -1054,17 +1054,17 @@ B_Quaternion::B_Quaternion(
 )
 {
     float u = 1.0f - t;
-    float difference =
+    float squaredDifference =
         (a.w - b.w) * (a.w - b.w) +
         (a.x - b.x) * (a.x - b.x) +
         (a.y - b.y) * (a.y - b.y) +
         (a.z - b.z) * (a.z - b.z);
-    float sum =
+    float squaredSum =
         (a.w + b.w) * (a.w + b.w) +
         (a.x + b.x) * (a.x + b.x) +
         (a.y + b.y) * (a.y + b.y) +
         (a.z + b.z) * (a.z + b.z);
-    if (difference <= sum)
+    if (squaredDifference <= squaredSum)
     {
         this->w = u * a.w + t * b.w;
         this->x = u * a.x + t * b.x;
@@ -1115,28 +1115,28 @@ void B_Quaternion::GetMatrix(B_Matrix &matrix) const
         double s = sqrt(
             this->x * this->x + this->y * this->y + this->z * this->z
         );
-        double x = 1.0;
-        double y = 0.0;
-        double z = 0.0;
+        double ax = 1.0;
+        double ay = 0.0;
+        double az = 0.0;
         if (s > 0.000001)
         {
-            x = this->x / s;
-            y = this->y / s;
-            z = this->z / s;
+            ax = this->x / s;
+            ay = this->y / s;
+            az = this->z / s;
         }
         double c = this->w * this->w - s * s;
         s = 2.0f * this->w * s;
-        matrix.m[0][0] = x * x * (1.0 - c) + c;
-        matrix.m[0][1] = x * y * (1.0 - c) + z * s;
-        matrix.m[0][2] = x * z * (1.0 - c) - y * s;
+        matrix.m[0][0] = ax * ax * (1.0 - c) + c;
+        matrix.m[0][1] = ax * ay * (1.0 - c) + az * s;
+        matrix.m[0][2] = ax * az * (1.0 - c) - ay * s;
         matrix.m[0][3] = 0.0;
-        matrix.m[1][0] = x * y * (1.0 - c) - z * s;
-        matrix.m[1][1] = y * y + (x * x + z * z) * c;
-        matrix.m[1][2] = y * z * (1.0 - c) + x * s;
+        matrix.m[1][0] = ax * ay * (1.0 - c) - az * s;
+        matrix.m[1][1] = ay * ay + (ax * ax + az * az) * c;
+        matrix.m[1][2] = ay * az * (1.0 - c) + ax * s;
         matrix.m[1][3] = 0.0;
-        matrix.m[2][0] = x * z * (1.0 - c) + y * s;
-        matrix.m[2][1] = y * z * (1.0 - c) - x * s;
-        matrix.m[2][2] = z * z * (1.0 - c) + c;
+        matrix.m[2][0] = ax * az * (1.0 - c) + ay * s;
+        matrix.m[2][1] = ay * az * (1.0 - c) - ax * s;
+        matrix.m[2][2] = az * az * (1.0 - c) + c;
         matrix.m[2][3] = 0.0;
         matrix.m[3][0] = 0.0;
         matrix.m[3][1] = 0.0;
@@ -1199,25 +1199,25 @@ float B_Quaternion::SquaredDistance(const B_Quaternion &q) const
 
 void B_Quaternion::Interpolate(
     const B_Quaternion &a,
-    float t,
+    float weightA,
     const B_Quaternion &b
 )
 {
-    float u = 1.0f - t;
-    this->w = t * a.w + u * b.w;
-    this->x = t * a.x + u * b.x;
-    this->y = t * a.y + u * b.y;
-    this->z = t * a.z + u * b.z;
-    float invLength = 1.0 / sqrt(
+    float weightB = 1.0f - weightA;
+    this->w = weightA * a.w + weightB * b.w;
+    this->x = weightA * a.x + weightB * b.x;
+    this->y = weightA * a.y + weightB * b.y;
+    this->z = weightA * a.z + weightB * b.z;
+    float inverseLength = 1.0 / sqrt(
         this->w * this->w +
         this->x * this->x +
         this->y * this->y +
         this->z * this->z
     );
-    this->w = invLength * this->w;
-    this->x = invLength * this->x;
-    this->y = invLength * this->y;
-    this->z = invLength * this->z;
+    this->w = inverseLength * this->w;
+    this->x = inverseLength * this->x;
+    this->y = inverseLength * this->y;
+    this->z = inverseLength * this->z;
 }
 
 
@@ -1258,17 +1258,17 @@ B_Quaternion &Multiply(
 void B_Quaternion::SetTwist(const B_Vector &axis)
 {
     B_Quaternion rot;
-    double t = 1.0 / (
+    double cosHalf = 1.0 / (
         (this->x * axis.x + this->y * axis.y + this->z * axis.z) / this->w *
         ((this->x * axis.x + this->y * axis.y + this->z * axis.z) / this->w) +
         1.0
     );
-    double s = sqrt(1.0 - t);
-    t = sqrt(t);
-    this->w = t;
-    this->x = s * axis.x;
-    this->y = s * axis.y;
-    this->z = s * axis.z;
+    double sinHalf = sqrt(1.0 - cosHalf);
+    cosHalf = sqrt(cosHalf);
+    this->w = cosHalf;
+    this->x = sinHalf * axis.x;
+    this->y = sinHalf * axis.y;
+    this->z = sinHalf * axis.z;
 }
 
 
