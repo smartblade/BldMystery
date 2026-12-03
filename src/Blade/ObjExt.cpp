@@ -970,7 +970,7 @@ void SetSun(int exists, double x, double y, double z)
 
 int InsideAA(int AA, double x, double y, double z)
 {
-    B_Sector *sector;
+    B_MapSector *sector;
     int sectorIndex;
     sectorIndex = B_world.FindSectorIndex(B_Vector(x, y, z));
     if (sectorIndex == -1)
