@@ -94,8 +94,8 @@ public:
         B_MapSector *sector,
         const B_Vector *direction,
         B_Texture *frontTexture,
-        B_Texture *backTexture,
-        int *frontSurfaceIndex
+        B_Texture *rearTexture,
+        int *surfaceIndex
     );
     void BreakSector(
         B_MapSector *sector,
@@ -103,8 +103,8 @@ public:
         const B_Vector *vec2,
         const B_Vector *vec3,
         B_Texture *frontTexture,
-        B_Texture *backTexture,
-        int frontSurfaceIndex,
+        B_Texture *rearTexture,
+        int surfaceIndex,
         const char *s_unknown,
         double d_unknown,
         int i_unknown

@@ -1286,8 +1286,8 @@ void B_BreakSectorAux::FindTextures(
     B_MapSector *sector,
     const B_Vector *direction,
     B_Texture *frontTexture,
-    B_Texture *backTexture,
-    int *frontSurfaceIndex
+    B_Texture *rearTexture,
+    int *surfaceIndex
 )
 {
 }
@@ -1313,8 +1313,8 @@ void B_BreakSectorAux::BreakSector(
     const B_Vector *vec2,
     const B_Vector *vec3,
     B_Texture *frontTexture,
-    B_Texture *backTexture,
-    int frontSurfaceIndex,
+    B_Texture *rearTexture,
+    int surfaceIndex,
     const char *s_unknown,
     double d_unknown,
     int i_unknown
@@ -1512,23 +1512,23 @@ int B_MapSector::InitBreak(
         return 0;
     }
     B_Texture frontTexture;
-    B_Texture backTexture;
-    B_Array<void> unknownArray;
-    int frontSurfaceIndex;
+    B_Texture rearTexture;
+    B_Array<void> unusedArray;
+    int surfaceIndex;
     this->breakData->FindTextures(
         this,
         vec1,
         &frontTexture,
-        &backTexture,
-        &frontSurfaceIndex
+        &rearTexture,
+        &surfaceIndex
     );
     if (frontTexture.handle > 200)
     {
         frontTexture.handle = 0;
     }
-    if (backTexture.handle > 200)
+    if (rearTexture.handle > 200)
     {
-        backTexture.handle = 0;
+        rearTexture.handle = 0;
     }
     this->breakData->BreakSector(
         this,
@@ -1536,8 +1536,8 @@ int B_MapSector::InitBreak(
         vec2,
         vec3,
         &frontTexture,
-        &backTexture,
-        frontSurfaceIndex,
+        &rearTexture,
+        surfaceIndex,
         s_unknown,
         d_unknown,
         i_unknown
