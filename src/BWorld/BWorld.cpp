@@ -411,7 +411,10 @@ void B_World::RunScheduledFuncs(double time)
                     scheduledFunc->func,
                     scheduledFunc->args
                 );
-                Py_XDECREF(result);
+                if (result != nullptr)
+                {
+                    Py_DECREF(result);
+                }
             }
             else if (scheduledFunc->nativeFunc != nullptr)
             {
