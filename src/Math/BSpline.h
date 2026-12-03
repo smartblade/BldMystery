@@ -1,7 +1,4 @@
-#ifndef BSPLINE_H
-
-#define BSPLINE_H
-
+#pragma once
 
 class B_Vector;
 
@@ -17,5 +14,3 @@ public:
 
     char unknownFields[0x1C];
 };
-
-#endif /* BSPLINE_H */

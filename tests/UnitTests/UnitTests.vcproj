@@ -278,7 +278,19 @@
 					>
 				</File>
 				<File
+					RelativePath=".\Blade\BWorld\FrameListTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\ScheduledFuncTests.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\Blade\BWorld\SectorLightsTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\SectorFuncsTests.cpp"
 					>
 				</File>
 				<File
@@ -287,6 +299,10 @@
 				</File>
 				<File
 					RelativePath=".\Blade\BWorld\SubscriptionListTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\TimerListTests.cpp"
 					>
 				</File>
 				<File
@@ -462,6 +478,18 @@
 					</File>
 				</Filter>
 				<Filter
+					Name="PhysicsManager.h"
+					>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsManager.h\PhysicsGroupTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsManager.h\PhysicsManagerTests.cpp"
+						>
+					</File>
+				</Filter>
+				<Filter
 					Name="PhysicsTemplate.h"
 					>
 					<File
@@ -543,6 +571,10 @@
 				</File>
 				<File
 					RelativePath=".\Blade\AnalyticGeometry\PlaneTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\AnalyticGeometry\QuaternionTests.cpp"
 					>
 				</File>
 				<File
@@ -675,6 +707,22 @@
 				</File>
 				<File
 					RelativePath=".\BBLibc\ObjDscr.h\ObjVertexTests.cpp"
+					>
+				</File>
+			</Filter>
+			<Filter
+				Name="RDataTriangle.h"
+				>
+				<File
+					RelativePath=".\BBLibc\RDataTriangle.h\MeshTriangleDataTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\BBLibc\RDataTriangle.h\RDataTriangleTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\BBLibc\RDataTriangle.h\RItemTests.cpp"
 					>
 				</File>
 			</Filter>

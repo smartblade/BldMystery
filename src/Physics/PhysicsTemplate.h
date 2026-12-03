@@ -1,6 +1,4 @@
-#ifndef PHYSICS_TEMPLATE_H
-
-#define PHYSICS_TEMPLATE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Matrix.h>
@@ -164,5 +162,3 @@ public:
     double scale;
     double invScale;
 };
-
-#endif /* PHYSICS_TEMPLATE_H */

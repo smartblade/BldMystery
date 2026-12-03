@@ -1,6 +1,4 @@
-#ifndef SPHERE_SET_TEMPLATE_H
-
-#define SPHERE_SET_TEMPLATE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Matrix.h>
@@ -48,5 +46,3 @@ public:
     B_BoundingBox boundingBox;
     array_t<B_Sphere> *spheres;
 };
-
-#endif /* SPHERE_SET_TEMPLATE_H */

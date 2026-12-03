@@ -4,7 +4,7 @@
 #include "GlExtensions.h"
 #include <AnalyticGeometry/ViewPose.h>
 #include <View/CameraView.h>
-#include <BBLibc/BBLibc.h>
+#include <BBLibc/Win32Error.h>
 #include <BBLibc/Config.h>
 #include <BBLibc/MessageManager.h>
 #include <BBLibc/ParticleGType.h>
@@ -891,31 +891,31 @@ void B_OpenGLRasterDevice::RasterParticles(
     int multiply = false;
     switch (particleType->operation_type)
     {
-    case B_PARTICLE_GTYPE_BLEND:
-        this->SetMode(
-            RASTER_MODE_GTYPE_BLEND |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        break;
-    case B_PARTICLE_GTYPE_ADD:
-        this->SetMode(
-            RASTER_MODE_GTYPE_ADD |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        break;
-    case B_PARTICLE_GTYPE_MUL:
-        this->SetMode(
-            RASTER_MODE_GTYPE_MUL |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        multiply = true;
-        break;
-    default:
-        this->SetMode(RASTER_MODE_TEXTURE | RASTER_MODE_DEPTH_READ_ONLY);
-        break;
+        case B_PARTICLE_GTYPE_BLEND:
+            this->SetMode(
+                RASTER_MODE_GTYPE_BLEND |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            break;
+        case B_PARTICLE_GTYPE_ADD:
+            this->SetMode(
+                RASTER_MODE_GTYPE_ADD |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            break;
+        case B_PARTICLE_GTYPE_MUL:
+            this->SetMode(
+                RASTER_MODE_GTYPE_MUL |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            multiply = true;
+            break;
+        default:
+            this->SetMode(RASTER_MODE_TEXTURE | RASTER_MODE_DEPTH_READ_ONLY);
+            break;
     }
     if (multiply && this->BWRender != 0)
     {
@@ -1314,7 +1314,9 @@ void B_OpenGLRasterDevice::DecModeReflection()
 */
 #ifndef BLD_NATIVE
 int B_OpenGLRasterDevice::SetRasterParameter(
-    const char *parameter, const char *value)
+    const char *parameter,
+    const char *value
+)
 {
     return 0;
 }

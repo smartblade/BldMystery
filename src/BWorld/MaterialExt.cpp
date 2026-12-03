@@ -58,12 +58,15 @@ material_t *GetMaterialI(int index)
 */
 #ifndef BLD_NATIVE
 int SetMaterialSoundProperty(
-    material_t *material, int property_kind, int index, B_Sound *sound
+    material_t *material,
+    int property_kind,
+    int index,
+    B_Sound *sound
 )
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -74,12 +77,15 @@ int SetMaterialSoundProperty(
 */
 #ifndef BLD_NATIVE
 int GetMaterialSoundProperty(
-        material_t *material, int property_kind, int index, B_Sound **sound
+    material_t *material,
+    int property_kind,
+    int index,
+    B_Sound **sound
 )
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound **sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -90,12 +96,15 @@ int GetMaterialSoundProperty(
 */
 #ifndef BLD_NATIVE
 int GetMaterialStringProperty(
-        material_t *material, int property_kind, int index, const char **value
+    material_t *material,
+    int property_kind,
+    int index,
+    const char **value
 )
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -106,12 +115,15 @@ int GetMaterialStringProperty(
 */
 #ifndef BLD_NATIVE
 int SetMaterialFloatProperty(
-        material_t *material, int property_kind, int index, double value
+    material_t *material,
+    int property_kind,
+    int index,
+    double value
 )
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -122,12 +134,15 @@ int SetMaterialFloatProperty(
 */
 #ifndef BLD_NATIVE
 int GetMaterialFloatProperty(
-        material_t *material, int property_kind, int index, double *value
+    material_t *material,
+    int property_kind,
+    int index,
+    double *value
 )
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -138,12 +153,14 @@ int GetMaterialFloatProperty(
 */
 #ifndef BLD_NATIVE
 int AddHitSoundComb(
-    material_t *material1, material_t *material2, B_Sound *sound
+    material_t *material1,
+    material_t *material2,
+    B_Sound *sound
 )
 {
     int (*bld_proc)(
         material_t *material1, material_t *material2, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(material1, material2, sound);
 }
 

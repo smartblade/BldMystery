@@ -1,7 +1,4 @@
-
-#ifndef SURFACE_H
-
-#define SURFACE_H
+#pragma once
 
 #include <AnalyticGeometry/Plane.h>
 #include <AnalyticGeometry/Polygon.h>
@@ -194,5 +191,3 @@ extern "C"
 extern B_Surface *ReadSurface(B_IDataFile &file);
 
 }
-
-#endif /* SURFACE_H */

@@ -1,7 +1,4 @@
-
-#ifndef B_BITMAP24_H
-
-#define B_BITMAP24_H
+#pragma once
 
 #include <bld_system.h>
 #include "array.h"
@@ -20,8 +17,44 @@ class B_ODataFile;
 class LIB_EXP B_BitMap24
 {
 public:
+    /*
+    * Module:                 BBLibc.dll
+    * Entry point:            0x10006CB0
+    * VC++ mangling:          ??0B_BitMap24@@QAE@HH@Z
+    */
+#ifndef BLD_NATIVE
+    B_BitMap24(int width = 0, int height = 0)
+    {
+    }
+#else
     B_BitMap24(int width = 0, int height = 0);
+#endif
+
+    /*
+    * Module:                 BBLibc.dll
+    * Entry point:            0x10006E20
+    * VC++ mangling:          ?Clear@B_BitMap24@@QAEXXZ
+    */
+#ifndef BLD_NATIVE
+    void Clear()
+    {
+    }
+#else
+    void Clear();
+#endif
+
+    /*
+    * Module:                 BBLibc.dll
+    * Entry point:            0x10006E70
+    * VC++ mangling:          ??1B_BitMap24@@UAE@XZ
+    */
+#ifndef BLD_NATIVE
+    virtual ~B_BitMap24()
+    {
+    }
+#else
     virtual ~B_BitMap24();
+#endif
     B_BitMap24(const B_BitMap24 &that);
     static void ClearBitMap24Data();
     B_BitMap24(const B_BitMap &arg_1);
@@ -36,21 +69,8 @@ public:
     void EscribeArchivoRAW(const char *) const;
     void ChangeRGBOrder();
     unsigned int GetPixelAt(int arg_1, int arg_2, B_Color &arg_3) const;
-    //B_BitMap24 ReadFromJPEG(const char*);
+    int ReadFromJPEG(const char *arg_1);
     int SaveToJPEG(const char *, int) const;
-
-    /*
-    * Module:                 BBLibc.dll
-    * Entry point:            0x10006E20
-    * VC++ mangling:          ?Clear@B_BitMap24@@QAEXXZ
-    */
-#ifndef BLD_NATIVE
-    void Clear()
-    {
-    }
-#else
-    void Clear();
-#endif
 
     /*
     * Module:                 BBLibc.dll
@@ -89,20 +109,6 @@ public:
     * VC++ mangling:          ??_FB_BitMap24@@QAEXXZ
     */
 
-
-    /*
-    * Module:                 BBLibc.dll
-    * Entry point:            0x10029510
-    * VC++ mangling:          ?ReadFromJPEG@B_BitMap24@@QAEHPBD@Z
-    */
-#ifndef BLD_NATIVE
-    int ReadFromJPEG(const char *arg_1)
-    {
-        return 0;
-    }
-#else
-    int ReadFromJPEG(const char *arg_1);
-#endif
     unsigned int dimension1;
     unsigned int dimension2;
     void *data;
@@ -120,5 +126,3 @@ private:
 
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, B_BitMap24 &bitMap);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, B_BitMap24 const &bitMap);
-
-#endif /* B_BITMAP24_H */

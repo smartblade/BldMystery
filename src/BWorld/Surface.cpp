@@ -8,7 +8,8 @@
 */
 
 B_Surface::B_Surface()
- : unknown024(0)
+:
+    unknown024(0)
 {
     unknown028 = NULL;
 }
@@ -94,7 +95,7 @@ void B_OpaqueSurface::unknown018()
 B_Surface *ReadSurface(B_IDataFile &file)
 {
     B_Surface *surface;
-    unsigned int classID;
+    unsigned long classID;
 
     file >> classID;
     switch (classID)
@@ -256,10 +257,10 @@ void B_OpaqueSurface::unknown014()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_OpaqueSurface &surface)
 {
-    file
-        >> static_cast<B_Surface &>(surface)
-        >> surface.mapTexture
-        >> surface.polygon;
+    file >>
+        static_cast<B_Surface &>(surface) >>
+        surface.mapTexture >>
+        surface.polygon;
     return file;
 }
 
@@ -404,10 +405,10 @@ void B_TransparentSurface::unknown018()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_TransparentSurface &surface)
 {
-    file
-        >> static_cast<B_Surface &>(surface)
-        >> surface.portal
-        >> surface.mapTexture;
+    file >>
+        static_cast<B_Surface &>(surface) >>
+        surface.portal >>
+        surface.mapTexture;
     return file;
 }
 
@@ -552,10 +553,10 @@ void B_SinglePortalSurface::unknown018()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_SinglePortalSurface &surface)
 {
-    file
-        >> static_cast<B_OpaqueSurface &>(surface)
-        >> surface.portal
-        >> surface.portalPlanes;
+    file >>
+        static_cast<B_OpaqueSurface &>(surface) >>
+        surface.portal >>
+        surface.portalPlanes;
     return file;
 }
 

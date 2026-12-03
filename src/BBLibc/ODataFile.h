@@ -1,7 +1,4 @@
-
-#ifndef B_O_DATA_FILE_H
-
-#define B_O_DATA_FILE_H
+#pragma once
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -80,6 +77,3 @@ LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, const unsigned long &l);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, const unsigned int &i);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, const float &f);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, const double &f);
-
-
-#endif /* B_O_DATA_FILE_H */

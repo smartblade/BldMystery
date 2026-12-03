@@ -1,6 +1,4 @@
-#ifndef BBLIBC_H
-
-#define BBLIBC_H
+#pragma once
 
 #include <bld_system.h>
 #ifdef BBLIBC_LIB_EXPORT
@@ -8,15 +6,6 @@
 #endif
 #include <export.h>
 #undef BUILD_LIB
-
-struct PyObject;
-
-extern LIB_EXP int CheckErrors;
-
-LIB_EXP void OutputWin32Error(const char *message);
-
-LIB_EXP PyObject *CallPythonObject(PyObject *func, PyObject *args);
-
 
 #ifdef __cplusplus
 extern "C" {
@@ -28,5 +17,3 @@ LIB_EXP void initBBLibc(void);
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* BBLIBC_H */

@@ -14,32 +14,6 @@ B_Array<B_BitMap24> B_BitMap24::BitMap24DataList(1);
 
 /*
 * Module:                 BBLibc.dll
-* Entry point:            0x10006CB0
-* VC++ mangling:          ??0B_BitMap24@@QAE@HH@Z
-*/
-#ifndef BLD_NATIVE
-B_BitMap24::B_BitMap24(int width, int height)
-{
-
-}
-#endif
-
-
-/*
-* Module:                 BBLibc.dll
-* Entry point:            0x10006E70
-* VC++ mangling:          ??1B_BitMap24@@UAE@XZ
-*/
-#ifndef BLD_NATIVE
-B_BitMap24::~B_BitMap24()
-{
-
-}
-#endif
-
-
-/*
-* Module:                 BBLibc.dll
 * Entry point:            0x10026AD5
 * VC++ mangling:          ??0B_BitMap24@@QAE@ABV0@@Z
 */
@@ -115,7 +89,11 @@ int B_BitMap24::SaveToBMP(const char *fileName) const
 * VC++ mangling:          ?SaveToBMPSized@B_BitMap24@@QBEHPBDHH@Z
 */
 #ifndef BLD_NATIVE
-int B_BitMap24::SaveToBMPSized(const char *fileName, int width, int height) const
+int B_BitMap24::SaveToBMPSized(
+    const char *fileName,
+    int width,
+    int height
+) const
 {
     return 0;
 }
@@ -213,24 +191,6 @@ void B_BitMap24::ChangeRGBOrder()
 */
 #ifndef BLD_NATIVE
 unsigned int B_BitMap24::GetPixelAt(int arg_1, int arg_2, B_Color &arg_3) const
-{
-    return 0;
-}
-#endif
-
-
-//B_BitMap24 B_BitMap24::ReadFromJPEG(const char*)
-//{
-//}
-
-
-/*
-* Module:                 BBLibc.dll
-* Entry point:            0x10029700
-* VC++ mangling:          ?SaveToJPEG@B_BitMap24@@QBEHPBDH@Z
-*/
-#ifndef BLD_NATIVE
-int B_BitMap24::SaveToJPEG(const char *, int) const
 {
     return 0;
 }

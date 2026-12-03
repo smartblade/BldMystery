@@ -1,6 +1,4 @@
-#ifndef B_RDataLight_H
-#define B_RDataLight_H
-
+#pragma once
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -17,31 +15,20 @@ public:
 
     void Interp(double, B_RDataLight &, double, B_RDataLight &);
 
-    B_RDataLight &operator=(const B_RDataLight &);
-
-private:
-
-};
-
-
-class LIB_EXP B_RItem
-{
-public:
-    B_RItem(unsigned long);
-
     /*
     * Module:                 BBLibc.dll
-    * Entry point:            0x10007F20
-    * VC++ mangling:          ??4B_RItem@@QAEAAV0@ABV0@@Z
+    * Entry point:            0x10007EF0
+    * VC++ mangling:          ??4B_RDataLight@@QAEAAV0@ABV0@@Z
     */
 #ifndef BLD_NATIVE
-    B_RItem &operator =(const B_RItem &that)
+    B_RDataLight &operator=(const B_RDataLight &)
     {
         return *this;
     }
 #else
-    B_RItem &operator =(const B_RItem &that);
+    B_RDataLight &operator=(const B_RDataLight &);
 #endif
-};
 
-#endif  // B_RDataLight_H
+private:
+
+};

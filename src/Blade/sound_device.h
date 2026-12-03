@@ -1,8 +1,4 @@
-
-#ifndef SOUND_DEVICE_H
-
-#define SOUND_DEVICE_H
-
+#pragma once
 
 #include <Sound/Sound.h>
 
@@ -46,5 +42,3 @@ public:
     int unknown0C;
     char unknownFields10[596];
 };
-
-#endif

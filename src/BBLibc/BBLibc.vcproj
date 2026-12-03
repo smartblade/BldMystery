@@ -130,8 +130,10 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
+				InlineFunctionExpansion="1"
+				EnableIntrinsicFunctions="true"
 				AdditionalIncludeDirectories="..;..\include;&quot;..\Python-1.5.2\Include&quot;"
-				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_USRDLL;BBLIBC_LIB_EXPORT;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;WINDOWS_IGNORE_PACKING_MISMATCH"
+				PreprocessorDefinitions="WIN32;_WINDOWS;_USRDLL;BBLIBC_LIB_EXPORT;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;WINDOWS_IGNORE_PACKING_MISMATCH"
 				ExceptionHandling="0"
 				RuntimeLibrary="2"
 				StructMemberAlignment="3"
@@ -301,15 +303,15 @@
 				</FileConfiguration>
 			</File>
 			<File
-				RelativePath=".\BBLibc.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\BitMap.cpp"
 				>
 			</File>
 			<File
 				RelativePath=".\BitMap24.cpp"
+				>
+			</File>
+			<File
+				RelativePath=".\BitMap24JPEG.cpp"
 				>
 			</File>
 			<File
@@ -337,15 +339,7 @@
 				>
 			</File>
 			<File
-				RelativePath=".\MeshEdge.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\Name.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\NamedObj.cpp"
 				>
 			</File>
 			<File
@@ -365,19 +359,11 @@
 				>
 			</File>
 			<File
-				RelativePath=".\Pal.cpp"
-				>
-			</File>
-			<File
 				RelativePath=".\ParticleGType.cpp"
 				>
 			</File>
 			<File
-				RelativePath=".\RDataLight.cpp"
-				>
-			</File>
-			<File
-				RelativePath=".\RDataTriangle.cpp"
+				RelativePath=".\PythonCall.cpp"
 				>
 			</File>
 			<File
@@ -385,7 +371,7 @@
 				>
 			</File>
 			<File
-				RelativePath=".\ResourceManager.cpp"
+				RelativePath=".\Win32Error.cpp"
 				>
 			</File>
 			<Filter
@@ -413,6 +399,10 @@
 				</File>
 				<File
 					RelativePath="..\AnalyticGeometry\Plane.h"
+					>
+				</File>
+				<File
+					RelativePath="..\AnalyticGeometry\Quaternion.h"
 					>
 				</File>
 				<File
@@ -515,6 +505,10 @@
 				>
 			</File>
 			<File
+				RelativePath=".\PythonCall.h"
+				>
+			</File>
+			<File
 				RelativePath=".\RDataLight.h"
 				>
 			</File>
@@ -532,6 +526,10 @@
 			</File>
 			<File
 				RelativePath=".\Vararg.h"
+				>
+			</File>
+			<File
+				RelativePath=".\Win32Error.h"
 				>
 			</File>
 		</Filter>

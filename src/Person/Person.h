@@ -1,6 +1,4 @@
-#ifndef PERSON_H
-
-#define PERSON_H
+#pragma once
 
 #include <BBLibc/Name.h>
 #include <enemies/Combos_Stuff.h>
@@ -24,5 +22,3 @@ public:
     B_PersonStatus status1;
     char unknownFields1CE4[0xF0];
 };
-
-#endif /* PERSON_H */

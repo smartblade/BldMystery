@@ -1,10 +1,8 @@
-
-#ifndef B_OBJ_DSCR_H
-
-#define B_OBJ_DSCR_H
+#pragma once
 
 #include "array.h"
 #include "MeshEdge.h"
+#include "RDataTriangle.h"
 #include "Resource.h"
 #include <AnalyticGeometry/BoundingBox.h>
 #include <AnalyticGeometry/Matrix.h>
@@ -30,7 +28,7 @@ class B_ObjFace
 public:
     unsigned int vertices[3];
     unsigned int edges[3];
-    char unknownFields018[0x1C];
+    B_MeshTriangleData data;
     unsigned long unknownField034;
 };
 
@@ -72,13 +70,19 @@ public:
     LIB_EXP unsigned int LoadPacked(B_IDataFile &arg_1);
     LIB_EXP void SetUpNormals();
     LIB_EXP void SetUpInertialT();
-    LIB_EXP int GetVtxNode(unsigned int);
+    LIB_EXP int GetVtxNode(unsigned int vertex);
     LIB_EXP void SetUpEdges();
     LIB_EXP void Draw(
-        B_3DRasterDevice *raster, float x1, float y1, float x2, float y2,
-        float scale, int i_unknown);
+        B_3DRasterDevice *raster,
+        float x1,
+        float y1,
+        float x2,
+        float y2,
+        float scale,
+        int i_unknown
+    );
     LIB_EXP void SetUpBSP();
-    LIB_EXP unsigned char EdgeFaceGrp(unsigned int);
+    LIB_EXP unsigned char EdgeFaceGrp(unsigned int edge);
 
     char unknownFields00C[0x18];
     B_ObjVertexArray vertices;
@@ -95,6 +99,3 @@ public:
     B_Vector centerOfMass;
     B_Sphere boundingSphere;
 };
-
-
-#endif /* B_OBJ_DSCR_H */
