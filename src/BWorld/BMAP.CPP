@@ -164,6 +164,7 @@ B_Map::~B_Map()
 
 void B_Map::DeleteMap(int mode)
 {
+    unsigned int i;
     switch (mode)
     {
         case 0:
@@ -172,7 +173,7 @@ void B_Map::DeleteMap(int mode)
             break;
         case 1:
             this->unknown018.Clear(false);
-            for (unsigned int i = 0; i < this->size; i++)
+            for (i = 0; i < this->size; i++)
             {
                 this->elements[i]->Reset();
             }
