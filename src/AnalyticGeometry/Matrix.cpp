@@ -1003,11 +1003,12 @@ B_Quaternion::B_Quaternion(const B_Matrix &matrix)
 */
 
 B_Quaternion::B_Quaternion(float w, float x, float y, float z)
+:
+    w(w),
+    x(x),
+    y(y),
+    z(z)
 {
-    this->w = w;
-    this->x = x;
-    this->y = y;
-    this->z = z;
     float length =
         sqrt(
             this->w * this->w +
