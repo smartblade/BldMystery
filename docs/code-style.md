@@ -97,7 +97,9 @@
 
 - Labels of `switch` are indented once more than the braces of `switch`,
   the statements of a label once more than the label. A block after a
-  label has its braces at the level of the label:
+  label has its braces at the level of the label. The block is written
+  only to declare variables: the statements of a label without
+  declarations have no braces:
 
   ```cpp
   switch (uMsg)
