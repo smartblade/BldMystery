@@ -68,7 +68,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label")
+    "label", "assign")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -678,6 +678,68 @@ def _fix_label(lines):
     return [line for i, line in enumerate(lines) if i not in removed]
 
 
+# Rule 'assign'
+
+_MAX_LINE_LENGTH = 80
+_INDENT = "    "
+# The end of an assignment broken after '=': not '==', '<=', '>=' or '!='
+_ASSIGNMENT_END_REGEXP = re.compile(r"(?<![=<>!])=$")
+_CALL_START_REGEXP = re.compile(r"^[A-Za-z_][\w:.>\[\]-]*\($")
+
+
+def _indentation(text):
+    return text[:len(text) - len(text.lstrip(" "))]
+
+
+def _assigned_calls(lines):
+    """(assignment, call, end) of the assignments broken after '=' whose
+    value is a call wrapped inside its brackets and 'x = Call(' fits."""
+    for index, line in enumerate(lines[:-1]):
+        code = line.code.rstrip()
+        if _ASSIGNMENT_END_REGEXP.search(code) is None:
+            continue
+        call = lines[index + 1]
+        indentation = _indentation(line.text)
+        if (
+            _CALL_START_REGEXP.match(call.code.strip()) is None or
+            call.text.strip() != call.code.strip() or
+            _indentation(call.text) != indentation + _INDENT or
+            len(line.text.rstrip()) + 1 + len(call.text.strip()) >
+            _MAX_LINE_LENGTH
+        ):
+            continue
+        for end in range(index + 2, len(lines)):
+            text = lines[end].text
+            if text.strip() and not text.startswith(indentation + _INDENT):
+                break
+            if (
+                _indentation(text) == indentation + _INDENT and
+                text.strip().startswith(")")
+            ):
+                yield index, index + 1, end
+                break
+
+
+def _check_assign(lines):
+    for index, _, _ in _assigned_calls(lines):
+        yield index, "assigned call broken after '=' while 'x = Call(' fits"
+
+
+def _fix_assign(lines):
+    removed = set()
+    for index, call, end in _assigned_calls(lines):
+        line = lines[index]
+        value = lines[call].text.strip()
+        line.text = line.text.rstrip() + " " + value
+        line.code = line.code.rstrip() + " " + value
+        removed.add(call)
+        for i in range(call + 1, end + 1):
+            if lines[i].text.strip():
+                lines[i].text = lines[i].text[len(_INDENT):]
+                lines[i].code = lines[i].code[len(_INDENT):]
+    return [line for i, line in enumerate(lines) if i not in removed]
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -687,6 +749,7 @@ _CHECKS = {
     "indent": _check_indent,
     "once": _check_once,
     "label": _check_label,
+    "assign": _check_assign,
 }
 _FIXES = {
     "pointer": _fix_pointer,
@@ -695,6 +758,7 @@ _FIXES = {
     "trailing": _fix_trailing,
     "once": _fix_once,
     "label": _fix_label,
+    "assign": _fix_assign,
 }
 
 

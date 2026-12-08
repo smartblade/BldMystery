@@ -189,6 +189,20 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
       BuildNode(outBuffer, sizeThreshold, childBoundingBox);
   ```
 
+  An assigned call whose arguments don't fit into the line after `=` either
+  is wrapped inside its brackets, `x = Call(`, like a returned call. It is
+  broken after `=` only if `x = Call(` itself doesn't fit (`tools/style.py`,
+  rule `assign`):
+
+  ```cpp
+  hr = gbl_player_info.dp_interface->SetPlayerData(
+      gbl_player_info.dpid,
+      player_name,
+      lstrlenA(player_name),
+      DPSET_GUARANTEED
+  );
+  ```
+
 - A long returned binary expression is wrapped like an assigned value:
   `return` is alone on its line, the expression is indented. A returned
   call is wrapped inside its brackets, `return sqrt(`:
