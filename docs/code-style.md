@@ -138,7 +138,7 @@
   ```
 
 - `&` and `*` are attached to names, not to types:
-  `const B_Vector &that`, `B_Sector *sector`,
+  `const B_Vector &that`, `B_MapSector *sector`,
   `B_IDataFile &operator >>(B_IDataFile &file, B_Matrix &matrix)`.
   Types without names are separated from them:
   `static_cast<B_PersonEntity *>(entity)`, `B_Array<void *>`,

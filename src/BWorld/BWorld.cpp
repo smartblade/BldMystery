@@ -851,7 +851,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
 
     for(i = 0; i < world->map.size; i++)
     {
-        B_Sector *sector = world->map.elements[i];
+        B_MapSector *sector = world->map.elements[i];
         file >> sector->groupId;
     }
 
