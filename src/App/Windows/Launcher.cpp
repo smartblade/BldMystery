@@ -189,7 +189,6 @@ LRESULT CALLBACK VideoWindowProcedure(
     switch (message)
     {
         case WM_SIZE:
-        {
             GetClientRect(window, &gbl_video_rect);
             if (gbl_video_window != nullptr)
             {
@@ -201,9 +200,7 @@ LRESULT CALLBACK VideoWindowProcedure(
                 );
             }
             break;
-        }
         case WM_GRAPHNOTIFY:
-        {
             while (
                 SUCCEEDED(
                     gbl_video_media_event->GetEvent(
@@ -257,7 +254,6 @@ LRESULT CALLBACK VideoWindowProcedure(
                 }
             }
             break;
-        }
         case WM_KILLFOCUS:
         case WM_NCLBUTTONDOWN:
         case WM_NCRBUTTONDOWN:
@@ -268,22 +264,16 @@ LRESULT CALLBACK VideoWindowProcedure(
         case WM_LBUTTONDOWN:
         case WM_RBUTTONDOWN:
         case WM_MBUTTONDOWN:
-        {
             if (gbl_video_media_control != nullptr)
             {
                 gbl_video_media_control->Stop();
                 gbl_video_finished = TRUE;
             }
             break;
-        }
         case WM_DESTROY:
-        {
             break;
-        }
         default:
-        {
             return DefWindowProc(window, message, wParam, lParam);
-        }
     }
     return 0;
 }
