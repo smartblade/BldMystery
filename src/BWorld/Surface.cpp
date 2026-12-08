@@ -101,40 +101,28 @@ B_Surface *ReadSurface(B_IDataFile &file)
     switch (classID)
     {
         case B_SURFACE_CID_OPAQUE:
-        {
             surface = new B_OpaqueSurface();
             file >> *static_cast<B_OpaqueSurface *>(surface);
             break;
-        }
         case B_SURFACE_CID_TRANSPARENT:
-        {
             surface = new B_TransparentSurface();
             file >> *static_cast<B_TransparentSurface *>(surface);
             break;
-        }
         case B_SURFACE_CID_SINGLE_PORTAL:
-        {
             surface = new B_SinglePortalSurface();
             file >> *static_cast<B_SinglePortalSurface *>(surface);
             break;
-        }
         case B_SURFACE_CID_MULTIPLE_PORTAL:
-        {
             surface = new B_MultiplePortalSurface();
             file >> *static_cast<B_MultiplePortalSurface *>(surface);
             break;
-        }
         case B_SURFACE_CID_DOME:
-        {
             surface = new B_DomeSurface();
             file >> *static_cast<B_DomeSurface *>(surface);
             break;
-        }
         default:
-        {
             surface = NULL;
             break;
-        }
     }
     return surface;
 }
