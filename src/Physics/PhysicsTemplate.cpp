@@ -111,11 +111,11 @@ void B_PhysicsTemplate::SetPose(const B_Matrix *pose)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004B1203
-* VC++ mangling:          ?DetectCollisions@B_PhysicsTemplate@@UAEHPAV?$array_t@PAVB_Sector@@@@HH@Z
+* VC++ mangling:          ?DetectCollisions@B_PhysicsTemplate@@UAEHPAV?$array_t@PAVB_MapSector@@@@HH@Z
 */
 #ifndef BLD_NATIVE
 int B_PhysicsTemplate::DetectCollisions(
-    array_t<B_Sector *> *sectors,
+    array_t<B_MapSector *> *sectors,
     int unknown2,
     int unknown3
 )

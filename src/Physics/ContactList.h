@@ -1,6 +1,4 @@
-#ifndef CONTACT_LIST_H
-
-#define CONTACT_LIST_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -45,7 +43,7 @@ public:
     void Clear();
 
     B_SharedPtrArray<B_ContactPoint> points;
-    B_SharedPtrArray<B_Sector> sectors;
+    B_SharedPtrArray<B_MapSector> sectors;
     int type;
 };
 
@@ -64,5 +62,3 @@ extern int newExclusionGroupId();
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* CONTACT_LIST_H */

@@ -1,7 +1,4 @@
-
-#ifndef B_RESOURCE_MANAGER_H
-
-#define B_RESOURCE_MANAGER_H
+#pragma once
 
 #include "array.h"
 #include <bld_system.h>
@@ -80,5 +77,3 @@ private:
 extern LIB_EXP B_ResourceManager B_resource_manager; // global instance
 
 B_ResourceManager *GetResourceManager();
-
-#endif /* B_RESOURCE_MANAGER_H */

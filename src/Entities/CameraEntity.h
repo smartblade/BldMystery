@@ -1,6 +1,4 @@
-#ifndef CAMERA_ENTITY_H
-
-#define CAMERA_ENTITY_H
+#pragma once
 
 #include <App/camera.h>
 #include <Entities/Entity.h>
@@ -17,5 +15,3 @@ public:
     float *unknownPtrFromApplication;
     char unknownFields2[72];
 };
-
-#endif /*CAMERA_ENTITY_H*/

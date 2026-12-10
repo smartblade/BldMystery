@@ -1,7 +1,4 @@
-
-#ifndef WIN_APP_H
-
-#define WIN_APP_H
+#pragma once
 
 #include <App/App.h>
 #include <Raster/RasterDevice.h>
@@ -82,5 +79,3 @@ public:
 
 LRESULT CALLBACK WindowProcedure(
     HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
-
-#endif /* WIN_APP_H */

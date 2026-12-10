@@ -1,6 +1,4 @@
-#ifndef SPARK_ENTITY_H
-
-#define SPARK_ENTITY_H
+#pragma once
 
 #include <Entities/Entity.h>
 #include <BBLibc/Color.h>
@@ -22,5 +20,3 @@ public:
 
     char unknown_fields[0xE8];
 };
-
-#endif /* SPARK_ENTITY_H */

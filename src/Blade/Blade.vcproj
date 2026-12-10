@@ -67,7 +67,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="bicrt.lib BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib"
+				AdditionalDependencies="bicrt.lib BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib strmiids.lib"
 				AdditionalLibraryDirectories="..\..\lib;..\..\lib\VC"
 				IgnoreDefaultLibraryNames="msvcrt.lib"
 				GenerateDebugInformation="true"
@@ -129,8 +129,10 @@
 			<Tool
 				Name="VCCLCompilerTool"
 				Optimization="0"
+				InlineFunctionExpansion="1"
+				EnableIntrinsicFunctions="true"
 				AdditionalIncludeDirectories="..;..\Blade;..\include;..\Python-1.5.2\Include"
-				PreprocessorDefinitions="WIN32;NDEBUG;_WINDOWS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;WINDOWS_IGNORE_PACKING_MISMATCH"
+				PreprocessorDefinitions="WIN32;_WINDOWS;_CRT_SECURE_NO_DEPRECATE;_CRT_NONSTDC_NO_DEPRECATE;WINDOWS_IGNORE_PACKING_MISMATCH"
 				ExceptionHandling="0"
 				RuntimeLibrary="2"
 				StructMemberAlignment="3"
@@ -151,7 +153,7 @@
 			/>
 			<Tool
 				Name="VCLinkerTool"
-				AdditionalDependencies="BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib"
+				AdditionalDependencies="BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib strmiids.lib"
 				AdditionalLibraryDirectories="..\..\lib;..\..\lib\VC"
 				IgnoreDefaultLibraryNames=""
 				GenerateDebugInformation="true"
@@ -236,7 +238,7 @@
 			<Tool
 				Name="VCLinkerTool"
 				ModuleDefinitionFile="asm\export.def"
-				AdditionalDependencies="bicrt.lib BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib"
+				AdditionalDependencies="bicrt.lib BBLibc.lib raster.lib binputc.lib console.lib python15.lib mss32.lib shw32.lib wsock32.lib winmm.lib ddraw.lib strmiids.lib"
 				AdditionalLibraryDirectories="..\..\lib;..\..\lib\VC"
 				IgnoreDefaultLibraryNames="msvcrt.lib"
 				GenerateDebugInformation="true"
@@ -359,6 +361,10 @@
 					>
 				</File>
 				<File
+					RelativePath="..\AnalyticGeometry\Quaternion.h"
+					>
+				</File>
+				<File
 					RelativePath="..\AnalyticGeometry\Vector.cpp"
 					>
 				</File>
@@ -402,6 +408,14 @@
 					Name="Windows"
 					>
 					<File
+						RelativePath="..\App\Windows\Launcher.cpp"
+						>
+					</File>
+					<File
+						RelativePath="..\App\Windows\Launcher.h"
+						>
+					</File>
+					<File
 						RelativePath="..\App\Windows\WinApp.cpp"
 						>
 					</File>
@@ -424,6 +438,10 @@
 				</File>
 				<File
 					RelativePath="..\Sound\SoundFuncs.h"
+					>
+				</File>
+				<File
+					RelativePath="..\Sound\YSound.cpp"
 					>
 				</File>
 			</Filter>
@@ -688,6 +706,10 @@
 				</File>
 				<File
 					RelativePath="..\Physics\ContactList.h"
+					>
+				</File>
+				<File
+					RelativePath="..\Physics\PhysicsManager.h"
 					>
 				</File>
 				<File

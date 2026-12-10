@@ -1,14 +1,10 @@
-
-#ifndef BLD_SYSTEM_H
-
-#define BLD_SYSTEM_H
-
+#pragma once
 
 #include <windows.h>
-#ifdef _MSC_VER
-    #include <bld_assert.h>
-#else
+#if defined(_MSC_VER) && _MSC_VER < 1300
     #include <assert.h>
+#else
+    #include <bld_assert.h>
 #endif
 
 
@@ -16,6 +12,11 @@
 
 /* The value differs from M_PI in the last digits */
 #define PI 3.14159265359
+
+#if defined(_MSC_VER) && _MSC_VER < 1300
+/* Visual C++ 6.0 has no uintptr_t */
+typedef UINT_PTR uintptr_t;
+#endif
 
 /* FIXME incompatible pointer to integer conversion */
 #define PTR_TO_INT(ptr) ((uintptr_t) ptr)
@@ -35,7 +36,3 @@
 #define nullptr NULL
 #define override
 #endif
-
-
-#endif /* BLD_SYSTEM_H */
-

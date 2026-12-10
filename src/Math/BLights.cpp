@@ -41,10 +41,10 @@ B_IDataFile &operator >>(B_IDataFile &file, B_LightSource &light)
 
 B_IDataFile &operator >>(B_IDataFile &file, B_DirectedLightSource &light)
 {
-    file
-        >> static_cast<B_LightSource &>(light)
-        >> light.plane
-        >> light.fUnknown;
+    file >>
+        static_cast<B_LightSource &>(light) >>
+        light.plane >>
+        light.fUnknown;
     return file;
 }
 

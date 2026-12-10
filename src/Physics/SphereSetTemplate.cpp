@@ -44,11 +44,11 @@ B_SphereSetTemplate::~B_SphereSetTemplate()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004B4E76
-* VC++ mangling:          ?DetectCollisions@B_SphereSetTemplate@@UAEHPAV?$array_t@PAVB_Sector@@@@HH@Z
+* VC++ mangling:          ?DetectCollisions@B_SphereSetTemplate@@UAEHPAV?$array_t@PAVB_MapSector@@@@HH@Z
 */
 #ifndef BLD_NATIVE
 int B_SphereSetTemplate::DetectCollisions(
-    array_t<B_Sector *> *sectors,
+    array_t<B_MapSector *> *sectors,
     int unknown2,
     int unknown3
 )
