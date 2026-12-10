@@ -67,9 +67,7 @@ void B_ContactList::Clear()
     this->sectors.Clear(false);
     for (unsigned int i = 0; i < this->points.size; i++)
     {
-        B_ContactPoint *point = this->points[i];
-        point->next = gbl_contact_point_pool.freeList;
-        gbl_contact_point_pool.freeList = point;
+        gbl_contact_point_pool.Free(this->points[i]);
     }
     this->points.Clear(false);
 }

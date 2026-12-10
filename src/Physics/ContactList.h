@@ -31,6 +31,12 @@ public:
     {
     }
 
+    void Free(B_ContactPoint *point)
+    {
+        point->next = this->freeList;
+        this->freeList = point;
+    }
+
     B_ContactPoint *freeList;
 };
 
