@@ -87,10 +87,12 @@ void B_PhysicsTemplate::SetPose(const B_Matrix *pose)
     this->stateCache.state = nullptr;
     this->pose = *pose;
     double previousScale = this->scale;
-    this->scale = (float)sqrt(
-        this->pose.m[0][0] * this->pose.m[0][0] +
-            this->pose.m[0][1] * this->pose.m[0][1] +
-            this->pose.m[0][2] * this->pose.m[0][2]
+    this->scale = static_cast<float>(
+        sqrt(
+            this->pose.m[0][0] * this->pose.m[0][0] +
+                this->pose.m[0][1] * this->pose.m[0][1] +
+                this->pose.m[0][2] * this->pose.m[0][2]
+        )
     );
     if (fabs(this->scale - previousScale) < 0.001)
     {
