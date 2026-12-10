@@ -96,6 +96,8 @@ externdef ??0B_Polygon@@QAE@XZ: near
 l00408B67 equ ??0B_Polygon@@QAE@XZ
 externdef ??1B_Polygon@@UAE@XZ: near
 l00408CD3 equ ??1B_Polygon@@UAE@XZ
+externdef ?ContainsPoint@B_Polygon@@QAEHABVB_Vector@@0@Z: near
+l00409040 equ ?ContainsPoint@B_Polygon@@QAEHABVB_Vector@@0@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Polygon@@@Z: near
 l004097FC equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Polygon@@@Z
 externdef ??D@YA?AVB_Vector@@NABV0@@Z: near

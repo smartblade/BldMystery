@@ -389,10 +389,6 @@
 				>
 			</File>
 			<File
-				RelativePath="..\..\AnalyticGeometry\Polygon.cpp"
-				>
-			</File>
-			<File
 				RelativePath="..\..\AnalyticGeometry\Polygon.h"
 				>
 			</File>

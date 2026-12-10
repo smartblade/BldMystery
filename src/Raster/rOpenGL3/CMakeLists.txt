@@ -3,6 +3,8 @@ set(TARGET rOpenGL)
 project(${TARGET})
 
 file(GLOB SOURCES *.cpp ../../AnalyticGeometry/*.cpp)
+# The procedures of Polygon.cpp are in Blade.exe, they use its globals
+list(FILTER SOURCES EXCLUDE REGEX "/AnalyticGeometry/Polygon\\.cpp$")
 
 if (BLD_NATIVE)
     enable_language(ASM_MASM)
