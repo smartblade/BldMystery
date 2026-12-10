@@ -288,7 +288,8 @@ int B_Vector::operator ==(const B_Vector &that) const
 
 int B_Vector::operator <(const B_Vector &that) const
 {
-    return this->x * this->x + this->y * this->y + this->z * this->z <
+    return
+        this->x * this->x + this->y * this->y + this->z * this->z <
         that.x * that.x + that.y * that.y + that.z * that.z;
 }
 
@@ -305,7 +306,8 @@ int B_Vector::operator <(const B_Vector &that) const
 
 int B_Vector::operator <=(const B_Vector &that) const
 {
-    return this->x * this->x + this->y * this->y + this->z * this->z <=
+    return
+        this->x * this->x + this->y * this->y + this->z * this->z <=
         that.x * that.x + that.y * that.y + that.z * that.z;
 }
 
@@ -322,7 +324,8 @@ int B_Vector::operator <=(const B_Vector &that) const
 
 int B_Vector::operator >(const B_Vector &that) const
 {
-    return this->x * this->x + this->y * this->y + this->z * this->z >
+    return
+        this->x * this->x + this->y * this->y + this->z * this->z >
         that.x * that.x + that.y * that.y + that.z * that.z;
 }
 
@@ -339,7 +342,8 @@ int B_Vector::operator >(const B_Vector &that) const
 
 int B_Vector::operator >=(const B_Vector &that) const
 {
-    return this->x * this->x + this->y * this->y + this->z * this->z >=
+    return
+        this->x * this->x + this->y * this->y + this->z * this->z >=
         that.x * that.x + that.y * that.y + that.z * that.z;
 }
 
@@ -435,7 +439,8 @@ double B_Vector::GetElevation() const
 
 int B_Vector::unknown_0040ABE7() const
 {
-    return (this->x > -1e-06 || this->x < 1e-06) &&
+    return
+        (this->x > -1e-06 || this->x < 1e-06) &&
         (this->y > -1e-06 || this->y < 1e-06) &&
         (this->z > -1e-06 || this->z < 1e-06);
 }

@@ -1,8 +1,4 @@
-
-#ifndef B_CLOCK_H
-
-#define B_CLOCK_H
-
+#pragma once
 
 class B_Clock
 {
@@ -144,6 +140,3 @@ private:
     double idleTime;
     double stopTime;
 };
-
-#endif /* B_CLOCK_H */
-

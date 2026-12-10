@@ -70,6 +70,11 @@
   procedures of `OctTree.cpp` belongs to `OctTree.cpp` even if it is a
   method of another class (`B_BoundingBox::CollectIntersectingSectors`).
 - Lines don't have trailing spaces, a file ends with a newline.
+- A header starts with `#pragma once` followed by a blank line, not with
+  an include guard (`#ifndef NAME_H`, `#define NAME_H` ...
+  `#endif /* NAME_H */`). `include/export.h` has neither: it is included
+  several times on purpose and defines `LIB_EXP` by `BUILD_LIB` of each
+  including file.
 
 ## Layout
 
@@ -90,6 +95,39 @@
   }
   ```
 
+- Labels of `switch` are indented once more than the braces of `switch`,
+  the statements of a label once more than the label. A block after a
+  label has its braces at the level of the label. The block is written
+  only to declare variables: the statements of a label without
+  declarations have no braces:
+
+  ```cpp
+  switch (uMsg)
+  {
+      case WM_ACTIVATE:
+          this->ProcessEvents();
+          break;
+      case WM_SIZING:
+      {
+          PRECT rect = reinterpret_cast<PRECT>(lParam);
+          this->Resize(rect);
+          break;
+      }
+      default:
+          break;
+  }
+  ```
+
+- Declarations inside `extern "C" {` are not indented:
+
+  ```cpp
+  #ifdef __cplusplus
+  extern "C" {
+  #endif
+
+  LIB_EXP int SetBloodLevel(int blood_level);
+  ```
+
 - There are no blank lines inside procedures, including empty bodies and
   lines before `return`:
 
@@ -100,7 +138,7 @@
   ```
 
 - `&` and `*` are attached to names, not to types:
-  `const B_Vector &that`, `B_Sector *sector`,
+  `const B_Vector &that`, `B_MapSector *sector`,
   `B_IDataFile &operator >>(B_IDataFile &file, B_Matrix &matrix)`.
   Types without names are separated from them:
   `static_cast<B_PersonEntity *>(entity)`, `B_Array<void *>`,
@@ -151,16 +189,83 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
       BuildNode(outBuffer, sizeThreshold, childBoundingBox);
   ```
 
+  An assigned call whose arguments don't fit into the line after `=` either
+  is wrapped inside its brackets, `x = Call(`, like a returned call. It is
+  broken after `=` only if `x = Call(` itself doesn't fit (`tools/style.py`,
+  rule `assign`):
+
+  ```cpp
+  hr = gbl_player_info.dp_interface->SetPlayerData(
+      gbl_player_info.dpid,
+      player_name,
+      lstrlenA(player_name),
+      DPSET_GUARANTEED
+  );
+  ```
+
+- A long returned binary expression is wrapped like an assigned value:
+  `return` is alone on its line, the expression is indented. A returned
+  call is wrapped inside its brackets, `return sqrt(`:
+
+  ```cpp
+  return
+      this->pyOnEnter == nullptr &&
+      this->pyOnLeave == nullptr &&
+      this->pyOnHit == nullptr;
+  ```
+
 - A long binary expression has an operand on each line, the operator is at
-  the end of the line, continuation lines are indented once more:
+  the end of the line. The operands of an expression starting on its own
+  line, the value of an assignment, the expression of `return` or the
+  content of brackets, are at one level:
 
   ```cpp
   out.x =
       v.x * matrix.m[0][0] +
-          v.y * matrix.m[1][0] +
-          v.z * matrix.m[2][0] +
-          matrix.m[3][0];
+      v.y * matrix.m[1][0] +
+      v.z * matrix.m[2][0] +
+      matrix.m[3][0];
   ```
+
+  The continuation lines of an operand of another expression, of an
+  expression statement and of an argument of a call are indented once
+  more: they are told from the next operands, statements and arguments:
+
+  ```cpp
+  if (
+      static_cast<unsigned int>(position) > this->cacheBlockStartPos &&
+      static_cast<unsigned int>(position) <
+          this->cacheBlockStartPos + OFILE_CACHE_SIZE
+  )
+  ```
+
+- A long expression in brackets is between `(` and `)` on their own lines.
+  Its operands are not indented once more: the brackets indent them, like
+  a condition.
+- An operand of a long arithmetic expression which is an expression of
+  another operator and doesn't fit into a line is put in brackets on their
+  own lines too, even if the priorities don't need them. Its operands are
+  at one level then, the same parts are wrapped the same way:
+
+  ```cpp
+  double cosHalf =
+      1.0 /
+      (
+          (
+              (
+                  (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
+                  this->w
+              ) *
+              (
+                  (this->x * axis.x + this->y * axis.y + this->z * axis.z) /
+                  this->w
+              )
+          ) +
+          1.0
+      );
+  ```
+
+  Operands of `&&` and `||` of a long condition aren't put in brackets.
 
 - Arguments of a long call are on separate lines, `)` or `);` is on its own
   line:
@@ -180,6 +285,17 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
 - Pointers are compared with `nullptr` explicitly:
   `this->children[0] != nullptr`, not `this->children[0]`.
 - Floating point literals have a fractional part: `0.0`, `1.0`, `0.5f`.
+- Conversions of `float` to `double` and of `double` to `float` are
+  implicit: `sqrt(x * x)` of a `float` x, a `double` value assigned to a
+  `float` variable or field, initializing it or returned as `float`,
+  `this->x = sinHalf * axis.x;`, not
+  `this->x = static_cast<float>(sinHalf * axis.x);`. A cast inside an
+  expression changes the type of the operation and stays.
+- A division as an operand of a multiplication is in brackets on both
+  sides: `(x / w) * (y / w)`, `((a + b - 1) / c) * c`, not
+  `x / w * (y / w)`. Brackets of other operators of the same priority are
+  written only where the order of evaluation needs them: `a + (b - c)`,
+  `a * b / c`.
 - Loop counters are incremented with postfix `i++`.
 - Nested `if` statements without `else` are merged with `&&`:
   `if (bb.minCoords.z < 10.0 && this->children[0] != nullptr)`.

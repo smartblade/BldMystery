@@ -1,6 +1,4 @@
-
-#ifndef B_LIST_H
-#define B_LIST_H
+#pragma once
 
 // #include <bld_system.h>
 
@@ -227,5 +225,3 @@ private:
     B_ListElement *tail;
     B_ListElement *head;
 };
-
-#endif  // B_LIST_H

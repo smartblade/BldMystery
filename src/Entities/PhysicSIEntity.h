@@ -1,6 +1,4 @@
-#ifndef PHYSIC_SI_ENTITY_H
-
-#define PHYSIC_SI_ENTITY_H
+#pragma once
 
 #include <Entities/ObjectEntity.h>
 #include <BBLibc/Name.h>
@@ -31,7 +29,19 @@ public:
     virtual void ImpulseC(B_Vector &position, B_Vector &direction);
     virtual void unknown_method0E4();
     virtual void unknown_method0E8();
+
+    /*
+    * Module:                 Blade.exe
+    * Entry point:            0x004D3020
+    * VC++ mangling:          ?unknown_method0EC@B_PhysicSIEntity@@UAEXXZ
+    */
+#ifndef BLD_NATIVE
+    virtual void unknown_method0EC()
+    {
+    }
+#else
     virtual void unknown_method0EC();
+#endif
 
     void SetStatic(int isStatic)
     {
@@ -46,5 +56,3 @@ private:
     B_PhysicBody *rigidBody;
     char unknownFields1E4[0x8];
 };
-
-#endif /* PHYSIC_SI_ENTITY_H */

@@ -1,6 +1,9 @@
 #include <Physics/PhysicsTemplate.h>
 #include <Physics/PhysicsState.h>
 #include <AnalyticGeometry/BoundingBox.h>
+#include <BBLibc/ObjDscr.h>
+#include <BBLibc/ResourceManager.h>
+#include <math.h>
 
 
 /*
@@ -17,11 +20,21 @@
 * VC++ mangling:          ??0B_PhysicsTemplate@@QAE@ABVB_Name@@@Z
 */
 
-#ifndef BLD_NATIVE
 B_PhysicsTemplate::B_PhysicsTemplate(const B_Name &name)
 {
+    this->resource = static_cast<B_ObjDscr *>(
+        B_resource_manager.GetResource(B_CID_OBJDSCR, name)
+    );
+    if (this->resource == nullptr)
+    {
+        this->resource = static_cast<B_ObjDscr *>(
+            B_resource_manager.GetResource(B_CID_AUTO_OBJDSCR, name)
+        );
+    }
+    this->scale = 1.0;
+    this->invScale = 1.0 / this->scale;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -29,11 +42,14 @@ B_PhysicsTemplate::B_PhysicsTemplate(const B_Name &name)
 * VC++ mangling:          ??0B_PhysicsTemplate@@QAE@PAVB_ObjDscr@@@Z
 */
 
-#ifndef BLD_NATIVE
 B_PhysicsTemplate::B_PhysicsTemplate(B_ObjDscr *resource)
+:
+    resource(resource)
 {
+    this->scale = 1.0;
+    this->invScale = 1.0 / this->scale;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -41,11 +57,12 @@ B_PhysicsTemplate::B_PhysicsTemplate(B_ObjDscr *resource)
 * VC++ mangling:          ??1B_PhysicsTemplate@@UAE@XZ
 */
 
-#ifndef BLD_NATIVE
 B_PhysicsTemplate::~B_PhysicsTemplate()
 {
+    this->stateCache.state = nullptr;
+    B_resource_manager.FreeResource(this->resource);
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -64,11 +81,26 @@ void B_PhysicsTemplate::Update()
 * Entry point:            0x004AD615
 * VC++ mangling:          ?SetPose@B_PhysicsTemplate@@UAEXPBVB_Matrix@@@Z
 */
-#ifndef BLD_NATIVE
+
 void B_PhysicsTemplate::SetPose(const B_Matrix *pose)
 {
+    this->stateCache.state = nullptr;
+    this->pose = *pose;
+    double previousScale = this->scale;
+    this->scale = static_cast<float>(
+        sqrt(
+            this->pose.m[0][0] * this->pose.m[0][0] +
+                this->pose.m[0][1] * this->pose.m[0][1] +
+                this->pose.m[0][2] * this->pose.m[0][2]
+        )
+    );
+    if (fabs(this->scale - previousScale) < 0.001)
+    {
+        this->scale = previousScale;
+    }
+    this->invScale = 1.0 / this->scale;
 }
-#endif
+
 
 /*
 ................................................................................
@@ -81,11 +113,11 @@ void B_PhysicsTemplate::SetPose(const B_Matrix *pose)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004B1203
-* VC++ mangling:          ?DetectCollisions@B_PhysicsTemplate@@UAEHPAV?$array_t@PAVB_Sector@@@@HH@Z
+* VC++ mangling:          ?DetectCollisions@B_PhysicsTemplate@@UAEHPAV?$array_t@PAVB_MapSector@@@@HH@Z
 */
 #ifndef BLD_NATIVE
 int B_PhysicsTemplate::DetectCollisions(
-    array_t<B_Sector *> *sectors,
+    array_t<B_MapSector *> *sectors,
     int unknown2,
     int unknown3
 )

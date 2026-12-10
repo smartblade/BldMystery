@@ -1,7 +1,4 @@
-
-#ifndef OCT_TREE_H
-
-#define OCT_TREE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -18,23 +15,23 @@ class B_Surface;
 extern "C" {
 #endif
 
-    /*
-    * Module:                 Blade.exe
-    * Data address:           0x005E338C
-    */
-    extern unsigned int gbl_node_count;
+/*
+* Module:                 Blade.exe
+* Data address:           0x005E338C
+*/
+extern unsigned int gbl_node_count;
 
-    /*
-    * Module:                 Blade.exe
-    * Data address:           0x005E3390
-    */
-    extern const B_BoundingBox *gbl_current_query_box;
+/*
+* Module:                 Blade.exe
+* Data address:           0x005E3390
+*/
+extern const B_BoundingBox *gbl_current_query_box;
 
-    /*
-    * Module:                 Blade.exe
-    * Data address:           0x005E3394
-    */
-    extern unsigned int gbl_oct_tree_query_id;
+/*
+* Module:                 Blade.exe
+* Data address:           0x005E3394
+*/
+extern unsigned int gbl_oct_tree_query_id;
 
 #ifdef __cplusplus
 }
@@ -49,7 +46,7 @@ public:
 
     int IsPointInside(const B_Vector *point);
 
-    B_Sector *sector;
+    B_MapSector *sector;
     int numSurfaces;
     B_Surface *surfaces[64];
     int hasNoIntersections;
@@ -74,7 +71,7 @@ public:
 
     unsigned int size;
 
-    B_Sector *sectors[0x200];
+    B_MapSector *sectors[0x200];
 };
 
 #define B_OCT_NODE_CID_BRANCH              8801
@@ -141,11 +138,11 @@ public:
     virtual void CollectSectorsInBox(const B_BoundingBox &, B_OctTreeSectorsList *, double) override;
     virtual void CollectSectorsAtPoint(const B_Vector &localPos, B_OctTreeSectorsList *outList, double halfSize) override;
 
-    B_Sector *sectors;
+    B_MapSector *sectors;
 };
 
 
-class B_SectorListNode : public B_OctantNodeBase, public B_Array<B_Sector>
+class B_SectorListNode : public B_OctantNodeBase, public B_Array<B_MapSector>
 {
 public:
 
@@ -179,7 +176,8 @@ public:
 };
 
 
-extern B_OctantNodeBase *BuildNode(const B_Array<B_Sector> &, double sizeThreshold, const B_BoundingBox &);
-
-
-#endif /* OCT_TREE_H */
+extern B_OctantNodeBase *BuildNode(
+    const B_Array<B_MapSector> &,
+    double sizeThreshold,
+    const B_BoundingBox &
+);

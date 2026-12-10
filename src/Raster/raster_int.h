@@ -1,6 +1,4 @@
-#ifndef RASTER_INT_H
-
-#define RASTER_INT_H
+#pragma once
 
 #include <bld_system.h>
 #include <bld_python.h>
@@ -102,6 +100,3 @@ extern void SetFont(long font_pointer);
 extern void GetDomeColor(byte &r, byte &g, byte &b);
 extern void UnifyRenderBuffers(void);
 extern void SetDomeColor(byte r, byte g, byte b);
-
-
-#endif /* RASTER_INT_H */

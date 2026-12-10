@@ -89,7 +89,11 @@ int B_BitMap24::SaveToBMP(const char *fileName) const
 * VC++ mangling:          ?SaveToBMPSized@B_BitMap24@@QBEHPBDHH@Z
 */
 #ifndef BLD_NATIVE
-int B_BitMap24::SaveToBMPSized(const char *fileName, int width, int height) const
+int B_BitMap24::SaveToBMPSized(
+    const char *fileName,
+    int width,
+    int height
+) const
 {
     return 0;
 }
@@ -191,4 +195,3 @@ unsigned int B_BitMap24::GetPixelAt(int arg_1, int arg_2, B_Color &arg_3) const
     return 0;
 }
 #endif
-

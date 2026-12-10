@@ -1,6 +1,4 @@
-#ifndef BLIGHTS_H
-
-#define BLIGHTS_H
+#pragma once
 
 #include <AnalyticGeometry/Plane.h>
 #include <BBLibc/Color.h>
@@ -47,6 +45,3 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_FlatLight &flat);
-
-
-#endif /* BLIGHTS_H */

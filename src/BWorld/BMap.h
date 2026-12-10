@@ -1,7 +1,4 @@
-
-#ifndef BMAP_H
-
-#define BMAP_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/IDataFile.h>
@@ -9,14 +6,16 @@
 #include <BWorld/Surface.h>
 #include <Math/BLights.h>
 
-class B_Sector;
+struct PyObject;
+class B_Entity;
+class B_MapSector;
 
 class unknown204
 {
 public:
     int InsideAA(int AA);
 
-    B_Sector *sector;
+    B_MapSector *sector;
 };
 
 class B_SectorLights
@@ -30,14 +29,86 @@ public:
 
 B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights);
 
-class B_Sector : public B_Array<B_Surface>
+typedef int (*SectorEntityFunc)(int sectorIndex, const B_Entity &entity);
+typedef int (*SectorHitFunc)(
+    int sectorIndex,
+    B_Entity *source,
+    const B_Vector *point
+);
+
+class B_SectorFuncs
 {
 public:
-    B_Sector();
-    virtual ~B_Sector();
-    void CalculateBoundingBox();
+    B_SectorFuncs(int sectorIndex);
+    ~B_SectorFuncs();
+    int SetOnEnterFunc(PyObject *_OnEnterFunc);
+    PyObject *GetOnEnterFunc();
+    int SetOnWalkOnFunc(PyObject *_OnWalkOnFunc);
+    PyObject *GetOnWalkOnFunc();
+    int SetOnWalkOutFunc(PyObject *_OnWalkOutFunc);
+    PyObject *GetOnWalkOutFunc();
+    int SetOnEnterFunc(SectorEntityFunc _OnEnterFunc);
+    int ClearOnEnterFunc();
+    int ClearOnWalkOnFunc();
+    int ClearOnWalkOutFunc();
+    int SetOnLeaveFunc(PyObject *_OnLeaveFunc);
+    PyObject *GetOnLeaveFunc();
+    int SetOnLeaveFunc(SectorEntityFunc _OnLeaveFunc);
+    int ClearOnLeaveFunc();
+    int SetOnHitFunc(PyObject *_OnHitFunc);
+    PyObject *GetOnHitFunc();
+    int SetOnHitFunc(SectorHitFunc _OnHitFunc);
+    int ClearOnHitFunc();
+    int CallOnHit(
+        B_Entity *source,
+        const B_Vector *point,
+        const B_Vector *direction,
+        const B_Vector *normal,
+        const char *materialName
+    );
+    int CallOnEnter(const B_Entity &entity);
+    int CallOnWalkOn(const B_Entity &entity);
+    int CallOnWalkOut(const B_Entity &entity);
+    int CallOnLeave(const B_Entity &entity);
+    int IsEmpty();
 
-    int visibilityGroup;
+    PyObject *pyOnEnter;
+    SectorEntityFunc onEnter;
+    PyObject *pyOnLeave;
+    SectorEntityFunc onLeave;
+    PyObject *pyOnHit;
+    SectorHitFunc onHit;
+    PyObject *pyOnWalkOn;
+    PyObject *pyOnWalkOut;
+    int sectorIndex;
+};
+
+class B_MapSector : public B_Array<B_Surface>
+{
+public:
+    B_MapSector();
+    virtual ~B_MapSector();
+    void CalculateBoundingBox();
+    int SetOnEnterFunc(PyObject *func, int sectorIndex);
+    int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
+    int SetOnWalkOutFunc(PyObject *func, int sectorIndex);
+    int SetOnEnterFunc(SectorEntityFunc func, int sectorIndex);
+    int ClearOnEnterFunc();
+    int ClearOnWalkOnFunc();
+    int ClearOnWalkOutFunc();
+    int SetOnLeaveFunc(PyObject *func, int sectorIndex);
+    int SetOnLeaveFunc(SectorEntityFunc func, int sectorIndex);
+    int ClearOnLeaveFunc();
+    int SetOnHitFunc(PyObject *func, int sectorIndex);
+    int SetOnHitFunc(SectorHitFunc func, int sectorIndex);
+    int ClearOnHitFunc();
+    PyObject *GetOnEnterFunc();
+    PyObject *GetOnWalkOnFunc();
+    PyObject *GetOnWalkOutFunc();
+    PyObject *GetOnLeaveFunc();
+    PyObject *GetOnHitFunc();
+
+    B_SectorFuncs *funcs;
     int unknownField01C;
     unsigned long groupId;
     double unknownField24;
@@ -60,15 +131,23 @@ public:
     char unknownFields208[24];
 };
 
-B_IDataFile &operator >>(B_IDataFile &file, B_Sector &sector);
+B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector);
 
-class B_Map : public B_Array<B_Sector>
+class B_Map : public B_Array<B_MapSector>
 {
+public:
+    B_Map();
+    virtual ~B_Map();
+    int SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex);
+    int SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex);
+    int SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex);
+    int ClearSectorOnEnterFunc(unsigned int sectorIndex);
+    int ClearSectorOnLeaveFunc(unsigned int sectorIndex);
+    int ClearSectorOnHitFunc(unsigned int sectorIndex);
+
 private:
     B_Array<void> unknown018;
     int unknown030;
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Map &map);
-
-#endif /* BMAP_H */

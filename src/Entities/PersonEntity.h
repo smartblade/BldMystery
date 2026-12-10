@@ -1,6 +1,4 @@
-#ifndef PERSON_ENTITY_H
-
-#define PERSON_ENTITY_H
+#pragma once
 
 #include <Entities/BipedEntity.h>
 #include <Person/Person.h>
@@ -14,5 +12,3 @@ public:
     B_Person per;
     char unknownFields1DD4[0x2AC];
 };
-
-#endif /* PERSON_ENTITY_H */

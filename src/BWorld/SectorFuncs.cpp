@@ -36,7 +36,7 @@ int GetSectorByIndex(int index)
 // TODO fix prototype
 void GetNumberOfSectors()
 {
-        assert("GetNumberOfSectors" == NULL);
+    assert("GetNumberOfSectors" == NULL);
 }
 #endif
 
@@ -46,10 +46,19 @@ void GetNumberOfSectors()
 */
 #ifndef BLD_NATIVE
 int InitBreakSector(
-        int sectorID, double x_vec1, double y_vec1, double z_vec1,
-        double x_vec2, double y_vec2, double z_vec2, double x_vec3,
-        double y_vec3, double z_vec3, const char *s_unknown, double d_unknown,
-        int i_unknown
+    int sectorID,
+    double x_vec1,
+    double y_vec1,
+    double z_vec1,
+    double x_vec2,
+    double y_vec2,
+    double z_vec2,
+    double x_vec3,
+    double y_vec3,
+    double z_vec3,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
 )
 {
     int (*bld_proc)(
@@ -57,7 +66,7 @@ int InitBreakSector(
         double x_vec2, double y_vec2, double z_vec2, double x_vec3,
         double y_vec3, double z_vec3, const char *s_unknown, double d_unknown,
         int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, x_vec1, y_vec1, z_vec1, x_vec2, y_vec2, z_vec2, x_vec3, y_vec3, z_vec3, s_unknown, d_unknown, i_unknown);
 }
 #endif
@@ -68,16 +77,23 @@ int InitBreakSector(
 */
 #ifndef BLD_NATIVE
 int DoBreakSector(
-        int sectorID, double x_impulse, double y_impulse, double z_impulse,
-        double x, double y, double z, double x_unknown, double y_unknown,
-        double z_unknown
+    int sectorID,
+    double x_impulse,
+    double y_impulse,
+    double z_impulse,
+    double x,
+    double y,
+    double z,
+    double x_unknown,
+    double y_unknown,
+    double z_unknown
 )
 {
     int (*bld_proc)(
         int sectorID, double x_impulse, double y_impulse, double z_impulse,
         double x, double y, double z, double x_unknown, double y_unknown,
         double z_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, x_impulse, y_impulse, z_impulse, x, y, z, x_unknown, y_unknown, z_unknown);
 }
 #endif
@@ -87,13 +103,11 @@ int DoBreakSector(
 * Entry point:            0x0045C1F5
 */
 #ifndef BLD_NATIVE
-int GetSectorIntProperty(
-        int sectorID, int property_kind, int index, int *value
-)
+int GetSectorIntProperty(int sectorID, int property_kind, int index, int *value)
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, int *value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -103,13 +117,11 @@ int GetSectorIntProperty(
 * Entry point:            0x0045C34D
 */
 #ifndef BLD_NATIVE
-int SetSectorIntProperty(
-        int sectorID, int property_kind, int index, int value
-)
+int SetSectorIntProperty(int sectorID, int property_kind, int index, int value)
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, int value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -120,12 +132,15 @@ int SetSectorIntProperty(
 */
 #ifndef BLD_NATIVE
 int GetSectorFloatProperty(
-        int sectorID, int property_kind, int index, double *value
+    int sectorID,
+    int property_kind,
+    int index,
+    double *value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -136,12 +151,15 @@ int GetSectorFloatProperty(
 */
 #ifndef BLD_NATIVE
 int SetSectorFloatProperty(
-        int sectorID, int property_kind, int index, double value
+    int sectorID,
+    int property_kind,
+    int index,
+    double value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -152,12 +170,15 @@ int SetSectorFloatProperty(
 */
 #ifndef BLD_NATIVE
 int GetSectorStringProperty(
-        int sectorID, int property_kind, int index, const char **value
+    int sectorID,
+    int property_kind,
+    int index,
+    const char **value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -175,12 +196,15 @@ int GetSectorStringProperty(
 */
 #ifndef BLD_NATIVE
 int SetSectorStringProperty(
-        int sectorID, int property_kind, int index, const char *value
+    int sectorID,
+    int property_kind,
+    int index,
+    const char *value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, const char *value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -191,14 +215,18 @@ int SetSectorStringProperty(
 */
 #ifndef BLD_NATIVE
 int SetSectorVectorProperty(
-        int sectorID, int property_kind, int index, double x,
-        double y, double z
+    int sectorID,
+    int property_kind,
+    int index,
+    double x,
+    double y,
+    double z
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double x,
         double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, x, y, z);
 }
 #endif
@@ -209,14 +237,18 @@ int SetSectorVectorProperty(
 */
 #ifndef BLD_NATIVE
 int GetSectorVectorProperty(
-        int sectorID, int property_kind, int index,
-        double *x, double *y, double *z
+    int sectorID,
+    int property_kind,
+    int index,
+    double *x,
+    double *y,
+    double *z
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index,
         double *x, double *y, double *z
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, x, y, z);
 }
 #endif
@@ -227,12 +259,15 @@ int GetSectorVectorProperty(
 */
 #ifndef BLD_NATIVE
 int SetSectorFuncProperty(
-        int sectorID, int property_kind, int index, PyObject *value
+    int sectorID,
+    int property_kind,
+    int index,
+    PyObject *value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, PyObject *value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -243,12 +278,15 @@ int SetSectorFuncProperty(
 */
 #ifndef BLD_NATIVE
 int GetSectorFuncProperty(
-        int sectorID, int property_kind, int index, PyObject **value
+    int sectorID,
+    int property_kind,
+    int index,
+    PyObject **value
 )
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, PyObject **value
-) = NULL;
+    ) = NULL;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif

@@ -1,6 +1,4 @@
-#ifndef ANIM_H
-
-#define ANIM_H
+#pragma once
 
 #include <BBLibc/Name.h>
 #include <BBLibc/IDataFile.h>
@@ -16,5 +14,3 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, anim_t *anim);
-
-#endif

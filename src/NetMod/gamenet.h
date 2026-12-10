@@ -1,7 +1,4 @@
-
-#ifndef GAME_NET_H
-
-#define GAME_NET_H
+#pragma once
 
 extern "C"
 {
@@ -12,5 +9,3 @@ extern const char *GetNetMap(const char *map);
 extern void SendPlayerName();
 
 }
-
-#endif /* GAME_NET_H */

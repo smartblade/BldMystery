@@ -1,6 +1,4 @@
-#ifndef ENTITY_H
-
-#define ENTITY_H
+#pragma once
 
 #include <AnalyticGeometry/Matrix.h>
 #include <BBLibc/NamedObj.h>
@@ -93,6 +91,3 @@ public:
     int sendTriggerSectorMsgs;
     char unknownFields164[0x3C];
 };
-
-#endif /* ENTITY_H */
-

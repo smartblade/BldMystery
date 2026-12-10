@@ -1,11 +1,8 @@
-
-#ifndef GAME_STATE_H
-
-#define GAME_STATE_H
-
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/Name.h>
+#include <BBLibc/NDataBase.h>
 #include <BBLibc/IDataFile.h>
 #include <Entities/Entity.h>
 #include <BWorld/atmosphere.h>
@@ -13,6 +10,7 @@
 #include <BWorld/light.h>
 #include <BWorld/OctTree.h>
 #include <Hash.h>
+#include <Physics/PhysicsManager.h>
 #include <AnalyticGeometry/Vector.h>
 #include <bld_python.h>
 
@@ -158,26 +156,42 @@ public:
 class B_World
 {
 public:
+    B_World(double lastTime);
+    ~B_World();
     void unknown_00439F5D();
+    void ClearWorld(int mode);
     double GetTime();
     int SetTime(double time);
     void GoToTime(double time);
     void AddScheduledFunc(
         double time, PyObject *func, PyObject *args, const char *name);
     void Update(
-        B_ViewPose *viewPose, void *cameraView, double time, int updateRaster);
+        B_ViewPose *viewPose,
+        void *cameraView,
+        double time,
+        int updateRaster
+    );
     void SetSun(int exists, const B_Vector &position);
     void GetEnemiesVisibleFrom(
-        const B_Vector &position, double radius,
-        const B_Vector &direction, double angle,
-        B_Array<B_Entity> *enemies);
+        const B_Vector &position,
+        double radius,
+        const B_Vector &direction,
+        double angle,
+        B_Array<B_Entity> *enemies
+    );
     int FindSectorIndex(const B_Vector &point);
     int IntersectSegment(
-        const B_Vector &startPoint, const B_Vector &endPoint,
-        const B_Vector &intersection, int flags, int, void *);
+        const B_Vector &startPoint,
+        const B_Vector &endPoint,
+        const B_Vector &intersection,
+        int flags,
+        int,
+        void *
+    );
     const char *GenerateEntityName(const char *prefix);
     int SetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type,
+        const char *trigger_sector_name,
+        const char *func_type,
         PyObject *func
     );
     int GetTriggerSectorFloorHeight(const char *trigger_sector_name);
@@ -185,11 +199,10 @@ public:
     const char *GetTriggerSectorGroup(const char *trigger_sector_name);
     double *GetTriggerSectorPoints(const char *trigger_sector_name);
     PyObject *GetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type
+        const char *trigger_sector_name,
+        const char *func_type
     );
-    int SetTriggerSectorData(
-        const char *trigger_sector_name, PyObject *data
-    );
+    int SetTriggerSectorData(const char *trigger_sector_name, PyObject *data);
     PyObject *GetTriggerSectorData(const char *trigger_sector_name);
     int SaveEntitiesData(const char *filename);
     int LoadEntitiesData(const char *filename);
@@ -222,7 +235,7 @@ public:
     B_DataBase<B_TriggerSector> triggerSectors;
     B_Hash<B_Entity> entities;
     int nextEntitySuffix;
-    B_DataBase<B_SubscriptionList> subscriptions;
+    B_NDataBase<B_SubscriptionList> subscriptions;
     B_Array<B_ScheduledFunc> scheduledFuncs;
     int unknown1858;
     B_Name world_file_name;
@@ -232,8 +245,8 @@ public:
     double timeStep;                // (0.015625 = 1/64 sec)
     unsigned int currentTick;
     double lastTime;
-    char physicsMgr[0x28];
-    B_DataBase<atmosphere_t> atmospheres;
+    B_PhysicsManager physicsMgr;
+    B_NDataBase<atmosphere_t> atmospheres;
     B_Map map;
     B_OctTree octTree;
     B_Array<light_t> lights;
@@ -241,6 +254,9 @@ public:
     B_Vector sunVector;
     B_Vector initial_point_position;
     B_Vector initial_point_orientation;
+    int unknown1984;
+    int unknown1988;
+    int unknown198C;
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_World *gs);
@@ -258,7 +274,3 @@ extern B_World B_world;
 #ifdef __cplusplus
 }
 #endif
-
-
-#endif /* GAME_STATE_H */
-

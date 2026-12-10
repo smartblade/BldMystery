@@ -1,6 +1,4 @@
-#ifndef CONSOLE_H
-
-#define CONSOLE_H
+#pragma once
 
 #include <export.h>
 
@@ -15,5 +13,3 @@ LIB_EXP B_MessageChannel *CreateConsole(
 LIB_EXP void DestroyConsole(void *console);
 
 }
-
-#endif /* CONSOLE_H */

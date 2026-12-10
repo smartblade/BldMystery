@@ -1,8 +1,4 @@
-
-#ifndef APPLICATION_H
-
-#define APPLICATION_H
-
+#pragma once
 
 #include <bld_python.h>
 #include <BBLibc/PythonCall.h>
@@ -207,6 +203,3 @@ public:
     int screenShotWidth;
     int screenShotHeight;
 };
-
-#endif /* APPLICATION_H */
-
