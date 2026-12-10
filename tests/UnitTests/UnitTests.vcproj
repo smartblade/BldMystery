@@ -278,6 +278,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\Blade\BWorld\BreakSectorAuxTests.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\Blade\BWorld\FrameListTests.cpp"
 					>
 				</File>

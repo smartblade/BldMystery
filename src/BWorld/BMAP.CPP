@@ -3,7 +3,9 @@
 #include <Raster/RasterDevice.h>
 #include <AnalyticGeometry/Polygon.h>
 #include <Entities/Entity.h>
+#include <BBLibc/MessageManager.h>
 #include <BBLibc/PythonCall.h>
+#include <BBLibc/Vararg.h>
 #include <bld_python.h>
 #include "bld_misc_funcs.h"
 
@@ -135,11 +137,13 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 * Entry point:            0x00430281
 * VC++ mangling:          ??0B_Map@@QAE@XZ
 */
-#ifndef BLD_NATIVE
+
 B_Map::B_Map()
+:
+    unknown030(0)
 {
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -148,6 +152,57 @@ B_Map::B_Map()
 */
 #ifndef BLD_NATIVE
 B_Map::~B_Map()
+{
+}
+#endif
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043051E
+* VC++ mangling:          ?DeleteMap@B_Map@@QAEXH@Z
+*/
+
+void B_Map::DeleteMap(int mode)
+{
+    unsigned int i;
+    switch (mode)
+    {
+        case 0:
+            this->unknown018.Clear(false);
+            this->Clear(true);
+            break;
+        case 1:
+            this->unknown018.Clear(false);
+            for (i = 0; i < this->size; i++)
+            {
+                this->elements[i]->Reset();
+            }
+            break;
+        default:
+            mout << vararg(
+                "B_Map::DeleteMap() -> Unknown parameter %d.\n",
+                mode
+            );
+            break;
+    }
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00431B8B
+* VC++ mangling:          ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z
+*/
+#ifndef BLD_NATIVE
+void B_Map::unknown004(B_ViewPose *viewPose, void *cameraView)
 {
 }
 #endif
@@ -1172,6 +1227,422 @@ int B_SectorFuncs::IsEmpty()
         this->pyOnHit == nullptr &&
         this->pyOnWalkOn == nullptr &&
         this->pyOnWalkOut == nullptr;
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00433D1D
+* VC++ mangling:          ?GetBreakData@B_MapSector@@QAEPAVB_BreakSectorAux@@XZ
+*/
+
+B_BreakSectorAux *B_MapSector::GetBreakData()
+{
+    return this->breakData;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00433D2E
+* VC++ mangling:          ??0B_BreakSectorAux@@QAE@XZ
+*/
+
+B_BreakSectorAux::B_BreakSectorAux()
+:
+    positions(32)
+{
+    this->names = new B_Array<B_Name>(32);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00433DD5
+* VC++ mangling:          ??1B_BreakSectorAux@@QAE@XZ
+*/
+
+B_BreakSectorAux::~B_BreakSectorAux()
+{
+    delete this->names;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00433E5F
+* VC++ mangling:          ?FindTextures@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@2PAH@Z
+*/
+#ifndef BLD_NATIVE
+void B_BreakSectorAux::FindTextures(
+    B_MapSector *sector,
+    const B_Vector *direction,
+    B_Texture *frontTexture,
+    B_Texture *rearTexture,
+    int *surfaceIndex
+)
+{
+}
+#endif
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00434014
+* VC++ mangling:          ?BreakSector@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@11PAVB_Texture@@2HPBDNH@Z
+*/
+#ifndef BLD_NATIVE
+void B_BreakSectorAux::BreakSector(
+    B_MapSector *sector,
+    const B_Vector *vec1,
+    const B_Vector *vec2,
+    const B_Vector *vec3,
+    B_Texture *frontTexture,
+    B_Texture *rearTexture,
+    int surfaceIndex,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
+)
+{
+}
+#endif
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00436F45
+* VC++ mangling:          ?DoBreak@B_BreakSectorAux@@QAEHPBVB_Vector@@00@Z
+*/
+#ifndef BLD_NATIVE
+int B_BreakSectorAux::DoBreak(
+    const B_Vector *impulse,
+    const B_Vector *hitPoint,
+    const B_Vector *origin
+)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437545
+* VC++ mangling:          ?GetNumPieces@B_BreakSectorAux@@QAEHXZ
+*/
+
+int B_BreakSectorAux::GetNumPieces()
+{
+    if (this->names == nullptr)
+    {
+        return 0;
+    }
+    return this->names->size;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437566
+* VC++ mangling:          ?GetPieceName@B_BreakSectorAux@@QAEPBDH@Z
+*/
+
+const char *B_BreakSectorAux::GetPieceName(int index)
+{
+    if (index < 0 || static_cast<unsigned int>(index) >= this->names->size)
+    {
+        return nullptr;
+    }
+    return this->names->elements[index]->String();
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004375A0
+* VC++ mangling:          ?GetPiecePosition@B_BreakSectorAux@@QAEPAVB_Vector@@H@Z
+*/
+
+B_Vector *B_BreakSectorAux::GetPiecePosition(int index)
+{
+    if (index < 0 || static_cast<unsigned int>(index) >= this->positions.size)
+    {
+        return nullptr;
+    }
+    return &this->positions.elements[index];
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004375D0
+* VC++ mangling:          ?SetNumPieces@B_BreakSectorAux@@QAEXI@Z
+*/
+
+void B_BreakSectorAux::SetNumPieces(unsigned int numPieces)
+{
+    if (this->names == nullptr)
+    {
+        this->names = new B_Array<B_Name>(numPieces);
+    }
+    if (this->names->size == numPieces)
+    {
+        return;
+    }
+    this->names->Clear(true);
+    this->positions.Clear();
+    for (unsigned int i = 0; i < numPieces; i++)
+    {
+        this->names->Append(new B_Name(""));
+    }
+    this->positions.Resize(numPieces, false);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437A40
+* VC++ mangling:          ?SetPieceName@B_BreakSectorAux@@QAEHHPBD@Z
+*/
+
+int B_BreakSectorAux::SetPieceName(int index, const char *name)
+{
+    if (this->names == nullptr)
+    {
+        return 0;
+    }
+    if (index >= 0 && static_cast<unsigned int>(index) < this->names->size)
+    {
+        *this->names->elements[index] = name;
+        return 1;
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437AA8
+* VC++ mangling:          ?SetPiecePosition@B_BreakSectorAux@@QAEHHPBVB_Vector@@@Z
+*/
+
+int B_BreakSectorAux::SetPiecePosition(int index, const B_Vector *position)
+{
+    if (index >= 0 && static_cast<unsigned int>(index) < this->positions.size)
+    {
+        this->positions.elements[index] = *position;
+        return 1;
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437AEB
+* VC++ mangling:          ?InitBreak@B_MapSector@@QAEHH@Z
+*/
+
+int B_MapSector::InitBreak(int numPieces)
+{
+    if (this->breakData != nullptr)
+    {
+        mout <<
+            "Error B_MapSector::InitBreak() -> Can`t reinitialize a Break.\n";
+        return 0;
+    }
+    this->breakData = new B_BreakSectorAux();
+    if (this->breakData == nullptr)
+    {
+        mout << "Error B_MapSector::InitBreak() -> Can`t create BreakData.\n";
+        return 0;
+    }
+    this->breakData->SetNumPieces(numPieces);
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437B82
+* VC++ mangling:          ?InitBreak@B_MapSector@@QAEHPBVB_Vector@@00PBDNH@Z
+*/
+
+int B_MapSector::InitBreak(
+    const B_Vector *vec1,
+    const B_Vector *vec2,
+    const B_Vector *vec3,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
+)
+{
+    if (this->breakData != nullptr)
+    {
+        mout <<
+            "Error B_MapSector::InitBreak() -> Can`t reinitialize a Break.\n";
+        return 0;
+    }
+    this->breakData = new B_BreakSectorAux();
+    if (this->breakData == nullptr)
+    {
+        mout << "Error B_MapSector::InitBreak() -> Can`t create BreakData.\n";
+        return 0;
+    }
+    B_Texture frontTexture;
+    B_Texture rearTexture;
+    B_Array<void> unusedArray;
+    int surfaceIndex;
+    this->breakData->FindTextures(
+        this,
+        vec1,
+        &frontTexture,
+        &rearTexture,
+        &surfaceIndex
+    );
+    if (frontTexture.handle > 200)
+    {
+        frontTexture.handle = 0;
+    }
+    if (rearTexture.handle > 200)
+    {
+        rearTexture.handle = 0;
+    }
+    this->breakData->BreakSector(
+        this,
+        vec1,
+        vec2,
+        vec3,
+        &frontTexture,
+        &rearTexture,
+        surfaceIndex,
+        s_unknown,
+        d_unknown,
+        i_unknown
+    );
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437ED2
+* VC++ mangling:          ?DoBreak@B_MapSector@@QAEHPBVB_Vector@@00@Z
+*/
+
+int B_MapSector::DoBreak(
+    const B_Vector *impulse,
+    const B_Vector *hitPoint,
+    const B_Vector *origin
+)
+{
+    if (this->breakData != nullptr)
+    {
+        return this->breakData->DoBreak(impulse, hitPoint, origin);
+    }
+    mout <<
+        "Error B_MapSector::DoBreak() -> Can`t DoBreak() without "
+            "InitBreak().\n";
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437F18
+* VC++ mangling:          ?InitBreakSector@B_Map@@QAEHIPBVB_Vector@@00PBDNH@Z
+*/
+
+int B_Map::InitBreakSector(
+    unsigned int sectorIndex,
+    const B_Vector *vec1,
+    const B_Vector *vec2,
+    const B_Vector *vec3,
+    const char *s_unknown,
+    double d_unknown,
+    int i_unknown
+)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    return this->elements[sectorIndex]->InitBreak(
+        vec1,
+        vec2,
+        vec3,
+        s_unknown,
+        d_unknown,
+        i_unknown
+    );
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437F67
+* VC++ mangling:          ?DoBreakSector@B_Map@@QAEHIPBVB_Vector@@00@Z
+*/
+
+int B_Map::DoBreakSector(
+    unsigned int sectorIndex,
+    const B_Vector *impulse,
+    const B_Vector *hitPoint,
+    const B_Vector *origin
+)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->isActive = 1;
+    return this->elements[sectorIndex]->DoBreak(impulse, hitPoint, origin);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00437FB9
+* VC++ mangling:          ?Reset@B_MapSector@@QAEXXZ
+*/
+
+void B_MapSector::Reset()
+{
+    this->isActive = 1;
+    this->unknownField08C = 0.0;
+    this->lights.unknownField004 = 0.0;
+    if (this->breakData != nullptr)
+    {
+        delete this->breakData;
+        this->breakData = nullptr;
+    }
+    if (this->funcs != nullptr)
+    {
+        delete this->funcs;
+        this->funcs = nullptr;
+    }
 }
 
 
