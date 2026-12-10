@@ -23,12 +23,12 @@
 B_PhysicsTemplate::B_PhysicsTemplate(const B_Name &name)
 {
     this->resource = static_cast<B_ObjDscr *>(
-        B_resource_manager.GetResource(1, name)
+        B_resource_manager.GetResource(B_CID_OBJDSCR, name)
     );
     if (this->resource == nullptr)
     {
         this->resource = static_cast<B_ObjDscr *>(
-            B_resource_manager.GetResource(5, name)
+            B_resource_manager.GetResource(B_CID_AUTO_OBJDSCR, name)
         );
     }
     this->scale = 1.0;
