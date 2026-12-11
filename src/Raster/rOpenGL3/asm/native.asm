@@ -6012,15 +6012,7 @@ l1000330B ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000169F(U) 
-;
            call l10003430; Implemented in c++ code
-;
-;* Jump:
-; 10001613(U) 
-;
            call l1000354D; Implemented in c++ code
 ;
 ;* Jump:
@@ -6090,55 +6082,15 @@ l10003666 PROC
            pop ebp
            ret 00018h
 l10003666 ENDP
-;
-;* Jump:
-; 100013BB(U) 
-;
            call l1000377F; Implemented in c++ code
-;
-;* Jump:
-; 100010AA(U) 
-;
            call l100038A0; Implemented in c++ code
-;
-;* Jump:
-; 10001799(U) 
-;
            call l10003A77; Implemented in c++ code
-;
-;* Jump:
-; 1000133E(U) 
-;
            call l10003BFC; Implemented in c++ code
-;
-;* Jump:
-; 100017D0(U) 
-;
            call l10003F6F; Implemented in c++ code
-;
-;* Jump:
-; 10001569(U) 
-;
            call l10003FDA; Implemented in c++ code
-;
-;* Jump:
-; 10001212(U) 
-;
            call l1000401C; Implemented in c++ code
-;
-;* Jump:
-; 1000138E(U) 
-;
            call l10004052; Implemented in c++ code
-;
-;* Jump:
-; 10001046(U) 
-;
            call l1000408A; Implemented in c++ code
-;
-;* Jump:
-; 10001401(U) 
-;
            call l100040C2; Implemented in c++ code
 ;
 ;* Jump:
@@ -6207,140 +6159,32 @@ l10004192 PROC
            pop ebp
            ret 00004h
 l10004192 ENDP
-;
-;* Jump:
-; 100011F4(U) 
-;
            call l1000423F; Implemented in c++ code
-;
-;* Jump:
-; 10001019(U) 
-;
            call l100042F2; Implemented in c++ code
-;
-;* Jump:
-; 10001348(U) 
-;
            call l100043F9; Implemented in c++ code
-;
-;* Jump:
-; 10001384(U) 
-;
            call l1000475D; Implemented in c++ code
-;
-;* Jump:
-; 100013D9(U) 
-;
            call l100047D7; Implemented in c++ code
-;
-;* Jump:
-; 100014C4(U) 
-;
            call l10004B88; Implemented in c++ code
-;
-;* Jump:
-; 10001794(U) 
-;
            call l10004D97; Implemented in c++ code
-;
-;* Jump:
-; 100011AE(U) 
-;
            call l10005153; Implemented in c++ code
-;
-;* Jump:
-; 10001406(U) 
-;
            call l1000521B; Implemented in c++ code
-;
-;* Jump:
-; 10001460(U) 
-;
            call l100052B7; Implemented in c++ code
-;
-;* Jump:
-; 1000125D(U) 
-;
            call l10005341; Implemented in c++ code
-;
-;* Jump:
-; 10001253(U) 
-;
            call l100053F7; Implemented in c++ code
-;
-;* Jump:
-; 10001028(U) 
-;
            call l100054B9; Implemented in c++ code
-;
-;* Jump:
-; 100011E0(U) 
-;
            call l100054D3; Implemented in c++ code
-;
-;* Jump:
-; 10001299(U) 
-;
            call l100054ED; Implemented in c++ code
-;
-;* Jump:
-; 10001852(U) 
-;
            call l10005552; Implemented in c++ code
-;
-;* Jump:
-; 1000123F(U) 
-;
            call l10005926; Implemented in c++ code
-;
-;* Jump:
-; 10001109(U) 
-;
            call l100059E1; Implemented in c++ code
-;
-;* Jump:
-; 1000131B(U) 
-;
            call l10005C38; Implemented in c++ code
-;
-;* Jump:
-; 10001839(U) 
-;
            call l10005EDD; Implemented in c++ code
-;
-;* Jump:
-; 1000101E(U) 
-;
            call l10005F34; Implemented in c++ code
-;
-;* Jump:
-; 1000110E(U) 
-;
            call l10005FAB; Implemented in c++ code
-;
-;* Jump:
-; 1000116D(U) 
-;
            call l100060A7; Implemented in c++ code
-;
-;* Jump:
-; 1000147E(U) 
-;
            call l10006196; Implemented in c++ code
-;
-;* Jump:
-; 100015F0(U) 
-;
            call l1000625B; Implemented in c++ code
-;
-;* Jump:
-; 1000105A(U) 
-;
            call l10006290; Implemented in c++ code
-;
-;* Jump:
-; 1000158C(U) 
-;
            call l10006355; Implemented in c++ code
 ;
            int 03h
@@ -11281,135 +11125,31 @@ l10007CA8 PROC
            pop ebp
            ret
 l10007CA8 ENDP
-;
-;* Jump:
-; 100013CA(U) 
-;
            call l10007CE5; Implemented in c++ code
-;
-;* Jump:
-; 10001677(U) 
-;
            call l10007D41; Implemented in c++ code
-;
-;* Jump:
-; 10001483(U) 
-;
            call l10007DA2; Implemented in c++ code
-;
-;* Jump:
-; 10001429(U) 
-;
            call l10007E03; Implemented in c++ code
-;
-;* Jump:
-; 100014E2(U) 
-;
            call l10007E3E; Implemented in c++ code
-;
-;* Jump:
-; 10001807(U) 
-;
            call l10007E79; Implemented in c++ code
-;
-;* Jump:
-; 10001744(U) 
-;
            call l10007ED7; Implemented in c++ code
-;
-;* Jump:
-; 1000123A(U) 
-;
            call l10007F40; Implemented in c++ code
-;
-;* Jump:
-; 1000113B(U) 
-;
            call l10007FA9; Implemented in c++ code
-;
-;* Jump:
-; 100016EA(U) 
-;
            call l10007FEC; Implemented in c++ code
-;
-;* Jump:
-; 100013CF(U) 
-;
            call l1000802F; Implemented in c++ code
-;
-;* Jump:
-; 10001500(U) 
-;
            call l10008062; Implemented in c++ code
-;
-;* Jump:
-; 10001505(U) 
-;
            call l100080F3; Implemented in c++ code
-;
-;* Jump:
-; 10001249(U) 
-;
            call l10008129; Implemented in c++ code
-;
-;* Jump:
-; 1000161D(U) 
-;
            call l1000817C; Implemented in c++ code
-;
-;* Jump:
-; 100015BE(U) 
-;
            call l100081D5; Implemented in c++ code
-;
-;* Jump:
-; 10001014(U) 
-;
            call l1000824C; Implemented in c++ code
-;
-;* Jump:
-; 10001726(U) 
-;
            call l100082C3; Implemented in c++ code
-;
-;* Jump:
-; 100011B8(U) 
-;
            call l1000833A; Implemented in c++ code
-;
-;* Jump:
-; 100017AD(U) 
-;
            call l100083B1; Implemented in c++ code
-;
-;* Jump:
-; 100016BD(U) 
-;
            call l100083EC; Implemented in c++ code
-;
-;* Jump:
-; 100010EB(U) 
-;
            call l100084D0; Implemented in c++ code
-;
-;* Jump:
-; 1000162C(U) 
-;
            call l10008557; Implemented in c++ code
-;
-;* Jump:
-; 100012C1(U) 
-;
            call l100085E7; Implemented in c++ code
-;
-;* Jump:
-; 100010A5(U) 
-;
            call l1000864D; Implemented in c++ code
-;
-;* Jump:
-; 100010C3(U) 
-;
            call l10008664; Implemented in c++ code
 ;
            int 03h
@@ -50847,25 +50587,9 @@ l1001AFEA ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100014FB(U) 
-;
            call l1001BEC0; Implemented in c++ code
-;
-;* Jump:
-; 10001190(U) 
-;
            call l1001BEDC; Implemented in c++ code
-;
-;* Jump:
-; 100013A7(U) 
-;
            call l1001C0BC; Implemented in c++ code
-;
-;* Jump:
-; 10001096(U) 
-;
            call l1001C0D8; Implemented in c++ code
 ;
 ;* Jump:
@@ -51776,15 +51500,7 @@ l1001CC77 PROC
            pop ebp
            ret
 l1001CC77 ENDP
-;
-;* Jump:
-; 1000135C(U) 
-;
            call l1001CCF8; Implemented in c++ code
-;
-;* Jump:
-; 10001131(U) 
-;
            call l1001CD74; Implemented in c++ code
 ;
 ;* Jump:
@@ -52542,10 +52258,6 @@ l1001D623: push 000000000h
            pop ebp
            ret 00008h
 l1001CED6 ENDP
-;
-;* Jump:
-; 100014D8(U) 
-;
            call l1001D667; Implemented in c++ code
 ;
 ;* Jump:
@@ -54781,10 +54493,6 @@ l1001DFE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100010A0(U) 
-;
            call l1001E100; Implemented in c++ code
 ;
 ;* Jump:
@@ -55924,30 +55632,10 @@ l1001FDF4: mov esp, ebp
            pop ebp
            ret
 l1001FD7B ENDP
-;
-;* Jump:
-; 10001758(U) 
-;
            call l1001FDF8; Implemented in c++ code
-;
-;* Jump:
-; 1000105F(U) 
-;
            call l1001FE3A; Implemented in c++ code
-;
-;* Jump:
-; 10001717(U) 
-;
            call l1001FE50; Implemented in c++ code
-;
-;* Jump:
-; 1000181B(U) 
-;
            call l1002022E; Implemented in c++ code
-;
-;* Jump:
-; 100011E5(U) 
-;
            call l100202D7; Implemented in c++ code
 ;
 ;* Jump:
@@ -56030,20 +55718,8 @@ l10020380 PROC
            pop ebp
            ret 0000Ch
 l10020380 ENDP
-;
-;* Jump:
-; 1000136B(U) 
-;
            call l1002045B; Implemented in c++ code
-;
-;* Jump:
-; 100016C2(U) 
-;
            call l10020755; Implemented in c++ code
-;
-;* Jump:
-; 10001276(U) 
-;
            call l100208FB; Implemented in c++ code
 ;
 ;* Jump:
@@ -57301,15 +56977,7 @@ l1002156D: mov esp, ebp
            pop ebp
            ret
 l10021256 ENDP
-;
-;* Jump:
-; 10001415(U) 
-;
            call l10021571; Implemented in c++ code
-;
-;* Jump:
-; 10001361(U) 
-;
            call l10021A5B; Implemented in c++ code
 ;
 ;* Jump:
@@ -57717,10 +57385,6 @@ l100221D6: mov edx, dword ptr [ebp-04Ch]
            pop ebp
            ret 00060h
 l1002206C ENDP
-;
-;* Jump:
-; 100015A0(U) 
-;
            call l100221EA; Implemented in c++ code
 ;
 ;* Jump:
@@ -61465,20 +61129,8 @@ l10024D0F: mov esp, ebp
            pop ebp
            ret
 l10024A68 ENDP
-;
-;* Jump:
-; 100017F3(U) 
-;
            call l10024D13; Implemented in c++ code
-;
-;* Jump:
-; 10001695(U) 
-;
            call l10024ECB; Implemented in c++ code
-;
-;* Jump:
-; 10001730(U) 
-;
            call l10024F36; Implemented in c++ code
 ;
 ;* Jump:
@@ -61690,10 +61342,6 @@ l10025221: pop edi
            pop ebp
            ret 00008h
 l10024FA8 ENDP
-;
-;* Jump:
-; 100017E9(U) 
-;
            call l10025229; Implemented in c++ code
 ;
 ;* Jump:
@@ -62887,25 +62535,9 @@ l10025FE4: mov esp, ebp
            pop ebp
            ret 00010h
 l10025F82 ENDP
-;
-;* Jump:
-; 10001834(U) 
-;
            call l10025FEA; Implemented in c++ code
-;
-;* Jump:
-; 10001037(U) 
-;
            call l10026067; Implemented in c++ code
-;
-;* Jump:
-; 10001541(U) 
-;
            call l100260C0; Implemented in c++ code
-;
-;* Jump:
-; 10001334(U) 
-;
            call l100260DA; Implemented in c++ code
 ;
 ;* Jump:
@@ -66702,15 +66334,7 @@ l100286F6: mov esp, ebp
            pop ebp
            ret 00004h
 l10027929 ENDP
-;
-;* Jump:
-; 1000150A(U) 
-;
            call l100286FC; Implemented in c++ code
-;
-;* Jump:
-; 100014CE(U) 
-;
            call l1002872D; Implemented in c++ code
 ;
 ;* Jump:
@@ -66929,15 +66553,7 @@ l100289B4: mov esp, ebp
            pop ebp
            ret 00004h
 l10028764 ENDP
-;
-;* Jump:
-; 100010CD(U) 
-;
            call l100289BA; Implemented in c++ code
-;
-;* Jump:
-; 100012D5(U) 
-;
            call l10028A98; Implemented in c++ code
 ;
            int 03h
@@ -77866,10 +77482,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000157D(U) 
-;
            call l1002B590; Implemented in c++ code
 ;
            int 03h
@@ -77887,10 +77499,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015C3(U) 
-;
            call l1002B5B0; Implemented in c++ code
 ;
            int 03h
@@ -77898,10 +77506,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001078(U) 
-;
            call l1002B5C0; Implemented in c++ code
 ;
            int 03h
@@ -77909,10 +77513,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100011F9(U) 
-;
            call l1002B5D0; Implemented in c++ code
 ;
            int 03h
@@ -77920,19 +77520,11 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001226(U) 
-;
            call l1002B5E0; Implemented in c++ code
 ;
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001640(U) 
-;
            call l1002B5F0; Implemented in c++ code
 ;
            int 03h
@@ -77940,10 +77532,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100016EF(U) 
-;
            call l1002B600; Implemented in c++ code
 ;
            int 03h
@@ -77969,10 +77557,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001433(U) 
-;
            call l1002B650; Implemented in c++ code
 ;
            int 03h
@@ -77990,10 +77574,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000187A(U) 
-;
            call l1002B670; Implemented in c++ code
 ;
            int 03h
@@ -78021,10 +77601,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100014BF(U) 
-;
            call l1002B6E0; Implemented in c++ code
 ;
            int 03h
@@ -78037,10 +77613,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000132F(U) 
-;
            call l1002B700; Implemented in c++ code
 ;
            int 03h
@@ -78058,10 +77630,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100017CB(U) 
-;
            call l1002B720; Implemented in c++ code
 ;
            int 03h
@@ -78074,10 +77642,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000140B(U) 
-;
            call l1002B740; Implemented in c++ code
 ;
            int 03h
@@ -78095,10 +77659,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000112C(U) 
-;
            call l1002B760; Implemented in c++ code
 ;
            int 03h
@@ -78111,10 +77671,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001208(U) 
-;
            call l1002B780; Implemented in c++ code
 ;
            int 03h
@@ -78132,10 +77688,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000103C(U) 
-;
            call l1002B7A0; Implemented in c++ code
 ;
            int 03h
@@ -78155,10 +77707,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000171C(U) 
-;
            call l1002B7D0; Implemented in c++ code
 ;
            int 03h
@@ -78174,10 +77722,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015FF(U) 
-;
            call l1002B800; Implemented in c++ code
 ;
            int 03h
@@ -78197,10 +77741,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001221(U) 
-;
            call l1002B830; Implemented in c++ code
 ;
            int 03h
@@ -78216,10 +77756,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100012E4(U) 
-;
            call l1002B860; Implemented in c++ code
 ;
            int 03h
@@ -78237,10 +77773,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001041(U) 
-;
            call l1002B8A0; Implemented in c++ code
 ;
            int 03h
@@ -78266,10 +77798,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015D7(U) 
-;
            call l1002B8F0; Implemented in c++ code
 ;
            int 03h
@@ -78477,10 +78005,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000146A(U) 
-;
            call l1002BCD0; Implemented in c++ code
 ;
            int 03h
@@ -78500,10 +78024,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001136(U) 
-;
            call l1002BCF0; Implemented in c++ code
 ;
            int 03h
@@ -78511,10 +78031,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001023(U) 
-;
            call l1002BD00; Implemented in c++ code
 ;
            int 03h
@@ -78528,10 +78044,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100010F5(U) 
-;
            call l1002BD30; Implemented in c++ code
 ;
            int 03h
@@ -78557,10 +78069,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001055(U) 
-;
            call l1002BD70; Implemented in c++ code
 ;
            int 03h
@@ -78587,10 +78095,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000128A(U) 
-;
            call l1002BDB0; Implemented in c++ code
 ;
            int 03h
@@ -78605,10 +78109,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001370(U) 
-;
            call l1002BDD0; Implemented in c++ code
 ;
            int 03h
@@ -78627,10 +78127,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100012A3(U) 
-;
            call l1002BDF0; Implemented in c++ code
 ;
            int 03h
@@ -83784,25 +83280,9 @@ l1002F28D PROC
            pop ebp
            ret 00004h
 l1002F28D ENDP
-;
-;* Jump:
-; 10001785(U) 
-;
            call l1002F33F; Implemented in c++ code
-;
-;* Jump:
-; 100013A2(U) 
-;
            call l1002F3DF; Implemented in c++ code
-;
-;* Jump:
-; 100013B1(U) 
-;
            call l1002F3EA; Implemented in c++ code
-;
-;* Jump:
-; 1000137A(U) 
-;
            call l1002F40C; Implemented in c++ code
 ;
 ;* Jump:
@@ -87947,10 +87427,6 @@ l10032487 PROC
            pop ebp
            ret
 l10032487 ENDP
-;
-;* Jump:
-; 100017B7(U) 
-;
            call l1003248C; Implemented in c++ code
 ;
 ;* Jump:
@@ -88698,10 +88174,6 @@ l10032E3D: mov eax, dword ptr [ebp+008h]
            pop ebp
            ret 00004h
 l10032C9A ENDP
-;
-;* Jump:
-; 10001424(U) 
-;
            call l10032E58; Implemented in c++ code
 ;
            int 03h

@@ -1,3 +1,4 @@
+import itertools
 import hashlib
 import json
 from optparse import OptionParser
@@ -1474,16 +1475,30 @@ def process_asm_dir(asm_files, symbols):
     f = open(asm_files.output_asm, "wt")
     isImplementedProc = False
     isImplementedVar = False
+    comments = []
     for line in lines:
-        if line.startswith("l"):
-            if line.find("PROC") >= 0:
-                addr = fromHex(line[1:9])
-                isImplementedProc = addr in symbols.implementedProcedures
-                if isImplementedProc:
-                    f.write(
-                        "{} call l{}; Implemented in c++ code\n".format(
-                            ' ' * 10,
-                            toHex(addr)))
+        if (
+            line.startswith(";") and
+            not isImplementedProc and not isImplementedVar
+        ):
+            comments.append(line)
+            continue
+        isProcStart = line.startswith("l") and line.find("PROC") >= 0
+        if isProcStart:
+            addr = fromHex(line[1:9])
+            isImplementedProc = addr in symbols.implementedProcedures
+            if isImplementedProc:
+                comments = list(itertools.takewhile(
+                    lambda comment: not comment.startswith(";*"), comments))
+                while comments and comments[-1].rstrip() == ";":
+                    comments.pop()
+        f.writelines(comments)
+        comments = []
+        if isProcStart and isImplementedProc:
+            f.write(
+                "{} call l{}; Implemented in c++ code\n".format(
+                    ' ' * 10,
+                    toHex(addr)))
         if line.startswith("g"):
             addr = fromHex(line[1:9])
             isImplementedVar = addr in symbols.implementedVariables
@@ -1499,6 +1514,7 @@ def process_asm_dir(asm_files, symbols):
             f.write(line)
         elif line.find("ENDP") >= 0:
             isImplementedProc = False
+    f.writelines(comments)
     f.close()
     if options.write_proc_dict:
         with open(asm_files.procedures_dict_json, "wt") as f:

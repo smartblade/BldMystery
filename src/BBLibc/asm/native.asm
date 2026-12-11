@@ -19,40 +19,10 @@
 ; .reloc   | 1004C000 | 0000159A | 0004A000 | 00002000 | 42000040 |  
 ;
 ;Section .text
-;
-;* Call:
-; 100020DA 
-;
-;* Export: ?ResetnOpenedFiles@B_IDataFile@@SAXXZ, 0100
-;
            call l10001000; Implemented in c++ code
-;
-;* Call:
-; 100020C6 
-;
-;* Export: ?GetnOpenedFiles@B_IDataFile@@SAHXZ, 00D2
-;
            call l1000100F; Implemented in c++ code
-;
-;* Call:
-; 100020D0 
-;
-;* Export: ?GetnOpenFiles@B_IDataFile@@SAHXZ, 00D0
-;
            call l10001019; Implemented in c++ code
-;
-;* Call:
-; 100020E8 
-;
-;* Export: ?SetOnOpenFunc@B_IDataFile@@SAHPAUPyObject@@@Z, 0112
-;
            call l10001023; Implemented in c++ code
-;
-;* Call:
-; 100020F5 
-;
-;* Export: ?RemoveOnOpenFunc@B_IDataFile@@SAXXZ, 00FE
-;
            call l10001096; Implemented in c++ code
 ;
 l100010E4 PROC
@@ -519,316 +489,49 @@ l100014CD: pop edi
            mov esp, ebp
            pop ebp
            ret
-;
-;* Call:
-; 10001C3B 
-;
-;* Export: ?Close@B_IDataFile@@QAEXXZ, 00A7
-;
            call l100014D2; Implemented in c++ code
-;
-;* Call:
-; 100017B4 
-;
-;* Export: ?Open@B_IDataFile@@QAEXPBDH@Z, 00F0
-;
            call l100015E2; Implemented in c++ code
-;
-;* Export: ??0B_IDataFile@@QAE@XZ, 000E
-;
            call l10001740; Implemented in c++ code
-;
-;* Call:
-; 1000447E, 10004E5F, 10006490, 10027DA8 
-;
-;* Export: ??0B_IDataFile@@QAE@PBDH@Z, 000D
-;
            call l10001788; Implemented in c++ code
-;
-;* Call:
-; 10001735, 10001992, 10001B31 
-;
-;* Export: ?ReadCacheBlock@B_IDataFile@@AAEIXZ, 00F7
-;
            call l100017C2; Implemented in c++ code
-;
-;* Export: ?Length@B_IDataFile@@QBEJXZ, 00DC
-;
            call l10001882; Implemented in c++ code
-;
-;* Call:
-; 100019FD, 1000451E, 100057F1, 10028087, 100289D7, 10028BD3, 10028D8C, 10028E9E, 
-; 10028FAF, 10029118, 1002946A, 100294E1 
-;
-;* Export: ?Seek@B_IDataFile@@QAEJJH@Z, 010B
-;
            call l100018A6; Implemented in c++ code
-;
-;* Call:
-; 100018D4, 10005591, 100057E5, 10028066, 10029403 
-;
-;* Export: ?Tell@B_IDataFile@@QAEJXZ, 011A
-;
            call l100019AF; Implemented in c++ code
-;
-;* Export: ?Peek@B_IDataFile@@QAEEXZ, 00F4
-;
            call l100019CC; Implemented in c++ code
-;
-;* Export: ?Eof@B_IDataFile@@QAEHXZ, 00B2
-;
            call l10001A0D; Implemented in c++ code
-;
-;* Call:
-; 100019F1, 10001B48, 10001B61, 10001B77, 10001B8D, 10001BA3, 10001BB9, 10001BCF, 
-; 10001BE5, 10001BFB, 10001C11, 10001C27, 1000396F, 10008E07, 10008E8C, 10008ED4, 
-; 10008F5F, 10008FA6, 10009670, 10029022, 10030228, 10031E79, 100413D3 
-;
-;* Export: ?Read@B_IDataFile@@QAEXPAXI@Z, 00F5
-;
            call l10001A33; Implemented in c++ code
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAD@Z, 0050
-;
            call l10001B55; Implemented in c++ code
-;
-;* Call:
-; 100091C0, 100091C9, 100091D2, 100289FD, 10028A06, 10028A0F, 10028B03, 10028C9B, 
-; 10028E18, 10028F0C, 10028F2A, 100293F6, 10038FF1, 1003D2C4 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAE@Z, 0051
-;
            call l10001B6B; Implemented in c++ code
-;
-;* Call:
-; 100285D9, 100285E2, 100286FD 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAF@Z, 0052
-;
            call l10001B81; Implemented in c++ code
-;
-;* Call:
-; 10004058, 100055A1, 10028076, 100285C7, 10028645, 100286A3, 1002872B, 1002886D, 
-; 1002889B, 100288C9, 100288F7 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAG@Z, 0053
-;
            call l10001B97; Implemented in c++ code
-;
-;* Call:
-; 10031F63, 10032180, 10032189, 100325A1, 1003281C, 1003289E 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAH@Z, 0054
-;
            call l10001BAD; Implemented in c++ code
-;
-;* Call:
-; 10028672, 100286CF 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAJ@Z, 0056
-;
            call l10001BC3; Implemented in c++ code
-;
-;* Call:
-; 10004068, 100055B1, 10008D07, 100285D0, 100285EB, 10028610, 10028759, 10028787, 
-; 100287B5, 100287E3, 10028811, 1002883F, 10028925, 10028953, 1002897E, 100289A9, 
-; 100323B7, 10036413, 100390E4, 1003D3BA, 10041272 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAK@Z, 0057
-;
            call l10001BD9; Implemented in c++ code
-;
-;* Call:
-; 10003912, 10004078, 10005568, 100055C1, 100064D0, 10006510, 10008D10, 10008D19, 
-; 100320AB, 100322E3, 100322EC, 100322F5, 10032307, 10032393, 1003239C, 100323A5, 
-; 100323E1, 100323EA, 100323F3, 100324D6, 100324DF, 100325B3, 100325BC, 10032619, 
-; 1003291D, 100329C6, 10032A56, 100359A8, 10035B33, 10035BFF, 10035FF8, 10036156, 
-; 100362EE, 100364CB, 100389E7, 10038BC0, 10038D00, 10038DF7, 10038F42, 1003902F, 
-; 10039173, 1003CAAE, 1003CC8A, 1003CE3A, 1003D08A, 1003D248, 1003D338, 1003D48A, 
-; 1003D648, 10041260, 100412A1 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAI@Z, 0055
-;
            call l10001BEF; Implemented in c++ code
-;
-;* Call:
-; 10009372, 1003100F, 10031018, 10031021, 1003102A, 10032801, 1003280A, 10040DD8, 
-; 10040DE1, 10040DEA, 10040DF3, 10040DFC, 10040E05 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAM@Z, 0058
-;
            call l10001C05; Implemented in c++ code
-;
-;* Call:
-; 1002A80D, 100313C4, 100322FE, 10039349 
-;
-;* Export: ??5@YAAAVB_IDataFile@@AAV0@AAN@Z, 0059
-;
            call l10001C1B; Implemented in c++ code
-;
-;* Call:
-; 100044FC, 1000455C, 100045A5, 10004EA8, 1000503E, 10005268, 10005317, 10005516, 
-; 100064B5, 100065FA, 10027DCD, 10027E00 
-;
-;* Export: ??1B_IDataFile@@QAE@XZ, 0031
-;
            call l10001C31; Implemented in c++ code
-;
-;* Call:
-; 10005C8D, 100062F8, 100273A4, 100277B1, 10029903 
-;
-;* Export: ??0B_ODataFile@@QAE@PBDH@Z, 0020
-;
            call l10001C44; Implemented in c++ code
-;
-;* Call:
-; 10001F3E, 1000206A, 100020AB 
-;
-;* Export: ?WriteCacheBlock@B_ODataFile@@AAEXXZ, 011D
-;
            call l10001DA0; Implemented in c++ code
-;
-;* Export: ?Seek@B_ODataFile@@QAEJJ@Z, 010C
-;
            call l10001E01; Implemented in c++ code
-;
-;* Call:
-; 10001F51, 10001F6A, 10001F8F, 10001FA6, 10001FBC, 10001FD2, 10001FE8, 10001FFE, 
-; 10002014, 1000202A, 10002040, 10002056, 100039B0, 10008BCE, 10008C03, 10008C24, 
-; 10008C59, 10008C7B, 10009689, 10027730, 1002774C, 10027B47, 10027B63, 10027D27, 
-; 10027D43, 1002831A, 10028330, 10030241, 10031E8F, 10041480 
-;
-;* Export: ?Write@B_ODataFile@@QAEXPBXI@Z, 011C
-;
            call l10001E86; Implemented in c++ code
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABD@Z, 0062
-;
            call l10001F5E; Implemented in c++ code
-;
-;* Call:
-; 10029A3D 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@PBD@Z, 0072
-;
            call l10001F74; Implemented in c++ code
-;
-;* Call:
-; 100091FB, 10009204, 1000920D, 10027523, 1002752C, 10027535, 10027924, 1002792D, 
-; 10027936, 100281BF, 100281C8, 100281D1, 10036D51, 10038692 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABE@Z, 0063
-;
            call l10001F9A; Implemented in c++ code
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABF@Z, 0064
-;
            call l10001FB0; Implemented in c++ code
-;
-;* Call:
-; 10003F43, 10027432, 10027444, 1002744D, 100274CF, 100274D8, 100274E1, 100274EA, 
-; 1002783F, 10027851, 1002785A, 100278D0, 100278D9, 100278E2, 100278EB, 1002810A, 
-; 1002811C, 10028125, 10028180, 10028189, 10028192, 1002819B 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABG@Z, 0065
-;
            call l10001FC6; Implemented in c++ code
-;
-;* Call:
-; 10031F3B, 10031FEB, 10031FF4, 10032767, 10032864, 100328E3 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABH@Z, 0066
-;
            call l10001FDC; Implemented in c++ code
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABJ@Z, 0068
-;
            call l10001FF2; Implemented in c++ code
-;
-;* Call:
-; 10003F61, 10008B76, 1002743B, 10027456, 100274C6, 10027848, 10027863, 100278C7, 
-; 10028113, 1002812E, 10028177, 1003246B, 10036C51, 10036DA5, 100386E6, 10041451 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABK@Z, 0069
-;
            call l10002008; Implemented in c++ code
-;
-;* Call:
-; 10003998, 10003F7F, 1000634B, 100063B9, 1000641C, 10008B7F, 10008B88, 10031F9C, 
-; 1003233B, 10032344, 1003234D, 1003235F, 10032447, 10032450, 10032459, 10032495, 
-; 1003249E, 100324A7, 1003250E, 10032517, 10032779, 10032782, 10032798, 10032975, 
-; 10032A0E, 10032A9E, 10036A43, 10036A99, 10036AEF, 10036B5E, 10036BB2, 10036C09, 
-; 10036C73, 10036CCA, 10036D1E, 10036D6F, 10036DC6, 1003850B, 1003855F, 100385B5, 
-; 1003860B, 1003865F, 100386B0, 10038707, 1003875D, 100387B6, 1003880C, 10038863, 
-; 100388BA, 1004143F, 10041464 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABI@Z, 0067
-;
            call l1000201E; Implemented in c++ code
-;
-;* Call:
-; 1000939A, 100310CF, 100310D8, 100310E1, 100310EA, 10032849, 10032852, 10040EFD, 
-; 10040F06, 10040F0F, 10040F18, 10040F21, 10040F2A 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABM@Z, 006A
-;
            call l10002034; Implemented in c++ code
-;
-;* Call:
-; 1002A835, 100313EF, 10032356, 10038940 
-;
-;* Export: ??6@YAAAVB_ODataFile@@AAV0@ABN@Z, 006B
-;
            call l1000204A; Implemented in c++ code
-;
-;* Call:
-; 10029A4B 
-;
-;* Export: ?Flush@B_ODataFile@@QAEXXZ, 00B5
-;
            call l10002060; Implemented in c++ code
-;
-;* Call:
-; 10005CB8, 1000631D, 10006439, 100273C9, 100275AC, 1002777E, 100277D6, 100279A1, 
-; 10027D75, 10029980 
-;
-;* Export: ??1B_ODataFile@@QAE@XZ, 0038
-;
            call l10002082; Implemented in c++ code
-;
-;* Call:
-; 1003E982 
-;
-;* Export: ?GetnOpenedInputFiles@@YAHXZ, 00D3
-;
            call l100020C3; Implemented in c++ code
-;
-;* Call:
-; 1003E9CC 
-;
-;* Export: ?GetnOpenInputFiles@@YAHXZ, 00D1
-;
            call l100020CD; Implemented in c++ code
-;
-;* Call:
-; 1003EA14 
-;
-;* Export: ?ResetnOpenedInputFiles@@YAXXZ, 0101
-;
            call l100020D7; Implemented in c++ code
-;
-;* Call:
-; 1003EA91 
-;
-;* Export: ?SetOnOpenInputFileFunc@@YAHPAUPyObject@@@Z, 0113
-;
            call l100020E1; Implemented in c++ code
-;
-;* Call:
-; 1003EADC 
-;
-;* Export: ?RemoveOnOpenInputFileFunc@@YAXXZ, 00FF
-;
            call l100020F2; Implemented in c++ code
 ;
            int 03h
@@ -951,9 +654,6 @@ l10002100 ENDP
 ;
            int 03h
            int 03h
-;
-;* Export: ?OK@B_IDataFile@@QBEIXZ, 00EC
-;
            call l100021E0; Implemented in c++ code
 ;
            int 03h
@@ -964,9 +664,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetFileName@B_IDataFile@@QBEPBDXZ, 00BE
-;
            call l10002200; Implemented in c++ code
 ;
            int 03h
@@ -984,9 +681,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_IDataFile@@QAEAAV0@ABV0@@Z, 0041
-;
            call l10002220; Implemented in c++ code
 ;
            int 03h
@@ -1004,9 +698,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?OK@B_ODataFile@@QBEIXZ, 00ED
-;
            call l10002250; Implemented in c++ code
 ;
            int 03h
@@ -1017,9 +708,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetFileName@B_ODataFile@@QBEPBDXZ, 00BF
-;
            call l10002270; Implemented in c++ code
 ;
            int 03h
@@ -1037,9 +725,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_ODataFile@@QAEAAV0@ABV0@@Z, 0049
-;
            call l10002290; Implemented in c++ code
 ;
            int 03h
@@ -1057,20 +742,11 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?Id@B_Name@@QBEABV1@XZ, 00D4
-;
            call l100022C0; Implemented in c++ code
 ;
            int 03h
            int 03h
-;
-;* Export: ??BB_Name@@QBEPBDXZ, 007B
-;
            call l100022D0; Implemented in c++ code
-;
-;* Export: ?Length@B_Name@@QBEIXZ, 00DD
-;
            call l100022E0; Implemented in c++ code
 ;
            int 03h
@@ -1088,15 +764,9 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??1B_NamedObj@@UAE@XZ, 0037
-;
            call l10002300; Implemented in c++ code
 ;
            int 03h
-;
-;* Export: ??0B_NamedObj@@QAE@ABV0@@Z, 001D
-;
            call l10002320; Implemented in c++ code
 ;
            int 03h
@@ -1104,9 +774,6 @@ l10002100 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_NamedObj@@QAEAAV0@ABV0@@Z, 0048
-;
            call l10002350; Implemented in c++ code
 ;
            int 03h
@@ -1289,15 +956,9 @@ l100024B2: pop ebp
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_MessageChannel@@QAE@AAVB_Name@@@Z, 0015
-;
            call l100024C0; Implemented in c++ code
 ;
            int 03h
-;
-;* Export: ??0B_MessageChannel@@QAE@XZ, 0017
-;
            call l100024F0; Implemented in c++ code
 ;
            int 03h
@@ -1312,15 +973,9 @@ l100024B2: pop ebp
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??8B_MessageChannel@@QBEHABV0@@Z, 0075
-;
            call l10002540; Implemented in c++ code
 ;
            int 03h
-;
-;* Export: ??1B_MessageChannel@@UAE@XZ, 0034
-;
            call l10002550; Implemented in c++ code
 ;
            int 03h
@@ -1331,13 +986,7 @@ l100024B2: pop ebp
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_MessageChannel@@QAE@ABV0@@Z, 0016
-;
            call l10002580; Implemented in c++ code
-;
-;* Export: ??4B_MessageChannel@@QAEAAV0@ABV0@@Z, 0045
-;
            call l100025C0; Implemented in c++ code
 ;
            int 03h
@@ -1489,9 +1138,6 @@ l10002640 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??1B_MessageManager@@QAE@XZ, 0035
-;
            call l10002710; Implemented in c++ code
 ;
            int 03h
@@ -1499,9 +1145,6 @@ l10002640 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_MessageManager@@QAEAAV0@ABV0@@Z, 0046
-;
            call l10002720; Implemented in c++ code
 ;
            int 03h
@@ -1790,12 +1433,6 @@ l100028EC ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 10002FCA, 10003043, 1000306E 
-;
-;* Export: ??1B_ListElement@@UAE@XZ, 0033
-;
            call l10002980; Implemented in c++ code
 ;
 ;* Export: ?DeleteList@B_List@@QAEXI@Z, 00AD
@@ -2426,9 +2063,6 @@ l10002E5D ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_ListElement@@QAE@XZ, 0012
-;
            call l10002EA0; Implemented in c++ code
 ;
            int 03h
@@ -2472,9 +2106,6 @@ l10002EE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetNext@B_ListElement@@QAEPAV1@XZ, 00C5
-;
            call l10002F00; Implemented in c++ code
 ;
            int 03h
@@ -2492,9 +2123,6 @@ l10002EE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetPrev@B_ListElement@@QAEPAV1@XZ, 00C7
-;
            call l10002F20; Implemented in c++ code
 ;
            int 03h
@@ -2512,9 +2140,6 @@ l10002EE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_ListElement@@QAE@ABV0@@Z, 0011
-;
            call l10002F40; Implemented in c++ code
 ;
            int 03h
@@ -2714,9 +2339,6 @@ l100030A0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??1B_List@@UAE@XZ, 0032
-;
            call l100030E0; Implemented in c++ code
 ;
            int 03h
@@ -2855,9 +2477,6 @@ l10003160 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_List@@QAEAAV0@ABV0@@Z, 0042
-;
            call l100031A0; Implemented in c++ code
 ;
            int 03h
@@ -3038,44 +2657,10 @@ l10003250 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 100039F2, 10004E46, 10005547, 1003DCBD, 10040D61, 10041245 
-;
-;* Export: ??0B_Name@@QAE@XZ, 001C
-;
            call l10003300; Implemented in c++ code
-;
-;* Call:
-; 10002501, 1000596F, 10005BD7, 10005D29, 10005DCE, 10005FE0, 10005FF0, 100061C7, 
-; 100061FD, 1000623D, 10006273, 10027E21, 10027F25, 10032557, 10034F62, 10036600, 
-; 100366CB, 10036733, 100367AF, 100393CC, 10039439, 10039539, 1003959E, 1003DCFF, 
-; 1003DD40, 10040E91, 10040EB5, 10041424 
-;
-;* Export: ??0B_Name@@QAE@PBD@Z, 001B
-;
            call l10003337; Implemented in c++ code
-;
-;* Call:
-; 10002334, 10002594, 10003882, 100038EE, 10003A18, 10003B07, 10003BB0, 10003C59, 
-; 1000438E, 10004CE5, 100066F4, 10029A74 
-;
-;* Export: ??0B_Name@@QAE@ABV0@@Z, 0019
-;
            call l100033A4; Implemented in c++ code
-;
-;* Call:
-; 10003854, 100038CB, 10003A99, 10003B4A, 10003BF3 
-;
-;* Export: ??0B_Name@@QAE@I@Z, 001A
-;
            call l10003410; Implemented in c++ code
-;
-;* Call:
-; 10004C67, 10004E53, 10004E77, 10005E84, 10005EC6, 10040FE1 
-;
-;* Export: ?String@B_Name@@QBEQADXZ, 0119
-;
            call l10003457; Implemented in c++ code
 ;
 ;* Export: ??OB_Name@@QBEIABV0@@Z, 0083
@@ -3519,12 +3104,6 @@ l10003763: mov esp, ebp
            pop ebp
            ret 00004h
 l10003730 ENDP
-;
-;* Call:
-; 10027E3C, 10027E74, 10027EC8, 10027F40, 10027F78, 10027FD0 
-;
-;* Export: ?CompareNoCase@B_Name@@QBEIPBD@Z, 00AB
-;
            call l10003769; Implemented in c++ code
 ;
 ;* Call:
@@ -3798,45 +3377,9 @@ l1000398A PROC
            pop ebp
            ret
 l1000398A ENDP
-;
-;* Call:
-; 10002316, 10002396, 1000241F, 10002456, 10002515, 1000256F, 1000260F, 100026A8, 
-; 100026E8, 1000388A, 100038F6, 10003B0F, 10003BB8, 10003C61, 10003F1D, 100043E9, 
-; 100043FD, 10004BBB, 10004EB3, 10005049, 10005273, 10005322, 10005521, 1000580B, 
-; 1000581F, 100059AF, 10005C05, 10005D89, 10005E2E, 10006134, 1000614A, 100061E4, 
-; 10006218, 1000625A, 10006290, 100081D7, 10027E57, 10027E5F, 10027E8F, 10027E97, 
-; 10027EBB, 10027EE3, 10027EEB, 10027EFF, 10027F07, 10027F5B, 10027F63, 10027F97, 
-; 10027F9F, 10027FC3, 10027FEF, 10027FF7, 1002800B, 10028013, 1002993F, 100299D8, 
-; 1003256B, 10034FF1, 10036692, 100366F4, 10036756, 100367CC, 100393EC, 10039450, 
-; 10039562, 100395CA, 100397C3, 10039806, 1003D8A6, 1003D8E6, 1003D926, 1003DBD6, 
-; 1003DBEA, 1003DD1F, 1003DD60, 10040E55, 10040EA6, 10040ECA, 10041222, 100413E1, 
-; 1004148E 
-;
-;* Export: ??1B_Name@@QAE@XZ, 0036
-;
            call l100039BA; Implemented in c++ code
-;
-;* Call:
-; 10003EC4, 10035D62, 1003967C, 10039EAC, 1003CD18, 1003CECD, 1003D11D, 1003D51D, 
-; 1003D7CA, 1003D7FC, 1003DCAF 
-;
-;* Export: ??0B_NamedObj@@QAE@XZ, 001F
-;
            call l100039E5; Implemented in c++ code
-;
-;* Call:
-; 100024CE, 1000250D, 10003EE7, 1000437F, 100298C0, 10040F7A 
-;
-;* Export: ??0B_NamedObj@@QAE@ABVB_Name@@@Z, 001E
-;
            call l10003A07; Implemented in c++ code
-;
-;* Call:
-; 100048A6, 10004921, 1000565E, 10005D63, 10005E08, 10029E51, 10029ED2, 10029F55, 
-; 1002A1F3, 10034FB6, 10036651, 1003A212, 1003A392 
-;
-;* Export: ?Id@B_NamedObj@@QBEABVB_Name@@XZ, 00D5
-;
            call l10003A2F; Implemented in c++ code
 ;
 ;* Call:
@@ -4341,9 +3884,6 @@ l10003DCE PROC
            pop ebp
            ret 00004h
 l10003DCE ENDP
-;
-;* Export: ?UpCase@B_Name@@QAEXXZ, 011B
-;
            call l10003E91; Implemented in c++ code
 ;
            int 03h
@@ -4351,10 +3891,6 @@ l10003DCE ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 1003EEC6 
-;
            call l10003EB0; Implemented in c++ code
 ;
 ;* Call:
@@ -8936,9 +8472,6 @@ l100066B0 ENDP
 ;
            int 03h
            int 03h
-;
-;* Export: ??0B_Resource@@QAE@ABV0@@Z, 0029
-;
            call l100066E0; Implemented in c++ code
 ;
            int 03h
@@ -8953,9 +8486,6 @@ l100066B0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_Resource@@QAEAAV0@ABV0@@Z, 004E
-;
            call l10006720; Implemented in c++ code
 ;
            int 03h
@@ -9131,23 +8661,12 @@ l10006830 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_Color@@QAE@XZ, 000C
-;
            call l10006860; Implemented in c++ code
 ;
            int 03h
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 1002C316, 1002C390, 1002C3EA, 1002C457, 1002C4DA, 1002C554, 1002C5AE, 1002C618, 
-; 1002CC6D, 1002CCF0, 1002CD4A, 1002CDC0, 1002CE43, 1002CEC6, 1002CF20, 1002CF96, 
-; 1002D5E0, 1002D663, 1002D6BD, 1002D733 
-;
-;* Export: ??0B_Color@@QAE@EEE@Z, 000B
-;
            call l10006890; Implemented in c++ code
 ;
            int 03h
@@ -9466,21 +8985,11 @@ l10006B30 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_Color@@QAE@ABV0@@Z, 000A
-;
            call l10006B60; Implemented in c++ code
 ;
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 1002C65D, 1002C66C, 1002C67E, 1002C6C9, 1002C6D8, 1002C6ED, 1002CFE1, 1002CFF3, 
-; 1002D005, 1002D050, 1002D065, 1002D07A 
-;
-;* Export: ??4B_Color@@QAEAAV0@ABV0@@Z, 0040
-;
            call l10006BA0; Implemented in c++ code
 ;
            int 03h
@@ -9511,9 +9020,6 @@ l10006BE0 ENDP
 ;
            int 03h
            int 03h
-;
-;* Export: ??4B_Pal@@QAEAAV0@ABV0@@Z, 004A
-;
            call l10006BF0; Implemented in c++ code
 ;
            int 03h
@@ -9531,9 +9037,6 @@ l10006BE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_BitMap@@QAEAAV0@ABV0@@Z, 003E
-;
            call l10006C20; Implemented in c++ code
 ;
            int 03h
@@ -10095,9 +9598,6 @@ l100070C0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??_FB_BitMap24@@QAEXXZ, 0091
-;
            call l100070E0; Implemented in c++ code
 ;
            push ebp
@@ -11637,9 +11137,6 @@ l10007EF0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_RItem@@QAEAAV0@ABV0@@Z, 004D
-;
            call l10007F20; Implemented in c++ code
 ;
            int 03h
@@ -11648,9 +11145,6 @@ l10007EF0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??4B_RDataTriangle@@QAEAAV0@ABV0@@Z, 004C
-;
            call l10007F40; Implemented in c++ code
 ;
            int 03h
@@ -69245,13 +68739,6 @@ l10029B30 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 10001CB0, 10004E82, 1000591F, 1000615E, 10029574, 10029764, 1003DC2B, 1003E2B1, 
-; 1003E2EA, 1003E4A0, 1003E566, 1003E60E 
-;
-;* Export: ?vararg@@YAPBDPBDZZ, 0122
-;
            call l10029BE0; Implemented in c++ code
 ;
 l10029C15 PROC
@@ -70075,17 +69562,8 @@ l1002A23E PROC
            pop ebp
            ret 00004h
 l1002A23E ENDP
-;
-;* Export: ?Open@B_MessageChannel@@UAEIXZ, 00F1
-;
            call l1002A26A; Implemented in c++ code
-;
-;* Export: ?Close@B_MessageChannel@@UAEIXZ, 00A8
-;
            call l1002A277; Implemented in c++ code
-;
-;* Export: ?Message@B_MessageChannel@@UAEIPBD@Z, 00E6
-;
            call l1002A284; Implemented in c++ code
 ;
 ;* Export: ?Message@B_MessageManager@@QAEIDABVB_Name@@@Z, 00E8
@@ -70463,18 +69941,11 @@ l1002A587: mov eax, dword ptr [ebp-018h]
            pop ebp
            ret 00004h
 l1002A4B0 ENDP
-;
-;* Export: ?OutputWin32Error@@YAXPBD@Z, 00F3
-;
            call l1002A590; Implemented in c++ code
 ;
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 10032699, 10038186 
-;
            call l1002A5F0; Implemented in c++ code
 ;
            push ebp
@@ -70947,9 +70418,7 @@ l1002AB2E: pop edi
            mov esp, ebp
            pop ebp
            ret 00004h
-;
            call l1002AB36; Implemented in c++ code
-;
            call l1002ABB3; Implemented in c++ code
 ;
            push ebp
@@ -74741,16 +74210,7 @@ l1002E0F0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Call:
-; 1002F16D, 1002F545, 1002F8F6, 100309C2, 10033355, 1003382D, 10033A6F, 10033B8A, 
-; 10034F52, 10035002, 10035D6D, 1003812D, 1003813B, 10039EB7, 1003CD23, 1003D7D5 
-;
            call l1002E190; Implemented in c++ code
-;
-;* Call:
-; 10035F59, 10035F7A 
-;
            call l1002E2AD; Implemented in c++ code
 ;
            push ebp
@@ -74815,37 +74275,15 @@ l1002E0F0 ENDP
            mov esp, ebp
            pop ebp
            ret 00018h
-;
            call l1002E4DF; Implemented in c++ code
-;
-;* Call:
-; 1003509B 
-;
            call l1002E600; Implemented in c++ code
-;
            call l1002E7D7; Implemented in c++ code
-;
            call l1002E95C; Implemented in c++ code
-;
            call l1002ECCF; Implemented in c++ code
-;
            call l1002ED3A; Implemented in c++ code
-;
-;* Call:
-; 1002EE2E, 1002EFAB 
-;
            call l1002ED7C; Implemented in c++ code
-;
-;* Call:
-; 1002EE39, 1002EFB6 
-;
            call l1002EDB2; Implemented in c++ code
-;
-;* Call:
-; 1002EE44, 1002EFC1 
-;
            call l1002EDEA; Implemented in c++ code
-;
            call l1002EE22; Implemented in c++ code
 ;
            push ebp
@@ -74909,83 +74347,32 @@ l1002E0F0 ENDP
            mov esp, ebp
            pop ebp
            ret 00004h
-;
-;* Call:
-; 10032701, 100328AC 
-;
            call l1002EF9F; Implemented in c++ code
-;
-;* Call:
-; 1003336C, 10035014 
-;
            call l1002F052; Implemented in c++ code
-;
-;* Call:
-; 10034206 
-;
            call l1002F159; Implemented in c++ code
-;
            call l1002F4BD; Implemented in c++ code
-;
-;* Call:
-; 10032ED0, 100339B6, 1003502E, 100350B5 
-;
            call l1002F537; Implemented in c++ code
-;
            call l1002F8E8; Implemented in c++ code
-;
            call l1002FAF7; Implemented in c++ code
-;
-;* Call:
-; 1003313E, 10033C9F, 10036805, 10039483 
-;
            call l1002FEB3; Implemented in c++ code
-;
            call l1002FF7B; Implemented in c++ code
-;
            call l10030017; Implemented in c++ code
-;
-;* Call:
-; 1002F11C, 1002F46D, 10033422, 10035166, 10036846, 10036887, 100394C1, 10039502 
-;
            call l100300A1; Implemented in c++ code
-;
            call l10030157; Implemented in c++ code
-;
-;* Call:
-; 100325AA, 10032895, 10039337, 10039340 
-;
            call l10030219; Implemented in c++ code
-;
-;* Call:
-; 10032770, 100328DA, 1003892E, 10038937 
-;
            call l10030232; Implemented in c++ code
-;
            call l1003024B; Implemented in c++ code
-;
            call l100302B0; Implemented in c++ code
-;
            call l10030684; Implemented in c++ code
-;
            call l1003073F; Implemented in c++ code
-;
            call l10030996; Implemented in c++ code
-;
            call l10030C3B; Implemented in c++ code
-;
            call l10030C92; Implemented in c++ code
-;
            call l10030D09; Implemented in c++ code
-;
            call l10030E05; Implemented in c++ code
-;
            call l10030EF4; Implemented in c++ code
-;
            call l10030FB9; Implemented in c++ code
-;
            call l10030FEE; Implemented in c++ code
-;
            call l100310AF; Implemented in c++ code
 ;
            int 03h
@@ -75282,7 +74669,6 @@ l100312FC ENDP
            mov esp, ebp
            pop ebp
            ret 00004h
-;
            call l100313A6; Implemented in c++ code
 ;
            push ebp
@@ -75409,111 +74795,31 @@ l100314C8 PROC
            pop ebp
            ret
 l100314C8 ENDP
-;
-;* Call:
-; 1002A799, 1002A7B9, 100367F5, 10036836, 10036877, 10039476, 100394B1, 100394F2 
-;
            call l10031505; Implemented in c++ code
-;
-;* Call:
-; 1002A8D0, 1002A954, 1002AA77, 1002AAFB, 10033F95 
-;
            call l10031561; Implemented in c++ code
-;
-;* Call:
-; 1003115B, 100311CB, 10031251, 100312C9 
-;
            call l100315C2; Implemented in c++ code
-;
-;* Call:
-; 10033EB6, 10035F9E 
-;
            call l10031623; Implemented in c++ code
-;
-;* Call:
-; 1002A77E, 1003328C, 1003350F, 10034240, 1003511D 
-;
            call l1003165E; Implemented in c++ code
-;
            call l10031699; Implemented in c++ code
-;
-;* Call:
-; 1002A7D0, 1002A8E3, 1002A967, 1002AA8A, 1002AB0E 
-;
            call l100316F7; Implemented in c++ code
-;
-;* Call:
-; 1002A6C8, 1002A7C9, 1002A8C9, 1002A94D, 1002AA70, 1002AAF4, 1002B064, 1002B07D, 
-; 1002B496, 1002B4B5, 1002B915, 1002B931, 1002B9EF, 1002BA0B, 1002BAC7, 1002BAE6, 
-; 1002BB96, 1002BBB2, 1002BE84, 1002BEA0, 1002C25A, 1002C286, 1002C727, 1002C746, 
-; 1002CB90, 1002CBCB, 1002D0A0, 1002D0BC, 1002D506, 1002D53E, 1002D833, 1002D84F, 
-; 1002D8DD, 1002D915, 1002DA98, 1002DAB7, 1002DB45, 1002DB80, 1002DCD4, 1002DCF0, 
-; 1002DD81, 1002DDBC, 1003322D, 10033263, 10033DA8, 10033DDE, 100345FA, 10034C2A, 
-; 10034C3B, 1003557D, 10035598, 100357B5, 100357D0, 10036FF4, 10037005, 100374A8, 
-; 100374C3, 100377CD, 100377EE, 1003780F, 10037830 
-;
            call l10031760; Implemented in c++ code
-;
-;* Call:
-; 100332B7, 100332E3, 1003330F, 10033FA7 
-;
            call l100317C9; Implemented in c++ code
-;
            call l1003180C; Implemented in c++ code
-;
-;* Call:
-; 1002A85D, 1002A872, 10031173, 100311E9, 1003126F, 100312E7, 10031312, 1003136D, 
-; 10031393, 1003783E 
-;
            call l1003184F; Implemented in c++ code
-;
-;* Call:
-; 100311A2, 1003129A, 1003326A, 10033DE5, 1003559F, 100357D7, 100374CA, 100377F5, 
-; 10037837 
-;
            call l10031882; Implemented in c++ code
-;
-;* Call:
-; 1002A6D0, 1002BF07, 1002BF12, 1002C261, 1002C28D, 1002C7C5, 1002C7D6, 1002CB97, 
-; 1002CBD2, 1002D13B, 1002D14C, 1002D50D, 1002D545, 1002D870, 1002D881, 1002D8E4, 
-; 1002D91C, 1002DAD8, 1002DAE9, 1002DB4C, 1002DB87, 1002DD11, 1002DD22, 1002DD88, 
-; 1002DDC3, 10031146, 100311B6, 1003123F, 100312B4, 10031955, 1003327E, 10033473, 
-; 100334FB, 10033DF9, 10034601, 1003510C, 100374D1 
-;
            call l10031913; Implemented in c++ code
-;
            call l10031949; Implemented in c++ code
-;
            call l1003199C; Implemented in c++ code
-;
            call l100319F5; Implemented in c++ code
-;
            call l10031A6C; Implemented in c++ code
-;
            call l10031AE3; Implemented in c++ code
-;
            call l10031B5A; Implemented in c++ code
-;
            call l10031BD1; Implemented in c++ code
-;
            call l10031C0C; Implemented in c++ code
-;
            call l10031CF0; Implemented in c++ code
-;
            call l10031D77; Implemented in c++ code
-;
            call l10031E07; Implemented in c++ code
-;
-;* Call:
-; 1002A804, 100313BB, 10031F5A, 100321B2, 100321BB, 10032813, 10032926, 1003292F, 
-; 10032938, 100329CF, 100329D8, 10032A5F, 10032A68, 10039352 
-;
            call l10031E6D; Implemented in c++ code
-;
-;* Call:
-; 1002A82C, 100313E6, 10031F32, 100321DA, 100321E3, 1003285B, 1003297E, 10032987, 
-; 10032990, 10032A17, 10032A20, 10032AA7, 10032AB0, 10038949 
-;
            call l10031E83; Implemented in c++ code
 ;
            int 03h
@@ -75921,26 +75227,8 @@ l100321C8 PROC
            pop ebp
            ret
 l100321C8 ENDP
-;
-;* Call:
-; 100346C0, 10034793, 1003D6C8 
-;
-;* Export: ??0B_MeshEdge@@QAE@XZ, 0014
-;
            call l100321F0; Implemented in c++ code
-;
-;* Call:
-; 100344F1 
-;
-;* Export: ??0B_MeshEdge@@QAE@III@Z, 0013
-;
            call l1003221C; Implemented in c++ code
-;
-;* Call:
-; 10034535 
-;
-;* Export: ??8B_MeshEdge@@QBEIABV0@@Z, 0074
-;
            call l1003227E; Implemented in c++ code
 ;
 ;* Call:
@@ -76879,17 +76167,8 @@ l10032A75 PROC
            pop ebp
            ret
 l10032A75 ENDP
-;
-;* Export: ?ClassId@B_ObjDscr@@UBEGXZ, 00A2
-;
            call l10032ABD; Implemented in c++ code
-;
-;* Export: ?CheckSum@B_ObjDscr@@UBEKXZ, 00A1
-;
            call l10032ACC; Implemented in c++ code
-;
-;* Export: ?SerialSize@B_ObjDscr@@UBEIXZ, 010D
-;
            call l10032AD9; Implemented in c++ code
 ;
 ;* Call:
@@ -78772,12 +78051,6 @@ l100342B7: pop edi
            pop ebp
            ret
 l100335C3 ENDP
-;
-;* Call:
-; 100344DA 
-;
-;* Export: ?GetVtxNode@B_ObjDscr@@QAEHI@Z, 00CE
-;
            call l100342BD; Implemented in c++ code
 ;
 l10034345 PROC
@@ -83936,9 +83209,6 @@ g10037E74  dd l10037B99
            dd l1003786E
            dd l10037584
 l1003737B ENDP
-;
-;* Export: ?EdgeFaceGrp@B_ObjDscr@@QAEEI@Z, 00B1
-;
            call l10037E84; Implemented in c++ code
 ;
 ;* Call:
@@ -100089,26 +99359,9 @@ l10040CE6 PROC
            pop ebp
            ret 00018h
 l10040CE6 ENDP
-;
-;* Call:
-; 100323AE 
-;
            call l10040D58; Implemented in c++ code
-;
-;* Call:
-; 10032462 
-;
            call l10040E61; Implemented in c++ code
-;
-;* Call:
-; 10040F5D 
-;
-;* Export: ??0B_RItem@@QAE@K@Z, 0028
-;
            call l10040F39; Implemented in c++ code
-;
-;* Export: ??0B_RDataTriangle@@QAE@XZ, 0027
-;
            call l10040F51; Implemented in c++ code
 ;
 ;* Export: ??0B_ParticleGType@@QAE@ABVB_Name@@0KI@Z, 0024
