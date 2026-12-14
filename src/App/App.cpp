@@ -738,7 +738,7 @@ void B_App::LoadLevel(const char *script)
 
     this->unknownPtrForCamera = NUM_3F266666;
 
-    B_world.unknown_00439F5D();
+    B_world.InitLogic();
 
     this->player1 = NULL;
 

@@ -64,7 +64,7 @@ public:
     virtual void unknown_method098();
     virtual void unknown_method09C();
     virtual void unknown_method0A0();
-    virtual void unknown_method0A4();
+    virtual void OnTimer(double time);
     virtual void unknown_method0A8();
     virtual void unknown_method0AC();
     virtual void unknown_method0B0();
