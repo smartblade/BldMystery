@@ -365225,51 +365225,7 @@ l00508935 ENDP
 ;
 ;* Export: SubscribeEntityToList, 01F5
 ;
-l00508B11 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000014h
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call l0050340C
-           add esp, 000000004h
-           mov dword ptr [ebp-004h], eax
-           mov ecx, dword ptr [ebp+00Ch]
-           push ecx
-           lea ecx, [ebp-00Ch]
-           call [__imp_??0B_Name@@QAE@PBD@Z]; [BBLibc.??0B_Name@@QAE@PBD@Z].
-           cmp dword ptr [ebp-004h], 000000000h
-           je l00508B69
-           lea edx, [ebp-00Ch]
-           push edx
-           mov eax, dword ptr [ebp-004h]
-           mov edx, dword ptr [eax]
-           mov ecx, dword ptr [ebp-004h]
-           call [edx+00000008Ch]
-           and eax, 0000000FFh
-           test eax, eax
-           je l00508B69
-           mov dword ptr [ebp-010h], 000000001h
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov eax, dword ptr [ebp-010h]
-           jmp l00508B7C
-;
-;* Jump:
-; 00508B37(C), 00508B52(C) 
-;
-l00508B69: mov dword ptr [ebp-014h], 000000000h
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov eax, dword ptr [ebp-014h]
-;
-;* Jump:
-; 00508B67(U) 
-;
-l00508B7C: mov esp, ebp
-           pop ebp
-           ret
-l00508B11 ENDP
+           call l00508B11; Implemented in c++ code
 ;
 ;* Export: MessageEvent, 013E
 ;
@@ -366523,118 +366479,19 @@ l0050966F ENDP
 ;
 ;* Export: RemoveEntityFromList, 0164
 ;
-l0050973E PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000014h
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call l0050340C
-           add esp, 000000004h
-           mov dword ptr [ebp-004h], eax
-           mov ecx, dword ptr [ebp+00Ch]
-           push ecx
-           lea ecx, [ebp-00Ch]
-           call [__imp_??0B_Name@@QAE@PBD@Z]; [BBLibc.??0B_Name@@QAE@PBD@Z].
-           cmp dword ptr [ebp-004h], 000000000h
-           je l00509796
-           lea edx, [ebp-00Ch]
-           push edx
-           mov eax, dword ptr [ebp-004h]
-           mov edx, dword ptr [eax]
-           mov ecx, dword ptr [ebp-004h]
-           call [edx+000000090h]
-           and eax, 0000000FFh
-           test eax, eax
-           je l00509796
-           mov dword ptr [ebp-010h], 000000001h
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov eax, dword ptr [ebp-010h]
-           jmp l005097A9
-;
-;* Jump:
-; 00509764(C), 0050977F(C) 
-;
-l00509796: mov dword ptr [ebp-014h], 000000000h
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov eax, dword ptr [ebp-014h]
-;
-;* Jump:
-; 00509794(U) 
-;
-l005097A9: mov esp, ebp
-           pop ebp
-           ret
-l0050973E ENDP
+           call l0050973E; Implemented in c++ code
 ;
 ;* Export: CreateTimer, 006C
 ;
-l005097AD PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 00000000Ch
-           mov eax, dword ptr [ebp+010h]
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           push ecx
-           mov edx, dword ptr [ebp+008h]
-           push edx
-           lea ecx, [ebp-00Ch]
-           call [__imp_??0B_Name@@QAE@PBD@Z]; [BBLibc.??0B_Name@@QAE@PBD@Z].
-           push eax
-           mov ecx, offset g005E0B88
-           call l0043DE3C
-           and eax, 0000000FFh
-           mov dword ptr [ebp-004h], eax
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov eax, dword ptr [ebp-004h]
-           mov esp, ebp
-           pop ebp
-           ret
-l005097AD ENDP
+           call l005097AD; Implemented in c++ code
 ;
 ;* Export: GetnTimers, 0115
 ;
-l005097EB PROC
-           push ebp
-           mov ebp, esp
-           mov ecx, offset g005E0B88
-           call l0043AFE8
-           pop ebp
-           ret
-l005097EB ENDP
+           call l005097EB; Implemented in c++ code
 ;
 ;* Export: GetTimerInfo, 0101
 ;
-l005097FA PROC
-           push ebp
-           mov ebp, esp
-           cmp dword ptr [ebp+008h], 000000000h
-           jnl l00509807
-           xor eax, eax
-           jmp l0050981D
-;
-;* Jump:
-; 00509801(C) 
-;
-l00509807: mov eax, dword ptr [ebp+010h]
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           push ecx
-           mov edx, dword ptr [ebp+008h]
-           push edx
-           mov ecx, offset g005E0B88
-           call l0043B052
-;
-;* Jump:
-; 00509805(U) 
-;
-l0050981D: pop ebp
-           ret
-l005097FA ENDP
+           call l005097FA; Implemented in c++ code
 ;
 ;* Export: GetEntityIntProperty, 00B3
 ;
