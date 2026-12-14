@@ -8,14 +8,14 @@
 
 struct PyObject;
 class B_Entity;
-class B_Sector;
+class B_MapSector;
 
 class unknown204
 {
 public:
     int InsideAA(int AA);
 
-    B_Sector *sector;
+    B_MapSector *sector;
 };
 
 class B_SectorLights
@@ -83,11 +83,11 @@ public:
     int sectorIndex;
 };
 
-class B_Sector : public B_Array<B_Surface>
+class B_MapSector : public B_Array<B_Surface>
 {
 public:
-    B_Sector();
-    virtual ~B_Sector();
+    B_MapSector();
+    virtual ~B_MapSector();
     void CalculateBoundingBox();
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
@@ -131,9 +131,9 @@ public:
     char unknownFields208[24];
 };
 
-B_IDataFile &operator >>(B_IDataFile &file, B_Sector &sector);
+B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector);
 
-class B_Map : public B_Array<B_Sector>
+class B_Map : public B_Array<B_MapSector>
 {
 public:
     B_Map();

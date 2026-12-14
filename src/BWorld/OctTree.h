@@ -46,7 +46,7 @@ public:
 
     int IsPointInside(const B_Vector *point);
 
-    B_Sector *sector;
+    B_MapSector *sector;
     int numSurfaces;
     B_Surface *surfaces[64];
     int hasNoIntersections;
@@ -71,7 +71,7 @@ public:
 
     unsigned int size;
 
-    B_Sector *sectors[0x200];
+    B_MapSector *sectors[0x200];
 };
 
 #define B_OCT_NODE_CID_BRANCH              8801
@@ -138,11 +138,11 @@ public:
     virtual void CollectSectorsInBox(const B_BoundingBox &, B_OctTreeSectorsList *, double) override;
     virtual void CollectSectorsAtPoint(const B_Vector &localPos, B_OctTreeSectorsList *outList, double halfSize) override;
 
-    B_Sector *sectors;
+    B_MapSector *sectors;
 };
 
 
-class B_SectorListNode : public B_OctantNodeBase, public B_Array<B_Sector>
+class B_SectorListNode : public B_OctantNodeBase, public B_Array<B_MapSector>
 {
 public:
 
@@ -176,4 +176,8 @@ public:
 };
 
 
-extern B_OctantNodeBase *BuildNode(const B_Array<B_Sector> &, double sizeThreshold, const B_BoundingBox &);
+extern B_OctantNodeBase *BuildNode(
+    const B_Array<B_MapSector> &,
+    double sizeThreshold,
+    const B_BoundingBox &
+);

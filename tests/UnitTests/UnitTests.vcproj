@@ -294,7 +294,7 @@
 					>
 				</File>
 				<File
-					RelativePath=".\Blade\BWorld\SectorTests.cpp"
+					RelativePath=".\Blade\BWorld\MapSectorTests.cpp"
 					>
 				</File>
 				<File
@@ -470,6 +470,10 @@
 					>
 					<File
 						RelativePath=".\Blade\Physics\ContactList.h\ContactListTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\Physics\ContactList.h\ContactPointPoolTests.cpp"
 						>
 					</File>
 					<File

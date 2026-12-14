@@ -17,11 +17,11 @@
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0044F052
-* VC++ mangling:          ?Intersects@B_BoundingBox@@QBEIPBVB_Sector@@@Z
+* VC++ mangling:          ?Intersects@B_BoundingBox@@QBEIPBVB_MapSector@@@Z
 */
 
 #ifndef BLD_NATIVE
-unsigned int B_BoundingBox::Intersects(const B_Sector *sector) const
+unsigned int B_BoundingBox::Intersects(const B_MapSector *sector) const
 {
     return 0;
 }
@@ -31,17 +31,17 @@ unsigned int B_BoundingBox::Intersects(const B_Sector *sector) const
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004501C1
-* VC++ mangling:          ?CollectIntersectingSectors@B_BoundingBox@@QAEXABV?$B_Array@VB_Sector@@@@AAV2@@Z
+* VC++ mangling:          ?CollectIntersectingSectors@B_BoundingBox@@QAEXABV?$B_Array@VB_MapSector@@@@AAV2@@Z
 */
 
 void B_BoundingBox::CollectIntersectingSectors(
-    const B_Array<B_Sector> &sectors,
-    B_Array<B_Sector> &outBuffer
+    const B_Array<B_MapSector> &sectors,
+    B_Array<B_MapSector> &outBuffer
 )
 {
     for (unsigned int i = 0; i < sectors.size; i++)
     {
-        B_Sector *sector = sectors.elements[i];
+        B_MapSector *sector = sectors.elements[i];
         if (this->Intersects(sector))
         {
             outBuffer.Append(sectors.elements[i]);
@@ -147,7 +147,7 @@ int LeafNode::GetTypeID()
 
 B_SectorListNode::B_SectorListNode()
 :
-    B_Array<B_Sector>(1)
+    B_Array<B_MapSector>(1)
 {
 }
 
@@ -236,11 +236,11 @@ void B_OctTree::Clear()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00450823
-* VC++ mangling:          ?BuildNode@@YAPAVB_OctantNodeBase@@ABV?$B_Array@VB_Sector@@@@NABVB_BoundingBox@@@Z
+* VC++ mangling:          ?BuildNode@@YAPAVB_OctantNodeBase@@ABV?$B_Array@VB_MapSector@@@@NABVB_BoundingBox@@@Z
 */
 
 B_OctantNodeBase *BuildNode(
-    const B_Array<B_Sector> &map,
+    const B_Array<B_MapSector> &map,
     double sizeThreshold,
     const B_BoundingBox &worldBB
 )
@@ -270,7 +270,7 @@ B_OctantNodeBase *BuildNode(
     else
     {
         B_BoundingBox childBB;
-        B_Array<B_Sector> outBuffer;
+        B_Array<B_MapSector> outBuffer;
         B_OctantNode *node = new B_OctantNode();
         B_Vector center = (worldBB.minCoords + worldBB.maxCoords) * 0.5;
         childBB.minCoords = worldBB.minCoords;
@@ -837,7 +837,7 @@ int B_OctTreeSectorsList::BuildSurfaceCache(
     unsigned int i = 0;
     for (i = 0; i < this->size; i++)
     {
-        B_Sector *current_sector = this->sectors[i];
+        B_MapSector *current_sector = this->sectors[i];
         cache->elements[cache->count].sector = current_sector;
         cache->elements[cache->count].numSurfaces = 0;
         unsigned int j;
