@@ -120,7 +120,6 @@ EXPORTS
     ChangeEntityArrow
     SeverLimb
     SetCombatGroup
-    SubscribeEntityToList
     MessageEvent
     InterruptCombat
     GetParticleEntity
@@ -133,10 +132,6 @@ EXPORTS
     Abs2RelVectorN
     Abs2RelPointN
     SQDistance2
-    RemoveEntityFromList
-    CreateTimer
-    GetnTimers
-    GetTimerInfo
     GetEntityIntProperty
     GetEntityFloatProperty
     GetEntityStringProperty
@@ -155,9 +150,6 @@ EXPORTS
     GetEntityInternalState
     AddSoundAnim
     AddSoundEvent
-    RemoveScheduledFunc
-    GetnScheduledFuncs
-    GetScheduledFunc
     EntityRotate
     EntityRotateAbs
     EntityRotateRel

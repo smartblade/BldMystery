@@ -61,6 +61,11 @@ public:
         return B_SUBSCRIPTION_LIST_CID_TIMER;
     }
 
+    double GetPeriod()
+    {
+        return this->period;
+    }
+
     void SetPeriod(double period);
 
     double period;
@@ -158,13 +163,36 @@ class B_World
 public:
     B_World(double lastTime);
     ~B_World();
-    void unknown_00439F5D();
+    void InitLogic();
+    void ReinitLogic();
     void ClearWorld(int mode);
     double GetTime();
     int SetTime(double time);
     void GoToTime(double time);
+    void UpdateTimers(double time);
+    unsigned int NumLists();
+    unsigned int NumTimers();
+    int GetTimerInfo(int index, const char **name, double *period);
+    unsigned int NumFrameLists();
     void AddScheduledFunc(
         double time, PyObject *func, PyObject *args, const char *name);
+    void AddScheduledFunc(
+        double time,
+        ScheduledNativeFunc nativeFunc,
+        void *nativeArg,
+        const char *name
+    );
+    void RemoveScheduledFunc(const char *name);
+    void ClearScheduledFuncs();
+    void RunScheduledFuncs(double time);
+    unsigned int NumScheduledFuncs();
+    int GetScheduledFunc(
+        int index,
+        PyObject **func,
+        PyObject **args,
+        const char **name,
+        double *time
+    );
     void Update(
         B_ViewPose *viewPose,
         void *cameraView,
@@ -188,6 +216,14 @@ public:
         int,
         void *
     );
+    bool CreateList(const B_Name &name);
+    bool CreateTimer(const B_Name &name, double period);
+    bool CreateFrameList(const B_Name &name, int period);
+    void ClearLists();
+    bool DeleteList(const B_Name &name);
+    bool SubscribeToList(const B_Name &name, B_Entity *entity);
+    bool RemoveFromList(const B_Name &name, B_Entity *entity);
+    void RemoveFromAllLists(B_Entity *entity);
     const char *GenerateEntityName(const char *prefix);
     int SetTriggerSectorFunc(
         const char *trigger_sector_name,
@@ -211,6 +247,12 @@ public:
     unsigned int NumEntities()
     {
         return entities.Size();
+    }
+
+    int RemoveEntity(const B_Name &name, int deleteEntity)
+    {
+        assert(name);
+        return this->entities.Remove(name, deleteEntity);
     }
 
     bool RemoveEntity(const char *name, int deleteEntity)

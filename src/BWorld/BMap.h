@@ -145,7 +145,6 @@ public:
     int ClearSectorOnLeaveFunc(unsigned int sectorIndex);
     int ClearSectorOnHitFunc(unsigned int sectorIndex);
 
-private:
     B_Array<void> unknown018;
     int unknown030;
 };

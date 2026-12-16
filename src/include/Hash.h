@@ -30,8 +30,8 @@ public:
 
     int Remove(const B_Name &key, int deleteItem)
     {
-        unsigned int hashValue = HashValue(key);
-        int index = hash[hashValue].FindItemIndex(key);
+        unsigned int listIndex = HashValue(key);
+        int index = hash[listIndex].FindItemIndex(key);
         if (index != -1)
         {
             size--;
@@ -39,7 +39,7 @@ public:
             {
                 lastItem = NULL;
             }
-            hash[hashValue].Remove(index, deleteItem);
+            hash[listIndex].Remove(index, deleteItem);
             return true;
         }
         return false;
@@ -87,15 +87,15 @@ public:
 
     unsigned int HashValue(const B_Name &key)
     {
-        unsigned int hashValue = 0;
+        unsigned int sum = 0;
         int len = key.Length();
         const char *str = key.String();
         for (int i = 0; i < len; i++)
         {
-            hashValue += str[i];
+            sum += str[i];
         }
-        hashValue = hashValue & 0xFF;
-        return hashValue;
+        sum = sum & 0xFF;
+        return sum;
     }
 
     int FindItemIndex(const B_Array<T> &items, const char *key)
