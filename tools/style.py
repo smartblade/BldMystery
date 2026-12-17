@@ -53,6 +53,7 @@ SOURCE_EXTENSIONS = (".c", ".cpp", ".h")
 # third party code, generated code and code with many violations
 IGNORED_PATHS = [
     "src/Python-1.5.2",
+    "src/BBLibc/libjpeg",
     "src/BladeExt",
     "src/NetBlade",
     "src/netgame",
