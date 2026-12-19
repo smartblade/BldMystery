@@ -23,9 +23,7 @@ extern long BmpHandle(const char *bmpName);
 extern const char *BmpName(long handle);
 extern void SetFlags(long flags);
 extern int nTextures(void);
-extern int GetTextureInfo(
-        int index, int &w, int &h, int &depth
-);
+extern int GetTextureInfo(int index, int &w, int &h, int &depth);
 extern void SetVideoSettings(float gamma, float contrast, float brightness);
 extern void SetGammaCorrection(float gamma);
 extern float GetGammaCorrection(void);

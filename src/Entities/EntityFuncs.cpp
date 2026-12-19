@@ -408,9 +408,7 @@ int DeleteCameraEvent(const char *entity_name, int frame)
 * Entry point:            0x005046DB
 */
 
-int CameraAddSourceNode(
-    const char *entity_name, float time, B_Vector position
-)
+int CameraAddSourceNode(const char *entity_name, float time, B_Vector position)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -428,9 +426,7 @@ int CameraAddSourceNode(
 * Entry point:            0x0050472F
 */
 
-int CameraAddTargetNode(
-    const char *entity_name, float time, B_Vector position
-)
+int CameraAddTargetNode(const char *entity_name, float time, B_Vector position)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -528,9 +524,7 @@ int CameraSetEndTangentTargetNode(
 * Entry point:            0x005048BF
 */
 
-int CameraSetPersonView(
-    const char *entity_name, const char *person_name
-)
+int CameraSetPersonView(const char *entity_name, const char *person_name)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -586,9 +580,7 @@ int CameraCut(const char *entity_name)
 * Entry point:            0x005049E2
 */
 
-int CameraSetTravelingView(
-    const char *entity_name, int s_type, int t_type
-)
+int CameraSetTravelingView(const char *entity_name, int s_type, int t_type)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -694,8 +686,7 @@ int ChangeEntityStatic(const char *entity_name, int is_static)
         PyObject *func084 = objectEntity->func084;
         Py_XINCREF(func084);
         B_world.RemoveEntity(name.String(), true);
-        B_PhysicSIEntity *physicEntity = new B_PhysicSIEntity(
-            name, kind, true);
+        B_PhysicSIEntity *physicEntity = new B_PhysicSIEntity(name, kind, true);
         if (physicEntity == NULL)
         {
             mout << "ChangeEntityKind() -> Error al crear B_PhysicSIEntity()\n";
@@ -783,9 +774,7 @@ int ChangeEntityArrow(const char *entity_name, int is_arrow)
 * Entry point:            0x0050888E
 */
 
-int SetNextAttack(
-    const char *entity_name, const char *attack, int *res
-)
+int SetNextAttack(const char *entity_name, const char *attack, int *res)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity != NULL && entity->IsClassOf(B_ENTITY_CID_PERSON))
@@ -829,9 +818,7 @@ void SetCombatGroup()
 #ifndef BLD_NATIVE
 int SubscribeEntityToList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *timer_name
-    ) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
     return bld_proc(entity_name, timer_name);
 }
 #endif
@@ -1086,9 +1073,7 @@ double SQDistance2(const char *entity_name1, const char *entity_name2)
 #ifndef BLD_NATIVE
 int RemoveEntityFromList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *timer_name
-    ) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
     return bld_proc(entity_name, timer_name);
 }
 #endif
@@ -1413,9 +1398,7 @@ int SetEntityFuncProperty(
 #ifndef BLD_NATIVE
 int SetEntityInternalState(const char *entity_name, PyObject *internal_state)
 {
-    int (*bld_proc)(
-        const char *entity_name, PyObject *internal_state
-    ) = NULL;
+    int (*bld_proc)(const char *entity_name, PyObject *internal_state) = NULL;
     return bld_proc(entity_name, internal_state);
 }
 #endif
@@ -1427,9 +1410,7 @@ int SetEntityInternalState(const char *entity_name, PyObject *internal_state)
 #ifndef BLD_NATIVE
 int GetEntityInternalState(const char *entity_name, PyObject **internal_state)
 {
-    int (*bld_proc)(
-        const char *entity_name, PyObject **internal_state
-    ) = NULL;
+    int (*bld_proc)(const char *entity_name, PyObject **internal_state) = NULL;
     return bld_proc(entity_name, internal_state);
 }
 #endif
@@ -1697,9 +1678,7 @@ int EntityAddAnmEventFunc(
 #ifndef BLD_NATIVE
 int EntityDelAnmEventFunc(const char *entity_name, const char *anm_event)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *anm_event
-    ) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *anm_event) = NULL;
     return bld_proc(entity_name, anm_event);
 }
 #endif
@@ -2093,8 +2072,7 @@ int RemoveFromInventLeft2(const char *entity_name)
 * Entry point:            0x00519375
 */
 
-int CanISee(
-    const char *entity_name, const char *seen_entity_name, int *canISee)
+int CanISee(const char *entity_name, const char *seen_entity_name, int *canISee)
 {
     B_Entity *thisEntity = GetEntity(entity_name);
     if (thisEntity == NULL)

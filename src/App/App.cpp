@@ -313,9 +313,7 @@ int B_App::SetAppMode(const B_Name &mode)
         B_3D_raster_device->SetRasterParameter("CacheStretchImages", "1");
         return true;
     }
-    mout << vararg(
-        "B_App::SetAppMode() -> Unknown mode: %s.\n",
-        mode.String());
+    mout << vararg("B_App::SetAppMode() -> Unknown mode: %s.\n", mode.String());
     return false;
 }
 
@@ -625,8 +623,7 @@ bool B_App::ProcessEvents()
             {
                 if (this->saveToBmp == 1.0f)
                 {
-                    bitMap->SaveToBMP(
-                        vararg("snp%5d.bmp", this->numSavedBMPs));
+                    bitMap->SaveToBMP(vararg("snp%5d.bmp", this->numSavedBMPs));
                     ++this->numSavedBMPs;
                 }
                 else
@@ -765,10 +762,7 @@ void B_App::LoadLevel(const char *script)
         this->player1 = B_world.GetEntity(PLAYER);
         if (!this->player1)
         {
-            this->ExitWithError(
-                "Error",
-                "Player1 not declared in pj.py"
-            );
+            this->ExitWithError("Error", "Player1 not declared in pj.py");
         }
 
         this->camera->unknown_004EB1AA(this->player1);

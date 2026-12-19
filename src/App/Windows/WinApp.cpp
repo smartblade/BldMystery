@@ -263,8 +263,7 @@ bool B_WinApp::Start()
         file >> bitMap;
         B_3D_raster_device->ClsRGB(0, 0, 0);
         B_3D_raster_device->SetPosition(0.0f, 0.0f);
-        B_3D_raster_device->DrawImage(
-            640, 480, "BGR", "Stretch", bitMap.data);
+        B_3D_raster_device->DrawImage(640, 480, "BGR", "Stretch", bitMap.data);
         B_3D_raster_device->SwapBuffers();
         this->ProcessMessage();
     }
@@ -399,10 +398,7 @@ bool B_WinApp::ProcessEvents()
 
     if (counter == 60)
     {
-        SetWindowText(
-            this->window,
-            vararg("%s %.1f", "Blade", this->FPS20)
-        );
+        SetWindowText(this->window, vararg("%s %.1f", "Blade", this->FPS20));
         counter = 0;
     }
 

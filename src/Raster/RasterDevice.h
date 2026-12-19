@@ -71,8 +71,7 @@ public:
     virtual void SetBrightness(float brightness) = 0;
     virtual float GetBrightness() = 0;
 
-    virtual void SetVideoSettings(
-        float gamma, float contrast, float brightness)
+    virtual void SetVideoSettings(float gamma, float contrast, float brightness)
     {
     }
 
@@ -99,9 +98,7 @@ public:
     virtual const char *BmpName(long handle) = 0;
     virtual B_Name GetAtmosphereName(int atmosphereHandle) = 0;
     virtual void update_dome() = 0;
-    virtual int GetTextureInfo(
-        int index, int &w, int &h, int &depth
-    ) = 0;
+    virtual int GetTextureInfo(int index, int &w, int &h, int &depth) = 0;
     virtual void unknown058() = 0;
     virtual void unknown05C() = 0;
     virtual void unknown060() = 0;
@@ -589,8 +586,7 @@ public:
     ) = 0;
     virtual void RemoveBackgroundImage() = 0;
 
-    virtual int SetRasterParameter(
-        const char *parameter, const char *value)
+    virtual int SetRasterParameter(const char *parameter, const char *value)
     {
         return 0;
     }

@@ -1932,9 +1932,7 @@ int GetTextWH(const char *text, double *w, double *h)
 * Entry point:            0x0042B672
 */
 
-int GetScreenRect(
-    double *x_min, double *y_min, double *x_max, double *y_max
-)
+int GetScreenRect(double *x_min, double *y_min, double *x_max, double *y_max)
 {
     B_CameraView cameraView;
     float coef1 = 1.0f;
@@ -2138,9 +2136,7 @@ double *GetTriggerSectorPoints(const char *trigger_sector_name)
 * Entry point:            0x0042BD18
 */
 
-int SetTriggerSectorData(
-    const char *trigger_sector_name, PyObject *data
-)
+int SetTriggerSectorData(const char *trigger_sector_name, PyObject *data)
 {
     return B_world.SetTriggerSectorData(trigger_sector_name, data);
 }

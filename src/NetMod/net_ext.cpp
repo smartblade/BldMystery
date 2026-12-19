@@ -290,9 +290,7 @@ boolean NetSetObjectState(const char *entity_name, boolean state)
 
 #ifndef BLD_NATIVE
 
-void NetAddEventUserFunc(
-        const char *action, PyObject *func, int ignore_host
-)
+void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 {
 }
 

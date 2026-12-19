@@ -7,8 +7,6 @@ public:
         unsigned long idFrom, void *message, unsigned long messageSize
     ) = 0;
     virtual void player_destroyed(unsigned long playerId) = 0;
-    virtual void player_created(
-        unsigned long playerId, const char *name
-    ) = 0;
+    virtual void player_created(unsigned long playerId, const char *name) = 0;
     virtual void unknown00C(int i1, int i2, int i3, const char *s) = 0;
 };
