@@ -300,6 +300,26 @@ Lines are not longer than 80 characters. Long lines are wrapped this way:
   );
   ```
 
+- A long string literal is split into parts on separate lines. The parts
+  of a literal starting on its own line after `=` are at one level, like
+  the operands of an assigned expression:
+
+  ```cpp
+  char initPathNoConsole[] =
+      "import sys;"
+      "sys.path.append(\".\");"
+  ```
+
+  The continuation parts of a literal which is an argument of a call or an
+  operand of another expression are indented once more, like the
+  continuation lines of an argument:
+
+  ```cpp
+  mout <<
+      "_O_CREAT and _O_EXCL flags specified, but filename "
+          "already exists\n";
+  ```
+
 ## Expressions
 
 - Fields and methods of the object are accessed with explicit `this->`:

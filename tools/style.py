@@ -21,6 +21,10 @@ Rules:
               not with an include guard, except REPEATED_HEADERS
     label     a block after a label of switch declares variables: the
               statements of a label without declarations have no braces
+    string    the parts of a string literal split into several lines are
+              at one level if the literal starts on its own line after '=',
+              the continuation parts of other literals are indented once
+              more than the first part (only checked)
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -28,9 +32,9 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once or label ('check' checks all
-                  rules without it, 'fix' requires it and doesn't apply
-                  wrap and indent)
+                  trailing, wrap, indent, once, label or string ('check'
+                  checks all rules without it, 'fix' requires it and
+                  doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -69,7 +73,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign")
+    "label", "assign", "string")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -741,6 +745,52 @@ def _fix_assign(lines):
     return [line for i, line in enumerate(lines) if i not in removed]
 
 
+# Rule 'string'
+
+_STRING_START_REGEXP = re.compile(r'^L?"')
+
+
+def _code_lines(lines):
+    return [
+        (index, line.code.strip()) for index, line in enumerate(lines)
+        if line.code.strip()]
+
+
+def _check_string(lines):
+    """Parts of a string literal split into several lines. The parts of a
+    literal starting on its own line after '=' are at one level, the
+    continuation parts of other literals are indented once more than the
+    line of the first part."""
+    code_lines = _code_lines(lines)
+    i = 0
+    while i < len(code_lines) - 1:
+        first, code = code_lines[i]
+        if not (
+            code.endswith('"') and
+            _STRING_START_REGEXP.match(code_lines[i + 1][1])
+        ):
+            i += 1
+            continue
+        expected = len(_indentation(lines[first].text))
+        if not (
+            _STRING_START_REGEXP.match(code) and i > 0 and
+            _ASSIGNMENT_END_REGEXP.search(code_lines[i - 1][1])
+        ):
+            expected += len(_INDENT)
+        while (
+            i < len(code_lines) - 1 and code_lines[i][1].endswith('"') and
+            _STRING_START_REGEXP.match(code_lines[i + 1][1])
+        ):
+            i += 1
+            index = code_lines[i][0]
+            indent = len(_indentation(lines[index].text))
+            if indent != expected:
+                yield index, (
+                    "part of a split string literal indented by {} spaces, "
+                    "expected {}".format(indent, expected))
+        i += 1
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -751,6 +801,7 @@ _CHECKS = {
     "once": _check_once,
     "label": _check_label,
     "assign": _check_assign,
+    "string": _check_string,
 }
 _FIXES = {
     "pointer": _fix_pointer,
