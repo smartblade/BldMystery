@@ -431,12 +431,12 @@ void B_World::RunScheduledFuncs(double time)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0043C14F
-* VC++ mangling:          ?NumScheduledFuncs@B_World@@QAEIXZ
+* VC++ mangling:          ?NumScheduledFuncs@B_World@@QAEHXZ
 */
 
-unsigned int B_World::NumScheduledFuncs()
+int B_World::NumScheduledFuncs()
 {
-    return this->scheduledFuncs.size;
+    return static_cast<int>(this->scheduledFuncs.size);
 }
 
 

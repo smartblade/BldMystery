@@ -174,7 +174,7 @@ public:
     void RemoveScheduledFunc(const char *name);
     void ClearScheduledFuncs();
     void RunScheduledFuncs(double time);
-    unsigned int NumScheduledFuncs();
+    int NumScheduledFuncs();
     int GetScheduledFunc(
         int index,
         PyObject **func,
