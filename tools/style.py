@@ -21,6 +21,9 @@ Rules:
               not with an include guard, except REPEATED_HEADERS
     label     a block after a label of switch declares variables: the
               statements of a label without declarations have no braces
+    assign    an assigned call is wrapped inside its brackets, 'x = Call(',
+              only if it doesn't fit into the line after '=', and broken
+              after '=' only if 'x = Call(' doesn't fit
     string    the parts of a string literal split into several lines are
               at one level if the literal starts on its own line after '=',
               the continuation parts of other literals are indented once
@@ -34,9 +37,9 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label, string or join
-                  ('check' checks all rules without it, 'fix' requires it
-                  and doesn't apply wrap, indent and string)
+                  trailing, wrap, indent, once, label, assign, string or
+                  join ('check' checks all rules without it, 'fix' requires
+                  it and doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -727,12 +730,86 @@ def _assigned_calls(lines):
                 break
 
 
+_ASSIGNED_CALL_START_REGEXP = re.compile(
+    r"^(?P<target>.*[^=<>!+\-*/%&|^ ]) = "
+    r"(?P<call>(?:new )?[A-Za-z_][\w:.>\[\]-]*\()$")
+
+
+def _wrapped_assigned_calls(lines):
+    """(assignment, end, call) of the assigned calls wrapped inside their
+    brackets, 'x = Call(', which fit into the line after '='."""
+    code_lines = _code_lines(lines)
+    for k, (index, code) in enumerate(code_lines):
+        match = _ASSIGNED_CALL_START_REGEXP.match(code)
+        if match is None or k > 0 and not (
+            code_lines[k - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+            code_lines[k - 1][1] in ("else", "do")
+        ):
+            continue
+        line = lines[index]
+        indentation = _indentation(line.text)
+        if _has_comment(line.text):
+            continue
+        for end in range(index + 1, len(lines)):
+            text = lines[end].text
+            if (
+                not text.strip() or not lines[end].code.strip() or
+                _has_comment(text) or
+                not text.startswith(indentation + _INDENT) and
+                text.strip() != ");"
+            ):
+                break
+            if _indentation(text) == indentation and text.strip() == ");":
+                call = _join_parts(
+                    [match.group("call")] +
+                    [lines[i].text.strip() for i in range(index + 1, end)] +
+                    [");"])
+                if (
+                    len(indentation + _INDENT + call) <= _MAX_LINE_LENGTH and
+                    len(line.text.rstrip()) + len(call) - 1 >
+                    _MAX_LINE_LENGTH
+                ):
+                    yield index, end, call
+                break
+
+
 def _check_assign(lines):
     for index, _, _ in _assigned_calls(lines):
         yield index, "assigned call broken after '=' while 'x = Call(' fits"
+    for index, _, _ in _wrapped_assigned_calls(lines):
+        yield index, (
+            "assigned call wrapped inside its brackets while it fits after "
+            "'='")
 
 
 def _fix_assign(lines):
+    lines = _fix_assigned_calls(lines)
+    replaced = {}
+    for index, end, call in _wrapped_assigned_calls(lines):
+        line = lines[index]
+        indentation = _indentation(line.text)
+        length = len(_ASSIGNED_CALL_START_REGEXP.match(
+            line.code.strip()).group("target"))
+        texts = [
+            indentation + line.text.strip()[:length] + " =",
+            indentation + _INDENT + call]
+        replaced[index] = (end, [
+            _Line(text, line.ending, _strip_line(text, False, False)[0])
+            for text in texts])
+    result = []
+    index = 0
+    while index < len(lines):
+        if index in replaced:
+            end, new_lines = replaced[index]
+            result.extend(new_lines)
+            index = end + 1
+        else:
+            result.append(lines[index])
+            index += 1
+    return result
+
+
+def _fix_assigned_calls(lines):
     removed = set()
     for index, call, end in _assigned_calls(lines):
         line = lines[index]
