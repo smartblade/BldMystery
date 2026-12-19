@@ -331,7 +331,7 @@ void B_World::AddScheduledFunc(
     {
         mout << vararg(
             "Warning: AddScheduledFunc() called for %s with uncalleable "
-            "function.\n",
+                "function.\n",
             name
         );
     }
