@@ -407,10 +407,8 @@ void B_World::RunScheduledFuncs(double time)
             this->scheduledFuncs.Remove(i, false);
             if (scheduledFunc->func != nullptr)
             {
-                PyObject *result = CallPythonObject(
-                    scheduledFunc->func,
-                    scheduledFunc->args
-                );
+                PyObject *result =
+                    CallPythonObject(scheduledFunc->func, scheduledFunc->args);
                 if (result != nullptr)
                 {
                     Py_DECREF(result);
