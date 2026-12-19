@@ -402,8 +402,7 @@ void B_World::RunScheduledFuncs(double time)
     {
         if (this->scheduledFuncs[i]->time < time)
         {
-            B_ScheduledFunc *scheduledFunc =
-                this->scheduledFuncs.elements[i];
+            B_ScheduledFunc *scheduledFunc = this->scheduledFuncs.elements[i];
             this->scheduledFuncs.Remove(i, false);
             if (scheduledFunc->func != nullptr)
             {
