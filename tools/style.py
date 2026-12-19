@@ -25,6 +25,8 @@ Rules:
               at one level if the literal starts on its own line after '=',
               the continuation parts of other literals are indented once
               more than the first part (only checked)
+    join      a statement, a declaration or a header which fits into a line
+              is not wrapped
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -32,9 +34,9 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label or string ('check'
-                  checks all rules without it, 'fix' requires it and
-                  doesn't apply wrap, indent and string)
+                  trailing, wrap, indent, once, label, string or join
+                  ('check' checks all rules without it, 'fix' requires it
+                  and doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -73,7 +75,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign", "string")
+    "label", "assign", "string", "join")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -791,6 +793,85 @@ def _check_string(lines):
         i += 1
 
 
+# Rule 'join'
+
+# Ends of lines after which a line continues an expression or a list in
+# brackets: '(', ',', '=' of an assignment and binary operators
+_WRAP_END_REGEXP = re.compile(r"(?:[(\[,=&|+*/%^?<-]|(?<!-)>)$")
+# Ends of lines after which a line starts a statement
+_STATEMENT_START_ENDINGS = (";", "{", "}", ":", ")")
+_LITERAL_REGEXP = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+
+
+def _has_comment(text):
+    text = _LITERAL_REGEXP.sub("", text)
+    return "//" in text or "/*" in text or "*/" in text
+
+
+def _join_parts(parts):
+    """Parts of wrapped lines joined into one line: without spaces after
+    '(' and '[' and before ')' and ']'."""
+    joined = parts[0]
+    for part in parts[1:]:
+        if joined.endswith(("(", "[")) or part.startswith((")", "]")):
+            joined += part
+        else:
+            joined += " " + part
+    return joined
+
+
+def _wrapped_statements(lines):
+    """(first, last, joined) of the statements and headers wrapped into
+    several lines which fit into one line: the lines after the first one
+    continue an expression or a list in brackets."""
+    code_lines = _code_lines(lines)
+    k = 0
+    while k < len(code_lines):
+        start = k
+        while k + 1 < len(code_lines) and (
+            _WRAP_END_REGEXP.search(code_lines[k][1]) or
+            code_lines[k + 1][1].startswith((")", "]"))
+        ):
+            k += 1
+        first, last = code_lines[start][0], code_lines[k][0]
+        k += 1
+        if (
+            first == last or
+            not code_lines[k - 1][1].endswith((";", ")")) or
+            start > 0 and not (
+                code_lines[start - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+                code_lines[start - 1][1] in ("else", "do")
+            ) or
+            # Initializers of an initializer list are on their own lines
+            start > 0 and code_lines[start - 1][1] == ":" or
+            any(
+                not line.text.strip() or not line.code.strip() or
+                line.code.strip().startswith(("{", "}")) or
+                _has_comment(line.text)
+                for line in lines[first:last + 1])
+        ):
+            continue
+        joined = _indentation(lines[first].text) + _join_parts(
+            [line.text.strip() for line in lines[first:last + 1]])
+        if len(joined) <= _MAX_LINE_LENGTH:
+            yield first, last, joined
+
+
+def _check_join(lines):
+    for first, _, _ in _wrapped_statements(lines):
+        yield first, "wrapped statement fits into a line"
+
+
+def _fix_join(lines):
+    removed = set()
+    for first, last, joined in _wrapped_statements(lines):
+        line = lines[first]
+        line.text = joined
+        line.code = _strip_line(joined, False, False)[0]
+        removed.update(range(first + 1, last + 1))
+    return [line for i, line in enumerate(lines) if i not in removed]
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -802,6 +883,7 @@ _CHECKS = {
     "label": _check_label,
     "assign": _check_assign,
     "string": _check_string,
+    "join": _check_join,
 }
 _FIXES = {
     "pointer": _fix_pointer,
@@ -811,6 +893,7 @@ _FIXES = {
     "once": _fix_once,
     "label": _fix_label,
     "assign": _fix_assign,
+    "join": _fix_join,
 }
 
 
