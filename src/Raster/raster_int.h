@@ -47,10 +47,16 @@ extern void set_alpha(float alpha);
 extern void set_text_blur_color(byte r, byte g, byte b);
 extern void set_text_blur_alpha(float alpha);
 extern void SetTextBlur(
-        int blurLeft, int blurTop, int blurRight, int blurBottom
+    int blurLeft,
+    int blurTop,
+    int blurRight,
+    int blurBottom
 );
 extern void GetTextBlur(
-        int &blurLeft, int &blurTop, int &blurRight, int &blurBottom
+    int &blurLeft,
+    int &blurTop,
+    int &blurRight,
+    int &blurBottom
 );
 extern float get_text_blur_alpha();
 extern void SetTextShadow(int x_shadow, int y_shadow);
@@ -62,16 +68,29 @@ extern int WriteText(const char *text);
 extern void SysWrite(int x, int y, const char *text, byte r, byte g, byte b);
 extern float get_text_alpha();
 extern int GetImage(
-        int x, int y, int w, int h, const char *color_style,
-        const char *stretch_or_centered, int image_size, long image_data
+    int x,
+    int y,
+    int w,
+    int h,
+    const char *color_style,
+    const char *stretch_or_centered,
+    int image_size,
+    long image_data
 );
 extern void DrawImage(
-        int w, int h, const char *color_style, const char *stretch_or_centered,
-        const void *image_data
+    int w,
+    int h,
+    const char *color_style,
+    const char *stretch_or_centered,
+    const void *image_data
 );
 extern void SetBackgroundImage(
-        int w, int h, const char *is_rgb, const char *is_normal,
-        const char *stretch_or_centered, long image_data
+    int w,
+    int h,
+    const char *is_rgb,
+    const char *is_normal,
+    const char *stretch_or_centered,
+    long image_data
 );
 extern void RemoveBackgroundImage();
 extern void DrawBitmap(long bmpHandle, int w, int h);
@@ -87,11 +106,20 @@ extern int GetWindowSize(int &w, int &h);
 extern int FullScreen();
 extern int nVideoModes();
 extern int GetVideoModeDscr(
-        int mode_index, int &depth, int &w, int &h, int &flags, int &frequency
+    int mode_index,
+    int &depth,
+    int &w,
+    int &h,
+    int &flags,
+    int &frequency
 );
 extern int SetVideoMode(int mode_index);
 extern int GetCurrentMode(
-        int &depth, int &w, int &h, int &flags, int &frequency
+    int &depth,
+    int &w,
+    int &h,
+    int &flags,
+    int &frequency
 );
 extern const char *ClassIdName();
 extern void SetFont(long font_pointer);

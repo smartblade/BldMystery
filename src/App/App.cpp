@@ -1146,8 +1146,10 @@ bool B_App::Bind(const char *key, PyObject *proc)
 #ifndef BLD_NATIVE
 
 void B_App::Bind2(
-    const char *act, const char *subact1,
-    const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 )
 {
 }
@@ -1212,7 +1214,9 @@ bool B_App::UnBind(const char *key, PyObject *proc)
 #ifndef BLD_NATIVE
 
 int B_App::AssocKey(
-    const char *action, const char *input_device, const char *key,
+    const char *action,
+    const char *input_device,
+    const char *key,
     int press
 )
 {
@@ -1566,7 +1570,10 @@ int B_App::RemoveAfterFrameFunc(const char *name)
 */
 
 void B_App::StringSplit(
-    const char *str, const char *sep, B_Array<B_Name> *tokens)
+    const char *str,
+    const char *sep,
+    B_Array<B_Name> *tokens
+)
 {
     char *Temp = new char[strlen(str) + 1];
     assert(Temp);

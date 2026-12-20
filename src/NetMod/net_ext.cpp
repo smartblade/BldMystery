@@ -147,8 +147,11 @@ int GetDedicatedServerState()
 #ifndef BLD_NATIVE
 
 void SetLocalOptions(
-        const char *name, const char *kind, const char *weapon,
-        const char *shield, const char *map
+    const char *name,
+    const char *kind,
+    const char *weapon,
+    const char *shield,
+    const char *map
 )
 {
 }
@@ -241,8 +244,9 @@ void ClientSetPyClientDamageFunc(PyObject *func)
 #ifndef BLD_NATIVE
 
 void NetAddSoundToClient(
-        const char *entity_name, const char *animation_name,
-        PyObject *sound_object
+    const char *entity_name,
+    const char *animation_name,
+    PyObject *sound_object
 )
 {
 }
@@ -336,8 +340,10 @@ void NetSetPersonView(const char *entity_name)
 #ifndef BLD_NATIVE
 
 void GetLocalOptionsNet(
-        const char **name, const char **kind, const char **weapon,
-        const char **shield
+    const char **name,
+    const char **kind,
+    const char **weapon,
+    const char **shield
 )
 {
 }
@@ -399,7 +405,10 @@ void ServerSetPyGetUserString(PyObject *func)
 #ifndef BLD_NATIVE
 
 void SendNetUserString(
-        short kind, const char *str, int guaranteed, const char *str_unknown
+    short kind,
+    const char *str,
+    int guaranteed,
+    const char *str_unknown
 )
 {
 }
@@ -522,8 +531,10 @@ void ClearPools()
 */
 
 boolean StartServer(
-        const char *game_name, const char *player_name, int max_players,
-        boolean TCP
+    const char *game_name,
+    const char *player_name,
+    int max_players,
+    boolean TCP
 )
 {
     bool status;

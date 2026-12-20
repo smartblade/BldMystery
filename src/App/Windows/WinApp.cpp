@@ -543,7 +543,11 @@ void B_WinApp::ReadLevel(const char *file_name)
 */
 
 LRESULT B_WinApp::WindowProcedure(
-    HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    HWND hwnd,
+    UINT uMsg,
+    WPARAM wParam,
+    LPARAM lParam
+)
 {
     switch (uMsg)
     {
@@ -714,7 +718,11 @@ const char *B_WinApp::Input(const char *text)
 */
 
 LRESULT CALLBACK WindowProcedure(
-    HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam)
+    HWND hwnd,
+    UINT uMsg,
+    WPARAM wParam,
+    LPARAM lParam
+)
 {
     B_WinApp *App = GetWinApplication();
     if (App != NULL)

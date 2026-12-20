@@ -53,7 +53,11 @@ public:
     virtual HWND NewWindowForClientRectangle();
     virtual void Mouse(bool acquire);
     virtual LRESULT WindowProcedure(
-        HWND hwnd, UINT uMsg, WPARAM wParam,  LPARAM lParam);
+        HWND hwnd,
+        UINT uMsg,
+        WPARAM wParam,
+        LPARAM lParam
+    );
     B_WinApp(HINSTANCE module, int nCmdShow, char *cmdLine, WNDPROC winProc);
 
     B_Name rasterLibraryName;
@@ -78,4 +82,8 @@ public:
 };
 
 LRESULT CALLBACK WindowProcedure(
-    HWND hwnd, UINT uMsg, WPARAM wParam, LPARAM lParam);
+    HWND hwnd,
+    UINT uMsg,
+    WPARAM wParam,
+    LPARAM lParam
+);

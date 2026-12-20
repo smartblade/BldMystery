@@ -16,8 +16,12 @@
 */
 #ifdef BLD_NATIVE_CONSTRUCTOR
 B_DecalEntity::B_DecalEntity(
-    const B_Name &name, const B_Vector &position, double d_unknown1,
-    int i_unknown, double d_unknown2)
+    const B_Name &name,
+    const B_Vector &position,
+    double d_unknown1,
+    int i_unknown,
+    double d_unknown2
+)
 {
 }
 #endif

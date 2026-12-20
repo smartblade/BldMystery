@@ -12,13 +12,19 @@ public:
     virtual bool is_server() = 0;
     virtual unsigned long get_player_dpid() = 0;
     virtual long send_message(
-        unsigned long idTo, void *lpData, unsigned long wDataSize
+        unsigned long idTo,
+        void *lpData,
+        unsigned long wDataSize
     ) = 0;
     virtual long send_guaranteed_message(
-        unsigned long idTo, void *lpData, unsigned long wDataSize
+        unsigned long idTo,
+        void *lpData,
+        unsigned long wDataSize
     ) = 0;
     virtual bool start_server(
-        const char *game_name, const char *player_name, int max_players,
+        const char *game_name,
+        const char *player_name,
+        int max_players,
         bool TCP
     ) = 0;
     virtual bool browse_sessions(const char *ip_address) = 0;

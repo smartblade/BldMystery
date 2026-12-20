@@ -191,7 +191,8 @@ Lines are not longer than 80 characters. A statement, a declaration or a
 header of a definition or of a block which fits into a line is not
 wrapped. Long lines are wrapped this way:
 
-- Parameters of a definition are on separate lines, `)` is on its own line:
+- Parameters of a definition and of a declaration of a function are on
+  separate lines, `)` is on its own line:
 
   ```cpp
   void B_OctantNode::CollectSectorsInBox(
@@ -199,6 +200,15 @@ wrapped. Long lines are wrapped this way:
       B_OctTreeSectorsList *outList,
       double halfSize
   )
+  ```
+
+  ```cpp
+  void AddScheduledFunc(
+      double time,
+      PyObject *func,
+      PyObject *args,
+      const char *name
+  );
   ```
 
 - A long condition is between `(` and `)` on their own lines, it is broken

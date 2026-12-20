@@ -318,8 +318,10 @@ LIB_EXP void RestartTime();
 LIB_EXP double GetTimeSpeed();
 LIB_EXP void SetTimeSpeed(double speed);
 LIB_EXP int AssocKey(
-        const char *action, const char *input_device, const char *key,
-        int press
+    const char *action,
+    const char *input_device,
+    const char *key,
+    int press
 );
 LIB_EXP double GetTimeActionHeld(const char *Action);
 LIB_EXP int AddInputAction(const char *action_name, int npi);
@@ -327,8 +329,10 @@ LIB_EXP int RemoveInputAction(const char *action_name);
 LIB_EXP int Bind(const char *key, PyObject *proc);
 LIB_EXP int BindPred(const char *action_name, const char *predproc);
 LIB_EXP int Bind2(
-        const char *act, const char *subact1,
-        const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 );
 LIB_EXP int UnBind(const char *key, PyObject *proc);
 LIB_EXP int UnBindPred(const char *key, const char *pred);
@@ -357,20 +361,36 @@ LIB_EXP void AnmDelEvent(const char *anm_name, const char *event_name);
 LIB_EXP void AnmClearEvents(const char *anm_name);
 LIB_EXP double AnmGetEventFrame(const char *anm_name, const char *event_name);
 LIB_EXP int AddParticleGType(
-        const char *new_type, const char *parent_type, int operation_type,
-        int duration
+    const char *new_type,
+    const char *parent_type,
+    int operation_type,
+    int duration
 );
 LIB_EXP int SetParticleGVal(
-        const char *type, int i, int r, int g, int b, int alpha, double size
+    const char *type,
+    int i,
+    int r,
+    int g,
+    int b,
+    int alpha,
+    double size
 );
 LIB_EXP int GetnParticleGType();
 LIB_EXP int GetParticleGType(
-        int index, const char **type, const char **parent_type,
-        int *operation_type, int *duration
+    int index,
+    const char **type,
+    const char **parent_type,
+    int *operation_type,
+    int *duration
 );
 LIB_EXP int GetParticleGVal(
-        const char *type, int index, int *r, int *g, int *b, int *alpha,
-        double *size
+    const char *type,
+    int index,
+    int *r,
+    int *g,
+    int *b,
+    int *alpha,
+    double *size
 );
 LIB_EXP const char *GetLastPlayerCType();
 LIB_EXP int PlayCDTrack(int ntrack);
@@ -423,18 +443,25 @@ LIB_EXP int SetMaterialSoundProperty(
 );
 LIB_EXP int nMaterials();
 LIB_EXP int CreateTriggerSector(
-    const char *trigger_sector_name, const char *group_name,
-    double floor_height, double roof_height, int num_points,
+    const char *trigger_sector_name,
+    const char *group_name,
+    double floor_height,
+    double roof_height,
+    int num_points,
     point_2d_t *points
 );
 LIB_EXP int SetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type, PyObject *func
+    const char *trigger_sector_name,
+    const char *func_type,
+    PyObject *func
 );
 LIB_EXP PyObject *GetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type
+    const char *trigger_sector_name,
+    const char *func_type
 );
 LIB_EXP int SetTriggerSectorData(
-        const char *trigger_sector_name, PyObject *data
+    const char *trigger_sector_name,
+    PyObject *data
 );
 LIB_EXP PyObject *GetTriggerSectorData(const char *trigger_sector_name);
 LIB_EXP int GetTriggerSectorFloorHeight(const char *trigger_sector_name);
@@ -446,20 +473,33 @@ LIB_EXP const char *GetTriggerSectorName(int index);
 LIB_EXP const char *GenerateEntityName();
 LIB_EXP int AddWatchAnim(const char *anim);
 LIB_EXP int AddAnimFlags(
-        const char *anim, int wuea, int mdf_y, int solf, int copy_rot,
-        int bng_mov, int head_f
+    const char *anim,
+    int wuea,
+    int mdf_y,
+    int solf,
+    int copy_rot,
+    int bng_mov,
+    int head_f
 );
 LIB_EXP int SetActionCameraMovement(
-        const char *action_name, double angle, double start_pos, double end_pos
+    const char *action_name,
+    double angle,
+    double start_pos,
+    double end_pos
 );
 LIB_EXP int DeactivateInput();
 LIB_EXP int ActivateInput();
 LIB_EXP int SetRootWidget(B_Widget *widget);
 LIB_EXP B_Widget *GetRootWidget();
 LIB_EXP int AddCombustionDataFor(
-        const char *object_kind, const char *fire_kind, double upper_treshol,
-        double lower_treshold, double flame_height, double flame_size,
-        double speed, double livetime
+    const char *object_kind,
+    const char *fire_kind,
+    double upper_treshol,
+    double lower_treshold,
+    double flame_height,
+    double flame_size,
+    double speed,
+    double livetime
 );
 LIB_EXP void RM_FreeResource(B_Resource *resource);
 LIB_EXP B_BitMap *RM_GetResource(const char *name);
@@ -473,18 +513,29 @@ LIB_EXP int SetMenuTgapFunc(PyObject *func);
 LIB_EXP PyObject *GetMenuTgapFunc();
 LIB_EXP int SetCallCheck(int check);
 LIB_EXP int DrawBOD(
-        const char *BODName, int x, int y, int w, int h, double scale,
-        int i_unknown
+    const char *BODName,
+    int x,
+    int y,
+    int w,
+    int h,
+    double scale,
+    int i_unknown
 );
 LIB_EXP int SetShowAreas(int action_areas_bit_mask);
 LIB_EXP int WriteText(double x, double y, const char *text);
 LIB_EXP int GetTextWH(const char *text, double *w, double *h);
 LIB_EXP int GetScreenRect(
-        double *x_min, double *y_min, double *x_max, double *y_max
+    double *x_min,
+    double *y_min,
+    double *x_max,
+    double *y_max
 );
 LIB_EXP int GetScreenXY(
-        double map_x, double map_y, double map_z, double *screen_x,
-        double *screen_y
+    double map_x,
+    double map_y,
+    double map_z,
+    double *screen_x,
+    double *screen_y
 );
 LIB_EXP int CloseDebugChannel(const char *channel_name);
 LIB_EXP int OpenDebugChannel(const char *channel_name);
@@ -549,16 +600,21 @@ LIB_EXP const char *GetInputMode(const char *device);
 LIB_EXP void LoopGSQR();
 LIB_EXP void NetServerChangeLevel(const char *level_name);
 LIB_EXP void SetLocalOptions(
-        const char *name, const char *kind, const char *weapon,
-        const char *shield, const char *map
+    const char *name,
+    const char *kind,
+    const char *weapon,
+    const char *shield,
+    const char *map
 );
 LIB_EXP void RestartNet();
 LIB_EXP boolean JoinSession(int index, const char *player_name);
 LIB_EXP boolean GetBrowseResult(int index, bld_server_info *info);
 LIB_EXP boolean BrowseSessions(const char *ip_address);
 LIB_EXP boolean StartServer(
-        const char *game_name, const char *player_name, int max_players,
-        boolean TCP
+    const char *game_name,
+    const char *player_name,
+    int max_players,
+    boolean TCP
 );
 LIB_EXP const char *ServerInfoBlock();
 LIB_EXP void CallNetEventSound(const char *entity_name, byte id);
@@ -566,24 +622,32 @@ LIB_EXP void ClientSetPyClientSoundFunc(PyObject *func);
 LIB_EXP void ClientSetPyClientMutilaFunc(PyObject *func);
 LIB_EXP void ClientSetPyClientDamageFunc(PyObject *func);
 LIB_EXP void NetAddSoundToClient(
-        const char *entity_name, const char *animation_name,
-        PyObject *sound_object
+    const char *entity_name,
+    const char *animation_name,
+    PyObject *sound_object
 );
 LIB_EXP void ClearPools();
 LIB_EXP const char *NetGetClientId();
 LIB_EXP boolean NetSetObjectState(const char *entity_name, boolean state);
 LIB_EXP void NetAddEventUserFunc(
-        const char *action, PyObject *func, int ignore_host
+    const char *action,
+    PyObject *func,
+    int ignore_host
 );
 LIB_EXP void NetAddPosition(double x, double y, double z);
 LIB_EXP void NetSetPersonView(const char *entity_name);
 LIB_EXP void GetLocalOptionsNet(
-        const char **name, const char **kind, const char **weapon,
-        const char **shield
+    const char **name,
+    const char **kind,
+    const char **weapon,
+    const char **shield
 );
 LIB_EXP void GetNextPosition(double *x, double *y, double *z);
 LIB_EXP void SendNetUserString(
-        short kind, const char *str, int guaranteed, const char *str_unknown
+    short kind,
+    const char *str,
+    int guaranteed,
+    const char *str_unknown
 );
 LIB_EXP void ServerSetPyGetUserString(PyObject *func);
 LIB_EXP void ServerSetPyByePlayerFunc(PyObject *func);

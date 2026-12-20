@@ -613,13 +613,21 @@ class B_DecalEntity
 {
 public:
     B_DecalEntity(
-        const B_Name &name, const B_Vector &position, double d_unknown1,
-        int i_unknown, double d_unknown2);
+        const B_Name &name,
+        const B_Vector &position,
+        double d_unknown1,
+        int i_unknown,
+        double d_unknown2
+    );
 };
 
 B_DecalEntity::B_DecalEntity(
-    const B_Name &name, const B_Vector &position, double d_unknown1,
-    int i_unknown, double d_unknown2)
+    const B_Name &name,
+    const B_Vector &position,
+    double d_unknown1,
+    int i_unknown,
+    double d_unknown2
+)
 {
 }
 
@@ -630,7 +638,10 @@ public:
 };
 
 B_PhysicSIEntity::B_PhysicSIEntity(
-    const B_Name &name, const B_Name &kind, int load)
+    const B_Name &name,
+    const B_Name &kind,
+    int load
+)
 {
 }
 
@@ -638,20 +649,38 @@ class B_SparkEntity
 {
 public:
     B_SparkEntity(
-        const B_Name &name, const B_Vector &spark_point,
-        const B_Vector &spark_dir, double d_unknown1, double d_unknown2,
-        double d_unknown3, double d_unknown4, double d_unknown5,
-        const B_Color &color1, const B_Color &color2, float d_unknown12,
-        float d_unknown13, float d_unknown14, int i_unknown15
+        const B_Name &name,
+        const B_Vector &spark_point,
+        const B_Vector &spark_dir,
+        double d_unknown1,
+        double d_unknown2,
+        double d_unknown3,
+        double d_unknown4,
+        double d_unknown5,
+        const B_Color &color1,
+        const B_Color &color2,
+        float d_unknown12,
+        float d_unknown13,
+        float d_unknown14,
+        int i_unknown15
     );
 };
 
 B_SparkEntity::B_SparkEntity(
-    const B_Name &name, const B_Vector &spark_point,
-    const B_Vector &spark_dir, double d_unknown1, double d_unknown2,
-    double d_unknown3, double d_unknown4, double d_unknown5,
-    const B_Color &color1, const B_Color &color2, float d_unknown12,
-    float d_unknown13, float d_unknown14, int i_unknown15
+    const B_Name &name,
+    const B_Vector &spark_point,
+    const B_Vector &spark_dir,
+    double d_unknown1,
+    double d_unknown2,
+    double d_unknown3,
+    double d_unknown4,
+    double d_unknown5,
+    const B_Color &color1,
+    const B_Color &color2,
+    float d_unknown12,
+    float d_unknown13,
+    float d_unknown14,
+    int i_unknown15
 )
 {
 }

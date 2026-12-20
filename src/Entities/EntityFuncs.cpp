@@ -35,8 +35,13 @@ int GetSplinePos(B_Spline *spline, float time, B_Vector *position)
 */
 
 void AddNodeSpline(
-    B_Spline *spline, int nodeIndex, double time, B_Vector position,
-    B_Vector startTangent, B_Vector endTangent)
+    B_Spline *spline,
+    int nodeIndex,
+    double time,
+    B_Vector position,
+    B_Vector startTangent,
+    B_Vector endTangent
+)
 {
     spline->AddNode(time, position);
     spline->SetStartTangent(nodeIndex, startTangent);
@@ -72,11 +77,24 @@ int ClearSpline(B_Spline *spline)
 */
 
 B_Entity *CreateSpark(
-    const char *name, const B_Vector &spark_point, const B_Vector &spark_dir,
-    double d_unknown1, double d_unknown2, double d_unknown3,
-    double d_unknown4, double d_unknown5, int i_unknown6, int i_unknown7,
-    int i_unknown8, int i_unknown9, int i_unknown10, int i_unknown11,
-    float d_unknown12, float d_unknown13, float d_unknown14, int i_unknown15
+    const char *name,
+    const B_Vector &spark_point,
+    const B_Vector &spark_dir,
+    double d_unknown1,
+    double d_unknown2,
+    double d_unknown3,
+    double d_unknown4,
+    double d_unknown5,
+    int i_unknown6,
+    int i_unknown7,
+    int i_unknown8,
+    int i_unknown9,
+    int i_unknown10,
+    int i_unknown11,
+    float d_unknown12,
+    float d_unknown13,
+    float d_unknown14,
+    int i_unknown15
 )
 {
     B_Entity *entity = NULL;
@@ -145,8 +163,14 @@ int DeleteEntity(const char *name)
 */
 
 B_Entity *CreateEntityDecal(
-    const char *name, double x, double y, double z, int i_unknown,
-    double d_unknown1, double d_unknown2)
+    const char *name,
+    double x,
+    double y,
+    double z,
+    int i_unknown,
+    double d_unknown1,
+    double d_unknown2
+)
 {
     B_Entity *decalEntity = new B_DecalEntity(
         name, B_Vector(x, y, z), d_unknown1, i_unknown, d_unknown2);
@@ -265,8 +289,16 @@ int GetObjectEntitiesVisibleFrom(
 */
 
 int GetEnemiesVisibleFrom(
-    double xc, double yc, double zc, double radius, double xdir,
-    double ydir, double zdir, double angle, char ***enemy_names)
+    double xc,
+    double yc,
+    double zc,
+    double radius,
+    double xdir,
+    double ydir,
+    double zdir,
+    double angle,
+    char ***enemy_names
+)
 {
     B_SharedPtrArray<B_Entity> enemies;
     B_world.GetEnemiesVisibleFrom(
@@ -445,7 +477,9 @@ int CameraAddTargetNode(const char *entity_name, float time, B_Vector position)
 */
 
 int CameraSetStartTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -465,7 +499,9 @@ int CameraSetStartTangentSourceNode(
 */
 
 int CameraSetEndTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -485,7 +521,9 @@ int CameraSetEndTangentSourceNode(
 */
 
 int CameraSetStartTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -505,7 +543,9 @@ int CameraSetStartTangentTargetNode(
 */
 
 int CameraSetEndTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -542,7 +582,9 @@ int CameraSetPersonView(const char *entity_name, const char *person_name)
 */
 
 int CameraSetMaxCamera(
-    const char *entity_name, const char *cam_file_name, int i_unknown,
+    const char *entity_name,
+    const char *cam_file_name,
+    int i_unknown,
     int num_frames
 )
 {
@@ -1454,7 +1496,10 @@ int AddSoundEvent(const char *entity_name, const char *event, B_Sound *sound)
 */
 
 int AddScheduledFunc(
-    double time, PyObject *func, PyObject *args, const char *name
+    double time,
+    PyObject *func,
+    PyObject *args,
+    const char *name
 )
 {
     B_world.AddScheduledFunc(time, func, args, name);
@@ -2803,7 +2848,9 @@ int AddBipedActionC(
 */
 
 int SetActionEventTable(
-    const char *race_name, const char *action_name, const char *table_name
+    const char *race_name,
+    const char *action_name,
+    const char *table_name
 )
 {
     B_BipedData *biped = gbl_bipeds.Find(race_name);
@@ -2839,7 +2886,9 @@ int SetActionEventTable(
 */
 
 int SetEventTableFuncC(
-    const char *event_table_name, const char *event_type, const char *func_name
+    const char *event_table_name,
+    const char *event_type,
+    const char *func_name
 )
 {
     B_EventFuncs *table = gbl_event_tables.Get(event_table_name);
@@ -2865,7 +2914,9 @@ int SetEventTableFuncC(
 */
 
 int SetEventTableFunc(
-    const char *event_table_name, const char *event_type, PyObject *func
+    const char *event_table_name,
+    const char *event_type,
+    PyObject *func
 )
 {
     B_EventFuncs *table = gbl_event_tables.Get(event_table_name);
@@ -2909,8 +2960,11 @@ int DoAction(const char *entity_name, const char *action_name)
 */
 
 int DoActionWI(
-    const char *entity_name, const char *action_name,
-    int interpolation_type, double time, double unknown1
+    const char *entity_name,
+    const char *action_name,
+    int interpolation_type,
+    double time,
+    double unknown1
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -3064,8 +3118,13 @@ int EntityRemoveFromWorldWithChilds(const char *entity_name)
 */
 
 int ImpulseC(
-    const char *entity_name, double x, double y, double z, double x_vec,
-    double y_vec, double z_vec
+    const char *entity_name,
+    double x,
+    double y,
+    double z,
+    double x_vec,
+    double y_vec,
+    double z_vec
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -3120,8 +3179,12 @@ int SetAuraActive(const char *entity_name, int is_active)
 */
 
 int SetAuraParams(
-    const char *entity_name, double size, double alpha,
-    double colour_intensity, int hide_front_faces, int hide_back_faces,
+    const char *entity_name,
+    double size,
+    double alpha,
+    double colour_intensity,
+    int hide_front_faces,
+    int hide_back_faces,
     int alpha_mode
 )
 {
@@ -3153,9 +3216,18 @@ int SetAuraParams(
 */
 
 int SetAuraGradient(
-    const char *entity_name, int gap, double r1, double g1, double b1,
-    double alpha1, double starting_point, double r2, double g2, double b2,
-    double alpha2, double ending_point
+    const char *entity_name,
+    int gap,
+    double r1,
+    double g1,
+    double b1,
+    double alpha1,
+    double starting_point,
+    double r2,
+    double g2,
+    double b2,
+    double alpha2,
+    double ending_point
 )
 {
     B_Entity *entity = GetEntity(entity_name);
