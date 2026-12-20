@@ -9078,150 +9078,7 @@ l10006C70 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ??0B_BitMap24@@QAE@HH@Z, 0003
-;
-l10006CB0 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 00000001Ch
-           push esi
-           mov dword ptr [ebp-01Ch], ecx
-           mov eax, dword ptr [ebp-01Ch]
-;
-;* String: "pt"
-;
-           mov dword ptr [eax], offset g100421C8
-           mov ecx, dword ptr [g1004A530]
-           cmp ecx, dword ptr [g1004A528]
-           jbe l10006CF6
-           mov edx, dword ptr [g1004A528]
-           mov eax, dword ptr [g1004A524]
-           mov ecx, dword ptr [ebp-01Ch]
-           mov dword ptr [eax+edx*04h], ecx
-           mov edx, dword ptr [g1004A528]
-           add edx, 000000001h
-           mov dword ptr [g1004A528], edx
-           jmp near ptr l10006DBA
-;
-;* Jump:
-; 10006CCF(C) 
-;
-l10006CF6: mov eax, dword ptr [g1004A530]
-           add eax, dword ptr [g1004A52C]
-           mov dword ptr [g1004A530], eax
-           cmp dword ptr [g1004A528], 000000000h
-           je l10006D7D
-           mov ecx, dword ptr [g1004A530]
-           shl ecx, 002h
-           push ecx
-           call l100415E4; [BICRT.??2@YAPAXI@Z].
-           add esp, 000000004h
-           mov dword ptr [ebp-010h], eax
-           mov edx, dword ptr [ebp-010h]
-           mov dword ptr [ebp-008h], edx
-           mov dword ptr [ebp-00Ch], 000000000h
-           jmp l10006D3C
-;
-;* Jump:
-; 10006D5C(U) 
-;
-l10006D33: mov eax, dword ptr [ebp-00Ch]
-           add eax, 000000001h
-           mov dword ptr [ebp-00Ch], eax
-;
-;* Jump:
-; 10006D31(U) 
-;
-l10006D3C: mov ecx, dword ptr [ebp-00Ch]
-           cmp ecx, dword ptr [g1004A528]
-           jnb l10006D5E
-           mov edx, dword ptr [g1004A524]
-           mov eax, dword ptr [ebp-00Ch]
-           mov ecx, dword ptr [ebp-008h]
-           mov esi, dword ptr [ebp-00Ch]
-           mov edx, dword ptr [edx+esi*04h]
-           mov dword ptr [ecx+eax*04h], edx
-           jmp l10006D33
-;
-;* Jump:
-; 10006D45(C) 
-;
-l10006D5E: mov eax, dword ptr [g1004A524]
-           mov dword ptr [ebp-014h], eax
-           mov ecx, dword ptr [ebp-014h]
-           push ecx
-           call l100415C0; [BICRT.??3@YAXPAX@Z].
-           add esp, 000000004h
-           mov edx, dword ptr [ebp-008h]
-           mov dword ptr [g1004A524], edx
-           jmp l10006D9A
-;
-;* Jump:
-; 10006D0D(C) 
-;
-l10006D7D: mov eax, dword ptr [g1004A530]
-           shl eax, 002h
-           push eax
-           call l100415E4; [BICRT.??2@YAPAXI@Z].
-           add esp, 000000004h
-           mov dword ptr [ebp-018h], eax
-           mov ecx, dword ptr [ebp-018h]
-           mov dword ptr [g1004A524], ecx
-;
-;* Jump:
-; 10006D7B(U) 
-;
-l10006D9A: mov edx, dword ptr [g1004A528]
-           mov eax, dword ptr [g1004A524]
-           mov ecx, dword ptr [ebp-01Ch]
-           mov dword ptr [eax+edx*04h], ecx
-           mov edx, dword ptr [g1004A528]
-           add edx, 000000001h
-           mov dword ptr [g1004A528], edx
-;
-;* Jump:
-; 10006CF1(U) 
-;
-l10006DBA: mov eax, dword ptr [ebp-01Ch]
-           mov ecx, dword ptr [ebp+008h]
-           mov dword ptr [eax+004h], ecx
-           mov edx, dword ptr [ebp-01Ch]
-           mov eax, dword ptr [ebp+00Ch]
-           mov dword ptr [edx+008h], eax
-           cmp dword ptr [ebp+008h], 000000000h
-           je l10006DFF
-           cmp dword ptr [ebp+00Ch], 000000000h
-           je l10006DFF
-           mov ecx, dword ptr [ebp-01Ch]
-           mov edx, dword ptr [ebp-01Ch]
-           mov eax, dword ptr [ecx+004h]
-           imul eax, dword ptr [edx+008h]
-           imul eax, eax, 000000003h
-           push eax
-           call l100415E4; [BICRT.??2@YAPAXI@Z].
-           add esp, 000000004h
-           mov dword ptr [ebp-004h], eax
-           mov ecx, dword ptr [ebp-01Ch]
-           mov edx, dword ptr [ebp-004h]
-           mov dword ptr [ecx+00Ch], edx
-           jmp l10006E09
-;
-;* Jump:
-; 10006DD0(C), 10006DD6(C) 
-;
-l10006DFF: mov eax, dword ptr [ebp-01Ch]
-           mov dword ptr [eax+00Ch], 000000000h
-;
-;* Jump:
-; 10006DFD(U) 
-;
-l10006E09: mov eax, dword ptr [ebp-01Ch]
-           pop esi
-           mov esp, ebp
-           pop ebp
-           ret 00008h
-l10006CB0 ENDP
+           call l10006CB0; Implemented in c++ code
 ;
            int 03h
            int 03h
@@ -9236,38 +9093,7 @@ l10006CB0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?Clear@B_BitMap24@@QAEXXZ, 00A4
-;
-l10006E20 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000008h
-           mov dword ptr [ebp-008h], ecx
-           mov eax, dword ptr [ebp-008h]
-           cmp dword ptr [eax+00Ch], 000000000h
-           je l10006E51
-           mov ecx, dword ptr [ebp-008h]
-           mov edx, dword ptr [ecx+00Ch]
-           mov dword ptr [ebp-004h], edx
-           mov eax, dword ptr [ebp-004h]
-           push eax
-           call l100415C0; [BICRT.??3@YAXPAX@Z].
-           add esp, 000000004h
-           mov ecx, dword ptr [ebp-008h]
-           mov dword ptr [ecx+00Ch], 000000000h
-;
-;* Jump:
-; 10006E30(C) 
-;
-l10006E51: mov edx, dword ptr [ebp-008h]
-           mov dword ptr [edx+008h], 000000000h
-           mov eax, dword ptr [ebp-008h]
-           mov dword ptr [eax+004h], 000000000h
-           mov esp, ebp
-           pop ebp
-           ret
-l10006E20 ENDP
+           call l10006E20; Implemented in c++ code
 ;
            int 03h
            int 03h
@@ -9534,26 +9360,7 @@ l10006E70 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetDimension@B_BitMap24@@QBEXAAH0@Z, 00BC
-;
-l10007090 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [ecx+004h]
-           mov dword ptr [eax], edx
-           mov eax, dword ptr [ebp+00Ch]
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [ecx+008h]
-           mov dword ptr [eax], edx
-           mov esp, ebp
-           pop ebp
-           ret 00008h
-l10007090 ENDP
+           call l10007090; Implemented in c++ code
 ;
            int 03h
            int 03h
@@ -9568,20 +9375,7 @@ l10007090 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Export: ?GetBits@B_BitMap24@@QBEPBEXZ, 00B8
-;
-l100070C0 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp-004h]
-           mov eax, dword ptr [eax+00Ch]
-           mov esp, ebp
-           pop ebp
-           ret
-l100070C0 ENDP
+           call l100070C0; Implemented in c++ code
 ;
            int 03h
            int 03h
@@ -51807,7 +51601,7 @@ g100421B8  dd l10007790
 ;
 ;* Export: ??_7B_BitMap24@@6B@, 0087
 ;
-g100421C8  dd l10007470
+           dd g100421C8; Defined in c++ code
 g100421CC  dd l10006C70
            dd l10008374
            dd l10008383
