@@ -32,6 +32,9 @@ Rules:
               is not wrapped
     void      an empty list of parameters of C++ is '()', not '(void)'
               (not applied to C sources)
+    parameters
+              the wrapped parameters of a definition and of a declaration
+              of a function are on separate lines, ')' is on its own line
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -39,9 +42,10 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label, assign, string, join
-                  or void ('check' checks all rules without it, 'fix'
-                  requires it and doesn't apply wrap, indent and string)
+                  trailing, wrap, indent, once, label, assign, string, join,
+                  void or parameters ('check' checks all rules without it,
+                  'fix' requires it and doesn't apply wrap, indent and
+                  string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -80,7 +84,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign", "string", "join", "void")
+    "label", "assign", "string", "join", "void", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -826,6 +830,170 @@ def _fix_assigned_calls(lines):
     return [line for i, line in enumerate(lines) if i not in removed]
 
 
+# Rule 'parameters'
+
+_KEYWORDS_BEFORE_CALL = {
+    "return", "new", "delete", "throw", "case", "else", "do", "sizeof",
+    "goto", "typedef"}
+_FUNCTION_START_REGEXP = re.compile(
+    r"^(?P<prefix>(?:[A-Za-z_][\w:]*(?:[ \t]*<[^;()]*>)?[ \t*&]+)*)"
+    r"(?P<name>~?[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*)\((?P<rest>.*)$")
+_TYPE_PART = (
+    r"(?:(?:const|volatile|unsigned|signed|struct|class|enum)[ \t]+)*"
+    r"[A-Za-z_][\w:]*(?:[ \t]*<[^;()]*>)?(?:[ \t]+const)?")
+# A named parameter, 'const char *name', 'int values[3]', 'int x = 0' or
+# 'int (*func)(void *arg)'
+_NAMED_PARAMETER_REGEXP = re.compile(
+    r"^" + _TYPE_PART +
+    r"(?:[ \t]+[*&]*|[ \t]*[*&]+)(?:const[ \t]+)?[*&]*"
+    r"(?:[A-Za-z_]\w*|\([ \t]*(?:\w+[ \t]+)?\*[ \t]*[A-Za-z_]\w*\)[ \t]*"
+    r"\(.*\))(?:[ \t]*\[[^\]]*\])*(?:[ \t]*=.*)?$")
+# A parameter without a name, 'const char *', 'int', '...'
+_UNNAMED_PARAMETER_REGEXP = re.compile(
+    r"^(?:" + _TYPE_PART + r"(?:[ \t]*[*&]+(?:[ \t]*const)?)*|\.\.\.)$")
+
+
+def _split_parameters(code, text):
+    """Elements of a list separated by commas outside brackets, taken from
+    the text by the positions of the code."""
+    parameters = []
+    depth = 0
+    start = 0
+    for i, char in enumerate(code):
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parameters.append((code[start:i].strip(), text[start:i].strip()))
+            start = i + 1
+    parameters.append((code[start:].strip(), text[start:].strip()))
+    return parameters
+
+
+def _are_parameters(parameters):
+    """Whether the elements of a list declare parameters, not arguments:
+    each one is a parameter and one of them at least is told from an
+    expression, it has a name, '*', '&' or a type of several words."""
+    return all(
+        _NAMED_PARAMETER_REGEXP.match(parameter) or
+        _UNNAMED_PARAMETER_REGEXP.match(parameter)
+        for parameter in parameters) and any(
+        _NAMED_PARAMETER_REGEXP.match(parameter) or
+        re.search(r"[*&\s]", parameter)
+        for parameter in parameters)
+
+
+def _parameter_lists(lines):
+    """(first, last, header, parameters, rest) of the headers of
+    definitions and of the declarations of functions whose parameters are
+    wrapped into several lines: 'header(' starts the first line, ')rest'
+    ends the last one, the parameters are taken from the text."""
+    code_lines = _code_lines(lines)
+    for k, (first, code) in enumerate(code_lines):
+        match = _FUNCTION_START_REGEXP.match(code)
+        if match is None or k > 0 and not (
+            code_lines[k - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+            code_lines[k - 1][1] in ("else", "do")
+        ):
+            continue
+        words = re.findall(r"\w+", match.group("prefix"))
+        if words and words[0] in _KEYWORDS_BEFORE_CALL:
+            continue
+        line = lines[first]
+        start = line.code.index(code) + match.start("rest")
+        codes, texts = [line.code[start:]], [line.text[start:]]
+        depth = 1
+        last = first
+        end = None
+        while end is None:
+            for i, char in enumerate(codes[-1]):
+                if char in "([{":
+                    depth += 1
+                elif char in ")]}":
+                    depth -= 1
+                    if depth == 0:
+                        end = i
+                        break
+            if end is not None:
+                break
+            last += 1
+            if last >= len(lines) or (
+                lines[last].text.strip() and not lines[last].code.strip()
+            ):
+                break
+            codes.append(lines[last].code)
+            texts.append(lines[last].text)
+        if end is None or last == first:
+            continue
+        rest = texts[-1][end + 1:].rstrip()
+        codes[-1], texts[-1] = codes[-1][:end], texts[-1][:end]
+        parameters = _split_parameters(" ".join(codes), " ".join(texts))
+        if parameters == [("", "")] or not _are_parameters(
+            [code for code, _ in parameters]
+        ):
+            continue
+        header = line.text[line.code.index(code):start - 1]
+        yield first, last, header, [text for _, text in parameters], rest
+
+
+def _is_parameter_list_wrapped(lines, first, last, parameters):
+    """Whether the parameters are on separate lines between the header and
+    ')': each line holds one parameter followed by ',', except the last
+    one."""
+    codes = [lines[i].code.strip() for i in range(first + 1, last)]
+    return (
+        lines[first].code.rstrip().endswith("(") and
+        lines[last].code.strip().startswith(")") and
+        len(codes) == len(parameters) and
+        all(code.endswith(",") for code in codes[:-1]) and
+        not codes[-1].endswith(",") and
+        all(
+            len(_split_parameters(code.rstrip(","), code)) == 1
+            for code in codes)
+    )
+
+
+def _check_parameters(lines):
+    for first, last, _, parameters, _ in _parameter_lists(lines):
+        if not _is_parameter_list_wrapped(lines, first, last, parameters):
+            yield first, (
+                "wrapped parameters are not on separate lines followed by "
+                "')' on its own line")
+
+
+def _fix_parameters(lines):
+    replaced = {}
+    for first, last, header, parameters, rest in _parameter_lists(lines):
+        if _is_parameter_list_wrapped(lines, first, last, parameters) or any(
+            _has_comment(line.text) for line in lines[first:last + 1]
+        ):
+            continue
+        indentation = _indentation(lines[first].text)
+        texts = (
+            [indentation + header + "("] +
+            [
+                indentation + _INDENT + parameter +
+                ("," if i < len(parameters) - 1 else "")
+                for i, parameter in enumerate(parameters)] +
+            [indentation + ")" + rest])
+        replaced[first] = (last, [
+            _Line(
+                text, lines[first].ending, _strip_line(text, False, False)[0])
+            for text in texts])
+    result = []
+    index = 0
+    while index < len(lines):
+        if index in replaced:
+            last, new_lines = replaced[index]
+            result.extend(new_lines)
+            index = last + 1
+        else:
+            result.append(lines[index])
+            index += 1
+    return result
+
+
 # Rule 'string'
 
 _STRING_START_REGEXP = re.compile(r'^L?"')
@@ -996,6 +1164,7 @@ _CHECKS = {
     "string": _check_string,
     "join": _check_join,
     "void": _check_void,
+    "parameters": _check_parameters,
 }
 _FIXES = {
     "pointer": _fix_pointer,
@@ -1007,6 +1176,7 @@ _FIXES = {
     "assign": _fix_assign,
     "join": _fix_join,
     "void": _fix_void,
+    "parameters": _fix_parameters,
 }
 
 
