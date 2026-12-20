@@ -30,6 +30,8 @@ Rules:
               more than the first part (only checked)
     join      a statement, a declaration or a header which fits into a line
               is not wrapped
+    void      an empty list of parameters of C++ is '()', not '(void)'
+              (not applied to C sources)
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
@@ -37,9 +39,9 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label, assign, string or
-                  join ('check' checks all rules without it, 'fix' requires
-                  it and doesn't apply wrap, indent and string)
+                  trailing, wrap, indent, once, label, assign, string, join
+                  or void ('check' checks all rules without it, 'fix'
+                  requires it and doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -78,7 +80,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign", "string", "join")
+    "label", "assign", "string", "join", "void")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -949,6 +951,38 @@ def _fix_join(lines):
     return [line for i, line in enumerate(lines) if i not in removed]
 
 
+# Rule 'void'
+
+# '(void)' after a name, a declarator in brackets or a template: a list of
+# parameters, not a cast '(void)x' after a keyword
+_VOID_PARAMETERS_REGEXP = re.compile(
+    r"(?P<before>\w+|[)\]>])[ \t]*\((?P<void>[ \t]*void[ \t]*)\)")
+_NOT_DECLARATOR_KEYWORDS = {
+    "return", "case", "sizeof", "delete", "throw", "else", "do", "new",
+}
+
+
+def _void_parameters(line):
+    for match in _VOID_PARAMETERS_REGEXP.finditer(line.code):
+        if match.group("before") not in _NOT_DECLARATOR_KEYWORDS:
+            yield match
+
+
+def _check_void(lines):
+    for index, line in enumerate(lines):
+        for match in _void_parameters(line):
+            yield index, "'(void)' as an empty list of parameters"
+
+
+def _fix_void(lines):
+    for line in lines:
+        for match in reversed(list(_void_parameters(line))):
+            start, end = match.span("void")
+            line.text = line.text[:start] + line.text[end:]
+            line.code = line.code[:start] + line.code[end:]
+    return lines
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -961,6 +995,7 @@ _CHECKS = {
     "assign": _check_assign,
     "string": _check_string,
     "join": _check_join,
+    "void": _check_void,
 }
 _FIXES = {
     "pointer": _fix_pointer,
@@ -971,11 +1006,15 @@ _FIXES = {
     "label": _fix_label,
     "assign": _fix_assign,
     "join": _fix_join,
+    "void": _fix_void,
 }
 
 
 def _is_rule_applied(rule, rel_path):
-    """Whether the rule is applied to the file: 'once' only to headers."""
+    """Whether the rule is applied to the file: 'once' only to headers,
+    'void' not to C sources."""
+    if rule == "void":
+        return not rel_path.lower().endswith(".c")
     if rule != "once":
         return True
     return (
