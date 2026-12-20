@@ -46,7 +46,7 @@ LIB_EXP int AddTranTime(
     double time,
     int unknown
 );
-LIB_EXP int CheckAnims(void);
+LIB_EXP int CheckAnims();
 LIB_EXP int GiveAnims(const char *race_name);
 
 #ifdef __cplusplus

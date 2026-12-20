@@ -26,25 +26,25 @@ LIB_EXP B_Sound *CreateSound(const char *file_name, const char *sound_name);
 LIB_EXP B_Sound *CreateSoundS(B_Sound * sound);
 LIB_EXP void DestroySound(B_Sound * sound);
 LIB_EXP int SetSoundVolume(double volume);
-LIB_EXP double GetSoundVolume(void);
-LIB_EXP int SoundSystemActive(void);
+LIB_EXP double GetSoundVolume();
+LIB_EXP int SoundSystemActive();
 LIB_EXP int SetSSFrecuency(int frequency);
 LIB_EXP int SetSS2dChannels(int num_ch);
 LIB_EXP int SetSS3dChannels(int num_ch);
 LIB_EXP int SetSSFilter(int filter_output);
-LIB_EXP int KillMusic(void);
-LIB_EXP int ShutDownSoundChannels(void);
-LIB_EXP int PauseSoundSystem(void);
-LIB_EXP int PauseSoundSystemButMusic(void);
-LIB_EXP int ResumeSoundSystem(void);
+LIB_EXP int KillMusic();
+LIB_EXP int ShutDownSoundChannels();
+LIB_EXP int PauseSoundSystem();
+LIB_EXP int PauseSoundSystemButMusic();
+LIB_EXP int ResumeSoundSystem();
 LIB_EXP int SetMusicVolume(float volume);
-LIB_EXP double GetMusicVolume(void);
-LIB_EXP int GetSSQuality(void);
+LIB_EXP double GetMusicVolume();
+LIB_EXP int GetSSQuality();
 LIB_EXP int SetSSQuality(int SSQuality);
-LIB_EXP int GetSSSpeakerConfig(void);
+LIB_EXP int GetSSSpeakerConfig();
 LIB_EXP int SetEAXOverride(int EAXOverride);
-LIB_EXP int GetEAXOverride(void);
-LIB_EXP int SaveSSConfig(void);
+LIB_EXP int GetEAXOverride();
+LIB_EXP int SaveSSConfig();
 LIB_EXP int SetSSSpeakerConfig(int config);
 LIB_EXP int CreateGhostSector(
     const char *ghost_sector_name,
@@ -77,8 +77,8 @@ LIB_EXP int SetGhostSectorGroupSound(
     double scale
 );
 LIB_EXP int SetShowSounds(int showSounds);
-LIB_EXP int GetSoundDevInstace(void);
-LIB_EXP int nSounds(void);
+LIB_EXP int GetSoundDevInstace();
+LIB_EXP int nSounds();
 LIB_EXP const char *GetSoundName(int soundId);
 LIB_EXP const char *GetSoundFileName(int soundId);
 LIB_EXP int PlaySoundM(
@@ -106,7 +106,7 @@ LIB_EXP void SetSoundPitchVar(
     float f_unknown3,
     float f_unknown4
 );
-LIB_EXP int dropDebugInfo(void);
+LIB_EXP int dropDebugInfo();
 LIB_EXP int GetMusicEventPriority(int unknown);
 LIB_EXP int getMusicEvent(const char *event_name);
 LIB_EXP int exeMusicEvent(int unknown1, int unknown2);

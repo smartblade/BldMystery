@@ -47,7 +47,7 @@ void GetGameSpySupport()
 
 #ifndef BLD_NATIVE
 
-void StartGSQR(void)
+void StartGSQR()
 {
 }
 
@@ -130,7 +130,7 @@ void SetDedicatedServerState(int dedicated)
 
 #ifndef BLD_NATIVE
 
-int GetDedicatedServerState(void)
+int GetDedicatedServerState()
 {
     return 0;
 }
@@ -164,7 +164,7 @@ void SetLocalOptions(
 
 #ifndef BLD_NATIVE
 
-const char *ServerInfoBlock(void)
+const char *ServerInfoBlock()
 {
     return NULL;
 }
@@ -258,7 +258,7 @@ void NetAddSoundToClient(
 
 #ifndef BLD_NATIVE
 
-const char *NetGetClientId(void)
+const char *NetGetClientId()
 {
     return NULL;
 }
@@ -445,7 +445,7 @@ void ServerSetPyCreatePlayerFunc(PyObject *func)
 
 #ifndef BLD_NATIVE
 
-boolean ClientStartMainChar(void)
+boolean ClientStartMainChar()
 {
     return false;
 }
@@ -481,7 +481,7 @@ int ServerSetSendDataState(int state)
 * Entry point:            0x005B61B6
 */
 
-int GetNetState(void)
+int GetNetState()
 {
     if (gbl_net->is_net_game())
     {
@@ -502,7 +502,7 @@ int GetNetState(void)
 
 #ifndef BLD_NATIVE
 
-void ClearPools(void)
+void ClearPools()
 {
 }
 
@@ -583,7 +583,7 @@ boolean JoinSession(int index, const char *player_name)
 
 #ifndef BLD_NATIVE
 
-void RestartNet(void)
+void RestartNet()
 {
 }
 
@@ -613,7 +613,7 @@ void NetServerChangeLevel(const char *level_name)
 
 #ifndef BLD_NATIVE
 
-float NetGetTime(void)
+float NetGetTime()
 {
     return 0.0;
 }

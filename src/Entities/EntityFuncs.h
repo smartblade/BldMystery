@@ -356,8 +356,8 @@ LIB_EXP int GetWeaponCombos(
     const char *weapon_kind,
     combo_t **combos
 );
-LIB_EXP int nEntities(void);
-LIB_EXP int GetNewExclusionGroupId(void);
+LIB_EXP int nEntities();
+LIB_EXP int GetNewExclusionGroupId();
 LIB_EXP int AddCameraEvent(const char *entity_name, int frame, PyObject *func);
 LIB_EXP int DeleteCameraEvent(const char *entity_name, int frame);
 LIB_EXP int CameraAddSourceNode(
@@ -495,7 +495,7 @@ LIB_EXP int RemoveEntityFromList(
     const char *timer_name
 );
 LIB_EXP int CreateTimer(const char *timer_name, double period);
-LIB_EXP int GetnTimers(void);
+LIB_EXP int GetnTimers();
 LIB_EXP int GetTimerInfo(
     int timer_index,
     const char **timer_name,
@@ -608,7 +608,7 @@ LIB_EXP int AddScheduledFunc(
     double time, PyObject *func, PyObject *args, const char *name
 );
 LIB_EXP int RemoveScheduledFunc(const char *name);
-LIB_EXP int GetnScheduledFuncs(void);
+LIB_EXP int GetnScheduledFuncs();
 LIB_EXP int GetScheduledFunc(
     int index,
     PyObject **func,
@@ -942,8 +942,8 @@ LIB_EXP int SetAuraGradient(
 );
 LIB_EXP void GetMouseState(int *invert, double *xsens, double *ysens);
 LIB_EXP void SetMouseState(int invert, double xsens, double ysens);
-LIB_EXP double GetPSeconds(void);
-LIB_EXP void BodInspector(void);
+LIB_EXP double GetPSeconds();
+LIB_EXP void BodInspector();
 LIB_EXP void SaveScreeShoot(const char *filename, int width, int height);
 LIB_EXP void CleanArea(double x, double y, double z, float distance);
 

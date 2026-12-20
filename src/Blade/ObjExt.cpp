@@ -352,7 +352,7 @@ const char *GetCommandLine()
 * Entry point:            0x0042900C
 */
 
-const char *GetCurrentMap(void)
+const char *GetCurrentMap()
 {
     B_App *App = GetApplication();
     assert(App);
@@ -1714,7 +1714,7 @@ after_search:
 * Entry point:            0x0042B192
 */
 
-const char *GetWorldFileName(void)
+const char *GetWorldFileName()
 {
     return B_world.world_file_name;
 }
@@ -2355,7 +2355,7 @@ int StartProfile()
 * Entry point:            0x0042C20A
 */
 
-int EnableProfiler(void)
+int EnableProfiler()
 {
     mout << "Profiling NOT active.\n";
     return 0;

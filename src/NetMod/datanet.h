@@ -3,6 +3,6 @@
 extern "C"
 {
 
-extern void MarkNetMapSet(void);
+extern void MarkNetMapSet();
 
 }

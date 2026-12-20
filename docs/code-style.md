@@ -165,6 +165,11 @@
   Types without names are separated from them:
   `static_cast<B_PersonEntity *>(entity)`, `B_Array<void *>`,
   `SetBits(int, int, const char *, const char *)`.
+- An empty list of parameters is `()`, not `(void)`, as in C++ both
+  declare a function without parameters: `int GetnScheduledFuncs();`,
+  `typedef int (WINAPI *PFNWGLGETSWAPINTERVALEXTPROC) ();`. `(void)` is
+  written only in C sources and in headers included by them, where `()`
+  declares a function without a prototype.
 - Initializer lists start with `:` on a separate line, each initializer is
   on its own line:
 
