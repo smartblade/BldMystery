@@ -473,7 +473,7 @@ void B_World::AddScheduledFunc(
     {
         mout << vararg(
             "Warning: AddScheduledFunc() called for %s with uncalleable "
-            "function.\n",
+                "function.\n",
             name
         );
     }
@@ -544,15 +544,12 @@ void B_World::RunScheduledFuncs(double time)
     {
         if (this->scheduledFuncs[i]->time < time)
         {
-            B_ScheduledFunc *scheduledFunc =
-                this->scheduledFuncs.elements[i];
+            B_ScheduledFunc *scheduledFunc = this->scheduledFuncs.elements[i];
             this->scheduledFuncs.Remove(i, false);
             if (scheduledFunc->func != nullptr)
             {
-                PyObject *result = CallPythonObject(
-                    scheduledFunc->func,
-                    scheduledFunc->args
-                );
+                PyObject *result =
+                    CallPythonObject(scheduledFunc->func, scheduledFunc->args);
                 if (result != nullptr)
                 {
                     Py_DECREF(result);
@@ -576,12 +573,12 @@ void B_World::RunScheduledFuncs(double time)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0043C14F
-* VC++ mangling:          ?NumScheduledFuncs@B_World@@QAEIXZ
+* VC++ mangling:          ?NumScheduledFuncs@B_World@@QAEHXZ
 */
 
-unsigned int B_World::NumScheduledFuncs()
+int B_World::NumScheduledFuncs()
 {
-    return this->scheduledFuncs.size;
+    return static_cast<int>(this->scheduledFuncs.size);
 }
 
 

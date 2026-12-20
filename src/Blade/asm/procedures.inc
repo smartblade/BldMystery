@@ -850,8 +850,8 @@ externdef ?ClearScheduledFuncs@B_World@@QAEXXZ: near
 l0043BDE1 equ ?ClearScheduledFuncs@B_World@@QAEXXZ
 externdef ?RunScheduledFuncs@B_World@@QAEXN@Z: near
 l0043BE95 equ ?RunScheduledFuncs@B_World@@QAEXN@Z
-externdef ?NumScheduledFuncs@B_World@@QAEIXZ: near
-l0043C14F equ ?NumScheduledFuncs@B_World@@QAEIXZ
+externdef ?NumScheduledFuncs@B_World@@QAEHXZ: near
+l0043C14F equ ?NumScheduledFuncs@B_World@@QAEHXZ
 externdef ?GetScheduledFunc@B_World@@QAEHHPAPAUPyObject@@0PAPBDPAN@Z: near
 l0043C163 equ ?GetScheduledFunc@B_World@@QAEHHPAPAUPyObject@@0PAPBDPAN@Z
 externdef ?Update@B_World@@QAEXPAVB_ViewPose@@PAXNH@Z: near

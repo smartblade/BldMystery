@@ -352,7 +352,7 @@ const char *GetCommandLine()
 * Entry point:            0x0042900C
 */
 
-const char *GetCurrentMap(void)
+const char *GetCurrentMap()
 {
     B_App *App = GetApplication();
     assert(App);
@@ -548,7 +548,9 @@ int RemoveInputAction(const char *action_name)
 */
 
 int AssocKey(
-    const char *action, const char *input_device, const char *key,
+    const char *action,
+    const char *input_device,
+    const char *key,
     int press
 )
 {
@@ -594,8 +596,10 @@ int UnBind(const char *key, PyObject *proc)
 */
 
 int Bind2(
-    const char *act, const char *subact1,
-    const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 )
 {
     B_App *App = GetApplication();
@@ -1224,7 +1228,9 @@ after_search:
 */
 
 int AddParticleGType(
-    const char *new_type, const char *parent_type, int operation_type,
+    const char *new_type,
+    const char *parent_type,
+    int operation_type,
     int duration
 )
 {
@@ -1297,7 +1303,13 @@ after_search:
 */
 
 int SetParticleGVal(
-    const char *type, int i, int r, int g, int b, int alpha, double size
+    const char *type,
+    int i,
+    int r,
+    int g,
+    int b,
+    int alpha,
+    double size
 )
 {
     B_ParticleGType *foundElement;
@@ -1344,8 +1356,11 @@ int GetnParticleGType()
 */
 
 int GetParticleGType(
-    int index, const char **type, const char **parent_type,
-    int *operation_type, int *duration
+    int index,
+    const char **type,
+    const char **parent_type,
+    int *operation_type,
+    int *duration
 )
 {
     if (index >= 0 && (unsigned int)index < gbl_particle_types.size)
@@ -1367,7 +1382,12 @@ int GetParticleGType(
 */
 
 int GetParticleGVal(
-    const char *type, int index, int *r, int *g, int *b, int *alpha,
+    const char *type,
+    int index,
+    int *r,
+    int *g,
+    int *b,
+    int *alpha,
     double *size
 )
 {
@@ -1463,8 +1483,13 @@ int AddWatchAnim(const char *anim)
 */
 
 int AddAnimFlags(
-    const char *anim, int wuea, int mdf_y, int solf, int copy_rot,
-    int bng_mov, int head_f
+    const char *anim,
+    int wuea,
+    int mdf_y,
+    int solf,
+    int copy_rot,
+    int bng_mov,
+    int head_f
 )
 {
     return gbl_en_control.AddAnimFlags(
@@ -1478,7 +1503,10 @@ int AddAnimFlags(
 */
 
 int SetActionCameraMovement(
-    const char *action_name, double angle, double start_pos, double end_pos
+    const char *action_name,
+    double angle,
+    double start_pos,
+    double end_pos
 )
 {
     B_App *App = GetApplication();
@@ -1553,9 +1581,14 @@ B_Widget *GetRootWidget()
 */
 
 int AddCombustionDataFor(
-        const char *object_kind, const char *fire_kind, double upper_treshol,
-        double lower_treshold, double flame_height, double flame_size,
-        double speed, double livetime
+    const char *object_kind,
+    const char *fire_kind,
+    double upper_treshol,
+    double lower_treshold,
+    double flame_height,
+    double flame_size,
+    double speed,
+    double livetime
 )
 {
     bool notFound;
@@ -1714,7 +1747,7 @@ after_search:
 * Entry point:            0x0042B192
 */
 
-const char *GetWorldFileName(void)
+const char *GetWorldFileName()
 {
     return B_world.world_file_name;
 }
@@ -1932,9 +1965,7 @@ int GetTextWH(const char *text, double *w, double *h)
 * Entry point:            0x0042B672
 */
 
-int GetScreenRect(
-    double *x_min, double *y_min, double *x_max, double *y_max
-)
+int GetScreenRect(double *x_min, double *y_min, double *x_max, double *y_max)
 {
     B_CameraView cameraView;
     float coef1 = 1.0f;
@@ -1961,7 +1992,10 @@ int GetScreenRect(
 */
 
 int GetScreenXY(
-    double map_x, double map_y, double map_z, double *screen_x,
+    double map_x,
+    double map_y,
+    double map_z,
+    double *screen_x,
     double *screen_y
 )
 {
@@ -1993,7 +2027,12 @@ int GetScreenXY(
 */
 
 int DrawBOD(
-    const char *BODName, int x, int y, int w, int h, double scale,
+    const char *BODName,
+    int x,
+    int y,
+    int w,
+    int h,
+    double scale,
     int i_unknown
 )
 {
@@ -2013,8 +2052,11 @@ int DrawBOD(
 */
 
 int CreateTriggerSector(
-    const char *trigger_sector_name, const char *group_name,
-    double floor_height, double roof_height, int num_points,
+    const char *trigger_sector_name,
+    const char *group_name,
+    double floor_height,
+    double roof_height,
+    int num_points,
     point_2d_t *points
 )
 {
@@ -2069,7 +2111,9 @@ after_search:
 */
 
 int SetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type, PyObject *func
+    const char *trigger_sector_name,
+    const char *func_type,
+    PyObject *func
 )
 {
     return B_world.SetTriggerSectorFunc(trigger_sector_name, func_type, func);
@@ -2082,7 +2126,8 @@ int SetTriggerSectorFunc(
 */
 
 PyObject *GetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type
+    const char *trigger_sector_name,
+    const char *func_type
 )
 {
     return B_world.GetTriggerSectorFunc(trigger_sector_name, func_type);
@@ -2138,9 +2183,7 @@ double *GetTriggerSectorPoints(const char *trigger_sector_name)
 * Entry point:            0x0042BD18
 */
 
-int SetTriggerSectorData(
-    const char *trigger_sector_name, PyObject *data
-)
+int SetTriggerSectorData(const char *trigger_sector_name, PyObject *data)
 {
     return B_world.SetTriggerSectorData(trigger_sector_name, data);
 }
@@ -2359,7 +2402,7 @@ int StartProfile()
 * Entry point:            0x0042C20A
 */
 
-int EnableProfiler(void)
+int EnableProfiler()
 {
     mout << "Profiling NOT active.\n";
     return 0;

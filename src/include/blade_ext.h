@@ -125,10 +125,10 @@ extern "C" {
 LIB_EXP int WorldToMBW(const char *world);
 LIB_EXP int SetAutoGenTexture(const char *textureName, int textureEffect);
 LIB_EXP int SetBloodLevel(int blood_level);
-LIB_EXP int GetBloodLevel(void);
+LIB_EXP int GetBloodLevel();
 LIB_EXP int SetMutilationLevel(int mutilation_level);
-LIB_EXP int GetMutilationLevel(void);
-LIB_EXP const char *GetWorldFileName(void);
+LIB_EXP int GetMutilationLevel();
+LIB_EXP const char *GetWorldFileName();
 LIB_EXP int SetAnimationFactor(const char *mov, double new_speed_factor);
 LIB_EXP int SetTurnSpeed(const char *race_name, double new_speed);
 LIB_EXP int CarringObject(const char *inv_name, const char *obj_name);
@@ -309,17 +309,19 @@ LIB_EXP int SetTrailVectorProperty(
     double y,
     double z
 );
-LIB_EXP int nSectors(void);
-LIB_EXP double GetTime(void);
+LIB_EXP int nSectors();
+LIB_EXP double GetTime();
 LIB_EXP int SetTime(double time);
 LIB_EXP int GoToTime(double time);
-LIB_EXP void StopTime(void);
-LIB_EXP void RestartTime(void);
-LIB_EXP double GetTimeSpeed(void);
+LIB_EXP void StopTime();
+LIB_EXP void RestartTime();
+LIB_EXP double GetTimeSpeed();
 LIB_EXP void SetTimeSpeed(double speed);
 LIB_EXP int AssocKey(
-        const char *action, const char *input_device, const char *key,
-        int press
+    const char *action,
+    const char *input_device,
+    const char *key,
+    int press
 );
 LIB_EXP double GetTimeActionHeld(const char *Action);
 LIB_EXP int AddInputAction(const char *action_name, int npi);
@@ -327,17 +329,19 @@ LIB_EXP int RemoveInputAction(const char *action_name);
 LIB_EXP int Bind(const char *key, PyObject *proc);
 LIB_EXP int BindPred(const char *action_name, const char *predproc);
 LIB_EXP int Bind2(
-        const char *act, const char *subact1,
-        const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 );
 LIB_EXP int UnBind(const char *key, PyObject *proc);
 LIB_EXP int UnBindPred(const char *key, const char *pred);
-LIB_EXP void UnBindAll(void);
+LIB_EXP void UnBindAll();
 LIB_EXP const char *Input(const char *text);
 LIB_EXP int MarkLevelToLoad(const char *filename);
 LIB_EXP int ReadLevel(const char *filename);
 LIB_EXP void CloseLevel(const char *statement, const char *newMap);
-LIB_EXP int StartRecordingDemo(void);
+LIB_EXP int StartRecordingDemo();
 LIB_EXP int EndRecordingDemo(const char *name);
 LIB_EXP int PlayDemo(const char *name);
 LIB_EXP int OutSound(int soundId, double x, double y, double z, int unknown);
@@ -357,29 +361,45 @@ LIB_EXP void AnmDelEvent(const char *anm_name, const char *event_name);
 LIB_EXP void AnmClearEvents(const char *anm_name);
 LIB_EXP double AnmGetEventFrame(const char *anm_name, const char *event_name);
 LIB_EXP int AddParticleGType(
-        const char *new_type, const char *parent_type, int operation_type,
-        int duration
+    const char *new_type,
+    const char *parent_type,
+    int operation_type,
+    int duration
 );
 LIB_EXP int SetParticleGVal(
-        const char *type, int i, int r, int g, int b, int alpha, double size
+    const char *type,
+    int i,
+    int r,
+    int g,
+    int b,
+    int alpha,
+    double size
 );
-LIB_EXP int GetnParticleGType(void);
+LIB_EXP int GetnParticleGType();
 LIB_EXP int GetParticleGType(
-        int index, const char **type, const char **parent_type,
-        int *operation_type, int *duration
+    int index,
+    const char **type,
+    const char **parent_type,
+    int *operation_type,
+    int *duration
 );
 LIB_EXP int GetParticleGVal(
-        const char *type, int index, int *r, int *g, int *b, int *alpha,
-        double *size
+    const char *type,
+    int index,
+    int *r,
+    int *g,
+    int *b,
+    int *alpha,
+    double *size
 );
-LIB_EXP const char *GetLastPlayerCType(void);
+LIB_EXP const char *GetLastPlayerCType();
 LIB_EXP int PlayCDTrack(int ntrack);
-LIB_EXP int nCDTracks(void);
-LIB_EXP int CDLenght(void);
+LIB_EXP int nCDTracks();
+LIB_EXP int CDLenght();
 LIB_EXP int CDTrackLenght(int ntrack);
-LIB_EXP int CDPresent(void);
-LIB_EXP int CDStop(void);
-LIB_EXP int CDPause(void);
+LIB_EXP int CDPresent();
+LIB_EXP int CDStop();
+LIB_EXP int CDPause();
 LIB_EXP int CDSetCallBack(PyObject *func);
 LIB_EXP int SetDefaultMass(const char *entity_kind, double mass);
 LIB_EXP int SetDefaultMaterial(const char *entity_kind, const char *material);
@@ -421,91 +441,122 @@ LIB_EXP int SetMaterialSoundProperty(
     int index,
     B_Sound *sound
 );
-LIB_EXP int nMaterials(void);
+LIB_EXP int nMaterials();
 LIB_EXP int CreateTriggerSector(
-    const char *trigger_sector_name, const char *group_name,
-    double floor_height, double roof_height, int num_points,
+    const char *trigger_sector_name,
+    const char *group_name,
+    double floor_height,
+    double roof_height,
+    int num_points,
     point_2d_t *points
 );
 LIB_EXP int SetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type, PyObject *func
+    const char *trigger_sector_name,
+    const char *func_type,
+    PyObject *func
 );
 LIB_EXP PyObject *GetTriggerSectorFunc(
-        const char *trigger_sector_name, const char *func_type
+    const char *trigger_sector_name,
+    const char *func_type
 );
 LIB_EXP int SetTriggerSectorData(
-        const char *trigger_sector_name, PyObject *data
+    const char *trigger_sector_name,
+    PyObject *data
 );
 LIB_EXP PyObject *GetTriggerSectorData(const char *trigger_sector_name);
 LIB_EXP int GetTriggerSectorFloorHeight(const char *trigger_sector_name);
 LIB_EXP int GetTriggerSectorRoofHeight(const char *trigger_sector_name);
 LIB_EXP const char *GetTriggerSectorGroup(const char *trigger_sector_name);
 LIB_EXP double *GetTriggerSectorPoints(const char *trigger_sector_name);
-LIB_EXP int nTriggerSectors(void);
+LIB_EXP int nTriggerSectors();
 LIB_EXP const char *GetTriggerSectorName(int index);
-LIB_EXP const char *GenerateEntityName(void);
+LIB_EXP const char *GenerateEntityName();
 LIB_EXP int AddWatchAnim(const char *anim);
 LIB_EXP int AddAnimFlags(
-        const char *anim, int wuea, int mdf_y, int solf, int copy_rot,
-        int bng_mov, int head_f
+    const char *anim,
+    int wuea,
+    int mdf_y,
+    int solf,
+    int copy_rot,
+    int bng_mov,
+    int head_f
 );
 LIB_EXP int SetActionCameraMovement(
-        const char *action_name, double angle, double start_pos, double end_pos
+    const char *action_name,
+    double angle,
+    double start_pos,
+    double end_pos
 );
-LIB_EXP int DeactivateInput(void);
-LIB_EXP int ActivateInput(void);
+LIB_EXP int DeactivateInput();
+LIB_EXP int ActivateInput();
 LIB_EXP int SetRootWidget(B_Widget *widget);
-LIB_EXP B_Widget *GetRootWidget(void);
+LIB_EXP B_Widget *GetRootWidget();
 LIB_EXP int AddCombustionDataFor(
-        const char *object_kind, const char *fire_kind, double upper_treshol,
-        double lower_treshold, double flame_height, double flame_size,
-        double speed, double livetime
+    const char *object_kind,
+    const char *fire_kind,
+    double upper_treshol,
+    double lower_treshold,
+    double flame_height,
+    double flame_size,
+    double speed,
+    double livetime
 );
 LIB_EXP void RM_FreeResource(B_Resource *resource);
 LIB_EXP B_BitMap *RM_GetResource(const char *name);
 LIB_EXP void UpdateAGTexture(long bmpHandle);
 LIB_EXP int SetAfterFrameFunc(const char *name, PyObject *function);
 LIB_EXP PyObject *GetAfterFrameFunc(const char *name);
-LIB_EXP int GetnAfterFrameFuncs(void);
+LIB_EXP int GetnAfterFrameFuncs();
 LIB_EXP const char *GetAfterFrameFuncName(int index);
 LIB_EXP int RemoveAfterFrameFunc(const char *name);
 LIB_EXP int SetMenuTgapFunc(PyObject *func);
-LIB_EXP PyObject *GetMenuTgapFunc(void);
+LIB_EXP PyObject *GetMenuTgapFunc();
 LIB_EXP int SetCallCheck(int check);
 LIB_EXP int DrawBOD(
-        const char *BODName, int x, int y, int w, int h, double scale,
-        int i_unknown
+    const char *BODName,
+    int x,
+    int y,
+    int w,
+    int h,
+    double scale,
+    int i_unknown
 );
 LIB_EXP int SetShowAreas(int action_areas_bit_mask);
 LIB_EXP int WriteText(double x, double y, const char *text);
 LIB_EXP int GetTextWH(const char *text, double *w, double *h);
 LIB_EXP int GetScreenRect(
-        double *x_min, double *y_min, double *x_max, double *y_max
+    double *x_min,
+    double *y_min,
+    double *x_max,
+    double *y_max
 );
 LIB_EXP int GetScreenXY(
-        double map_x, double map_y, double map_z, double *screen_x,
-        double *screen_y
+    double map_x,
+    double map_y,
+    double map_z,
+    double *screen_x,
+    double *screen_y
 );
 LIB_EXP int CloseDebugChannel(const char *channel_name);
 LIB_EXP int OpenDebugChannel(const char *channel_name);
 LIB_EXP int SetAppMode(const char *mode);
-LIB_EXP const char *GetAppMode(void);
-LIB_EXP const char *GetCommandLine(void);
-LIB_EXP int Quit(void);
+LIB_EXP const char *GetAppMode();
+LIB_EXP const char *GetCommandLine();
+LIB_EXP int Quit();
 LIB_EXP int SetDrawObjectShadows(int draw);
-LIB_EXP int GetAutoEngageCombat(void);
+LIB_EXP int GetAutoEngageCombat();
 LIB_EXP int SetAutoEngageCombat(int auto_engage_combat);
-LIB_EXP double GetAecGap(void);
+LIB_EXP double GetAecGap();
 LIB_EXP int SetAecGap(double aec_gap);
-LIB_EXP int GetDrawObjectShadows(void);
+LIB_EXP int GetDrawObjectShadows();
 LIB_EXP int GetModelPos(const char *person, double *x, double *y, double *z);
-LIB_EXP const char *GetCurrentMap(void);
+LIB_EXP const char *GetCurrentMap();
 LIB_EXP int SetCurrentMap(const char *map);
 LIB_EXP int LoadWorld(const char *file_name);
-LIB_EXP void DoneLoadGame(void);
-LIB_EXP void BeginLoadGame(void);
-LIB_EXP size_t GetWindowId(void);
-LIB_EXP size_t GetProgramId(void);
+LIB_EXP void DoneLoadGame();
+LIB_EXP void BeginLoadGame();
+LIB_EXP size_t GetWindowId();
+LIB_EXP size_t GetProgramId();
 LIB_EXP int AddStepSound(const char *name, B_Sound *sound);
 LIB_EXP int AddMaterialStepSound(
     const char *table,
@@ -518,8 +569,8 @@ LIB_EXP int AddActionStepSound(
     const char *step_sound_table
 );
 LIB_EXP int AddTextureMaterial(const char *texture, const char *material);
-LIB_EXP int TakeSnapShot(void);
-LIB_EXP int GetnRaces(void);
+LIB_EXP int TakeSnapShot();
+LIB_EXP int GetnRaces();
 LIB_EXP const char *GetRaceName(int index);
 LIB_EXP void SetRunString(const char *str);
 LIB_EXP int SetStringValue(const char *variable, const char *value);
@@ -531,75 +582,88 @@ LIB_EXP int SaveParticleSystemsData(const char *filename);
 LIB_EXP int LoadParticleSystemsData(const char *filename);
 LIB_EXP int SaveCombustionData(const char *file_name);
 LIB_EXP int LoadCombustionData(const char *file_name);
-LIB_EXP void ReassignCombustionData(void);
+LIB_EXP void ReassignCombustionData();
 LIB_EXP int SaveAnmRaceData(const char *file_name, const char *race);
 LIB_EXP int LoadAnmRaceData(const char *file_name);
 LIB_EXP int SaveAnmSoundData(const char *file_name, const char *race);
 LIB_EXP int LoadAnmSoundData(const char *file_name);
-LIB_EXP PyObject *GetSaveInfo(void);
+LIB_EXP PyObject *GetSaveInfo();
 LIB_EXP int SetSaveInfo(PyObject *info);
 LIB_EXP int OpenProfileSection(int section, const char *comment);
 LIB_EXP int CloseProfileSection(int section);
-LIB_EXP int StartProfile(void);
-LIB_EXP int EnableProfiler(void);
-LIB_EXP int DisableProfiler(void);
+LIB_EXP int StartProfile();
+LIB_EXP int EnableProfiler();
+LIB_EXP int DisableProfiler();
 LIB_EXP int SaveProfileData(const char *file_name);
 LIB_EXP int SetInputMode(const char *device, const char *mode);
 LIB_EXP const char *GetInputMode(const char *device);
 LIB_EXP void LoopGSQR();
 LIB_EXP void NetServerChangeLevel(const char *level_name);
 LIB_EXP void SetLocalOptions(
-        const char *name, const char *kind, const char *weapon,
-        const char *shield, const char *map
+    const char *name,
+    const char *kind,
+    const char *weapon,
+    const char *shield,
+    const char *map
 );
-LIB_EXP void RestartNet(void);
+LIB_EXP void RestartNet();
 LIB_EXP boolean JoinSession(int index, const char *player_name);
 LIB_EXP boolean GetBrowseResult(int index, bld_server_info *info);
 LIB_EXP boolean BrowseSessions(const char *ip_address);
 LIB_EXP boolean StartServer(
-        const char *game_name, const char *player_name, int max_players,
-        boolean TCP
+    const char *game_name,
+    const char *player_name,
+    int max_players,
+    boolean TCP
 );
-LIB_EXP const char *ServerInfoBlock(void);
+LIB_EXP const char *ServerInfoBlock();
 LIB_EXP void CallNetEventSound(const char *entity_name, byte id);
 LIB_EXP void ClientSetPyClientSoundFunc(PyObject *func);
 LIB_EXP void ClientSetPyClientMutilaFunc(PyObject *func);
 LIB_EXP void ClientSetPyClientDamageFunc(PyObject *func);
 LIB_EXP void NetAddSoundToClient(
-        const char *entity_name, const char *animation_name,
-        PyObject *sound_object
+    const char *entity_name,
+    const char *animation_name,
+    PyObject *sound_object
 );
-LIB_EXP void ClearPools(void);
-LIB_EXP const char *NetGetClientId(void);
+LIB_EXP void ClearPools();
+LIB_EXP const char *NetGetClientId();
 LIB_EXP boolean NetSetObjectState(const char *entity_name, boolean state);
 LIB_EXP void NetAddEventUserFunc(
-        const char *action, PyObject *func, int ignore_host
+    const char *action,
+    PyObject *func,
+    int ignore_host
 );
 LIB_EXP void NetAddPosition(double x, double y, double z);
 LIB_EXP void NetSetPersonView(const char *entity_name);
 LIB_EXP void GetLocalOptionsNet(
-        const char **name, const char **kind, const char **weapon,
-        const char **shield
+    const char **name,
+    const char **kind,
+    const char **weapon,
+    const char **shield
 );
 LIB_EXP void GetNextPosition(double *x, double *y, double *z);
 LIB_EXP void SendNetUserString(
-        short kind, const char *str, int guaranteed, const char *str_unknown
+    short kind,
+    const char *str,
+    int guaranteed,
+    const char *str_unknown
 );
 LIB_EXP void ServerSetPyGetUserString(PyObject *func);
 LIB_EXP void ServerSetPyByePlayerFunc(PyObject *func);
 LIB_EXP void GetLifeAndLevel(const char *entity_name, int *energy, int *life);
-LIB_EXP int GetNetState(void);
+LIB_EXP int GetNetState();
 LIB_EXP void ServerSetPyCreatePlayerFunc(PyObject *func);
-LIB_EXP boolean ClientStartMainChar(void);
+LIB_EXP boolean ClientStartMainChar();
 LIB_EXP int ServerSetSendDataState(int state);
-LIB_EXP float NetGetTime(void);
+LIB_EXP float NetGetTime();
 LIB_EXP int NetSetPPS(int PPS);
 LIB_EXP int IsValidProtocol(int protocol);
-LIB_EXP int GetDedicatedServerState(void);
+LIB_EXP int GetDedicatedServerState();
 LIB_EXP void SetDedicatedServerState(int dedicated);
 LIB_EXP void PersonChangeAnmSoundIndex(const char *person_name, int index);
 LIB_EXP void SetGameSpySupport(boolean enabled);
-LIB_EXP void StartGSQR(void);
+LIB_EXP void StartGSQR();
 
 #ifdef __cplusplus
 }

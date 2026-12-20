@@ -257,9 +257,7 @@ int AttackLevels(int charID, const char *anm_name, float level1, float level2)
 #ifndef BLD_NATIVE
 int AttackEnergyLevel(int charID, const char *anm_name, float level)
 {
-    int (*bld_proc)(
-        int charID, const char *anm_name, float  level
-    ) = NULL;
+    int (*bld_proc)(int charID, const char *anm_name, float  level) = NULL;
     return bld_proc(charID, anm_name, level);
 }
 #endif
@@ -886,9 +884,7 @@ void SetInventoryStringProperty()
 #ifndef BLD_NATIVE
 int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 {
-    int (*bld_proc)(
-        const char *name, int property_kind, int *value
-    ) = NULL;
+    int (*bld_proc)(const char *name, int property_kind, int *value) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -907,9 +903,7 @@ int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 #ifndef BLD_NATIVE
 int SetInventoryIntProperty(const char *name, int property_kind, int value)
 {
-    int (*bld_proc)(
-        const char *name, int property_kind, int value
-    ) = NULL;
+    int (*bld_proc)(const char *name, int property_kind, int value) = NULL;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -1341,9 +1335,7 @@ int GetNumberObjectsAt(const char *inv_name, int obj_type, int index)
 #ifndef BLD_NATIVE
 int GetMaxNumberObjectsAt(const char *inv_name, int obj_type, int index)
 {
-    int (*bld_proc)(
-        const char *inv_name, int obj_type, int index
-    ) = NULL;
+    int (*bld_proc)(const char *inv_name, int obj_type, int index) = NULL;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif

@@ -75,11 +75,7 @@ EXPORTS
     ??9B_Color@@QAEIABV0@@Z=??9B_Color@@QAEIABV0@@Z
     ?SetColor@B_Color@@QAEXEEE@Z=?SetColor@B_Color@@QAEXEEE@Z
     ??0B_Pal@@QAE@XZ=??0B_Pal@@QAE@XZ
-    ??0B_BitMap24@@QAE@HH@Z=??0B_BitMap24@@QAE@HH@Z
-    ?Clear@B_BitMap24@@QAEXXZ=?Clear@B_BitMap24@@QAEXXZ
     ??1B_BitMap24@@UAE@XZ=??1B_BitMap24@@UAE@XZ
-    ?GetDimension@B_BitMap24@@QBEXAAH0@Z=?GetDimension@B_BitMap24@@QBEXAAH0@Z
-    ?GetBits@B_BitMap24@@QBEPBEXZ=?GetBits@B_BitMap24@@QBEPBEXZ
     ??4B_RDataLight@@QAEAAV0@ABV0@@Z=??4B_RDataLight@@QAEAAV0@ABV0@@Z
     ??4B_MeshEdge@@QAEAAV0@ABV0@@Z=??4B_MeshEdge@@QAEAAV0@ABV0@@Z
     ??0B_BitMap@@QAE@XZ=??0B_BitMap@@QAE@XZ
@@ -158,7 +154,6 @@ EXPORTS
     ??1B_ParticleGType@@UAE@XZ=??1B_ParticleGType@@UAE@XZ
     ??5@YAAAVB_IDataFile@@AAV0@AAVB_ParticleGType@@@Z=??5@YAAAVB_IDataFile@@AAV0@AAVB_ParticleGType@@@Z
     ??6@YAAAVB_ODataFile@@AAV0@ABVB_ParticleGType@@@Z=??6@YAAAVB_ODataFile@@AAV0@ABVB_ParticleGType@@@Z
-    ??_7B_BitMap24@@6B@=g100421C8
     ??_7B_BitMap@@6B@=g100421F8
     ??_7B_ChannelOFile@@6B@=g10042CBC
     ??_C@_00A@?$AA@=g10049F08

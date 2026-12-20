@@ -10,6 +10,8 @@ externdef ??_7B_List@@6B@: ptr
 g10042194 equ ??_7B_List@@6B@
 externdef ??_7B_Resource@@6B@: ptr
 g10042198 equ ??_7B_Resource@@6B@
+externdef ??_7B_BitMap24@@6B@: ptr
+g100421C8 equ ??_7B_BitMap24@@6B@
 externdef ??_7B_Color@@6B@: ptr
 g100421F0 equ ??_7B_Color@@6B@
 externdef ?CheckErrors@@3HA: ptr

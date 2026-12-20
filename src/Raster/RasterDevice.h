@@ -71,8 +71,7 @@ public:
     virtual void SetBrightness(float brightness) = 0;
     virtual float GetBrightness() = 0;
 
-    virtual void SetVideoSettings(
-        float gamma, float contrast, float brightness)
+    virtual void SetVideoSettings(float gamma, float contrast, float brightness)
     {
     }
 
@@ -99,9 +98,7 @@ public:
     virtual const char *BmpName(long handle) = 0;
     virtual B_Name GetAtmosphereName(int atmosphereHandle) = 0;
     virtual void update_dome() = 0;
-    virtual int GetTextureInfo(
-        int index, int &w, int &h, int &depth
-    ) = 0;
+    virtual int GetTextureInfo(int index, int &w, int &h, int &depth) = 0;
     virtual void unknown058() = 0;
     virtual void unknown05C() = 0;
     virtual void unknown060() = 0;
@@ -170,8 +167,11 @@ public:
     virtual void SetActiveTexture(unsigned long textureHandle) = 0;
     virtual void unknown0B0() = 0;
     virtual void GetAtmosphereColor(
-        int atmosphereHandle, double intensityFactor, float &alpha,
-        B_Color &color) = 0;
+        int atmosphereHandle,
+        double intensityFactor,
+        float &alpha,
+        B_Color &color
+    ) = 0;
     virtual void unknown0B8() = 0;
     virtual void unknown0BC() = 0;
     virtual void unknown0C0() = 0;
@@ -192,18 +192,29 @@ public:
     virtual void unknown0FC() = 0;
     virtual void unknown100() = 0;
     virtual void RasterParticles(
-        B_Particle *particles, unsigned int numParticles,
+        B_Particle *particles,
+        unsigned int numParticles,
         B_ParticleGType *particleType
     ) = 0;
     virtual void unknown108() = 0;
 
     virtual void SysWrite(
-        int x, int y, const char *text, byte r, byte g, byte b)
+        int x,
+        int y,
+        const char *text,
+        byte r,
+        byte g,
+        byte b
+    )
     {
     }
 
     virtual void DisplayText(
-        int x, int y, const char *text, unsigned int color) = 0;
+        int x,
+        int y,
+        const char *text,
+        unsigned int color
+    ) = 0;
     virtual void SetMode(int mode) = 0;
     virtual void unknown118() = 0;
 
@@ -456,7 +467,11 @@ public:
     */
 
     virtual void SetTextBlur(
-        int blurLeft, int blurTop, int blurRight, int blurBottom)
+        int blurLeft,
+        int blurTop,
+        int blurRight,
+        int blurBottom
+    )
     {
         this->blurLeft = blurLeft;
         this->blurTop = blurTop;
@@ -472,7 +487,11 @@ public:
     */
 
     virtual void GetTextBlur(
-        int &blurLeft, int &blurTop, int &blurRight, int &blurBottom)
+        int &blurLeft,
+        int &blurTop,
+        int &blurRight,
+        int &blurBottom
+    )
     {
         blurLeft = this->blurLeft;
         blurTop = this->blurTop;
@@ -491,7 +510,9 @@ public:
     virtual void unknown1D4() = 0;
     virtual float get_text_blur_alpha() = 0;
     virtual void DrawChar(
-        B_Font::B_CharSize charLocation, float scaleX, float scaleY,
+        B_Font::B_CharSize charLocation,
+        float scaleX,
+        float scaleY,
         int textMode
     ) = 0;
 
@@ -576,21 +597,33 @@ public:
 
     virtual void DrawBitmap(long handle, int w, int h) = 0;
     virtual void DrawImage(
-        int w, int h, const char *color_style, const char *is_normal,
+        int w,
+        int h,
+        const char *color_style,
+        const char *is_normal,
         const void *image_data
     ) = 0;
     virtual int GetImage(
-        int x, int y, int w, int h, const char *color_style,
-        const char *stretch_or_centered, int image_size, long image_data
+        int x,
+        int y,
+        int w,
+        int h,
+        const char *color_style,
+        const char *stretch_or_centered,
+        int image_size,
+        long image_data
     ) = 0;
     virtual void SetBackgroundImage(
-        int w, int h, const char *is_rgb, const char *is_normal,
-        const char *stretch_or_centered, long image_data
+        int w,
+        int h,
+        const char *is_rgb,
+        const char *is_normal,
+        const char *stretch_or_centered,
+        long image_data
     ) = 0;
     virtual void RemoveBackgroundImage() = 0;
 
-    virtual int SetRasterParameter(
-        const char *parameter, const char *value)
+    virtual int SetRasterParameter(const char *parameter, const char *value)
     {
         return 0;
     }
@@ -618,15 +651,25 @@ public:
     virtual int GetWindowSize(int &w, int &h) = 0;
     virtual int nVideoModes() = 0;
     virtual int GetVideoModeDscr(
-        int mode_index, int &depth, int &w, int &h, int &flags,
+        int mode_index,
+        int &depth,
+        int &w,
+        int &h,
+        int &flags,
         int &frequency
     ) = 0;
     virtual int SetVideoModeParameters(
-        int depth, int width, int height, int frequency
+        int depth,
+        int width,
+        int height,
+        int frequency
     ) = 0;
     virtual int SetVideoMode(int mode_index) = 0;
     virtual int GetCurrentMode(
-        int &depth, int &w, int &h, int &flags,
+        int &depth,
+        int &w,
+        int &h,
+        int &flags,
         int &frequency
     ) = 0;
     virtual int FullScreen() = 0;

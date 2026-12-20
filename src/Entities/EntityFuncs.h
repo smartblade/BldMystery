@@ -283,16 +283,34 @@ extern "C" {
 
 LIB_EXP int GetSplinePos(B_Spline *spline, float time, B_Vector *position);
 LIB_EXP void AddNodeSpline(
-    B_Spline *spline, int nodeIndex, double time, B_Vector position,
-    B_Vector startTangent, B_Vector endTangent);
+    B_Spline *spline,
+    int nodeIndex,
+    double time,
+    B_Vector position,
+    B_Vector startTangent,
+    B_Vector endTangent
+);
 LIB_EXP int CloseSpline(B_Spline *spline);
 LIB_EXP int ClearSpline(B_Spline *spline);
 LIB_EXP B_Entity *CreateSpark(
-    const char *name, const B_Vector &spark_point, const B_Vector &spark_dir,
-    double d_unknown1, double d_unknown2, double d_unknown3,
-    double d_unknown4, double d_unknown5, int i_unknown6, int i_unknown7,
-    int i_unknown8, int i_unknown9, int i_unknown10, int i_unknown11,
-    float d_unknown12, float d_unknown13, float d_unknown14, int i_unknown15
+    const char *name,
+    const B_Vector &spark_point,
+    const B_Vector &spark_dir,
+    double d_unknown1,
+    double d_unknown2,
+    double d_unknown3,
+    double d_unknown4,
+    double d_unknown5,
+    int i_unknown6,
+    int i_unknown7,
+    int i_unknown8,
+    int i_unknown9,
+    int i_unknown10,
+    int i_unknown11,
+    float d_unknown12,
+    float d_unknown13,
+    float d_unknown14,
+    int i_unknown15
 );
 LIB_EXP B_Entity *CreateEntity(
     const char *name,
@@ -305,8 +323,13 @@ LIB_EXP B_Entity *CreateEntity(
 );
 LIB_EXP int DeleteEntity(const char *name);
 LIB_EXP B_Entity *CreateEntityDecal(
-    const char *name, double x, double y, double z, int i_unknown,
-    double d_unknown1, double d_unknown2
+    const char *name,
+    double x,
+    double y,
+    double z,
+    int i_unknown,
+    double d_unknown1,
+    double d_unknown2
 );
 LIB_EXP B_Entity *GetEntity(const char *name);
 LIB_EXP B_Entity *GetEntityI(int index);
@@ -341,8 +364,15 @@ LIB_EXP int GetObjectEntitiesVisibleFrom(
     char ***entity_names
 );
 LIB_EXP int GetEnemiesVisibleFrom(
-    double xc, double yc, double zc, double radius, double xdir,
-    double ydir, double zdir, double angle, char ***enemy_names
+    double xc,
+    double yc,
+    double zc,
+    double radius,
+    double xdir,
+    double ydir,
+    double zdir,
+    double angle,
+    char ***enemy_names
 );
 LIB_EXP int SetCombos(
     const char *person_name,
@@ -356,38 +386,55 @@ LIB_EXP int GetWeaponCombos(
     const char *weapon_kind,
     combo_t **combos
 );
-LIB_EXP int nEntities(void);
-LIB_EXP int GetNewExclusionGroupId(void);
+LIB_EXP int nEntities();
+LIB_EXP int GetNewExclusionGroupId();
 LIB_EXP int AddCameraEvent(const char *entity_name, int frame, PyObject *func);
 LIB_EXP int DeleteCameraEvent(const char *entity_name, int frame);
 LIB_EXP int CameraAddSourceNode(
-    const char *entity_name, float time, B_Vector position
+    const char *entity_name,
+    float time,
+    B_Vector position
 );
 LIB_EXP int CameraAddTargetNode(
-    const char *entity_name, float time, B_Vector position
+    const char *entity_name,
+    float time,
+    B_Vector position
 );
 LIB_EXP int CameraSetStartTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 );
 LIB_EXP int CameraSetEndTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 );
 LIB_EXP int CameraSetStartTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 );
 LIB_EXP int CameraSetEndTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 );
 LIB_EXP int CameraSetPersonView(
-    const char *entity_name, const char *person_name
+    const char *entity_name,
+    const char *person_name
 );
 LIB_EXP int CameraSetMaxCamera(
-    const char *entity_name, const char *cam_file_name, int i_unknown,
+    const char *entity_name,
+    const char *cam_file_name,
+    int i_unknown,
     int num_frames
 );
 LIB_EXP int CameraCut(const char *entity_name);
 LIB_EXP int CameraSetTravelingView(
-    const char *entity_name, int s_type, int t_type
+    const char *entity_name,
+    int s_type,
+    int t_type
 );
 LIB_EXP int CameraClearPath(const char *entity_name, int node);
 LIB_EXP int CameraStartPath(const char *entity_name, int node);
@@ -398,7 +445,9 @@ LIB_EXP int ChangeEntityPerson(const char *entity_name, int is_person);
 LIB_EXP int ChangeEntityWeapon(const char *entity_name, int is_weapon);
 LIB_EXP int ChangeEntityArrow(const char *entity_name, int is_arrow);
 LIB_EXP int SetNextAttack(
-    const char *entity_name, const char *attack, int *res
+    const char *entity_name,
+    const char *attack,
+    int *res
 );
 LIB_EXP B_Entity *SeverLimb(const char *entity_name, int limb);
 LIB_EXP int SubscribeEntityToList(
@@ -495,7 +544,7 @@ LIB_EXP int RemoveEntityFromList(
     const char *timer_name
 );
 LIB_EXP int CreateTimer(const char *timer_name, double period);
-LIB_EXP int GetnTimers(void);
+LIB_EXP int GetnTimers();
 LIB_EXP int GetTimerInfo(
     int timer_index,
     const char **timer_name,
@@ -605,10 +654,13 @@ LIB_EXP int AddSoundEvent(
     B_Sound *sound
 );
 LIB_EXP int AddScheduledFunc(
-    double time, PyObject *func, PyObject *args, const char *name
+    double time,
+    PyObject *func,
+    PyObject *args,
+    const char *name
 );
 LIB_EXP int RemoveScheduledFunc(const char *name);
-LIB_EXP int GetnScheduledFuncs(void);
+LIB_EXP int GetnScheduledFuncs();
 LIB_EXP int GetScheduledFunc(
     int index,
     PyObject **func,
@@ -748,7 +800,9 @@ LIB_EXP int RemoveFromInventRight(const char *entity_name);
 LIB_EXP int RemoveFromInventLeft(const char *entity_name);
 LIB_EXP int RemoveFromInventLeft2(const char *entity_name);
 LIB_EXP int CanISee(
-    const char *entity_name, const char *seen_entity_name, int *canISee
+    const char *entity_name,
+    const char *seen_entity_name,
+    int *canISee
 );
 LIB_EXP int CanISeeFrom(
     const char *entity_name,
@@ -906,18 +960,27 @@ LIB_EXP int AddBipedActionC(
     int i_unknown
 );
 LIB_EXP int SetActionEventTable(
-    const char *race_name, const char *action_name, const char *table_name
+    const char *race_name,
+    const char *action_name,
+    const char *table_name
 );
 LIB_EXP int SetEventTableFuncC(
-    const char *event_table_name, const char *event_type, const char *func_name
+    const char *event_table_name,
+    const char *event_type,
+    const char *func_name
 );
 LIB_EXP int SetEventTableFunc(
-    const char *event_table_name, const char *event_type, PyObject *func
+    const char *event_table_name,
+    const char *event_type,
+    PyObject *func
 );
 LIB_EXP int DoAction(const char *entity_name, const char *action_name);
 LIB_EXP int DoActionWI(
-    const char *entity_name, const char *action_name,
-    int interpolation_type, double time, double unknown1
+    const char *entity_name,
+    const char *action_name,
+    int interpolation_type,
+    double time,
+    double unknown1
 );
 LIB_EXP int SetOnFloor(const char *entity_name);
 LIB_EXP int RaiseEvent(const char *entity_name, const char *event_name);
@@ -926,24 +989,42 @@ LIB_EXP int IsValidEntity(const char *entity_name);
 LIB_EXP int EntityRemoveFromWorld(const char *entity_name);
 LIB_EXP int EntityRemoveFromWorldWithChilds(const char *entity_name);
 LIB_EXP int ImpulseC(
-    const char *entity_name, double x, double y, double z, double x_vec,
-    double y_vec, double z_vec
+    const char *entity_name,
+    double x,
+    double y,
+    double z,
+    double x_vec,
+    double y_vec,
+    double z_vec
 );
 LIB_EXP int SetAuraActive(const char *entity_name, int is_active);
 LIB_EXP int SetAuraParams(
-    const char *entity_name, double size, double alpha,
-    double colour_intensity, int hide_front_faces, int hide_back_faces,
+    const char *entity_name,
+    double size,
+    double alpha,
+    double colour_intensity,
+    int hide_front_faces,
+    int hide_back_faces,
     int alpha_mode
 );
 LIB_EXP int SetAuraGradient(
-    const char *entity_name, int gap, double r1, double g1, double b1,
-    double alpha1, double starting_point, double r2, double g2, double b2,
-    double alpha2, double ending_point
+    const char *entity_name,
+    int gap,
+    double r1,
+    double g1,
+    double b1,
+    double alpha1,
+    double starting_point,
+    double r2,
+    double g2,
+    double b2,
+    double alpha2,
+    double ending_point
 );
 LIB_EXP void GetMouseState(int *invert, double *xsens, double *ysens);
 LIB_EXP void SetMouseState(int invert, double xsens, double ysens);
-LIB_EXP double GetPSeconds(void);
-LIB_EXP void BodInspector(void);
+LIB_EXP double GetPSeconds();
+LIB_EXP void BodInspector();
 LIB_EXP void SaveScreeShoot(const char *filename, int width, int height);
 LIB_EXP void CleanArea(double x, double y, double z, float distance);
 

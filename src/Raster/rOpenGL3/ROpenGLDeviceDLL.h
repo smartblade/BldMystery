@@ -53,7 +53,9 @@ public:
     virtual void SetFlags(long flags);
     virtual void unknown038();
     virtual int AddAtmosphere(
-        const B_Name &name, const B_Color &color, float intensity
+        const B_Name &name,
+        const B_Color &color,
+        float intensity
     );
     virtual long BmpHandle(const char *bmpName);
     virtual int GetAtmosphere(const B_Name &name);
@@ -93,8 +95,11 @@ public:
     virtual void SetActiveTexture(unsigned long textureHandle);
     virtual void unknown0B0();
     virtual void GetAtmosphereColor(
-        int atmosphereHandle, double intensityFactor, float &alpha,
-        B_Color &color);
+        int atmosphereHandle,
+        double intensityFactor,
+        float &alpha,
+        B_Color &color
+    );
     virtual void unknown0B8();
     virtual void unknown0C0();
     virtual void unknown0C8();
@@ -109,7 +114,8 @@ public:
     virtual void unknown0FC();
     virtual void unknown100();
     virtual void RasterParticles(
-        B_Particle *particles, unsigned int numParticles,
+        B_Particle *particles,
+        unsigned int numParticles,
         B_ParticleGType *particleType
     );
     virtual void unknown108();
@@ -252,15 +258,25 @@ public:
     }
 
     virtual int GetVideoModeDscr(
-        int mode_index, int &depth, int &w, int &h, int &flags,
+        int mode_index,
+        int &depth,
+        int &w,
+        int &h,
+        int &flags,
         int &frequency
     );
     virtual int SetVideoModeParameters(
-        int depth, int width, int height, int frequency
+        int depth,
+        int width,
+        int height,
+        int frequency
     );
     virtual int SetVideoMode(int mode_index);
     virtual int GetCurrentMode(
-        int &depth, int &w, int &h, int &flags,
+        int &depth,
+        int &w,
+        int &h,
+        int &flags,
         int &frequency
     );
     virtual int FullScreen();
@@ -424,7 +440,10 @@ extern "C" {
 #endif
 
 LIB_EXP B_3DRasterDevice *CreateRaster(
-    HWND window, HMODULE mainModule, HMODULE rasterModule);
+    HWND window,
+    HMODULE mainModule,
+    HMODULE rasterModule
+);
 LIB_EXP int DestroyRaster(B_3DRasterDevice *raster);
 
 
