@@ -857,13 +857,18 @@ void SetCombatGroup()
 * Module:                 Blade.exe
 * Entry point:            0x00508B11
 */
-#ifndef BLD_NATIVE
+
 int SubscribeEntityToList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
-    return bld_proc(entity_name, timer_name);
+    B_Entity *entity = GetEntity(entity_name);
+    B_Name name(timer_name);
+    if (entity != nullptr && entity->SubscribeToList(name))
+    {
+        return true;
+    }
+    return false;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -1112,51 +1117,55 @@ double SQDistance2(const char *entity_name1, const char *entity_name2)
 * Module:                 Blade.exe
 * Entry point:            0x0050973E
 */
-#ifndef BLD_NATIVE
+
 int RemoveEntityFromList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
-    return bld_proc(entity_name, timer_name);
+    B_Entity *entity = GetEntity(entity_name);
+    B_Name name(timer_name);
+    if (entity != nullptr && entity->RemoveFromList(name))
+    {
+        return true;
+    }
+    return false;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
 * Entry point:            0x005097AD
 */
-#ifndef BLD_NATIVE
+
 int CreateTimer(const char *timer_name, double period)
 {
-    int (*bld_proc)(const char *timer_name, double period) = NULL;
-    return bld_proc(timer_name, period);
+    return B_world.CreateTimer(B_Name(timer_name), period);
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
 * Entry point:            0x005097EB
 */
-#ifndef BLD_NATIVE
+
 int GetnTimers()
 {
-    int (*bld_proc)() = NULL;
-    return bld_proc();
+    return B_world.NumTimers();
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
 * Entry point:            0x005097FA
 */
-#ifndef BLD_NATIVE
+
 int GetTimerInfo(int timer_index, const char **timer_name, double *period)
 {
-    int (*bld_proc)(
-        int timer_index, const char **timer_name, double *period
-    ) = NULL;
-    return bld_proc(timer_index, timer_name, period);
+    if (timer_index < 0)
+    {
+        return false;
+    }
+    return B_world.GetTimerInfo(timer_index, timer_name, period);
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe

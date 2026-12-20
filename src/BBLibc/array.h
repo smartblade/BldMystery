@@ -254,6 +254,18 @@ public:
         return -1;
     }
 
+    int FindItemIndex(const TYPE *item)
+    {
+        for (unsigned int i = 0; i < this->size; i++)
+        {
+            if (this->elements[i] == item)
+            {
+                return i;
+            }
+        }
+        return -1;
+    }
+
     TYPE **elements;
     unsigned int size;
     unsigned int increment;

@@ -58,13 +58,13 @@ public:
     virtual void unknown_method080();
     virtual void unknown_method084();
     virtual void unknown_method088();
-    virtual void unknown_method08C();
-    virtual void unknown_method090();
+    virtual bool SubscribeToList(const B_Name &name);
+    virtual bool RemoveFromList(const B_Name &name);
     virtual void unknown_method094();
     virtual void unknown_method098();
     virtual void unknown_method09C();
     virtual void unknown_method0A0();
-    virtual void unknown_method0A4();
+    virtual void OnTimer(double time);
     virtual void unknown_method0A8();
     virtual void unknown_method0AC();
     virtual void unknown_method0B0();
