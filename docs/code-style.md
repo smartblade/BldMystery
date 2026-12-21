@@ -91,6 +91,20 @@
   procedures of the same name in different files apart. A procedure of C
   has no `VC++ mangling`: its name is the name of the external definition
   with `_` (`_jinit_compress_master`), a procedure of C++ gives it.
+  Static data referring to static procedures is described by its address
+  and its size in bytes, which ends at a label of `native.asm`:
+
+  ```cpp
+  /*
+  *
+  * External definition of varlinktype.
+  * Defined in BBLibc/swig/BBLibc_wrap.cpp of SWIG 1.1p5.
+  *
+  * Module:                 BBLibc.dll
+  * Data address:           0x100489F8
+  * Data size:              0x6C
+  */
+  ```
 - Lines don't have trailing spaces, a file ends with a newline.
 - A header starts with `#pragma once` followed by a blank line, not with
   an include guard (`#ifndef NAME_H`, `#define NAME_H` ...
