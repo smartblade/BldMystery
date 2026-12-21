@@ -1562,6 +1562,11 @@ def process_asm_dir(asm_files, symbols):
             isImplementedProc = False
     f.writelines(comments)
     f.close()
+    if externalLabels:
+        with open(asm_files.export_include) as f:
+            referencedExternalLabels.update(
+                externalLabels.intersection(
+                    re.findall(r"\bl[0-9A-F]{8}\b", f.read())))
     if options.write_proc_dict:
         with open(asm_files.procedures_dict_json, "wt") as f:
             proc_dict = {}
