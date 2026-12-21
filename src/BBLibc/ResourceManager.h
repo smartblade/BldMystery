@@ -3,6 +3,7 @@
 #include "array.h"
 #include <bld_system.h>
 #include "Resource.h"
+#include "ResourceManagerFuncs.h"
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -75,5 +76,3 @@ private:
 };
 
 extern LIB_EXP B_ResourceManager B_resource_manager; // global instance
-
-B_ResourceManager *GetResourceManager();

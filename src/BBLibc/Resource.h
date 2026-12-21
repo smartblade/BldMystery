@@ -2,18 +2,13 @@
 
 #include <bld_system.h>
 #include "NamedObj.h"
+#include "ResourceFuncs.h"
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
 #endif
 #include <export.h>
 #undef BUILD_LIB
-
-#define B_CID_OBJDSCR                  1
-#define B_CID_BITMAP                   2
-#define B_CID_BMP                      3
-#define B_CID_ALPHABMP                 4
-#define B_CID_AUTO_OBJDSCR             5
 
 class LIB_EXP B_Resource : public B_NamedObj
 {

@@ -775,7 +775,15 @@
 				>
 			</File>
 			<File
+				RelativePath=".\ResourceFuncs.h"
+				>
+			</File>
+			<File
 				RelativePath=".\ResourceManager.h"
+				>
+			</File>
+			<File
+				RelativePath=".\ResourceManagerFuncs.h"
 				>
 			</File>
 			<File
