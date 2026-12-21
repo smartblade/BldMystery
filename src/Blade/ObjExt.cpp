@@ -1,5 +1,5 @@
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <Raster/RasterDevice.h>
 #include <View/CameraView.h>
 #include "BladeApp.h"

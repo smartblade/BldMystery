@@ -2,7 +2,7 @@
 
 #include <fcntl.h>
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <Raster/RasterDevice.h>
 #include <Control/anim.h>
 #include <View/CameraView.h>

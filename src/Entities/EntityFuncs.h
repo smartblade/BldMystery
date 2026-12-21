@@ -1,6 +1,6 @@
 #pragma once
 
-#include <bld_python.h>
+#include <Python.h>
 #include <AnalyticGeometry/Vector.h>
 #include <export.h>
 

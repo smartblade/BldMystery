@@ -12,7 +12,7 @@
 #include <Hash.h>
 #include <Physics/PhysicsManager.h>
 #include <AnalyticGeometry/Vector.h>
-#include <bld_python.h>
+#include <Python.h>
 
 
 class B_ViewPose;

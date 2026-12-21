@@ -1,6 +1,6 @@
 #pragma once
 
-#include <bld_python.h>
+#include <Python.h>
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Win32Error.h>
 #include <BBLibc/NDataBase.h>

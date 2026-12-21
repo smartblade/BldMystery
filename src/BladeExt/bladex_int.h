@@ -4,7 +4,7 @@
 #define BLADEX_INT_H
 
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <blade_ext.h>
 #define BUILD_LIB
 #include <export.h>
@@ -78,7 +78,7 @@ extern PyTypeObject trailTypeObject;
 extern "C" {
 #endif
 
-LIB_EXP INIT_PY_MODULE_FUNC initBladex(void);
+LIB_EXP void initBladex(void);
 
 #ifdef __cplusplus
 }

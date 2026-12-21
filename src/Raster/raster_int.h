@@ -1,7 +1,7 @@
 #pragma once
 
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #define BUILD_LIB
 #include <export.h>
 
@@ -10,7 +10,7 @@
 extern "C" {
 #endif
 
-LIB_EXP INIT_PY_MODULE_FUNC initRaster();
+LIB_EXP void initRaster();
 
 #ifdef __cplusplus
 }

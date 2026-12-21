@@ -1,6 +1,6 @@
 
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <NetMod/gamenet.h>
 #include "bld_misc_funcs.h"
 #define BUILD_LIB

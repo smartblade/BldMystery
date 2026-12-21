@@ -721,7 +721,7 @@ PyObject *net_ChangeAnmSoundIndex(PyObject *self, PyObject *args) {
 * Entry point:            0x10001AD2
 */
 
-INIT_PY_MODULE_FUNC initnetgame() {
+void initnetgame() {
         Py_InitModule("netgame", methods);
 }
 

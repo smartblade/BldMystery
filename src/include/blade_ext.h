@@ -1,6 +1,6 @@
 #pragma once
 
-#include <bld_python.h>
+#include <Python.h>
 #include <Point2D.h>
 #include <bld_server_info.h>
 #include <export.h>
