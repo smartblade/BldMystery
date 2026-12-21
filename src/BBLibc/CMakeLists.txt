@@ -2,7 +2,7 @@ set(TARGET BBLibc)
 
 project(${TARGET})
 
-file(GLOB SOURCES *.cpp ../AnalyticGeometry/*.cpp libjpeg/*.c)
+file(GLOB SOURCES *.cpp ../AnalyticGeometry/*.cpp libjpeg/*.c swig/*.cpp)
 
 if (BLD_NATIVE)
     enable_language(ASM_MASM)

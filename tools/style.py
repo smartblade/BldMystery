@@ -69,6 +69,7 @@ SOURCE_EXTENSIONS = (".c", ".cpp", ".h")
 IGNORED_PATHS = [
     "src/Python-1.5.2",
     "src/BBLibc/libjpeg",
+    "src/BBLibc/swig",
     "src/BladeExt",
     "src/NetBlade",
     "src/netgame",

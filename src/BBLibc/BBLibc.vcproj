@@ -415,6 +415,22 @@
 				</File>
 			</Filter>
 			<Filter
+				Name="swig"
+				>
+				<File
+					RelativePath=".\swig\BBLibc.i"
+					>
+				</File>
+				<File
+					RelativePath=".\swig\BBLibc_wrap.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\swig\external.h"
+					>
+				</File>
+			</Filter>
+			<Filter
 				Name="libjpeg"
 				>
 				<File

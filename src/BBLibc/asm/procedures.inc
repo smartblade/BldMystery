@@ -1031,6 +1031,57 @@ externdef ?ReadCSV@@YAIPBDPAV?$B_NDataBase@UB_ElementCSV@@@@@Z: near
 l1003DBF3 equ ?ReadCSV@@YAIPBDPAV?$B_NDataBase@UB_ElementCSV@@@@@Z
 externdef ?CallPythonObject@@YAPAUPyObject@@PAU1@0@Z: near
 l1003E436 equ ?CallPythonObject@@YAPAUPyObject@@PAU1@0@Z
+; l1003E660 equ ?swig_varlink_repr@@YAPAUPyObject@@PAUswig_varlinkobject@@@Z
+; l1003E679 equ ?swig_varlink_print@@YAHPAUswig_varlinkobject@@PAU_iobuf@@H@Z
+; l1003E710 equ ?swig_varlink_getattr@@YAPAUPyObject@@PAUswig_varlinkobject@@PAD@Z
+; l1003E831 equ ?swig_varlink_setattr@@YAHPAUswig_varlinkobject@@PADPAUPyObject@@@Z
+; l1003E95C equ ?_wrap_GetnOpenedInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003E9A6 equ ?_wrap_GetnOpenInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003E9F0 equ ?_wrap_ResetnOpenedInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003EA3C equ ?_wrap_SetOnOpenInputFileFunc@@YAPAUPyObject@@PAU1@0@Z
+; l1003EAB8 equ ?_wrap_RemoveOnOpenInputFileFunc@@YAPAUPyObject@@PAU1@0@Z
+; l1003EB04 equ ?_wrap_ReadBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EB59 equ ?_wrap_LoadBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EBAE equ ?_wrap_ReadAutoBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EC03 equ ?_wrap_ReadMMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003EC58 equ ?_wrap_SaveBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ECAD equ ?_wrap_LoadBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ED02 equ ?_wrap_SaveAutoBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ED57 equ ?_wrap_LoadAutoBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003EDAC equ ?_wrap_LoadResourceToMemory@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE09 equ ?_wrap_GetCurrentLanguage@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE53 equ ?_wrap_GetConfigDirectory@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE9D equ ?_wrap_GetResourceManager@@YAPAUPyObject@@PAU1@0@Z
+; l1003EF05 equ ?SWIG_MakePtr@@YAXPADPBX0@Z
+; l1003EFD4 equ ?_wrap_new_B_BitMap24@@YAPAUPyObject@@PAU1@0@Z
+; l1003F24C equ ?_wrap_delete_B_BitMap24@@YAPAUPyObject@@PAU1@0@Z
+; l1003F305 equ ?SWIG_GetPtr@@YAPADPADPAPAX0@Z
+; l1003FA24 equ ?swigsort@@YAHPBX0@Z
+; l1003FA98 equ ?swigcmp@@YAHPBX0@Z
+; l1003FAC8 equ ?_wrap_B_BitMap24_GetDimension@@YAPAUPyObject@@PAU1@0@Z
+; l1003FBCD equ ?t_output_helper@@YAPAUPyObject@@PAU1@0@Z
+; l1003FCF4 equ ?_wrap_B_BitMap24_GetData@@YAPAUPyObject@@PAU1@0@Z
+; l1003FD8A equ ?B_BitMap24_GetData@@YAJPAVB_BitMap24@@@Z
+; l1003FDA8 equ ?_wrap_B_BitMap24_Clear@@YAPAUPyObject@@PAU1@0@Z
+; l1003FE79 equ ?_wrap_B_BitMap24_SaveToBMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003FF12 equ ?_wrap_B_BitMap24_ReadFromBMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003FFAB equ ?_wrap_B_BitMap24_SaveToJPEG@@YAPAUPyObject@@PAU1@0@Z
+; l10040054 equ ?_wrap_B_BitMap24_ReadFromJPEG@@YAPAUPyObject@@PAU1@0@Z
+; l100400ED equ ?_wrap_B_BitMap24_ReadFromFile@@YAPAUPyObject@@PAU1@0@Z
+; l10040186 equ ?_wrap_B_BitMap24_SaveToFile@@YAPAUPyObject@@PAU1@0@Z
+; l1004022F equ ?_wrap_B_BitMap24_ChangeRGBOrder@@YAPAUPyObject@@PAU1@0@Z
+; l100402C4 equ ?_wrap_B_ResourceManager_NResources@@YAPAUPyObject@@PAU1@0@Z
+; l1004035E equ ?_wrap_B_ResourceManager_GetResourceName@@YAPAUPyObject@@PAU1@0@Z
+; l10040401 equ ?_wrap_B_ResourceManager_GetResourceFile@@YAPAUPyObject@@PAU1@0@Z
+; l100404A4 equ ?_wrap_B_ResourceManager_IsResourceLoaded@@YAPAUPyObject@@PAU1@0@Z
+; l10040546 equ ?_wrap_B_ResourceManager_SaveResource@@YAPAUPyObject@@PAU1@0@Z
+; l100405F1 equ ?_wrap_B_ResourceManager_LoadResourceToMemory@@YAPAUPyObject@@PAU1@0@Z
+; l10040694 equ ?_wrap_B_ResourceManager_GetnFiles@@YAPAUPyObject@@PAU1@0@Z
+; l10040726 equ ?_wrap_B_ResourceManager_GetFile@@YAPAUPyObject@@PAU1@0@Z
+externdef _initBBLibc: near
+l100407BF equ _initBBLibc
+; l100409D8 equ ?SWIG_newvarlink@@YAPAUPyObject@@XZ
+; l10040A5E equ ?SWIG_RegisterMapping@@YAXPAD0P6APAXPAX@Z@Z
 externdef ??0B_RDataLight@@QAE@XZ: near
 l10040CB0 equ ??0B_RDataLight@@QAE@XZ
 externdef ??0B_RDataLight@@QAE@MMMM@Z: near
