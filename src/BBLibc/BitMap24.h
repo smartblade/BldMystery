@@ -26,8 +26,8 @@ public:
     B_BitMap24(int width = 0, int height = 0)
     {
         B_BitMap24::BitMap24DataList.Append(this);
-        this->dimension1 = width;
-        this->dimension2 = height;
+        this->dimension1 = static_cast<unsigned int>(width);
+        this->dimension2 = static_cast<unsigned int>(height);
         if (width != 0 && height != 0)
         {
             this->data =
@@ -95,8 +95,8 @@ public:
 
     void GetDimension(int &width, int &height) const
     {
-        width = this->dimension1;
-        height = this->dimension2;
+        width = static_cast<int>(this->dimension1);
+        height = static_cast<int>(this->dimension2);
     }
 
 
