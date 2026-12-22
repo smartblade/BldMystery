@@ -25,7 +25,7 @@ public:
 
     B_BitMap24(int width = 0, int height = 0)
     {
-        BitMap24DataList.Append(this);
+        B_BitMap24::BitMap24DataList.Append(this);
         this->dimension1 = width;
         this->dimension2 = height;
         if (width != 0 && height != 0)
