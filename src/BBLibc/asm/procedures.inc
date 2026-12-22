@@ -318,6 +318,10 @@ externdef ?ReadMMP@@YAHPBD@Z: near
 l10006230 equ ?ReadMMP@@YAHPBD@Z
 externdef ?ReadAutoBOD@@YAHPBD@Z: near
 l10006266 equ ?ReadAutoBOD@@YAHPBD@Z
+externdef ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z: near
+l1000629C equ ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z
+externdef ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z: near
+l1000644A equ ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z
 externdef ?SaveBODData@@YAHPBD@Z: near
 l1000660B equ ?SaveBODData@@YAHPBD@Z
 externdef ?LoadBODData@@YAHPBD@Z: near

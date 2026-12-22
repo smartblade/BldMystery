@@ -48,6 +48,8 @@ public:
     void FreeResource(B_Resource *resource);
     unsigned int NResources(unsigned short);
     void AddBodLink(const char *c, int i, const char *pc, int i1);
+    int SavePackedData(int arg_1, const char *arg_2);
+    int LoadPackedData(int arg_1, const char *arg_2);
 
     /*
     * Module:                 BBLibc.dll

@@ -490,6 +490,30 @@ int ReadAutoBOD(const char *file)
 #endif
 
 /*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000629C
+* VC++ mangling:          ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int B_ResourceManager::SavePackedData(int arg_1, const char *arg_2)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000644A
+* VC++ mangling:          ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int B_ResourceManager::LoadPackedData(int arg_1, const char *arg_2)
+{
+    return 0;
+}
+#endif
+
+/*
 ................................................................................
 ................................................................................
 ................................................................................

@@ -65,8 +65,8 @@ EXPORTS
     ?FreeResource@B_ResourceManager@@QAEXPAVB_Resource@@@Z=?FreeResource@B_ResourceManager@@QAEXPAVB_Resource@@@Z
     ?NResources@B_ResourceManager@@QAEIG@Z=?NResources@B_ResourceManager@@QAEIG@Z
     ?AddBodLink@B_ResourceManager@@QAEXPBDH0H@Z=?AddBodLink@B_ResourceManager@@QAEXPBDH0H@Z
-    ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z=l1000629C
-    ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z=l1000644A
+    ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z=?SavePackedData@B_ResourceManager@@QAEHHPBD@Z
+    ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z=?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z
     ??4B_ResourceManager@@QAEAAV0@ABV0@@Z=??4B_ResourceManager@@QAEAAV0@ABV0@@Z
     ??HB_Color@@QBE?AV0@ABV0@@Z=??HB_Color@@QBE?AV0@ABV0@@Z
     ??DB_Color@@QBE?AV0@M@Z=??DB_Color@@QBE?AV0@M@Z
