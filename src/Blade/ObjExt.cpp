@@ -1679,7 +1679,7 @@ B_BitMap *RM_GetResource(const char *name)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
-            B_BitMap::BitMapType4, bitMap24->dimension1, bitMap24->dimension2,
+            B_BitMap::BitMapType4, bitMap24->width, bitMap24->height,
             NULL);
         memcpy(
             bitMap->data, bitMap24->data,
@@ -1694,7 +1694,7 @@ B_BitMap *RM_GetResource(const char *name)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
-            B_BitMap::BitMapType2, bitMap24->dimension1, bitMap24->dimension2,
+            B_BitMap::BitMapType2, bitMap24->width, bitMap24->height,
             NULL);
         for(unsigned int i = 0; i < bitMap->dimension1 * bitMap->dimension2; i++)
         {

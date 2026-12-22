@@ -26,12 +26,11 @@ public:
     B_BitMap24(int width = 0, int height = 0)
     {
         B_BitMap24::BitMap24DataList.Append(this);
-        this->dimension1 = static_cast<unsigned int>(width);
-        this->dimension2 = static_cast<unsigned int>(height);
+        this->width = static_cast<unsigned int>(width);
+        this->height = static_cast<unsigned int>(height);
         if (width != 0 && height != 0)
         {
-            this->data =
-                new unsigned char[this->dimension1 * this->dimension2 * 3];
+            this->data = new unsigned char[this->width * this->height * 3];
         }
         else
         {
@@ -53,8 +52,8 @@ public:
             delete [] this->data;
             this->data = nullptr;
         }
-        this->dimension2 = 0;
-        this->dimension1 = 0;
+        this->height = 0;
+        this->width = 0;
     }
 
 
@@ -95,8 +94,8 @@ public:
 
     void GetDimension(int &width, int &height) const
     {
-        width = static_cast<int>(this->dimension1);
-        height = static_cast<int>(this->dimension2);
+        width = static_cast<int>(this->width);
+        height = static_cast<int>(this->height);
     }
 
 
@@ -122,8 +121,8 @@ public:
     * VC++ mangling:          ??_FB_BitMap24@@QAEXXZ
     */
 
-    unsigned int dimension1;
-    unsigned int dimension2;
+    unsigned int width;
+    unsigned int height;
     unsigned char *data;
 private:
     /*
