@@ -6012,15 +6012,7 @@ l1000330B ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000169F(U) 
-;
            call l10003430; Implemented in c++ code
-;
-;* Jump:
-; 10001613(U) 
-;
            call l1000354D; Implemented in c++ code
 ;
 ;* Jump:
@@ -6090,291 +6082,15 @@ l10003666 PROC
            pop ebp
            ret 00018h
 l10003666 ENDP
-;
-;* Jump:
-; 100013BB(U) 
-;
            call l1000377F; Implemented in c++ code
-;
-;* Jump:
-; 100010AA(U) 
-;
            call l100038A0; Implemented in c++ code
-;
-;* Jump:
-; 10001799(U) 
-;
            call l10003A77; Implemented in c++ code
-;
-;* Jump:
-; 1000133E(U) 
-;
-l10003BFC PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 00000002Ch
-           mov dword ptr [ebp-02Ch], ecx
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [eax]
-           fcomp qword ptr [g100370B0]
-           fnstsw ax
-           test ah, 041h
-           jne l10003D2F
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx], 000000000h
-           mov dword ptr [ecx+004h], 03FF00000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+008h], 000000000h
-           mov dword ptr [edx+00Ch], 000000000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+010h], 000000000h
-           mov dword ptr [eax+014h], 000000000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+018h], 000000000h
-           mov dword ptr [ecx+01Ch], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+020h], 000000000h
-           mov dword ptr [edx+024h], 000000000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+028h], 000000000h
-           mov dword ptr [eax+02Ch], 03FF00000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+030h], 000000000h
-           mov dword ptr [ecx+034h], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+038h], 000000000h
-           mov dword ptr [edx+03Ch], 000000000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+040h], 000000000h
-           mov dword ptr [eax+044h], 000000000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+048h], 000000000h
-           mov dword ptr [ecx+04Ch], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+050h], 000000000h
-           mov dword ptr [edx+054h], 03FF00000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+058h], 000000000h
-           mov dword ptr [eax+05Ch], 000000000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+060h], 000000000h
-           mov dword ptr [ecx+064h], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+068h], 000000000h
-           mov dword ptr [edx+06Ch], 000000000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+070h], 000000000h
-           mov dword ptr [eax+074h], 000000000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+078h], 000000000h
-           mov dword ptr [ecx+07Ch], 03FF00000h
-           jmp near ptr l10003F66
-;
-;* Jump:
-; 10003C15(C) 
-;
-l10003D2F: mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax+004h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx+008h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-010h]
-           mov dword ptr [ebp-018h], 000000000h
-           mov dword ptr [ebp-014h], 03FF00000h
-           mov dword ptr [ebp-020h], 000000000h
-           mov dword ptr [ebp-01Ch], 000000000h
-           mov dword ptr [ebp-028h], 000000000h
-           mov dword ptr [ebp-024h], 000000000h
-           fld qword ptr [ebp-010h]
-           fcomp qword ptr [g10037040]
-           fnstsw ax
-           test ah, 041h
-           jne l10003DBD
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [edx+004h]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-018h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [eax+008h]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-020h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [ecx+00Ch]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-028h]
-;
-;* Jump:
-; 10003D97(C) 
-;
-l10003DBD: mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [edx]
-           fmul dword ptr [eax]
-           fld qword ptr [ebp-010h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           fstp qword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [g100370AC]
-           fmul dword ptr [ecx]
-           fmul qword ptr [ebp-010h]
-           fstp qword ptr [ebp-010h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fadd qword ptr [ebp-008h]
-           mov edx, dword ptr [ebp-02Ch]
-           fstp qword ptr [edx]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-02Ch]
-           fstp qword ptr [eax+008h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-02Ch]
-           fstp qword ptr [ecx+010h]
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+018h], 000000000h
-           mov dword ptr [edx+01Ch], 000000000h
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov eax, dword ptr [ebp-02Ch]
-           fstp qword ptr [eax+020h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           faddp st(01h), st(00h)
-           fmul qword ptr [ebp-008h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-02Ch]
-           fstp qword ptr [ecx+028h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-02Ch]
-           fstp qword ptr [edx+030h]
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+038h], 000000000h
-           mov dword ptr [eax+03Ch], 000000000h
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-02Ch]
-           fstp qword ptr [ecx+040h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov edx, dword ptr [ebp-02Ch]
-           fstp qword ptr [edx+048h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fadd qword ptr [ebp-008h]
-           mov eax, dword ptr [ebp-02Ch]
-           fstp qword ptr [eax+050h]
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+058h], 000000000h
-           mov dword ptr [ecx+05Ch], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+060h], 000000000h
-           mov dword ptr [edx+064h], 000000000h
-           mov eax, dword ptr [ebp-02Ch]
-           mov dword ptr [eax+068h], 000000000h
-           mov dword ptr [eax+06Ch], 000000000h
-           mov ecx, dword ptr [ebp-02Ch]
-           mov dword ptr [ecx+070h], 000000000h
-           mov dword ptr [ecx+074h], 000000000h
-           mov edx, dword ptr [ebp-02Ch]
-           mov dword ptr [edx+078h], 000000000h
-           mov dword ptr [edx+07Ch], 03FF00000h
-;
-;* Jump:
-; 10003D2A(U) 
-;
-l10003F66: mov eax, dword ptr [ebp-02Ch]
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10003BFC ENDP
-;
-;* Jump:
-; 100017D0(U) 
-;
+           call l10003BFC; Implemented in c++ code
            call l10003F6F; Implemented in c++ code
-;
-;* Jump:
-; 10001569(U) 
-;
            call l10003FDA; Implemented in c++ code
-;
-;* Jump:
-; 10001212(U) 
-;
            call l1000401C; Implemented in c++ code
-;
-;* Jump:
-; 1000138E(U) 
-;
            call l10004052; Implemented in c++ code
-;
-;* Jump:
-; 10001046(U) 
-;
            call l1000408A; Implemented in c++ code
-;
-;* Jump:
-; 10001401(U) 
-;
            call l100040C2; Implemented in c++ code
 ;
 ;* Jump:
@@ -6443,1467 +6159,34 @@ l10004192 PROC
            pop ebp
            ret 00004h
 l10004192 ENDP
-;
-;* Jump:
-; 100011F4(U) 
-;
            call l1000423F; Implemented in c++ code
-;
-;* Jump:
-; 10001019(U) 
-;
            call l100042F2; Implemented in c++ code
-;
-;* Jump:
-; 10001348(U) 
-;
            call l100043F9; Implemented in c++ code
-;
-;* Jump:
-; 10001384(U) 
-;
            call l1000475D; Implemented in c++ code
-;
-;* Jump:
-; 100013D9(U) 
-;
            call l100047D7; Implemented in c++ code
-;
-;* Jump:
-; 100014C4(U) 
-;
            call l10004B88; Implemented in c++ code
-;
-;* Jump:
-; 10001794(U) 
-;
            call l10004D97; Implemented in c++ code
-;
-;* Jump:
-; 100011AE(U) 
-;
            call l10005153; Implemented in c++ code
-;
-;* Jump:
-; 10001406(U) 
-;
            call l1000521B; Implemented in c++ code
-;
-;* Jump:
-; 10001460(U) 
-;
            call l100052B7; Implemented in c++ code
-;
-;* Jump:
-; 1000125D(U) 
-;
            call l10005341; Implemented in c++ code
-;
-;* Jump:
-; 10001253(U) 
-;
            call l100053F7; Implemented in c++ code
-;
-;* Jump:
-; 10001028(U) 
-;
            call l100054B9; Implemented in c++ code
-;
-;* Jump:
-; 100011E0(U) 
-;
            call l100054D3; Implemented in c++ code
+           call l100054ED; Implemented in c++ code
+           call l10005552; Implemented in c++ code
+           call l10005926; Implemented in c++ code
+           call l100059E1; Implemented in c++ code
+           call l10005C38; Implemented in c++ code
+           call l10005EDD; Implemented in c++ code
+           call l10005F34; Implemented in c++ code
+           call l10005FAB; Implemented in c++ code
+           call l100060A7; Implemented in c++ code
+           call l10006196; Implemented in c++ code
+           call l1000625B; Implemented in c++ code
+           call l10006290; Implemented in c++ code
+           call l10006355; Implemented in c++ code
 ;
-;* Jump:
-; 10001299(U) 
-;
-l100054ED PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000014h
-           mov dword ptr [ebp-014h], ecx
-           fld qword ptr [ebp+00Ch]
-           fdiv qword ptr [g100370A0]
-           call l10035ED6; [MSVCRT._CIsin].
-           fstp qword ptr [ebp-008h]
-           fld qword ptr [ebp+00Ch]
-           fdiv qword ptr [g100370A0]
-           call l10035EDC; [MSVCRT._CIcos].
-           fst qword ptr [ebp-010h]
-           mov eax, dword ptr [ebp-014h]
-           fstp dword ptr [eax]
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [ecx]
-           mov edx, dword ptr [ebp-014h]
-           fstp dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [edx+010h]
-           mov eax, dword ptr [ebp-014h]
-           fstp dword ptr [eax+00Ch]
-           mov eax, dword ptr [ebp-014h]
-           mov esp, ebp
-           pop ebp
-           ret 0000Ch
-l100054ED ENDP
-;
-;* Jump:
-; 10001852(U) 
-;
-l10005552 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 00000007Ch
-           mov dword ptr [ebp-064h], ecx
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [ecx]
-           fadd qword ptr [eax+028h]
-           mov edx, dword ptr [ebp+008h]
-           fadd qword ptr [edx+050h]
-           fsub qword ptr [g10037080]
-           fdiv qword ptr [g100370A0]
-           fstp qword ptr [ebp-008h]
-           fld qword ptr [ebp-008h]
-           fcomp qword ptr [g100370F0]
-           fnstsw ax
-           test ah, 041h
-           jne l100055B7
-           mov eax, dword ptr [ebp-064h]
-           mov dword ptr [eax], 03F800000h
-           mov ecx, dword ptr [ebp-064h]
-           mov dword ptr [ecx+004h], 000000000h
-           mov edx, dword ptr [ebp-064h]
-           mov dword ptr [edx+008h], 000000000h
-           mov eax, dword ptr [ebp-064h]
-           mov dword ptr [eax+00Ch], 000000000h
-           jmp near ptr l1000591D
-;
-;* Jump:
-; 10005589(C) 
-;
-l100055B7: fld qword ptr [ebp-008h]
-           fcomp qword ptr [g100370E0]
-           fnstsw ax
-           test ah, 001h
-           je l100057F1
-           mov dword ptr [ebp-010h], 000000000h
-           mov dword ptr [ebp-00Ch], 03FF00000h
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [ecx]
-           fadd qword ptr [g10037080]
-           fdiv qword ptr [g100370A0]
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 041h
-           jne l1000560D
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [edx]
-           fadd qword ptr [g10037080]
-           fdiv qword ptr [g100370A0]
-           fstp qword ptr [ebp-06Ch]
-           jmp l1000561B
-;
-;* Jump:
-; 100055F5(C) 
-;
-l1000560D: mov dword ptr [ebp-06Ch], 000000000h
-           mov dword ptr [ebp-068h], 000000000h
-;
-;* Jump:
-; 1000560B(U) 
-;
-l1000561B: fld qword ptr [ebp-06Ch]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-018h]
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [eax+050h]
-           fadd qword ptr [g10037080]
-           fdiv qword ptr [g100370A0]
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 041h
-           jne l1000565C
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [ecx+050h]
-           fadd qword ptr [g10037080]
-           fdiv qword ptr [g100370A0]
-           fstp qword ptr [ebp-074h]
-           jmp l1000566A
-;
-;* Jump:
-; 10005643(C) 
-;
-l1000565C: mov dword ptr [ebp-074h], 000000000h
-           mov dword ptr [ebp-070h], 000000000h
-;
-;* Jump:
-; 1000565A(U) 
-;
-l1000566A: fld qword ptr [ebp-074h]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-028h]
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fadd qword ptr [edx+028h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           faddp st(01h), st(00h)
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 041h
-           jne l100056AF
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fadd qword ptr [eax+028h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           faddp st(01h), st(00h)
-           fstp qword ptr [ebp-07Ch]
-           jmp l100056BD
-;
-;* Jump:
-; 10005694(C) 
-;
-l100056AF: mov dword ptr [ebp-07Ch], 000000000h
-           mov dword ptr [ebp-078h], 000000000h
-;
-;* Jump:
-; 100056AD(U) 
-;
-l100056BD: fld qword ptr [ebp-07Ch]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-020h]
-           fld qword ptr [ebp-018h]
-           fcomp qword ptr [g10037040]
-           fnstsw ax
-           test ah, 041h
-           jne l10005724
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [ecx+040h]
-           fadd qword ptr [edx+010h]
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 001h
-           je l100056FD
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [g100370D0]
-           fstp qword ptr [ebp-028h]
-;
-;* Jump:
-; 100056EF(C) 
-;
-l100056FD: mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [eax+008h]
-           fadd qword ptr [ecx+020h]
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 001h
-           je l10005722
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [g100370D0]
-           fstp qword ptr [ebp-020h]
-;
-;* Jump:
-; 10005714(C) 
-;
-l10005722: jmp l10005749
-;
-;* Jump:
-; 100056D6(C) 
-;
-l10005724: mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [edx+030h]
-           fadd qword ptr [eax+048h]
-           fcomp qword ptr [g10037020]
-           fnstsw ax
-           test ah, 001h
-           je l10005749
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [g100370D0]
-           fstp qword ptr [ebp-028h]
-;
-;* Jump:
-; 10005722(U), 1000573B(C) 
-;
-l10005749: mov ecx, dword ptr [ebp-064h]
-           mov dword ptr [ecx], 000000000h
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-010h]
-           mov edx, dword ptr [ebp-064h]
-           fstp dword ptr [edx+004h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-010h]
-           mov eax, dword ptr [ebp-064h]
-           fstp dword ptr [eax+008h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-010h]
-           mov ecx, dword ptr [ebp-064h]
-           fstp dword ptr [ecx+00Ch]
-           mov edx, dword ptr [ebp-064h]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [edx]
-           fmul dword ptr [eax]
-           mov ecx, dword ptr [ebp-064h]
-           mov edx, dword ptr [ebp-064h]
-           fld dword ptr [ecx+004h]
-           fmul dword ptr [edx+004h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-064h]
-           mov ecx, dword ptr [ebp-064h]
-           fld dword ptr [eax+008h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-064h]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [edx+00Ch]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-030h]
-           mov ecx, dword ptr [ebp-064h]
-           fld dword ptr [ecx]
-           fdiv qword ptr [ebp-030h]
-           mov edx, dword ptr [ebp-064h]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [eax+004h]
-           fdiv qword ptr [ebp-030h]
-           mov ecx, dword ptr [ebp-064h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp-064h]
-           fld dword ptr [edx+008h]
-           fdiv qword ptr [ebp-030h]
-           mov eax, dword ptr [ebp-064h]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-064h]
-           fld dword ptr [ecx+00Ch]
-           fdiv qword ptr [ebp-030h]
-           mov edx, dword ptr [ebp-064h]
-           fstp dword ptr [edx+00Ch]
-           jmp near ptr l1000591D
-;
-;* Jump:
-; 100055C5(C) 
-;
-l100057F1: fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fdiv qword ptr [g100370A0]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-038h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [ebp-008h]
-           fsubr qword ptr [g10037080]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-040h]
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [eax+030h]
-           fsub qword ptr [ecx+048h]
-           fld qword ptr [g100370A0]
-           fmul qword ptr [ebp-040h]
-           fdivp st(01h), st(00h)
-           fstp qword ptr [ebp-048h]
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [edx+040h]
-           fsub qword ptr [eax+010h]
-           fld qword ptr [g100370A0]
-           fmul qword ptr [ebp-040h]
-           fdivp st(01h), st(00h)
-           fstp qword ptr [ebp-050h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [ecx+008h]
-           fsub qword ptr [edx+020h]
-           fld qword ptr [g100370A0]
-           fmul qword ptr [ebp-040h]
-           fdivp st(01h), st(00h)
-           fstp qword ptr [ebp-058h]
-           fld qword ptr [g10037080]
-           fadd qword ptr [ebp-008h]
-           fdiv qword ptr [g100370A0]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           mov eax, dword ptr [ebp-064h]
-           fstp dword ptr [eax]
-           fld qword ptr [ebp-048h]
-           fmul qword ptr [ebp-038h]
-           mov ecx, dword ptr [ebp-064h]
-           fstp dword ptr [ecx+004h]
-           fld qword ptr [ebp-050h]
-           fmul qword ptr [ebp-038h]
-           mov edx, dword ptr [ebp-064h]
-           fstp dword ptr [edx+008h]
-           fld qword ptr [ebp-058h]
-           fmul qword ptr [ebp-038h]
-           mov eax, dword ptr [ebp-064h]
-           fstp dword ptr [eax+00Ch]
-           mov ecx, dword ptr [ebp-064h]
-           mov edx, dword ptr [ebp-064h]
-           fld dword ptr [ecx]
-           fmul dword ptr [edx]
-           mov eax, dword ptr [ebp-064h]
-           mov ecx, dword ptr [ebp-064h]
-           fld dword ptr [eax+004h]
-           fmul dword ptr [ecx+004h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-064h]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [edx+008h]
-           fmul dword ptr [eax+008h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-064h]
-           mov edx, dword ptr [ebp-064h]
-           fld dword ptr [ecx+00Ch]
-           fmul dword ptr [edx+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-060h]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [eax]
-           fdiv qword ptr [ebp-060h]
-           mov ecx, dword ptr [ebp-064h]
-           fstp dword ptr [ecx]
-           mov edx, dword ptr [ebp-064h]
-           fld dword ptr [edx+004h]
-           fdiv qword ptr [ebp-060h]
-           mov eax, dword ptr [ebp-064h]
-           fstp dword ptr [eax+004h]
-           mov ecx, dword ptr [ebp-064h]
-           fld dword ptr [ecx+008h]
-           fdiv qword ptr [ebp-060h]
-           mov edx, dword ptr [ebp-064h]
-           fstp dword ptr [edx+008h]
-           mov eax, dword ptr [ebp-064h]
-           fld dword ptr [eax+00Ch]
-           fdiv qword ptr [ebp-060h]
-           mov ecx, dword ptr [ebp-064h]
-           fstp dword ptr [ecx+00Ch]
-;
-;* Jump:
-; 100055B2(U), 100057EC(U) 
-;
-l1000591D: mov eax, dword ptr [ebp-064h]
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10005552 ENDP
-;
-;* Jump:
-; 1000123F(U) 
-;
-l10005926 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000008h
-           mov dword ptr [ebp-008h], ecx
-           mov eax, dword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp+008h]
-           mov dword ptr [eax], ecx
-           mov edx, dword ptr [ebp-008h]
-           mov eax, dword ptr [ebp+00Ch]
-           mov dword ptr [edx+004h], eax
-           mov ecx, dword ptr [ebp-008h]
-           mov edx, dword ptr [ebp+010h]
-           mov dword ptr [ecx+008h], edx
-           mov eax, dword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp+014h]
-           mov dword ptr [eax+00Ch], ecx
-           mov edx, dword ptr [ebp-008h]
-           mov eax, dword ptr [ebp-008h]
-           fld dword ptr [edx]
-           fmul dword ptr [eax]
-           mov ecx, dword ptr [ebp-008h]
-           mov edx, dword ptr [ebp-008h]
-           fld dword ptr [ecx+004h]
-           fmul dword ptr [edx+004h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp-008h]
-           fld dword ptr [eax+008h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-008h]
-           mov eax, dword ptr [ebp-008h]
-           fld dword ptr [edx+00Ch]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp dword ptr [ebp-004h]
-           fld dword ptr [ebp-004h]
-           fcomp qword ptr [g10037040]
-           fnstsw ax
-           test ah, 041h
-           jne l100059D8
-           mov ecx, dword ptr [ebp-008h]
-           fld dword ptr [ecx]
-           fdiv dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp-008h]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp-008h]
-           fld dword ptr [eax+004h]
-           fdiv dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp-008h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp-008h]
-           fld dword ptr [edx+008h]
-           fdiv dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp-008h]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-008h]
-           fld dword ptr [ecx+00Ch]
-           fdiv dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp-008h]
-           fstp dword ptr [edx+00Ch]
-;
-;* Jump:
-; 1000599C(C) 
-;
-l100059D8: mov eax, dword ptr [ebp-008h]
-           mov esp, ebp
-           pop ebp
-           ret 00010h
-l10005926 ENDP
-;
-;* Jump:
-; 10001109(U) 
-;
-l100059E1 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000014h
-           mov dword ptr [ebp-014h], ecx
-           fld dword ptr [g1003706C]
-           fsub dword ptr [ebp+010h]
-           fstp dword ptr [ebp-00Ch]
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fsub dword ptr [ecx]
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx]
-           fsub dword ptr [eax]
-           fmulp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+004h]
-           fsub dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+004h]
-           fsub dword ptr [ecx+004h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+008h]
-           fsub dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+008h]
-           fsub dword ptr [edx+008h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fsub dword ptr [ecx+00Ch]
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+00Ch]
-           fsub dword ptr [eax+00Ch]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           fstp dword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx]
-           fadd dword ptr [edx]
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fadd dword ptr [ecx]
-           fmulp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+004h]
-           fadd dword ptr [eax+004h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+004h]
-           fadd dword ptr [edx+004h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+008h]
-           fadd dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+008h]
-           fadd dword ptr [eax+008h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+00Ch]
-           fadd dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fadd dword ptr [ecx+00Ch]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           fstp dword ptr [ebp-004h]
-           fld dword ptr [ebp-008h]
-           fcomp dword ptr [ebp-004h]
-           fnstsw ax
-           test ah, 041h
-           je l10005B44
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+004h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+008h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+00Ch]
-           jmp l10005BA9
-;
-;* Jump:
-; 10005ADB(C) 
-;
-l10005B44: mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+004h]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+008h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+008h]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ebp-00Ch]
-           fmul dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [ebp+010h]
-           fmul dword ptr [eax+00Ch]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+00Ch]
-;
-;* Jump:
-; 10005B42(U) 
-;
-l10005BA9: mov edx, dword ptr [ebp-014h]
-           mov eax, dword ptr [ebp-014h]
-           fld dword ptr [edx]
-           fmul dword ptr [eax]
-           mov ecx, dword ptr [ebp-014h]
-           mov edx, dword ptr [ebp-014h]
-           fld dword ptr [ecx+004h]
-           fmul dword ptr [edx+004h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-014h]
-           mov ecx, dword ptr [ebp-014h]
-           fld dword ptr [eax+008h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-014h]
-           mov eax, dword ptr [ebp-014h]
-           fld dword ptr [edx+00Ch]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp dword ptr [ebp-010h]
-           fld dword ptr [ebp-010h]
-           fcomp qword ptr [g10037040]
-           fnstsw ax
-           test ah, 041h
-           jne l10005C2F
-           mov ecx, dword ptr [ebp-014h]
-           fld dword ptr [ecx]
-           fdiv dword ptr [ebp-010h]
-           mov edx, dword ptr [ebp-014h]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp-014h]
-           fld dword ptr [eax+004h]
-           fdiv dword ptr [ebp-010h]
-           mov ecx, dword ptr [ebp-014h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp-014h]
-           fld dword ptr [edx+008h]
-           fdiv dword ptr [ebp-010h]
-           mov eax, dword ptr [ebp-014h]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-014h]
-           fld dword ptr [ecx+00Ch]
-           fdiv dword ptr [ebp-010h]
-           mov edx, dword ptr [ebp-014h]
-           fstp dword ptr [edx+00Ch]
-;
-;* Jump:
-; 10005BF3(C) 
-;
-l10005C2F: mov eax, dword ptr [ebp-014h]
-           mov esp, ebp
-           pop ebp
-           ret 0000Ch
-l100059E1 ENDP
-;
-;* Jump:
-; 1000131B(U) 
-;
-l10005C38 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 0000000ACh
-           push esi
-           push edi
-           mov dword ptr [ebp-0000000ACh], ecx
-           mov eax, dword ptr [ebp-0000000ACh]
-           fld dword ptr [eax]
-           fcomp qword ptr [g100370B0]
-           fnstsw ax
-           test ah, 041h
-           jne l10005C7A
-           lea ecx, [ebp-0000000A8h]
-           call l1000169F
-           mov esi, eax
-           mov ecx, 000000020h
-           mov edi, dword ptr [ebp+008h]
-           rep movsd
-           jmp near ptr l10005ED5
-;
-;* Jump:
-; 10005C5C(C) 
-;
-l10005C7A: mov ecx, dword ptr [ebp-0000000ACh]
-           mov edx, dword ptr [ebp-0000000ACh]
-           fld dword ptr [ecx+004h]
-           fmul dword ptr [edx+004h]
-           mov eax, dword ptr [ebp-0000000ACh]
-           mov ecx, dword ptr [ebp-0000000ACh]
-           fld dword ptr [eax+008h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-0000000ACh]
-           mov eax, dword ptr [ebp-0000000ACh]
-           fld dword ptr [edx+00Ch]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-010h]
-           mov dword ptr [ebp-018h], 000000000h
-           mov dword ptr [ebp-014h], 03FF00000h
-           mov dword ptr [ebp-020h], 000000000h
-           mov dword ptr [ebp-01Ch], 000000000h
-           mov dword ptr [ebp-028h], 000000000h
-           mov dword ptr [ebp-024h], 000000000h
-           fld qword ptr [ebp-010h]
-           fcomp qword ptr [g10037040]
-           fnstsw ax
-           test ah, 041h
-           jne l10005D23
-           mov ecx, dword ptr [ebp-0000000ACh]
-           fld dword ptr [ecx+004h]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-018h]
-           mov edx, dword ptr [ebp-0000000ACh]
-           fld dword ptr [edx+008h]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-020h]
-           mov eax, dword ptr [ebp-0000000ACh]
-           fld dword ptr [eax+00Ch]
-           fdiv qword ptr [ebp-010h]
-           fstp qword ptr [ebp-028h]
-;
-;* Jump:
-; 10005CF4(C) 
-;
-l10005D23: mov ecx, dword ptr [ebp-0000000ACh]
-           mov edx, dword ptr [ebp-0000000ACh]
-           fld dword ptr [ecx]
-           fmul dword ptr [edx]
-           fld qword ptr [ebp-010h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           fstp qword ptr [ebp-008h]
-           mov eax, dword ptr [ebp-0000000ACh]
-           fld dword ptr [g100370AC]
-           fmul dword ptr [eax]
-           fmul qword ptr [ebp-010h]
-           fstp qword ptr [ebp-010h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fadd qword ptr [ebp-008h]
-           mov ecx, dword ptr [ebp+008h]
-           fstp qword ptr [ecx]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp qword ptr [edx+008h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           fstp qword ptr [eax+010h]
-           mov ecx, dword ptr [ebp+008h]
-           mov dword ptr [ecx+018h], 000000000h
-           mov dword ptr [ecx+01Ch], 000000000h
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp qword ptr [edx+020h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-020h]
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-018h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           faddp st(01h), st(00h)
-           fmul qword ptr [ebp-008h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           fstp qword ptr [eax+028h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+008h]
-           fstp qword ptr [ecx+030h]
-           mov edx, dword ptr [ebp+008h]
-           mov dword ptr [edx+038h], 000000000h
-           mov dword ptr [edx+03Ch], 000000000h
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-010h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+008h]
-           fstp qword ptr [eax+040h]
-           fld qword ptr [ebp-020h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fld qword ptr [ebp-018h]
-           fmul qword ptr [ebp-010h]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+008h]
-           fstp qword ptr [ecx+048h]
-           fld qword ptr [ebp-028h]
-           fmul qword ptr [ebp-028h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-008h]
-           fmulp st(01h), st(00h)
-           fadd qword ptr [ebp-008h]
-           mov edx, dword ptr [ebp+008h]
-           fstp qword ptr [edx+050h]
-           mov eax, dword ptr [ebp+008h]
-           mov dword ptr [eax+058h], 000000000h
-           mov dword ptr [eax+05Ch], 000000000h
-           mov ecx, dword ptr [ebp+008h]
-           mov dword ptr [ecx+060h], 000000000h
-           mov dword ptr [ecx+064h], 000000000h
-           mov edx, dword ptr [ebp+008h]
-           mov dword ptr [edx+068h], 000000000h
-           mov dword ptr [edx+06Ch], 000000000h
-           mov eax, dword ptr [ebp+008h]
-           mov dword ptr [eax+070h], 000000000h
-           mov dword ptr [eax+074h], 000000000h
-           mov ecx, dword ptr [ebp+008h]
-           mov dword ptr [ecx+078h], 000000000h
-           mov dword ptr [ecx+07Ch], 03FF00000h
-;
-;* Jump:
-; 10005C75(U) 
-;
-l10005ED5: pop edi
-           pop esi
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10005C38 ENDP
-;
-;* Jump:
-; 10001839(U) 
-;
-l10005EDD PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000014h
-           mov dword ptr [ebp-014h], ecx
-           mov eax, dword ptr [ebp-014h]
-           fld dword ptr [eax]
-           fchs
-           fstp dword ptr [ebp-010h]
-           mov ecx, dword ptr [ebp-014h]
-           fld dword ptr [ecx+004h]
-           fchs
-           fstp dword ptr [ebp-00Ch]
-           mov edx, dword ptr [ebp-014h]
-           fld dword ptr [edx+008h]
-           fchs
-           fstp dword ptr [ebp-008h]
-           mov eax, dword ptr [ebp-014h]
-           fld dword ptr [eax+00Ch]
-           fchs
-           fstp dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+008h]
-           mov edx, dword ptr [ebp-010h]
-           mov dword ptr [ecx], edx
-           mov eax, dword ptr [ebp-00Ch]
-           mov dword ptr [ecx+004h], eax
-           mov edx, dword ptr [ebp-008h]
-           mov dword ptr [ecx+008h], edx
-           mov eax, dword ptr [ebp-004h]
-           mov dword ptr [ecx+00Ch], eax
-           mov eax, dword ptr [ebp+008h]
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10005EDD ENDP
-;
-;* Jump:
-; 1000101E(U) 
-;
-l10005F34 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [eax]
-           fsub dword ptr [ecx]
-           mov edx, dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [edx]
-           fsub dword ptr [eax]
-           fmulp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ecx+004h]
-           fsub dword ptr [edx+004h]
-           mov eax, dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [eax+004h]
-           fsub dword ptr [ecx+004h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [edx+008h]
-           fsub dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp+008h]
-           fld dword ptr [ecx+008h]
-           fsub dword ptr [edx+008h]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+008h]
-           fld dword ptr [eax+00Ch]
-           fsub dword ptr [ecx+00Ch]
-           mov edx, dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [edx+00Ch]
-           fsub dword ptr [eax+00Ch]
-           fmulp st(01h), st(00h)
-           faddp st(01h), st(00h)
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10005F34 ENDP
-;
-;* Jump:
-; 1000110E(U) 
-;
-l10005FAB PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 00000000Ch
-           mov dword ptr [ebp-00Ch], ecx
-           fld dword ptr [g1003706C]
-           fsub dword ptr [ebp+00Ch]
-           fstp dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [ebp+00Ch]
-           fmul dword ptr [eax]
-           mov ecx, dword ptr [ebp+010h]
-           fld dword ptr [ebp-004h]
-           fmul dword ptr [ecx]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-00Ch]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [ebp+00Ch]
-           fmul dword ptr [eax+004h]
-           mov ecx, dword ptr [ebp+010h]
-           fld dword ptr [ebp-004h]
-           fmul dword ptr [ecx+004h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-00Ch]
-           fstp dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [ebp+00Ch]
-           fmul dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp+010h]
-           fld dword ptr [ebp-004h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-00Ch]
-           fstp dword ptr [edx+008h]
-           mov eax, dword ptr [ebp+008h]
-           fld dword ptr [ebp+00Ch]
-           fmul dword ptr [eax+00Ch]
-           mov ecx, dword ptr [ebp+010h]
-           fld dword ptr [ebp-004h]
-           fmul dword ptr [ecx+00Ch]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-00Ch]
-           fstp dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp-00Ch]
-           mov ecx, dword ptr [ebp-00Ch]
-           fld dword ptr [eax]
-           fmul dword ptr [ecx]
-           mov edx, dword ptr [ebp-00Ch]
-           mov eax, dword ptr [ebp-00Ch]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax+004h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-00Ch]
-           mov edx, dword ptr [ebp-00Ch]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx+008h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-00Ch]
-           mov ecx, dword ptr [ebp-00Ch]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fdivr qword ptr [g10037080]
-           fstp dword ptr [ebp-008h]
-           mov edx, dword ptr [ebp-00Ch]
-           fld dword ptr [ebp-008h]
-           fmul dword ptr [edx]
-           mov eax, dword ptr [ebp-00Ch]
-           fstp dword ptr [eax]
-           mov ecx, dword ptr [ebp-00Ch]
-           fld dword ptr [ebp-008h]
-           fmul dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp-00Ch]
-           fstp dword ptr [edx+004h]
-           mov eax, dword ptr [ebp-00Ch]
-           fld dword ptr [ebp-008h]
-           fmul dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-00Ch]
-           fstp dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp-00Ch]
-           fld dword ptr [ebp-008h]
-           fmul dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp-00Ch]
-           fstp dword ptr [eax+00Ch]
-           mov esp, ebp
-           pop ebp
-           ret 0000Ch
-l10005FAB ENDP
-;
-;* Jump:
-; 1000116D(U) 
-;
-l100060A7 PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fmul dword ptr [ecx]
-           mov edx, dword ptr [ebp+010h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax+004h]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+010h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx+008h]
-           fsubp st(01h), st(00h)
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx+00Ch]
-           fsubp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fmul dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+010h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+010h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx+00Ch]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx+008h]
-           fsubp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp dword ptr [edx+004h]
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fmul dword ptr [ecx+008h]
-           mov edx, dword ptr [ebp+010h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax+00Ch]
-           fsubp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+010h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx+004h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp dword ptr [edx+008h]
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax]
-           fmul dword ptr [ecx+00Ch]
-           mov edx, dword ptr [ebp+010h]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+004h]
-           fmul dword ptr [eax+008h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp+010h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+008h]
-           fmul dword ptr [edx+004h]
-           fsubp st(01h), st(00h)
-           mov eax, dword ptr [ebp+010h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+00Ch]
-           fmul dword ptr [ecx]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp+008h]
-           fstp dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l100060A7 ENDP
-;
-;* Jump:
-; 1000147E(U) 
-;
-l10006196 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000024h
-           mov dword ptr [ebp-024h], ecx
-           mov eax, dword ptr [ebp-024h]
-           fld dword ptr [eax+004h]
-           mov ecx, dword ptr [ebp+008h]
-           fmul qword ptr [ecx]
-           mov edx, dword ptr [ebp-024h]
-           fld dword ptr [edx+008h]
-           mov eax, dword ptr [ebp+008h]
-           fmul qword ptr [eax+008h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-024h]
-           fld dword ptr [ecx+00Ch]
-           mov edx, dword ptr [ebp+008h]
-           fmul qword ptr [edx+010h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp-024h]
-           fdiv dword ptr [eax]
-           mov ecx, dword ptr [ebp-024h]
-           fld dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+008h]
-           fmul qword ptr [edx]
-           mov eax, dword ptr [ebp-024h]
-           fld dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fmul qword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp-024h]
-           fld dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+008h]
-           fmul qword ptr [eax+010h]
-           faddp st(01h), st(00h)
-           mov ecx, dword ptr [ebp-024h]
-           fdiv dword ptr [ecx]
-           fmulp st(01h), st(00h)
-           fadd qword ptr [g10037080]
-           fdivr qword ptr [g10037080]
-           fstp qword ptr [ebp-010h]
-           fld qword ptr [g10037080]
-           fsub qword ptr [ebp-010h]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp qword ptr [ebp-008h]
-           fld qword ptr [ebp-010h]
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fst qword ptr [ebp-010h]
-           mov edx, dword ptr [ebp-024h]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [eax]
-           mov ecx, dword ptr [ebp-024h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [edx+008h]
-           mov eax, dword ptr [ebp-024h]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp+008h]
-           fld qword ptr [ebp-008h]
-           fmul qword ptr [ecx+010h]
-           mov edx, dword ptr [ebp-024h]
-           fstp dword ptr [edx+00Ch]
-           mov esp, ebp
-           pop ebp
-           ret 00004h
-l10006196 ENDP
-;
-;* Jump:
-; 100015F0(U) 
-;
-l1000625B PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp-004h]
-           fld dword ptr [eax+004h]
-           fchs
-           mov ecx, dword ptr [ebp-004h]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp-004h]
-           fld dword ptr [edx+008h]
-           fchs
-           mov eax, dword ptr [ebp-004h]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp-004h]
-           fld dword ptr [ecx+00Ch]
-           fchs
-           mov edx, dword ptr [ebp-004h]
-           fstp dword ptr [edx+00Ch]
-           mov esp, ebp
-           pop ebp
-           ret
-l1000625B ENDP
-;
-;* Jump:
-; 1000105A(U) 
-;
-l10006290 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 00000000Ch
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 000000008h
-           push ecx
-           mov edx, dword ptr [ebp+00Ch]
-           add edx, 000000004h
-           push edx
-           mov eax, dword ptr [ebp+00Ch]
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call [__imp_??5@YAAAVB_IDataFile@@AAV0@AAM@Z]; [BBLibc.??5@YAAAVB_IDataFile@@AAV0@AAM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??5@YAAAVB_IDataFile@@AAV0@AAM@Z]; [BBLibc.??5@YAAAVB_IDataFile@@AAV0@AAM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??5@YAAAVB_IDataFile@@AAV0@AAM@Z]; [BBLibc.??5@YAAAVB_IDataFile@@AAV0@AAM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??5@YAAAVB_IDataFile@@AAV0@AAM@Z]; [BBLibc.??5@YAAAVB_IDataFile@@AAV0@AAM@Z].
-           add esp, 000000008h
-           mov edx, dword ptr [ebp+00Ch]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx]
-           fmul dword ptr [eax]
-           mov ecx, dword ptr [ebp+00Ch]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+004h]
-           fmul dword ptr [edx+004h]
-           faddp st(01h), st(00h)
-           mov eax, dword ptr [ebp+00Ch]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+008h]
-           fmul dword ptr [ecx+008h]
-           faddp st(01h), st(00h)
-           mov edx, dword ptr [ebp+00Ch]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+00Ch]
-           fmul dword ptr [eax+00Ch]
-           faddp st(01h), st(00h)
-           call l10035ECA; [MSVCRT._CIsqrt].
-           fstp dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx]
-           fdiv dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp+00Ch]
-           fstp dword ptr [edx]
-           mov eax, dword ptr [ebp+00Ch]
-           fld dword ptr [eax+004h]
-           fdiv dword ptr [ebp-004h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fstp dword ptr [ecx+004h]
-           mov edx, dword ptr [ebp+00Ch]
-           fld dword ptr [edx+008h]
-           fdiv dword ptr [ebp-004h]
-           mov eax, dword ptr [ebp+00Ch]
-           fstp dword ptr [eax+008h]
-           mov ecx, dword ptr [ebp+00Ch]
-           fld dword ptr [ecx+00Ch]
-           fdiv dword ptr [ebp-004h]
-           mov edx, dword ptr [ebp+00Ch]
-           fstp dword ptr [edx+00Ch]
-           mov eax, dword ptr [ebp+008h]
-           mov esp, ebp
-           pop ebp
-           ret
-l10006290 ENDP
-;
-;* Jump:
-; 1000158C(U) 
-;
-l10006355 PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 00000000Ch
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 000000008h
-           push ecx
-           mov edx, dword ptr [ebp+00Ch]
-           add edx, 000000004h
-           push edx
-           mov eax, dword ptr [ebp+00Ch]
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           pop ebp
-           ret
-l10006355 ENDP
-;
            int 03h
            int 03h
            int 03h
@@ -10946,60 +9229,16 @@ l10006355 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100013B6(U) 
-;
            call l10006F80; Implemented in c++ code
-;
-;* Jump:
-; 100017DA(U) 
-;
            call l10006FBC; Implemented in c++ code
-;
-;* Jump:
-; 100015E6(U) 
-;
            call l10007009; Implemented in c++ code
-;
-;* Jump:
-; 1000178A(U) 
-;
            call l10007081; Implemented in c++ code
-;
-;* Jump:
-; 10001712(U) 
-;
            call l100070B1; Implemented in c++ code
-;
-;* Jump:
-; 1000104B(U) 
-;
            call l10007104; Implemented in c++ code
-;
-;* Jump:
-; 10001672(U) 
-;
            call l1000717C; Implemented in c++ code
-;
-;* Jump:
-; 10001320(U) 
-;
            call l100071D8; Implemented in c++ code
-;
-;* Jump:
-; 1000159B(U) 
-;
            call l10007202; Implemented in c++ code
-;
-;* Jump:
-; 10001294(U) 
-;
            call l10007226; Implemented in c++ code
-;
-;* Jump:
-; 1000165E(U) 
-;
            call l10007252; Implemented in c++ code
 ;
            int 03h
@@ -12528,135 +10767,31 @@ l10007CA8 PROC
            pop ebp
            ret
 l10007CA8 ENDP
-;
-;* Jump:
-; 100013CA(U) 
-;
            call l10007CE5; Implemented in c++ code
-;
-;* Jump:
-; 10001677(U) 
-;
            call l10007D41; Implemented in c++ code
-;
-;* Jump:
-; 10001483(U) 
-;
            call l10007DA2; Implemented in c++ code
-;
-;* Jump:
-; 10001429(U) 
-;
            call l10007E03; Implemented in c++ code
-;
-;* Jump:
-; 100014E2(U) 
-;
            call l10007E3E; Implemented in c++ code
-;
-;* Jump:
-; 10001807(U) 
-;
            call l10007E79; Implemented in c++ code
-;
-;* Jump:
-; 10001744(U) 
-;
            call l10007ED7; Implemented in c++ code
-;
-;* Jump:
-; 1000123A(U) 
-;
            call l10007F40; Implemented in c++ code
-;
-;* Jump:
-; 1000113B(U) 
-;
            call l10007FA9; Implemented in c++ code
-;
-;* Jump:
-; 100016EA(U) 
-;
            call l10007FEC; Implemented in c++ code
-;
-;* Jump:
-; 100013CF(U) 
-;
            call l1000802F; Implemented in c++ code
-;
-;* Jump:
-; 10001500(U) 
-;
            call l10008062; Implemented in c++ code
-;
-;* Jump:
-; 10001505(U) 
-;
            call l100080F3; Implemented in c++ code
-;
-;* Jump:
-; 10001249(U) 
-;
            call l10008129; Implemented in c++ code
-;
-;* Jump:
-; 1000161D(U) 
-;
            call l1000817C; Implemented in c++ code
-;
-;* Jump:
-; 100015BE(U) 
-;
            call l100081D5; Implemented in c++ code
-;
-;* Jump:
-; 10001014(U) 
-;
            call l1000824C; Implemented in c++ code
-;
-;* Jump:
-; 10001726(U) 
-;
            call l100082C3; Implemented in c++ code
-;
-;* Jump:
-; 100011B8(U) 
-;
            call l1000833A; Implemented in c++ code
-;
-;* Jump:
-; 100017AD(U) 
-;
            call l100083B1; Implemented in c++ code
-;
-;* Jump:
-; 100016BD(U) 
-;
            call l100083EC; Implemented in c++ code
-;
-;* Jump:
-; 100010EB(U) 
-;
            call l100084D0; Implemented in c++ code
-;
-;* Jump:
-; 1000162C(U) 
-;
            call l10008557; Implemented in c++ code
-;
-;* Jump:
-; 100012C1(U) 
-;
            call l100085E7; Implemented in c++ code
-;
-;* Jump:
-; 100010A5(U) 
-;
            call l1000864D; Implemented in c++ code
-;
-;* Jump:
-; 100010C3(U) 
-;
            call l10008664; Implemented in c++ code
 ;
            int 03h
@@ -52094,25 +50229,9 @@ l1001AFEA ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100014FB(U) 
-;
            call l1001BEC0; Implemented in c++ code
-;
-;* Jump:
-; 10001190(U) 
-;
            call l1001BEDC; Implemented in c++ code
-;
-;* Jump:
-; 100013A7(U) 
-;
            call l1001C0BC; Implemented in c++ code
-;
-;* Jump:
-; 10001096(U) 
-;
            call l1001C0D8; Implemented in c++ code
 ;
 ;* Jump:
@@ -53023,15 +51142,7 @@ l1001CC77 PROC
            pop ebp
            ret
 l1001CC77 ENDP
-;
-;* Jump:
-; 1000135C(U) 
-;
            call l1001CCF8; Implemented in c++ code
-;
-;* Jump:
-; 10001131(U) 
-;
            call l1001CD74; Implemented in c++ code
 ;
 ;* Jump:
@@ -53789,10 +51900,6 @@ l1001D623: push 000000000h
            pop ebp
            ret 00008h
 l1001CED6 ENDP
-;
-;* Jump:
-; 100014D8(U) 
-;
            call l1001D667; Implemented in c++ code
 ;
 ;* Jump:
@@ -56028,10 +54135,6 @@ l1001DFE0 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100010A0(U) 
-;
            call l1001E100; Implemented in c++ code
 ;
 ;* Jump:
@@ -57171,30 +55274,10 @@ l1001FDF4: mov esp, ebp
            pop ebp
            ret
 l1001FD7B ENDP
-;
-;* Jump:
-; 10001758(U) 
-;
            call l1001FDF8; Implemented in c++ code
-;
-;* Jump:
-; 1000105F(U) 
-;
            call l1001FE3A; Implemented in c++ code
-;
-;* Jump:
-; 10001717(U) 
-;
            call l1001FE50; Implemented in c++ code
-;
-;* Jump:
-; 1000181B(U) 
-;
            call l1002022E; Implemented in c++ code
-;
-;* Jump:
-; 100011E5(U) 
-;
            call l100202D7; Implemented in c++ code
 ;
 ;* Jump:
@@ -57277,20 +55360,8 @@ l10020380 PROC
            pop ebp
            ret 0000Ch
 l10020380 ENDP
-;
-;* Jump:
-; 1000136B(U) 
-;
            call l1002045B; Implemented in c++ code
-;
-;* Jump:
-; 100016C2(U) 
-;
            call l10020755; Implemented in c++ code
-;
-;* Jump:
-; 10001276(U) 
-;
            call l100208FB; Implemented in c++ code
 ;
 ;* Jump:
@@ -58548,15 +56619,7 @@ l1002156D: mov esp, ebp
            pop ebp
            ret
 l10021256 ENDP
-;
-;* Jump:
-; 10001415(U) 
-;
            call l10021571; Implemented in c++ code
-;
-;* Jump:
-; 10001361(U) 
-;
            call l10021A5B; Implemented in c++ code
 ;
 ;* Jump:
@@ -58964,10 +57027,6 @@ l100221D6: mov edx, dword ptr [ebp-04Ch]
            pop ebp
            ret 00060h
 l1002206C ENDP
-;
-;* Jump:
-; 100015A0(U) 
-;
            call l100221EA; Implemented in c++ code
 ;
 ;* Jump:
@@ -62712,20 +60771,8 @@ l10024D0F: mov esp, ebp
            pop ebp
            ret
 l10024A68 ENDP
-;
-;* Jump:
-; 100017F3(U) 
-;
            call l10024D13; Implemented in c++ code
-;
-;* Jump:
-; 10001695(U) 
-;
            call l10024ECB; Implemented in c++ code
-;
-;* Jump:
-; 10001730(U) 
-;
            call l10024F36; Implemented in c++ code
 ;
 ;* Jump:
@@ -62937,10 +60984,6 @@ l10025221: pop edi
            pop ebp
            ret 00008h
 l10024FA8 ENDP
-;
-;* Jump:
-; 100017E9(U) 
-;
            call l10025229; Implemented in c++ code
 ;
 ;* Jump:
@@ -64134,25 +62177,9 @@ l10025FE4: mov esp, ebp
            pop ebp
            ret 00010h
 l10025F82 ENDP
-;
-;* Jump:
-; 10001834(U) 
-;
            call l10025FEA; Implemented in c++ code
-;
-;* Jump:
-; 10001037(U) 
-;
            call l10026067; Implemented in c++ code
-;
-;* Jump:
-; 10001541(U) 
-;
            call l100260C0; Implemented in c++ code
-;
-;* Jump:
-; 10001334(U) 
-;
            call l100260DA; Implemented in c++ code
 ;
 ;* Jump:
@@ -67949,15 +65976,7 @@ l100286F6: mov esp, ebp
            pop ebp
            ret 00004h
 l10027929 ENDP
-;
-;* Jump:
-; 1000150A(U) 
-;
            call l100286FC; Implemented in c++ code
-;
-;* Jump:
-; 100014CE(U) 
-;
            call l1002872D; Implemented in c++ code
 ;
 ;* Jump:
@@ -68176,15 +66195,7 @@ l100289B4: mov esp, ebp
            pop ebp
            ret 00004h
 l10028764 ENDP
-;
-;* Jump:
-; 100010CD(U) 
-;
            call l100289BA; Implemented in c++ code
-;
-;* Jump:
-; 100012D5(U) 
-;
            call l10028A98; Implemented in c++ code
 ;
            int 03h
@@ -79113,10 +77124,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000157D(U) 
-;
            call l1002B590; Implemented in c++ code
 ;
            int 03h
@@ -79134,10 +77141,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015C3(U) 
-;
            call l1002B5B0; Implemented in c++ code
 ;
            int 03h
@@ -79145,10 +77148,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001078(U) 
-;
            call l1002B5C0; Implemented in c++ code
 ;
            int 03h
@@ -79156,10 +77155,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100011F9(U) 
-;
            call l1002B5D0; Implemented in c++ code
 ;
            int 03h
@@ -79167,19 +77162,11 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001226(U) 
-;
            call l1002B5E0; Implemented in c++ code
 ;
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001640(U) 
-;
            call l1002B5F0; Implemented in c++ code
 ;
            int 03h
@@ -79187,10 +77174,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100016EF(U) 
-;
            call l1002B600; Implemented in c++ code
 ;
            int 03h
@@ -79216,10 +77199,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001433(U) 
-;
            call l1002B650; Implemented in c++ code
 ;
            int 03h
@@ -79237,10 +77216,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000187A(U) 
-;
            call l1002B670; Implemented in c++ code
 ;
            int 03h
@@ -79268,10 +77243,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100014BF(U) 
-;
            call l1002B6E0; Implemented in c++ code
 ;
            int 03h
@@ -79284,10 +77255,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000132F(U) 
-;
            call l1002B700; Implemented in c++ code
 ;
            int 03h
@@ -79305,10 +77272,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100017CB(U) 
-;
            call l1002B720; Implemented in c++ code
 ;
            int 03h
@@ -79321,10 +77284,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000140B(U) 
-;
            call l1002B740; Implemented in c++ code
 ;
            int 03h
@@ -79342,10 +77301,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000112C(U) 
-;
            call l1002B760; Implemented in c++ code
 ;
            int 03h
@@ -79358,10 +77313,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001208(U) 
-;
            call l1002B780; Implemented in c++ code
 ;
            int 03h
@@ -79379,10 +77330,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000103C(U) 
-;
            call l1002B7A0; Implemented in c++ code
 ;
            int 03h
@@ -79402,10 +77349,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000171C(U) 
-;
            call l1002B7D0; Implemented in c++ code
 ;
            int 03h
@@ -79421,10 +77364,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015FF(U) 
-;
            call l1002B800; Implemented in c++ code
 ;
            int 03h
@@ -79444,10 +77383,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001221(U) 
-;
            call l1002B830; Implemented in c++ code
 ;
            int 03h
@@ -79463,10 +77398,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100012E4(U) 
-;
            call l1002B860; Implemented in c++ code
 ;
            int 03h
@@ -79484,10 +77415,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001041(U) 
-;
            call l1002B8A0; Implemented in c++ code
 ;
            int 03h
@@ -79513,10 +77440,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100015D7(U) 
-;
            call l1002B8F0; Implemented in c++ code
 ;
            int 03h
@@ -79724,10 +77647,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000146A(U) 
-;
            call l1002BCD0; Implemented in c++ code
 ;
            int 03h
@@ -79747,10 +77666,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001136(U) 
-;
            call l1002BCF0; Implemented in c++ code
 ;
            int 03h
@@ -79758,10 +77673,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001023(U) 
-;
            call l1002BD00; Implemented in c++ code
 ;
            int 03h
@@ -79775,10 +77686,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100010F5(U) 
-;
            call l1002BD30; Implemented in c++ code
 ;
            int 03h
@@ -79804,10 +77711,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001055(U) 
-;
            call l1002BD70; Implemented in c++ code
 ;
            int 03h
@@ -79834,10 +77737,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 1000128A(U) 
-;
            call l1002BDB0; Implemented in c++ code
 ;
            int 03h
@@ -79852,10 +77751,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 10001370(U) 
-;
            call l1002BDD0; Implemented in c++ code
 ;
            int 03h
@@ -79874,10 +77769,6 @@ l1002B550 ENDP
            int 03h
            int 03h
            int 03h
-;
-;* Jump:
-; 100012A3(U) 
-;
            call l1002BDF0; Implemented in c++ code
 ;
            int 03h
@@ -85031,25 +82922,9 @@ l1002F28D PROC
            pop ebp
            ret 00004h
 l1002F28D ENDP
-;
-;* Jump:
-; 10001785(U) 
-;
            call l1002F33F; Implemented in c++ code
-;
-;* Jump:
-; 100013A2(U) 
-;
            call l1002F3DF; Implemented in c++ code
-;
-;* Jump:
-; 100013B1(U) 
-;
            call l1002F3EA; Implemented in c++ code
-;
-;* Jump:
-; 1000137A(U) 
-;
            call l1002F40C; Implemented in c++ code
 ;
 ;* Jump:
@@ -89194,10 +87069,6 @@ l10032487 PROC
            pop ebp
            ret
 l10032487 ENDP
-;
-;* Jump:
-; 100017B7(U) 
-;
            call l1003248C; Implemented in c++ code
 ;
 ;* Jump:
@@ -89945,10 +87816,6 @@ l10032E3D: mov eax, dword ptr [ebp+008h]
            pop ebp
            ret 00004h
 l10032C9A ENDP
-;
-;* Jump:
-; 10001424(U) 
-;
            call l10032E58; Implemented in c++ code
 ;
            int 03h

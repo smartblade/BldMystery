@@ -1,6 +1,4 @@
-#ifndef BBLIBC_H
-
-#define BBLIBC_H
+#pragma once
 
 #include <bld_system.h>
 #ifdef BBLIBC_LIB_EXPORT
@@ -14,10 +12,8 @@ extern "C" {
 #endif
 
 
-LIB_EXP void initBBLibc(void);
+LIB_EXP void initBBLibc();
 
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* BBLIBC_H */

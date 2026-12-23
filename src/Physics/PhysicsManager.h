@@ -1,6 +1,4 @@
-#ifndef PHYSICS_MANAGER_H
-
-#define PHYSICS_MANAGER_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <Physics/RigidBody.h>
@@ -28,5 +26,3 @@ public:
     double timeStep;
     B_SharedPtrArray<B_PhysicsGroup> groups;
 };
-
-#endif /* PHYSICS_MANAGER_H */

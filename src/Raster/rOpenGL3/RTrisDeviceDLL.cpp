@@ -253,10 +253,8 @@ void B_TrisDevice::SplitEdge(B_Edge *edge)
 
 int B_TrisDevice::SplitLightenedEdges()
 {
-    double cameraDist = max(
-        0.0, this->currentPointLight->pointToPlane.z);
-    float cameraDistCoef =
-        (cameraDist * cameraDist / 1000.0) + 30000.0;
+    double cameraDist = max(0.0, this->currentPointLight->pointToPlane.z);
+    float cameraDistCoef = (cameraDist * cameraDist / 1000.0) + 30000.0;
     B_Edge *edge = this->edges;
     unsigned int numEdges = this->numEdges;
     unsigned int numNewEdges = 0;
@@ -272,8 +270,9 @@ int B_TrisDevice::SplitLightenedEdges()
                 this->vertices[edge->firstVertexIndex].sqrLightDist,
                 this->vertices[edge->secondVertexIndex].sqrLightDist);
             if (
-                (minSqrLightDist + planeDistCoef) * 0.3 +
-                    cameraDistCoef < edge->sqrLen)
+                (minSqrLightDist + planeDistCoef) * 0.3 + cameraDistCoef <
+                edge->sqrLen
+            )
             {
                 this->SplitEdge(edge);
                 numNewEdges++;

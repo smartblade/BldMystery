@@ -1,6 +1,4 @@
-#ifndef HASH_H
-
-#define HASH_H
+#pragma once
 
 template<class T>
 class B_Hash
@@ -102,12 +100,12 @@ public:
 
     int FindItemIndex(const B_Array<T> &items, const char *key)
     {
-         for(unsigned int i = 0; i < items.size; i++)
-         {
-             if (strcmp(key, items.elements[i]->Id().String()) == 0)
-                 return i;
-         }
-         return -1;
+        for(unsigned int i = 0; i < items.size; i++)
+        {
+            if (strcmp(key, items.elements[i]->Id().String()) == 0)
+                return i;
+        }
+        return -1;
     }
 
     unsigned int Size()
@@ -120,5 +118,3 @@ public:
     int deleteItems;
     T *lastItem;
 };
-
-#endif /* HASH_H */

@@ -1,7 +1,4 @@
-
-#ifndef POLYGON_H
-
-#define POLYGON_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -38,5 +35,3 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Polygon &polygon);
-
-#endif /* POLYGON_H */

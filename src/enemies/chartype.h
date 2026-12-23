@@ -1,6 +1,4 @@
-#ifndef CHAR_TYPE_H
-
-#define CHAR_TYPE_H
+#pragma once
 
 #include <BBLibc/NamedObj.h>
 
@@ -30,5 +28,3 @@ extern anim_t *LoadFromHDAnim(const char *anm_name);
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* CHAR_TYPE_H */

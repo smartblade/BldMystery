@@ -1,6 +1,4 @@
-#ifndef EVENTS_H
-
-#define EVENTS_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <BBLibc/Name.h>
@@ -46,5 +44,3 @@ public:
 private:
     B_SharedPtrArray<B_Event> events;
 };
-
-#endif /* EVENTS_H */

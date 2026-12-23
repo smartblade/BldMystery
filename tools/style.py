@@ -8,14 +8,44 @@ Rules:
               'const char *)', not 'static_cast<B_Name*>', 'const char*)'
     braces    opening braces are on separate lines
     newline   files end with a single newline
+    trailing  lines don't end with spaces or tabs
+    wrap      a wrapped binary expression has the operator at the end of the
+              line, not at the start of the next one (only checked)
+    indent    lines are indented by 4 spaces for each level of braces,
+              labels of switch once more than its braces and their
+              statements once more than the label, a block after a label
+              at the level of the label, declarations inside extern "C"
+              not indented; continuation lines of a statement are indented
+              more, by a multiple of 4 (only checked)
+    once      headers start with '#pragma once' followed by a blank line,
+              not with an include guard, except REPEATED_HEADERS
+    label     a block after a label of switch declares variables: the
+              statements of a label without declarations have no braces
+    assign    an assigned call is wrapped inside its brackets, 'x = Call(',
+              only if it doesn't fit into the line after '=', and broken
+              after '=' only if 'x = Call(' doesn't fit
+    string    the parts of a string literal split into several lines are
+              at one level if the literal starts on its own line after '=',
+              the continuation parts of other literals are indented once
+              more than the first part (only checked)
+    join      a statement, a declaration or a header which fits into a line
+              is not wrapped
+    void      an empty list of parameters of C++ is '()', not '(void)'
+              (not applied to C sources)
+    parameters
+              the wrapped parameters of a definition and of a declaration
+              of a function are on separate lines, ')' is on its own line
 
 Usage:
     python tools/style.py check [--rule RULE] [--github] [PATH...]
     python tools/style.py fix --rule RULE [PATH...]
 
 Options:
-    --rule RULE   the rule to check or apply: pointer, braces or newline
-                  ('check' checks all rules without it, 'fix' requires it)
+    --rule RULE   the rule to check or apply: pointer, braces, newline,
+                  trailing, wrap, indent, once, label, assign, string, join,
+                  void or parameters ('check' checks all rules without it,
+                  'fix' requires it and doesn't apply wrap, indent and
+                  string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -38,6 +68,8 @@ SOURCE_EXTENSIONS = (".c", ".cpp", ".h")
 # third party code, generated code and code with many violations
 IGNORED_PATHS = [
     "src/Python-1.5.2",
+    "src/BBLibc/libjpeg",
+    "src/BBLibc/swig",
     "src/BladeExt",
     "src/NetBlade",
     "src/netgame",
@@ -46,8 +78,14 @@ IGNORED_PATHS = [
 ]
 # Directories with generated code
 IGNORED_DIRECTORY_NAMES = ["asm"]
+# Headers included several times on purpose, without '#pragma once'
+REPEATED_HEADERS = [
+    "src/include/export.h",
+]
 
-RULES = ("pointer", "braces", "newline")
+RULES = (
+    "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
+    "label", "assign", "string", "join", "void", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -331,16 +369,829 @@ def _fix_newline(lines):
     return lines
 
 
+# Rule 'trailing'
+
+def _check_trailing(lines):
+    for index, line in enumerate(lines):
+        if line.text != line.text.rstrip(" \t"):
+            yield index, "trailing spaces"
+
+
+def _fix_trailing(lines):
+    for line in lines:
+        line.text = line.text.rstrip(" \t")
+    return lines
+
+
+# Rule 'wrap'
+
+# Binary operators followed by a space at the start of a line
+_LEADING_OPERATOR_REGEXP = re.compile(
+    r"(>>=?|<<=?|&&|\|\||[=!<>]=|[-+*/%|^&<>?])(?=[ \t])")
+# Ends of lines after which a line starts a new statement or an operand:
+# '*', '&', '-' and '+' at the start of an operand are unary operators
+_OPERAND_START_ENDINGS = (";", "{", "}", ":", ",", "(", "=", "[")
+
+
+def _check_wrap(lines):
+    """Lines starting with a binary operator which continue the expression
+    of the previous line: the operator is at the end of the previous line by
+    docs/code-style.md."""
+    previous = None
+    for index, line in enumerate(lines):
+        code = line.code.strip()
+        if not code:
+            continue
+        match = _LEADING_OPERATOR_REGEXP.match(code)
+        if (
+            match is not None and previous is not None and
+            not previous.endswith(_OPERAND_START_ENDINGS)
+        ):
+            yield index, (
+                "'{}' starts the line instead of ending the previous "
+                "one".format(match.group(1)))
+        previous = code
+# Rule 'indent'
+
+_LABEL_REGEXP = re.compile(r"^(case\b.*|default\s*):")
+_ACCESS_REGEXP = re.compile(r"^(public|protected|private)\s*:")
+_GOTO_LABEL_REGEXP = re.compile(r"^[A-Za-z_]\w*:(?!:)")
+_EXTERN_C_REGEXP = re.compile(r'extern\s+"C"\s*(\{|$)')
+# Ends of lines after which a line starts a new statement
+_STATEMENT_ENDINGS = (";", "{", "}")
+
+
+def _check_indent(lines):
+    """Lines indented by 4 spaces for each level of braces. Braces of
+    'extern "C"' don't indent, labels of switch indent their statements,
+    a block after a label is at the level of the label. A continuation
+    line of a statement is indented more, by a multiple of 4. Labels of
+    goto, preprocessor directives and comments are not checked."""
+    # Open braces: [kind, a label of switch seen inside]; kinds are
+    # 'block', 'extern' (not indenting) and 'label' (a block after a label,
+    # indented by the label)
+    braces = []
+    # The code and the text of the previous line of code
+    previous = previous_text = None
+    # Open parentheses: lines inside them continue a statement, e.g. the
+    # parts of the header of 'for' after ';'
+    parentheses = 0
+    for index, line in enumerate(lines):
+        code = line.code.strip()
+        if code:
+            indent = len(line.text) - len(line.text.lstrip(" \t"))
+            expected = 4 * _indent_level(braces, code, previous)
+            message = _indent_violation(
+                line.text[:indent], indent, expected, code, previous,
+                parentheses > 0)
+            if message is not None:
+                yield index, message
+            if _LABEL_REGEXP.match(code) and braces:
+                braces[-1][1] = True
+        for c in line.code:
+            if c == "{":
+                # 'extern "C" {' or 'extern "C"' followed by '{'
+                if _EXTERN_C_REGEXP.search(line.text) or (
+                    code == "{" and previous_text is not None and
+                    _EXTERN_C_REGEXP.search(previous_text)
+                ):
+                    kind = "extern"
+                elif previous is not None and (
+                    _LABEL_REGEXP.match(previous) and code == "{"
+                ):
+                    kind = "label"
+                else:
+                    kind = "block"
+                braces.append([kind, False])
+            elif c == "}" and braces:
+                braces.pop()
+            elif c == "(":
+                parentheses += 1
+            elif c == ")" and parentheses:
+                parentheses -= 1
+        if code:
+            previous = code
+            previous_text = line.text
+
+
+def _indent_level(braces, code, previous):
+    """Level of a line inside the open braces."""
+    closing = code.startswith("}")
+    count = len(braces) - 1 if closing else len(braces)
+    level = 0
+    for i in range(count):
+        kind, has_label = braces[i]
+        if kind == "block":
+            level += 1
+        is_innermost = i == count - 1
+        if has_label and not (
+            is_innermost and (
+                _LABEL_REGEXP.match(code) or
+                # The braces of a block after a label
+                code == "{" and _LABEL_REGEXP.match(previous or "")
+            )
+        ):
+            level += 1
+    if closing and count < len(braces) and braces[count][0] == "label":
+        # The closing brace of a block after a label is at its level
+        level -= 1
+    return level
+
+
+def _indent_violation(
+    leading, indent, expected, code, previous, in_parentheses
+):
+    if "\t" in leading:
+        return "tab in indentation"
+    if _ACCESS_REGEXP.match(code):
+        if indent in (expected, expected - 4):
+            return None
+    elif _GOTO_LABEL_REGEXP.match(code) and not _LABEL_REGEXP.match(code):
+        return None
+    elif in_parentheses or previous is not None and not (
+        previous.endswith(_STATEMENT_ENDINGS) or
+        _ACCESS_REGEXP.match(previous) or
+        _GOTO_LABEL_REGEXP.match(previous)
+    ):
+        # A continuation line of a statement
+        if indent >= expected and indent % 4 == 0:
+            return None
+        return "continuation line indented by {} spaces, expected {} or " \
+            "more by a multiple of 4".format(indent, expected)
+    elif indent == expected:
+        return None
+    return "indented by {} spaces, expected {}".format(indent, expected)
+
+
+# Rule 'once'
+
+_PRAGMA_ONCE = "#pragma once"
+_DIRECTIVE_REGEXP = re.compile(r"^\s*#\s*(?P<name>\w+)\s*(?P<argument>.*)$")
+
+
+def _directive(line):
+    """Name and argument of a preprocessor directive, without a comment."""
+    match = _DIRECTIVE_REGEXP.match(line.text)
+    if match is None:
+        return None, None
+    argument = re.sub(r"/\*.*?\*/|//.*$", "", match.group("argument"))
+    return match.group("name"), argument.strip()
+
+
+def _is_comment(line):
+    """A line of a comment only: not blank, without code and directives."""
+    return (
+        line.text.strip() != "" and not line.code.strip() and
+        _directive(line)[0] is None
+    )
+
+
+def _find_include_guard(lines):
+    """Indexes of '#ifndef NAME', '#define NAME' and of the '#endif' closing
+    the '#ifndef' if they enclose all code of the header (comments may
+    precede the guard), else None."""
+    indexes = [
+        index for index, line in enumerate(lines)
+        if line.text.strip() and not _is_comment(line)]
+    if len(indexes) < 3:
+        return None
+    ifndef, define, endif = indexes[0], indexes[1], indexes[-1]
+    name, macro = _directive(lines[ifndef])
+    if name != "ifndef" or re.match(r"^\w+$", macro) is None:
+        return None
+    name, argument = _directive(lines[define])
+    if name != "define" or argument.split(None, 1)[:1] != [macro]:
+        return None
+    # The '#endif' at the end closes the '#ifndef', not a nested '#if'
+    depth = 0
+    for index in range(ifndef, endif + 1):
+        name, _ = _directive(lines[index])
+        if name in ("if", "ifdef", "ifndef"):
+            depth += 1
+        elif name == "endif":
+            depth -= 1
+            if depth == 0 and index != endif:
+                return None
+    if depth != 0 or _directive(lines[endif])[0] != "endif":
+        return None
+    return ifndef, define, endif
+
+
+def _check_once(lines):
+    if not lines:
+        yield 0, "empty header without '{}'".format(_PRAGMA_ONCE)
+        return
+    if lines[0].text.strip() == _PRAGMA_ONCE:
+        if len(lines) > 1 and lines[1].text.strip():
+            yield 1, "no blank line after '{}'".format(_PRAGMA_ONCE)
+        return
+    guard = _find_include_guard(lines)
+    if guard is not None:
+        yield guard[0], "include guard instead of '{}'".format(_PRAGMA_ONCE)
+    else:
+        yield 0, "the header doesn't start with '{}'".format(_PRAGMA_ONCE)
+
+
+def _fix_once(lines):
+    """Replace the include guard by '#pragma once' at the start: the lines
+    of the guard are removed with the blank lines after '#ifndef' and
+    '#define' and before '#endif'."""
+    ending = "\r\n" if any(line.ending == "\r\n" for line in lines) else "\n"
+    guard = _find_include_guard(lines)
+    if guard is not None:
+        ifndef, define, endif = guard
+        removed = {ifndef, define, endif}
+        for start in (ifndef, define):
+            index = start + 1
+            while index < len(lines) and not lines[index].text.strip():
+                removed.add(index)
+                index += 1
+        index = endif - 1
+        while index >= 0 and not lines[index].text.strip():
+            removed.add(index)
+            index -= 1
+        lines = [
+            line for index, line in enumerate(lines)
+            if index not in removed]
+    lines = [
+        line for line in lines if line.text.strip() != _PRAGMA_ONCE]
+    while lines and not lines[0].text.strip():
+        lines.pop(0)
+    while lines and not lines[-1].text.strip():
+        lines.pop()
+    if lines:
+        lines[-1].ending = ending
+    head = [_Line(_PRAGMA_ONCE, ending, " " * len(_PRAGMA_ONCE))]
+    if lines:
+        head.append(_Line("", ending, ""))
+    return head + lines
+
+
+# Rule 'label'
+
+# A declaration: a type, a name and '=', '(', '[', ',' or ';', e.g.
+# 'PRECT rect = ...', 'B_Vector v(a, b);', 'const char *name;'
+_DECLARATION_REGEXP = re.compile(
+    r"^(?:(?:const|unsigned|signed|static|struct|class)\s+)*"
+    r"[A-Za-z_][\w:]*(?:\s*<[^;]*>)?"
+    r"(?:\s+|\s*[*&]+\s*)(?:const\s+)?[*&]*\s*[A-Za-z_]\w*\s*[=(\[,;]")
+# Statements starting with keywords, not declarations: 'return x;',
+# 'delete p;'
+_NOT_DECLARATION_KEYWORDS = (
+    "return", "delete", "throw", "goto", "else", "case", "default", "new",
+    "sizeof")
+
+
+def _is_declaration(code):
+    match = re.match(r"[A-Za-z_]\w*", code)
+    if match is None or match.group(0) in _NOT_DECLARATION_KEYWORDS:
+        return False
+    return _DECLARATION_REGEXP.match(code) is not None
+
+
+def _label_blocks(lines):
+    """The blocks after labels of switch: (index of '{', index of '}',
+    whether the block declares variables at its level)."""
+    previous = None
+    # Open braces: [index of a block after a label or None, declares]
+    braces = []
+    # Whether the next line of code starts a statement of the block
+    statement_start = False
+    for index, line in enumerate(lines):
+        code = line.code.strip()
+        if not code:
+            continue
+        if (
+            braces and braces[-1][0] is not None and statement_start and
+            _is_declaration(code)
+        ):
+            braces[-1][1] = True
+        for c in line.code:
+            if c == "{":
+                is_label_block = (
+                    code == "{" and previous is not None and
+                    _LABEL_REGEXP.match(previous) is not None)
+                braces.append([index if is_label_block else None, False])
+            elif c == "}" and braces:
+                start, declares = braces.pop()
+                if start is not None:
+                    yield start, index, declares
+        statement_start = code.endswith(_STATEMENT_ENDINGS)
+        previous = code
+
+
+def _check_label(lines):
+    for start, end, declares in _label_blocks(lines):
+        if not declares:
+            yield start, "braces of a label without declarations"
+
+
+def _fix_label(lines):
+    removed = set()
+    for start, end, declares in _label_blocks(lines):
+        # The braces on their own lines only, e.g. not '} while (x);'
+        if not declares and lines[end].code.strip() == "}":
+            removed.update((start, end))
+    return [line for i, line in enumerate(lines) if i not in removed]
+
+
+# Rule 'assign'
+
+_MAX_LINE_LENGTH = 80
+_INDENT = "    "
+# The end of an assignment broken after '=': not '==', '<=', '>=' or '!='
+_ASSIGNMENT_END_REGEXP = re.compile(r"(?<![=<>!])=$")
+_CALL_START_REGEXP = re.compile(r"^[A-Za-z_][\w:.>\[\]-]*\($")
+
+
+def _indentation(text):
+    return text[:len(text) - len(text.lstrip(" "))]
+
+
+def _assigned_calls(lines):
+    """(assignment, call, end) of the assignments broken after '=' whose
+    value is a call wrapped inside its brackets and 'x = Call(' fits."""
+    for index, line in enumerate(lines[:-1]):
+        code = line.code.rstrip()
+        if _ASSIGNMENT_END_REGEXP.search(code) is None:
+            continue
+        call = lines[index + 1]
+        indentation = _indentation(line.text)
+        if (
+            _CALL_START_REGEXP.match(call.code.strip()) is None or
+            call.text.strip() != call.code.strip() or
+            _indentation(call.text) != indentation + _INDENT or
+            len(line.text.rstrip()) + 1 + len(call.text.strip()) >
+            _MAX_LINE_LENGTH
+        ):
+            continue
+        for end in range(index + 2, len(lines)):
+            text = lines[end].text
+            if text.strip() and not text.startswith(indentation + _INDENT):
+                break
+            if (
+                _indentation(text) == indentation + _INDENT and
+                text.strip().startswith(")")
+            ):
+                yield index, index + 1, end
+                break
+
+
+_ASSIGNED_CALL_START_REGEXP = re.compile(
+    r"^(?P<target>.*[^=<>!+\-*/%&|^ ]) = "
+    r"(?P<call>(?:new )?[A-Za-z_][\w:.>\[\]-]*\()$")
+
+
+def _wrapped_assigned_calls(lines):
+    """(assignment, end, call) of the assigned calls wrapped inside their
+    brackets, 'x = Call(', which fit into the line after '='."""
+    code_lines = _code_lines(lines)
+    for k, (index, code) in enumerate(code_lines):
+        match = _ASSIGNED_CALL_START_REGEXP.match(code)
+        if match is None or k > 0 and not (
+            code_lines[k - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+            code_lines[k - 1][1] in ("else", "do")
+        ):
+            continue
+        line = lines[index]
+        indentation = _indentation(line.text)
+        if _has_comment(line.text):
+            continue
+        for end in range(index + 1, len(lines)):
+            text = lines[end].text
+            if (
+                not text.strip() or not lines[end].code.strip() or
+                _has_comment(text) or
+                not text.startswith(indentation + _INDENT) and
+                text.strip() != ");"
+            ):
+                break
+            if _indentation(text) == indentation and text.strip() == ");":
+                call = _join_parts(
+                    [match.group("call")] +
+                    [lines[i].text.strip() for i in range(index + 1, end)] +
+                    [");"])
+                if (
+                    len(indentation + _INDENT + call) <= _MAX_LINE_LENGTH and
+                    len(line.text.rstrip()) + len(call) - 1 >
+                    _MAX_LINE_LENGTH
+                ):
+                    yield index, end, call
+                break
+
+
+def _check_assign(lines):
+    for index, _, _ in _assigned_calls(lines):
+        yield index, "assigned call broken after '=' while 'x = Call(' fits"
+    for index, _, _ in _wrapped_assigned_calls(lines):
+        yield index, (
+            "assigned call wrapped inside its brackets while it fits after "
+            "'='")
+
+
+def _fix_assign(lines):
+    lines = _fix_assigned_calls(lines)
+    replaced = {}
+    for index, end, call in _wrapped_assigned_calls(lines):
+        line = lines[index]
+        indentation = _indentation(line.text)
+        length = len(_ASSIGNED_CALL_START_REGEXP.match(
+            line.code.strip()).group("target"))
+        texts = [
+            indentation + line.text.strip()[:length] + " =",
+            indentation + _INDENT + call]
+        replaced[index] = (end, [
+            _Line(text, line.ending, _strip_line(text, False, False)[0])
+            for text in texts])
+    result = []
+    index = 0
+    while index < len(lines):
+        if index in replaced:
+            end, new_lines = replaced[index]
+            result.extend(new_lines)
+            index = end + 1
+        else:
+            result.append(lines[index])
+            index += 1
+    return result
+
+
+def _fix_assigned_calls(lines):
+    removed = set()
+    for index, call, end in _assigned_calls(lines):
+        line = lines[index]
+        value = lines[call].text.strip()
+        line.text = line.text.rstrip() + " " + value
+        line.code = line.code.rstrip() + " " + value
+        removed.add(call)
+        for i in range(call + 1, end + 1):
+            if lines[i].text.strip():
+                lines[i].text = lines[i].text[len(_INDENT):]
+                lines[i].code = lines[i].code[len(_INDENT):]
+    return [line for i, line in enumerate(lines) if i not in removed]
+
+
+# Rule 'parameters'
+
+_KEYWORDS_BEFORE_CALL = {
+    "return", "new", "delete", "throw", "case", "else", "do", "sizeof",
+    "goto", "typedef"}
+_FUNCTION_START_REGEXP = re.compile(
+    r"^(?P<prefix>(?:[A-Za-z_][\w:]*(?:[ \t]*<[^;()]*>)?[ \t*&]+)*)"
+    r"(?P<name>~?[A-Za-z_]\w*(?:::~?[A-Za-z_]\w*)*)\((?P<rest>.*)$")
+_TYPE_PART = (
+    r"(?:(?:const|volatile|unsigned|signed|struct|class|enum)[ \t]+)*"
+    r"[A-Za-z_][\w:]*(?:[ \t]*<[^;()]*>)?(?:[ \t]+const)?")
+# A named parameter, 'const char *name', 'int values[3]', 'int x = 0' or
+# 'int (*func)(void *arg)'
+_NAMED_PARAMETER_REGEXP = re.compile(
+    r"^" + _TYPE_PART +
+    r"(?:[ \t]+[*&]*|[ \t]*[*&]+)(?:const[ \t]+)?[*&]*"
+    r"(?:[A-Za-z_]\w*|\([ \t]*(?:\w+[ \t]+)?\*[ \t]*[A-Za-z_]\w*\)[ \t]*"
+    r"\(.*\))(?:[ \t]*\[[^\]]*\])*(?:[ \t]*=.*)?$")
+# A parameter without a name, 'const char *', 'int', '...'
+_UNNAMED_PARAMETER_REGEXP = re.compile(
+    r"^(?:" + _TYPE_PART + r"(?:[ \t]*[*&]+(?:[ \t]*const)?)*|\.\.\.)$")
+
+
+def _split_parameters(code, text):
+    """Elements of a list separated by commas outside brackets, taken from
+    the text by the positions of the code."""
+    parameters = []
+    depth = 0
+    start = 0
+    for i, char in enumerate(code):
+        if char in "([{":
+            depth += 1
+        elif char in ")]}":
+            depth -= 1
+        elif char == "," and depth == 0:
+            parameters.append((code[start:i].strip(), text[start:i].strip()))
+            start = i + 1
+    parameters.append((code[start:].strip(), text[start:].strip()))
+    return parameters
+
+
+def _are_parameters(parameters):
+    """Whether the elements of a list declare parameters, not arguments:
+    each one is a parameter and one of them at least is told from an
+    expression, it has a name, '*', '&' or a type of several words."""
+    return all(
+        _NAMED_PARAMETER_REGEXP.match(parameter) or
+        _UNNAMED_PARAMETER_REGEXP.match(parameter)
+        for parameter in parameters) and any(
+        _NAMED_PARAMETER_REGEXP.match(parameter) or
+        re.search(r"[*&\s]", parameter)
+        for parameter in parameters)
+
+
+def _parameter_lists(lines):
+    """(first, last, header, parameters, rest) of the headers of
+    definitions and of the declarations of functions whose parameters are
+    wrapped into several lines: 'header(' starts the first line, ')rest'
+    ends the last one, the parameters are taken from the text."""
+    code_lines = _code_lines(lines)
+    for k, (first, code) in enumerate(code_lines):
+        match = _FUNCTION_START_REGEXP.match(code)
+        if match is None or k > 0 and not (
+            code_lines[k - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+            code_lines[k - 1][1] in ("else", "do")
+        ):
+            continue
+        words = re.findall(r"\w+", match.group("prefix"))
+        if words and words[0] in _KEYWORDS_BEFORE_CALL:
+            continue
+        line = lines[first]
+        start = line.code.index(code) + match.start("rest")
+        codes, texts = [line.code[start:]], [line.text[start:]]
+        depth = 1
+        last = first
+        end = None
+        while end is None:
+            for i, char in enumerate(codes[-1]):
+                if char in "([{":
+                    depth += 1
+                elif char in ")]}":
+                    depth -= 1
+                    if depth == 0:
+                        end = i
+                        break
+            if end is not None:
+                break
+            last += 1
+            if last >= len(lines) or (
+                lines[last].text.strip() and not lines[last].code.strip()
+            ):
+                break
+            codes.append(lines[last].code)
+            texts.append(lines[last].text)
+        if end is None or last == first:
+            continue
+        rest = texts[-1][end + 1:].rstrip()
+        codes[-1], texts[-1] = codes[-1][:end], texts[-1][:end]
+        parameters = _split_parameters(" ".join(codes), " ".join(texts))
+        if parameters == [("", "")] or not _are_parameters(
+            [code for code, _ in parameters]
+        ):
+            continue
+        header = line.text[line.code.index(code):start - 1]
+        yield first, last, header, [text for _, text in parameters], rest
+
+
+def _is_parameter_list_wrapped(lines, first, last, parameters):
+    """Whether the parameters are on separate lines between the header and
+    ')': each line holds one parameter followed by ',', except the last
+    one."""
+    codes = [lines[i].code.strip() for i in range(first + 1, last)]
+    return (
+        lines[first].code.rstrip().endswith("(") and
+        lines[last].code.strip().startswith(")") and
+        len(codes) == len(parameters) and
+        all(code.endswith(",") for code in codes[:-1]) and
+        not codes[-1].endswith(",") and
+        all(
+            len(_split_parameters(code.rstrip(","), code)) == 1
+            for code in codes)
+    )
+
+
+def _check_parameters(lines):
+    for first, last, _, parameters, _ in _parameter_lists(lines):
+        if not _is_parameter_list_wrapped(lines, first, last, parameters):
+            yield first, (
+                "wrapped parameters are not on separate lines followed by "
+                "')' on its own line")
+
+
+def _fix_parameters(lines):
+    replaced = {}
+    for first, last, header, parameters, rest in _parameter_lists(lines):
+        if _is_parameter_list_wrapped(lines, first, last, parameters) or any(
+            _has_comment(line.text) for line in lines[first:last + 1]
+        ):
+            continue
+        indentation = _indentation(lines[first].text)
+        texts = (
+            [indentation + header + "("] +
+            [
+                indentation + _INDENT + parameter +
+                ("," if i < len(parameters) - 1 else "")
+                for i, parameter in enumerate(parameters)] +
+            [indentation + ")" + rest])
+        replaced[first] = (last, [
+            _Line(
+                text, lines[first].ending, _strip_line(text, False, False)[0])
+            for text in texts])
+    result = []
+    index = 0
+    while index < len(lines):
+        if index in replaced:
+            last, new_lines = replaced[index]
+            result.extend(new_lines)
+            index = last + 1
+        else:
+            result.append(lines[index])
+            index += 1
+    return result
+
+
+# Rule 'string'
+
+_STRING_START_REGEXP = re.compile(r'^L?"')
+
+
+def _code_lines(lines):
+    return [
+        (index, line.code.strip()) for index, line in enumerate(lines)
+        if line.code.strip()]
+
+
+def _check_string(lines):
+    """Parts of a string literal split into several lines. The parts of a
+    literal starting on its own line after '=' are at one level, the
+    continuation parts of other literals are indented once more than the
+    line of the first part."""
+    code_lines = _code_lines(lines)
+    i = 0
+    while i < len(code_lines) - 1:
+        first, code = code_lines[i]
+        if not (
+            code.endswith('"') and
+            _STRING_START_REGEXP.match(code_lines[i + 1][1])
+        ):
+            i += 1
+            continue
+        expected = len(_indentation(lines[first].text))
+        if not (
+            _STRING_START_REGEXP.match(code) and i > 0 and
+            _ASSIGNMENT_END_REGEXP.search(code_lines[i - 1][1])
+        ):
+            expected += len(_INDENT)
+        while (
+            i < len(code_lines) - 1 and code_lines[i][1].endswith('"') and
+            _STRING_START_REGEXP.match(code_lines[i + 1][1])
+        ):
+            i += 1
+            index = code_lines[i][0]
+            indent = len(_indentation(lines[index].text))
+            if indent != expected:
+                yield index, (
+                    "part of a split string literal indented by {} spaces, "
+                    "expected {}".format(indent, expected))
+        i += 1
+
+
+# Rule 'join'
+
+# Ends of lines after which a line continues an expression or a list in
+# brackets: '(', ',', '=' of an assignment and binary operators
+_WRAP_END_REGEXP = re.compile(r"(?:[(\[,=&|+*/%^?<-]|(?<!-)>)$")
+# Ends of lines after which a line starts a statement
+_STATEMENT_START_ENDINGS = (";", "{", "}", ":", ")")
+_LITERAL_REGEXP = re.compile(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'')
+
+
+def _has_comment(text):
+    text = _LITERAL_REGEXP.sub("", text)
+    return "//" in text or "/*" in text or "*/" in text
+
+
+def _join_parts(parts):
+    """Parts of wrapped lines joined into one line: without spaces after
+    '(' and '[' and before ')' and ']'."""
+    joined = parts[0]
+    for part in parts[1:]:
+        if joined.endswith(("(", "[")) or part.startswith((")", "]")):
+            joined += part
+        else:
+            joined += " " + part
+    return joined
+
+
+def _wrapped_statements(lines):
+    """(first, last, joined) of the statements and headers wrapped into
+    several lines which fit into one line: the lines after the first one
+    continue an expression or a list in brackets."""
+    code_lines = _code_lines(lines)
+    k = 0
+    while k < len(code_lines):
+        start = k
+        while k + 1 < len(code_lines) and (
+            _WRAP_END_REGEXP.search(code_lines[k][1]) or
+            code_lines[k + 1][1].startswith((")", "]"))
+        ):
+            k += 1
+        first, last = code_lines[start][0], code_lines[k][0]
+        k += 1
+        if (
+            first == last or
+            not code_lines[k - 1][1].endswith((";", ")")) or
+            start > 0 and not (
+                code_lines[start - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+                code_lines[start - 1][1] in ("else", "do")
+            ) or
+            # Initializers of an initializer list are on their own lines
+            start > 0 and code_lines[start - 1][1] == ":" or
+            any(
+                not line.text.strip() or not line.code.strip() or
+                line.code.strip().startswith(("{", "}")) or
+                _has_comment(line.text)
+                for line in lines[first:last + 1])
+        ):
+            continue
+        joined = _indentation(lines[first].text) + _join_parts(
+            [line.text.strip() for line in lines[first:last + 1]])
+        if len(joined) <= _MAX_LINE_LENGTH:
+            yield first, last, joined
+
+
+def _check_join(lines):
+    for first, _, _ in _wrapped_statements(lines):
+        yield first, "wrapped statement fits into a line"
+
+
+def _fix_join(lines):
+    removed = set()
+    for first, last, joined in _wrapped_statements(lines):
+        line = lines[first]
+        line.text = joined
+        line.code = _strip_line(joined, False, False)[0]
+        removed.update(range(first + 1, last + 1))
+    return [line for i, line in enumerate(lines) if i not in removed]
+
+
+# Rule 'void'
+
+# '(void)' after a name, a declarator in brackets or a template: a list of
+# parameters, not a cast '(void)x' after a keyword
+_VOID_PARAMETERS_REGEXP = re.compile(
+    r"(?P<before>\w+|[)\]>])[ \t]*\((?P<void>[ \t]*void[ \t]*)\)")
+_NOT_DECLARATOR_KEYWORDS = {
+    "return", "case", "sizeof", "delete", "throw", "else", "do", "new",
+}
+
+
+def _void_parameters(line):
+    for match in _VOID_PARAMETERS_REGEXP.finditer(line.code):
+        if match.group("before") not in _NOT_DECLARATOR_KEYWORDS:
+            yield match
+
+
+def _check_void(lines):
+    for index, line in enumerate(lines):
+        for match in _void_parameters(line):
+            yield index, "'(void)' as an empty list of parameters"
+
+
+def _fix_void(lines):
+    for line in lines:
+        for match in reversed(list(_void_parameters(line))):
+            start, end = match.span("void")
+            line.text = line.text[:start] + line.text[end:]
+            line.code = line.code[:start] + line.code[end:]
+    return lines
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
     "newline": _check_newline,
+    "trailing": _check_trailing,
+    "wrap": _check_wrap,
+    "indent": _check_indent,
+    "once": _check_once,
+    "label": _check_label,
+    "assign": _check_assign,
+    "string": _check_string,
+    "join": _check_join,
+    "void": _check_void,
+    "parameters": _check_parameters,
 }
 _FIXES = {
     "pointer": _fix_pointer,
     "braces": _fix_braces,
     "newline": _fix_newline,
+    "trailing": _fix_trailing,
+    "once": _fix_once,
+    "label": _fix_label,
+    "assign": _fix_assign,
+    "join": _fix_join,
+    "void": _fix_void,
+    "parameters": _fix_parameters,
 }
+
+
+def _is_rule_applied(rule, rel_path):
+    """Whether the rule is applied to the file: 'once' only to headers,
+    'void' not to C sources."""
+    if rule == "void":
+        return not rel_path.lower().endswith(".c")
+    if rule != "once":
+        return True
+    return (
+        rel_path.lower().endswith(".h") and
+        rel_path not in REPEATED_HEADERS
+    )
 
 
 def _is_ignored(rel_path):
@@ -387,6 +1238,8 @@ def check(rules, paths, github):
         error = None
         try:
             for path, lines in files:
+                if not _is_rule_applied(rule, _relative(path)):
+                    continue
                 for index, message in _CHECKS[rule](lines):
                     num_violations += 1
                     _print_violation(
@@ -420,6 +1273,8 @@ def _print_violation(rel_path, line_number, rule, message, github):
 def fix(rule, paths):
     num_files = 0
     for path in _source_files(paths):
+        if not _is_rule_applied(rule, _relative(path)):
+            continue
         lines = _read_lines(path)
         if not list(_CHECKS[rule](lines)):
             continue
@@ -444,6 +1299,8 @@ def main():
     if args.command == "fix":
         if args.rule is None:
             parser.error("fix applies one rule, --rule is required")
+        if args.rule not in _FIXES:
+            parser.error("the rule {} is only checked".format(args.rule))
         fix(args.rule, args.paths)
         return 0
     rules = [args.rule] if args.rule else list(RULES)

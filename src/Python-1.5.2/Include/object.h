@@ -96,7 +96,7 @@ whose size is determined when the object is allocated.
 
 #ifdef Py_TRACE_REFS
 #define PyObject_HEAD \
-	struct _object *_ob_next, *_ob_prev; \
+	struct PyObject *_ob_next, *_ob_prev; \
 	int ob_refcnt; \
 	struct _typeobject *ob_type;
 #define PyObject_HEAD_INIT(type) 0, 0, 1, type,
@@ -111,7 +111,7 @@ whose size is determined when the object is allocated.
 	PyObject_HEAD \
 	int ob_size; /* Number of items in variable part */
  
-typedef struct _object {
+typedef struct PyObject {
 	PyObject_HEAD
 } PyObject;
 

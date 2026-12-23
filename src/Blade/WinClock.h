@@ -1,8 +1,4 @@
-
-
-#ifndef B_WINCLOCK_H
-
-#define B_WINCLOCK_H
+#pragma once
 
 #include "Clock.h"
 #include <bld_system.h>
@@ -24,5 +20,3 @@ private:
     B_ProcessorTimer *processorTimer;
     double initialTime;
 };
-
-#endif /* B_WINCLOCK_H */

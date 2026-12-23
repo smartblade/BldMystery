@@ -1,6 +1,4 @@
-#ifndef VECTOR_H
-
-#define VECTOR_H
+#pragma once
 
 class B_IDataFile;
 class B_ODataFile;
@@ -70,5 +68,3 @@ extern B_Vector yDirection;
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* VECTOR_H */

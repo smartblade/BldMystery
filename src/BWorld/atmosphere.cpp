@@ -29,8 +29,8 @@ atmosphere_t::atmosphere_t()
 
 B_IDataFile &operator >>(B_IDataFile &file, atmosphere_t *atm)
 {
-        file >> *atm >> atm->color >> atm->intensity;
-        return file;
+    file >> *atm >> atm->color >> atm->intensity;
+    return file;
 }
 
 

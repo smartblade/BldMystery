@@ -1,5 +1,5 @@
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <Raster/RasterDevice.h>
 #include <View/CameraView.h>
 #include "BladeApp.h"
@@ -165,15 +165,15 @@ int LoadParticleSystemsData(const char *filename)
         return 0;
     if (gbl_particle_types.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_particle_types.size; i++)
-            {
-                    B_ParticleGType *p_type = gbl_particle_types.elements[i];
-                    delete p_type;
-            }
-            delete(gbl_particle_types.elements);
-            gbl_particle_types.elements = NULL;
-            gbl_particle_types.size = 0;
-            gbl_particle_types.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_particle_types.size; i++)
+        {
+            B_ParticleGType *p_type = gbl_particle_types.elements[i];
+            delete p_type;
+        }
+        delete(gbl_particle_types.elements);
+        gbl_particle_types.elements = NULL;
+        gbl_particle_types.size = 0;
+        gbl_particle_types.num_alloc = 0;
     }
     file >> gbl_particle_types.size;
     gbl_particle_types.num_alloc = ((gbl_particle_types.increment + gbl_particle_types.size - 1) / gbl_particle_types.increment) * gbl_particle_types.increment;
@@ -221,15 +221,15 @@ int LoadCombustionData(const char *file_name)
         return 0;
     if (gbl_combustion_data.num_alloc != 0)
     {
-            for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
-            {
-                    B_Combustion *comb = gbl_combustion_data.elements[i];
-                    delete comb;
-            }
-            delete(gbl_combustion_data.elements);
-            gbl_combustion_data.elements = NULL;
-            gbl_combustion_data.size = 0;
-            gbl_combustion_data.num_alloc = 0;
+        for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
+        {
+            B_Combustion *comb = gbl_combustion_data.elements[i];
+            delete comb;
+        }
+        delete(gbl_combustion_data.elements);
+        gbl_combustion_data.elements = NULL;
+        gbl_combustion_data.size = 0;
+        gbl_combustion_data.num_alloc = 0;
     }
     file >> gbl_combustion_data.size;
     gbl_combustion_data.num_alloc = ((gbl_combustion_data.increment + gbl_combustion_data.size - 1) / gbl_combustion_data.increment) * gbl_combustion_data.increment;
@@ -352,7 +352,7 @@ const char *GetCommandLine()
 * Entry point:            0x0042900C
 */
 
-const char *GetCurrentMap(void)
+const char *GetCurrentMap()
 {
     B_App *App = GetApplication();
     assert(App);
@@ -548,7 +548,9 @@ int RemoveInputAction(const char *action_name)
 */
 
 int AssocKey(
-    const char *action, const char *input_device, const char *key,
+    const char *action,
+    const char *input_device,
+    const char *key,
     int press
 )
 {
@@ -594,8 +596,10 @@ int UnBind(const char *key, PyObject *proc)
 */
 
 int Bind2(
-    const char *act, const char *subact1,
-    const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 )
 {
     B_App *App = GetApplication();
@@ -716,7 +720,11 @@ int ReadLevel(const char *filename)
 unsigned int ReadBitMap(const char *filename, const char *internalname)
 {
     assert(filename);
-    return B_resource_manager.LocateResourceIn(filename, &B_Name(internalname), 3);
+    return B_resource_manager.LocateResourceIn(
+        filename,
+        &B_Name(internalname),
+        B_CID_BMP
+    );
 }
 
 
@@ -728,7 +736,11 @@ unsigned int ReadBitMap(const char *filename, const char *internalname)
 unsigned int ReadAlphaBitMap(const char *filename, const char *internalname)
 {
     assert(filename);
-    return B_resource_manager.LocateResourceIn(filename, &B_Name(internalname), 4);
+    return B_resource_manager.LocateResourceIn(
+        filename,
+        &B_Name(internalname),
+        B_CID_ALPHABMP
+    );
 }
 
 
@@ -962,7 +974,7 @@ void SetSun(int exists, double x, double y, double z)
 
 int InsideAA(int AA, double x, double y, double z)
 {
-    B_Sector *sector;
+    B_MapSector *sector;
     int sectorIndex;
     sectorIndex = B_world.FindSectorIndex(B_Vector(x, y, z));
     if (sectorIndex == -1)
@@ -1216,7 +1228,9 @@ after_search:
 */
 
 int AddParticleGType(
-    const char *new_type, const char *parent_type, int operation_type,
+    const char *new_type,
+    const char *parent_type,
+    int operation_type,
     int duration
 )
 {
@@ -1289,7 +1303,13 @@ after_search:
 */
 
 int SetParticleGVal(
-    const char *type, int i, int r, int g, int b, int alpha, double size
+    const char *type,
+    int i,
+    int r,
+    int g,
+    int b,
+    int alpha,
+    double size
 )
 {
     B_ParticleGType *foundElement;
@@ -1336,8 +1356,11 @@ int GetnParticleGType()
 */
 
 int GetParticleGType(
-    int index, const char **type, const char **parent_type,
-    int *operation_type, int *duration
+    int index,
+    const char **type,
+    const char **parent_type,
+    int *operation_type,
+    int *duration
 )
 {
     if (index >= 0 && (unsigned int)index < gbl_particle_types.size)
@@ -1359,7 +1382,12 @@ int GetParticleGType(
 */
 
 int GetParticleGVal(
-    const char *type, int index, int *r, int *g, int *b, int *alpha,
+    const char *type,
+    int index,
+    int *r,
+    int *g,
+    int *b,
+    int *alpha,
     double *size
 )
 {
@@ -1455,8 +1483,13 @@ int AddWatchAnim(const char *anim)
 */
 
 int AddAnimFlags(
-    const char *anim, int wuea, int mdf_y, int solf, int copy_rot,
-    int bng_mov, int head_f
+    const char *anim,
+    int wuea,
+    int mdf_y,
+    int solf,
+    int copy_rot,
+    int bng_mov,
+    int head_f
 )
 {
     return gbl_en_control.AddAnimFlags(
@@ -1470,7 +1503,10 @@ int AddAnimFlags(
 */
 
 int SetActionCameraMovement(
-    const char *action_name, double angle, double start_pos, double end_pos
+    const char *action_name,
+    double angle,
+    double start_pos,
+    double end_pos
 )
 {
     B_App *App = GetApplication();
@@ -1545,9 +1581,14 @@ B_Widget *GetRootWidget()
 */
 
 int AddCombustionDataFor(
-        const char *object_kind, const char *fire_kind, double upper_treshol,
-        double lower_treshold, double flame_height, double flame_size,
-        double speed, double livetime
+    const char *object_kind,
+    const char *fire_kind,
+    double upper_treshol,
+    double lower_treshold,
+    double flame_height,
+    double flame_size,
+    double speed,
+    double livetime
 )
 {
     bool notFound;
@@ -1622,19 +1663,23 @@ void RM_FreeResource(B_Resource *resource)
 B_BitMap *RM_GetResource(const char *name)
 {
     B_BitMapResource *resource;
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(2, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_BITMAP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap *bitMap = new B_BitMap((B_BitMap &)resource->data);
         B_resource_manager.FreeResource(resource);
         return bitMap;
     }
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(3, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_BMP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
-            B_BitMap::BitMapType4, bitMap24->dimension1, bitMap24->dimension2,
+            B_BitMap::BitMapType4, bitMap24->width, bitMap24->height,
             NULL);
         memcpy(
             bitMap->data, bitMap24->data,
@@ -1642,12 +1687,14 @@ B_BitMap *RM_GetResource(const char *name)
         B_resource_manager.FreeResource(resource);
         return bitMap;
     }
-    resource = static_cast<B_BitMapResource *>(B_resource_manager.GetResource(4, name));
+    resource = static_cast<B_BitMapResource *>(
+        B_resource_manager.GetResource(B_CID_ALPHABMP, name)
+    );
     if (resource != NULL)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
-            B_BitMap::BitMapType2, bitMap24->dimension1, bitMap24->dimension2,
+            B_BitMap::BitMapType2, bitMap24->width, bitMap24->height,
             NULL);
         for(unsigned int i = 0; i < bitMap->dimension1 * bitMap->dimension2; i++)
         {
@@ -1700,7 +1747,7 @@ after_search:
 * Entry point:            0x0042B192
 */
 
-const char *GetWorldFileName(void)
+const char *GetWorldFileName()
 {
     return B_world.world_file_name;
 }
@@ -1918,9 +1965,7 @@ int GetTextWH(const char *text, double *w, double *h)
 * Entry point:            0x0042B672
 */
 
-int GetScreenRect(
-    double *x_min, double *y_min, double *x_max, double *y_max
-)
+int GetScreenRect(double *x_min, double *y_min, double *x_max, double *y_max)
 {
     B_CameraView cameraView;
     float coef1 = 1.0f;
@@ -1947,7 +1992,10 @@ int GetScreenRect(
 */
 
 int GetScreenXY(
-    double map_x, double map_y, double map_z, double *screen_x,
+    double map_x,
+    double map_y,
+    double map_z,
+    double *screen_x,
     double *screen_y
 )
 {
@@ -1979,11 +2027,18 @@ int GetScreenXY(
 */
 
 int DrawBOD(
-    const char *BODName, int x, int y, int w, int h, double scale,
+    const char *BODName,
+    int x,
+    int y,
+    int w,
+    int h,
+    double scale,
     int i_unknown
 )
 {
-    B_ObjDscr *bod = (B_ObjDscr *)B_resource_manager.GetResource(1, BODName);
+    B_ObjDscr *bod = static_cast<B_ObjDscr *>(
+        B_resource_manager.GetResource(B_CID_OBJDSCR, BODName)
+    );
     if (bod == NULL)
         return 0;
     bod->Draw(B_3D_raster_device, x, y, (x + w), (y + h), scale, i_unknown);
@@ -1997,8 +2052,11 @@ int DrawBOD(
 */
 
 int CreateTriggerSector(
-    const char *trigger_sector_name, const char *group_name,
-    double floor_height, double roof_height, int num_points,
+    const char *trigger_sector_name,
+    const char *group_name,
+    double floor_height,
+    double roof_height,
+    int num_points,
     point_2d_t *points
 )
 {
@@ -2053,7 +2111,9 @@ after_search:
 */
 
 int SetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type, PyObject *func
+    const char *trigger_sector_name,
+    const char *func_type,
+    PyObject *func
 )
 {
     return B_world.SetTriggerSectorFunc(trigger_sector_name, func_type, func);
@@ -2066,7 +2126,8 @@ int SetTriggerSectorFunc(
 */
 
 PyObject *GetTriggerSectorFunc(
-    const char *trigger_sector_name, const char *func_type
+    const char *trigger_sector_name,
+    const char *func_type
 )
 {
     return B_world.GetTriggerSectorFunc(trigger_sector_name, func_type);
@@ -2122,9 +2183,7 @@ double *GetTriggerSectorPoints(const char *trigger_sector_name)
 * Entry point:            0x0042BD18
 */
 
-int SetTriggerSectorData(
-    const char *trigger_sector_name, PyObject *data
-)
+int SetTriggerSectorData(const char *trigger_sector_name, PyObject *data)
 {
     return B_world.SetTriggerSectorData(trigger_sector_name, data);
 }
@@ -2343,7 +2402,7 @@ int StartProfile()
 * Entry point:            0x0042C20A
 */
 
-int EnableProfiler(void)
+int EnableProfiler()
 {
     mout << "Profiling NOT active.\n";
     return 0;

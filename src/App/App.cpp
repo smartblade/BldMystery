@@ -2,7 +2,7 @@
 
 #include <fcntl.h>
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <Raster/RasterDevice.h>
 #include <Control/anim.h>
 #include <View/CameraView.h>
@@ -313,9 +313,7 @@ int B_App::SetAppMode(const B_Name &mode)
         B_3D_raster_device->SetRasterParameter("CacheStretchImages", "1");
         return true;
     }
-    mout << vararg(
-        "B_App::SetAppMode() -> Unknown mode: %s.\n",
-        mode.String());
+    mout << vararg("B_App::SetAppMode() -> Unknown mode: %s.\n", mode.String());
     return false;
 }
 
@@ -625,8 +623,7 @@ bool B_App::ProcessEvents()
             {
                 if (this->saveToBmp == 1.0f)
                 {
-                    bitMap->SaveToBMP(
-                        vararg("snp%5d.bmp", this->numSavedBMPs));
+                    bitMap->SaveToBMP(vararg("snp%5d.bmp", this->numSavedBMPs));
                     ++this->numSavedBMPs;
                 }
                 else
@@ -765,10 +762,7 @@ void B_App::LoadLevel(const char *script)
         this->player1 = B_world.GetEntity(PLAYER);
         if (!this->player1)
         {
-            this->ExitWithError(
-                "Error",
-                "Player1 not declared in pj.py"
-            );
+            this->ExitWithError("Error", "Player1 not declared in pj.py");
         }
 
         this->camera->unknown_004EB1AA(this->player1);
@@ -782,7 +776,7 @@ void B_App::LoadLevel(const char *script)
     {
         this->player1 = NULL;
         this->client = B_world.GetEntity(PLAYER);
-     }
+    }
     if (this->mode == "Game")
     {
         this->clock1->RestartTime();
@@ -849,7 +843,11 @@ void B_App::ReadLevel(const char * file_name)
     {
         if (strcmp(itemKind, "Bitmaps") == 0)
         {
-            B_resource_manager.LocateResourceIn(B_Name(itemName), NULL, 2);
+            B_resource_manager.LocateResourceIn(
+                B_Name(itemName),
+                NULL,
+                B_CID_BITMAP
+            );
         }
         else if (strcmp(itemKind, "ChromaBitmaps") == 0)
         {
@@ -857,7 +855,11 @@ void B_App::ReadLevel(const char * file_name)
         }
         else if (strcmp(itemKind, "WorldDome") == 0)
         {
-            B_resource_manager.LocateResourceIn(B_Name(itemName), NULL, 2);
+            B_resource_manager.LocateResourceIn(
+                B_Name(itemName),
+                NULL,
+                B_CID_BITMAP
+            );
             B_3D_raster_device->update_dome();
         }
         else if (strcmp(itemKind, "World") == 0)
@@ -1144,8 +1146,10 @@ bool B_App::Bind(const char *key, PyObject *proc)
 #ifndef BLD_NATIVE
 
 void B_App::Bind2(
-    const char *act, const char *subact1,
-    const char *subact2, int unknown
+    const char *act,
+    const char *subact1,
+    const char *subact2,
+    int unknown
 )
 {
 }
@@ -1210,7 +1214,9 @@ bool B_App::UnBind(const char *key, PyObject *proc)
 #ifndef BLD_NATIVE
 
 int B_App::AssocKey(
-    const char *action, const char *input_device, const char *key,
+    const char *action,
+    const char *input_device,
+    const char *key,
     int press
 )
 {
@@ -1564,7 +1570,10 @@ int B_App::RemoveAfterFrameFunc(const char *name)
 */
 
 void B_App::StringSplit(
-    const char *str, const char *sep, B_Array<B_Name> *tokens)
+    const char *str,
+    const char *sep,
+    B_Array<B_Name> *tokens
+)
 {
     char *Temp = new char[strlen(str) + 1];
     assert(Temp);

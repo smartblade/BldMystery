@@ -1,6 +1,4 @@
-#ifndef BIPED_ENTITY_H
-
-#define BIPED_ENTITY_H
+#pragma once
 
 #include <AnalyticGeometry/Matrix.h>
 #include <Control/Events.h>
@@ -113,5 +111,3 @@ extern B_DataBase<B_BipedData> gbl_bipeds;
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* BIPED_ENTITY_H */

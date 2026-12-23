@@ -58,7 +58,11 @@ void B_OpenGLRasterDevice::GetVideoModes()
 */
 
 int B_OpenGLRasterDevice::GetVideoModeDscr(
-    int mode_index, int &depth, int &w, int &h, int &flags,
+    int mode_index,
+    int &depth,
+    int &w,
+    int &h,
+    int &flags,
     int &frequency
 )
 {
@@ -99,7 +103,10 @@ int B_OpenGLRasterDevice::SetVideoMode(int mode_index)
 */
 
 int B_OpenGLRasterDevice::GetCurrentMode(
-    int &depth, int &w, int &h, int &flags,
+    int &depth,
+    int &w,
+    int &h,
+    int &flags,
     int &frequency
 )
 {
@@ -121,7 +128,10 @@ int B_OpenGLRasterDevice::GetCurrentMode(
 */
 
 int B_OpenGLRasterDevice::SetVideoModeParameters(
-    int depth, int width, int height, int frequency
+    int depth,
+    int width,
+    int height,
+    int frequency
 )
 {
     unsigned int i;

@@ -10,6 +10,8 @@ externdef ??_7B_List@@6B@: ptr
 g10042194 equ ??_7B_List@@6B@
 externdef ??_7B_Resource@@6B@: ptr
 g10042198 equ ??_7B_Resource@@6B@
+externdef ??_7B_BitMap24@@6B@: ptr
+g100421C8 equ ??_7B_BitMap24@@6B@
 externdef ??_7B_Color@@6B@: ptr
 g100421F0 equ ??_7B_Color@@6B@
 externdef ?CheckErrors@@3HA: ptr
@@ -28,3 +30,5 @@ public ?mout@@3VB_MessageManager@@A
 g1004A53C equ ?mout@@3VB_MessageManager@@A
 public ?B_csvs@@3V?$B_NDataBase@UB_ElementCSV@@@@A
 g1004A9D0 equ ?B_csvs@@3V?$B_NDataBase@UB_ElementCSV@@@@A
+public _gbl_loading_packed
+g1004BF6C equ _gbl_loading_packed

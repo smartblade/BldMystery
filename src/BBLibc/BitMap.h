@@ -1,7 +1,4 @@
-
-#ifndef B_BITMAP_H
-
-#define B_BITMAP_H
+#pragma once
 
 #include <BBLibc/Pal.h>
 #include <bld_system.h>
@@ -57,5 +54,3 @@ public:
 
 LIB_EXP B_IDataFile &operator >>(B_IDataFile &file, B_BitMap &bitMap);
 LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, B_BitMap const &bitMap);
-
-#endif /* B_BITMAP_H */

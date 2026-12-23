@@ -4,7 +4,7 @@
 #include <AnalyticGeometry/Polygon.h>
 #include <Entities/Entity.h>
 #include <BBLibc/PythonCall.h>
-#include <bld_python.h>
+#include <Python.h>
 #include "bld_misc_funcs.h"
 
 
@@ -40,10 +40,10 @@ B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0042E06B
-* VC++ mangling:          ??0B_Sector@@QAE@XZ
+* VC++ mangling:          ??0B_MapSector@@QAE@XZ
 */
 #ifndef BLD_NATIVE
-B_Sector::B_Sector()
+B_MapSector::B_MapSector()
 {
 }
 #endif
@@ -52,10 +52,10 @@ B_Sector::B_Sector()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0042E26F
-* VC++ mangling:          ??1B_Sector@@UAE@XZ
+* VC++ mangling:          ??1B_MapSector@@UAE@XZ
 */
 #ifndef BLD_NATIVE
-B_Sector::~B_Sector()
+B_MapSector::~B_MapSector()
 {
 }
 #endif
@@ -72,10 +72,10 @@ B_Sector::~B_Sector()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0042E464
-* VC++ mangling:          ?CalculateBoundingBox@B_Sector@@QAEXXZ
+* VC++ mangling:          ?CalculateBoundingBox@B_MapSector@@QAEXXZ
 */
 #ifndef BLD_NATIVE
-void B_Sector::CalculateBoundingBox()
+void B_MapSector::CalculateBoundingBox()
 {
 }
 #endif
@@ -93,10 +93,10 @@ void B_Sector::CalculateBoundingBox()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0042FFDC
-* VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_Sector@@@Z
+* VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 */
 
-B_IDataFile &operator >>(B_IDataFile &file, B_Sector &sector)
+B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 {
     unsigned int numSurfaces;
     B_Name atmosphereName;
@@ -168,7 +168,399 @@ B_Map::~B_Map()
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Map &map)
 {
-    return (file >> static_cast<B_Array<B_Sector> &>(map));
+    return (file >> static_cast<B_Array<B_MapSector> &>(map));
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043255B
+* VC++ mangling:          ?SetSectorOnEnterFunc@B_Map@@QAEHPAUPyObject@@I@Z
+*/
+
+int B_Map::SetSectorOnEnterFunc(PyObject *func, unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->SetOnEnterFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043259B
+* VC++ mangling:          ?SetSectorOnLeaveFunc@B_Map@@QAEHPAUPyObject@@I@Z
+*/
+
+int B_Map::SetSectorOnLeaveFunc(PyObject *func, unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->SetOnLeaveFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004325DB
+* VC++ mangling:          ?SetSectorOnHitFunc@B_Map@@QAEHPAUPyObject@@I@Z
+*/
+
+int B_Map::SetSectorOnHitFunc(PyObject *func, unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->SetOnHitFunc(
+        func,
+        static_cast<int>(sectorIndex)
+    );
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043261B
+* VC++ mangling:          ?ClearSectorOnEnterFunc@B_Map@@QAEHI@Z
+*/
+
+int B_Map::ClearSectorOnEnterFunc(unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->ClearOnEnterFunc();
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432653
+* VC++ mangling:          ?ClearSectorOnLeaveFunc@B_Map@@QAEHI@Z
+*/
+
+int B_Map::ClearSectorOnLeaveFunc(unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->ClearOnLeaveFunc();
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043268B
+* VC++ mangling:          ?ClearSectorOnHitFunc@B_Map@@QAEHI@Z
+*/
+
+int B_Map::ClearSectorOnHitFunc(unsigned int sectorIndex)
+{
+    if (sectorIndex >= this->size || sectorIndex < 0)
+    {
+        return 0;
+    }
+    this->elements[sectorIndex]->ClearOnHitFunc();
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004326C3
+* VC++ mangling:          ?SetOnEnterFunc@B_MapSector@@QAEHPAUPyObject@@H@Z
+*/
+
+int B_MapSector::SetOnEnterFunc(PyObject *func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnEnterFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043272D
+* VC++ mangling:          ?SetOnWalkOnFunc@B_MapSector@@QAEHPAUPyObject@@H@Z
+*/
+
+int B_MapSector::SetOnWalkOnFunc(PyObject *func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnWalkOnFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432797
+* VC++ mangling:          ?SetOnWalkOutFunc@B_MapSector@@QAEHPAUPyObject@@H@Z
+*/
+
+int B_MapSector::SetOnWalkOutFunc(PyObject *func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnWalkOutFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432801
+* VC++ mangling:          ?SetOnEnterFunc@B_MapSector@@QAEHP6AHHABVB_Entity@@@ZH@Z
+*/
+
+int B_MapSector::SetOnEnterFunc(SectorEntityFunc func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnEnterFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043286B
+* VC++ mangling:          ?ClearOnEnterFunc@B_MapSector@@QAEHXZ
+*/
+
+int B_MapSector::ClearOnEnterFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        this->funcs->ClearOnEnterFunc();
+        if (this->funcs->IsEmpty())
+        {
+            delete this->funcs;
+            this->funcs = nullptr;
+        }
+    }
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004328EE
+* VC++ mangling:          ?ClearOnWalkOnFunc@B_MapSector@@QAEHXZ
+*/
+
+int B_MapSector::ClearOnWalkOnFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        this->funcs->ClearOnWalkOnFunc();
+        if (this->funcs->IsEmpty())
+        {
+            delete this->funcs;
+            this->funcs = nullptr;
+        }
+    }
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432971
+* VC++ mangling:          ?ClearOnWalkOutFunc@B_MapSector@@QAEHXZ
+*/
+
+int B_MapSector::ClearOnWalkOutFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        this->funcs->ClearOnWalkOutFunc();
+        if (this->funcs->IsEmpty())
+        {
+            delete this->funcs;
+            this->funcs = nullptr;
+        }
+    }
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004329F4
+* VC++ mangling:          ?SetOnLeaveFunc@B_MapSector@@QAEHPAUPyObject@@H@Z
+*/
+
+int B_MapSector::SetOnLeaveFunc(PyObject *func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnLeaveFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432A5E
+* VC++ mangling:          ?SetOnLeaveFunc@B_MapSector@@QAEHP6AHHABVB_Entity@@@ZH@Z
+*/
+
+int B_MapSector::SetOnLeaveFunc(SectorEntityFunc func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnLeaveFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432AC8
+* VC++ mangling:          ?ClearOnLeaveFunc@B_MapSector@@QAEHXZ
+*/
+
+int B_MapSector::ClearOnLeaveFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        this->funcs->ClearOnLeaveFunc();
+        if (this->funcs->IsEmpty())
+        {
+            delete this->funcs;
+            this->funcs = nullptr;
+        }
+    }
+    return 1;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432B4B
+* VC++ mangling:          ?SetOnHitFunc@B_MapSector@@QAEHPAUPyObject@@H@Z
+*/
+
+int B_MapSector::SetOnHitFunc(PyObject *func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnHitFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432BB5
+* VC++ mangling:          ?SetOnHitFunc@B_MapSector@@QAEHP6AHHPAVB_Entity@@PBVB_Vector@@@ZH@Z
+*/
+
+int B_MapSector::SetOnHitFunc(SectorHitFunc func, int sectorIndex)
+{
+    if (this->funcs == nullptr)
+    {
+        this->funcs = new B_SectorFuncs(sectorIndex);
+    }
+    if (this->funcs == nullptr)
+    {
+        return 0;
+    }
+    this->funcs->SetOnHitFunc(func);
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432C1F
+* VC++ mangling:          ?ClearOnHitFunc@B_MapSector@@QAEHXZ
+*/
+
+int B_MapSector::ClearOnHitFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        this->funcs->ClearOnHitFunc();
+        if (this->funcs->IsEmpty())
+        {
+            delete this->funcs;
+            this->funcs = nullptr;
+        }
+    }
+    return 1;
 }
 
 
@@ -235,11 +627,19 @@ int B_SectorFuncs::SetOnEnterFunc(PyObject *_OnEnterFunc)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00433010
+* VC++ mangling:          ?GetOnEnterFunc@B_MapSector@@QAEPAUPyObject@@XZ
 */
+
+PyObject *B_MapSector::GetOnEnterFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        return this->funcs->GetOnEnterFunc();
+    }
+    return nullptr;
+}
 
 
 /*
@@ -283,11 +683,19 @@ PyObject *B_SectorFuncs::GetOnWalkOnFunc()
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x004330DB
+* VC++ mangling:          ?GetOnWalkOnFunc@B_MapSector@@QAEPAUPyObject@@XZ
 */
+
+PyObject *B_MapSector::GetOnWalkOnFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        return this->funcs->GetOnWalkOnFunc();
+    }
+    return nullptr;
+}
 
 
 /*
@@ -307,11 +715,19 @@ int B_SectorFuncs::SetOnWalkOutFunc(PyObject *_OnWalkOutFunc)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00433185
+* VC++ mangling:          ?GetOnWalkOutFunc@B_MapSector@@QAEPAUPyObject@@XZ
 */
+
+PyObject *B_MapSector::GetOnWalkOutFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        return this->funcs->GetOnWalkOutFunc();
+    }
+    return nullptr;
+}
 
 
 /*
@@ -415,11 +831,19 @@ int B_SectorFuncs::SetOnLeaveFunc(PyObject *_OnLeaveFunc)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x004333E0
+* VC++ mangling:          ?GetOnLeaveFunc@B_MapSector@@QAEPAUPyObject@@XZ
 */
+
+PyObject *B_MapSector::GetOnLeaveFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        return this->funcs->GetOnLeaveFunc();
+    }
+    return nullptr;
+}
 
 
 /*
@@ -489,11 +913,19 @@ int B_SectorFuncs::SetOnHitFunc(PyObject *_OnHitFunc)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00433597
+* VC++ mangling:          ?GetOnHitFunc@B_MapSector@@QAEPAUPyObject@@XZ
 */
+
+PyObject *B_MapSector::GetOnHitFunc()
+{
+    if (this->funcs != nullptr)
+    {
+        return this->funcs->GetOnHitFunc();
+    }
+    return nullptr;
+}
 
 
 /*
@@ -734,7 +1166,8 @@ int B_SectorFuncs::CallOnLeave(const B_Entity &entity)
 
 int B_SectorFuncs::IsEmpty()
 {
-    return this->pyOnEnter == nullptr &&
+    return
+        this->pyOnEnter == nullptr &&
         this->pyOnLeave == nullptr &&
         this->pyOnHit == nullptr &&
         this->pyOnWalkOn == nullptr &&

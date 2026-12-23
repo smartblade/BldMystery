@@ -1,6 +1,4 @@
-#ifndef PHYSICS_STATE_H
-
-#define PHYSICS_STATE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Vector.h>
@@ -21,5 +19,3 @@ public:
     char unknownFields018[0x14];
     B_BoundingBox boundingBox;
 };
-
-#endif /* PHYSICS_STATE_H */

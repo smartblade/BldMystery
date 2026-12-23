@@ -1,7 +1,4 @@
-
-#ifndef B_PARTICLE_G_TYPE_H
-
-#define B_PARTICLE_G_TYPE_H
+#pragma once
 
 #include "array.h"
 #include "Name.h"
@@ -42,7 +39,7 @@ class B_ParticleGType : public B_NamedObj
 {
 public:
     LIB_EXP virtual ~B_ParticleGType();
-    LIB_EXP B_ParticleGType() : duration(0), bmpHandle(-1), operation_type(0)
+    B_ParticleGType() : duration(0), bmpHandle(-1), operation_type(0)
     {
     }
     LIB_EXP B_ParticleGType(
@@ -67,5 +64,3 @@ LIB_EXP B_ODataFile &operator <<(
     B_ODataFile &file,
     const B_ParticleGType &particleType
 );
-
-#endif /* B_PARTICLE_G_TYPE_H */

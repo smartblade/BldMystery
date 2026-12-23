@@ -1,7 +1,4 @@
-#ifndef CAMERA_H
-
-#define CAMERA_H
-
+#pragma once
 
 #include <BWorld/BWorld.h>
 #include <Math/BSpline.h>
@@ -14,8 +11,11 @@ class B_CameraMovement : public B_NamedObj
 {
 public:
     B_CameraMovement(
-        const char *action_name, double angle, double start_pos,
-        double end_pos)
+        const char *action_name,
+        double angle,
+        double start_pos,
+        double end_pos
+    )
     :
         angle(angle), start_pos(start_pos), end_pos(end_pos)
     {
@@ -120,5 +120,3 @@ public:
     double curSourceTime;
     char unknownFields218[0x28];
 };
-
-#endif

@@ -1,7 +1,4 @@
-
-#ifndef B_MESHEDGE_H
-#define B_MESHEDGE_H
-
+#pragma once
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -37,5 +34,3 @@ public:
     double invLength;
     unsigned int sharp;
 };
-
-#endif  // B_MESHEDGE_H

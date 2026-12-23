@@ -35,8 +35,13 @@ int GetSplinePos(B_Spline *spline, float time, B_Vector *position)
 */
 
 void AddNodeSpline(
-    B_Spline *spline, int nodeIndex, double time, B_Vector position,
-    B_Vector startTangent, B_Vector endTangent)
+    B_Spline *spline,
+    int nodeIndex,
+    double time,
+    B_Vector position,
+    B_Vector startTangent,
+    B_Vector endTangent
+)
 {
     spline->AddNode(time, position);
     spline->SetStartTangent(nodeIndex, startTangent);
@@ -72,11 +77,24 @@ int ClearSpline(B_Spline *spline)
 */
 
 B_Entity *CreateSpark(
-    const char *name, const B_Vector &spark_point, const B_Vector &spark_dir,
-    double d_unknown1, double d_unknown2, double d_unknown3,
-    double d_unknown4, double d_unknown5, int i_unknown6, int i_unknown7,
-    int i_unknown8, int i_unknown9, int i_unknown10, int i_unknown11,
-    float d_unknown12, float d_unknown13, float d_unknown14, int i_unknown15
+    const char *name,
+    const B_Vector &spark_point,
+    const B_Vector &spark_dir,
+    double d_unknown1,
+    double d_unknown2,
+    double d_unknown3,
+    double d_unknown4,
+    double d_unknown5,
+    int i_unknown6,
+    int i_unknown7,
+    int i_unknown8,
+    int i_unknown9,
+    int i_unknown10,
+    int i_unknown11,
+    float d_unknown12,
+    float d_unknown13,
+    float d_unknown14,
+    int i_unknown15
 )
 {
     B_Entity *entity = NULL;
@@ -113,7 +131,7 @@ B_Entity *CreateEntity(
     B_Entity *(*bld_proc)(
         const char *name, const char *kind, double x, double y, double z,
         const char *parent_class, const char *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(name, kind, x, y, z, parent_class, unknown);
 }
 #endif
@@ -145,8 +163,14 @@ int DeleteEntity(const char *name)
 */
 
 B_Entity *CreateEntityDecal(
-    const char *name, double x, double y, double z, int i_unknown,
-    double d_unknown1, double d_unknown2)
+    const char *name,
+    double x,
+    double y,
+    double z,
+    int i_unknown,
+    double d_unknown1,
+    double d_unknown2
+)
 {
     B_Entity *decalEntity = new B_DecalEntity(
         name, B_Vector(x, y, z), d_unknown1, i_unknown, d_unknown2);
@@ -204,7 +228,7 @@ int GetEntitiesAt(
 {
     int (*bld_proc)(
         double x, double y, double z, double radius, char ***entity_names
-) = NULL;
+    ) = NULL;
     return bld_proc(x, y, z, radius, entity_names);
 }
 #endif
@@ -229,7 +253,7 @@ int GetEntitiesVisibleFrom(
     int (*bld_proc)(
         double xc, double yc, double zc, double radius, double xdir,
         double ydir, double zdir, double angle, char ***entity_names
-) = NULL;
+    ) = NULL;
     return bld_proc(xc, yc, zc, radius, xdir, ydir, zdir, angle, entity_names);
 }
 #endif
@@ -254,7 +278,7 @@ int GetObjectEntitiesVisibleFrom(
     int (*bld_proc)(
         double xc, double yc, double zc, double radius, double xdir,
         double ydir, double zdir, double angle, char ***entity_names
-) = NULL;
+    ) = NULL;
     return bld_proc(xc, yc, zc, radius, xdir, ydir, zdir, angle, entity_names);
 }
 #endif
@@ -265,8 +289,16 @@ int GetObjectEntitiesVisibleFrom(
 */
 
 int GetEnemiesVisibleFrom(
-    double xc, double yc, double zc, double radius, double xdir,
-    double ydir, double zdir, double angle, char ***enemy_names)
+    double xc,
+    double yc,
+    double zc,
+    double radius,
+    double xdir,
+    double ydir,
+    double zdir,
+    double angle,
+    char ***enemy_names
+)
 {
     B_SharedPtrArray<B_Entity> enemies;
     B_world.GetEnemiesVisibleFrom(
@@ -311,7 +343,7 @@ int SetCombos(
     int (*bld_proc)(
         const char *person_name, int num_combos, char **combos_names,
         int *combos_executed
-) = NULL;
+    ) = NULL;
     return bld_proc(person_name, num_combos, combos_names, combos_executed);
 }
 #endif
@@ -341,7 +373,7 @@ int GetWeaponCombos(
 {
     int (*bld_proc)(
         const char *person_name, const char *weapon_kind, combo_t **combos
-) = NULL;
+    ) = NULL;
     return bld_proc(person_name, weapon_kind, combos);
 }
 #endif
@@ -408,9 +440,7 @@ int DeleteCameraEvent(const char *entity_name, int frame)
 * Entry point:            0x005046DB
 */
 
-int CameraAddSourceNode(
-    const char *entity_name, float time, B_Vector position
-)
+int CameraAddSourceNode(const char *entity_name, float time, B_Vector position)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -428,9 +458,7 @@ int CameraAddSourceNode(
 * Entry point:            0x0050472F
 */
 
-int CameraAddTargetNode(
-    const char *entity_name, float time, B_Vector position
-)
+int CameraAddTargetNode(const char *entity_name, float time, B_Vector position)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -449,7 +477,9 @@ int CameraAddTargetNode(
 */
 
 int CameraSetStartTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -469,7 +499,9 @@ int CameraSetStartTangentSourceNode(
 */
 
 int CameraSetEndTangentSourceNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -489,7 +521,9 @@ int CameraSetEndTangentSourceNode(
 */
 
 int CameraSetStartTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector startTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector startTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -509,7 +543,9 @@ int CameraSetStartTangentTargetNode(
 */
 
 int CameraSetEndTangentTargetNode(
-    const char *entity_name, int nodeIndex, B_Vector endTangent
+    const char *entity_name,
+    int nodeIndex,
+    B_Vector endTangent
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -528,9 +564,7 @@ int CameraSetEndTangentTargetNode(
 * Entry point:            0x005048BF
 */
 
-int CameraSetPersonView(
-    const char *entity_name, const char *person_name
-)
+int CameraSetPersonView(const char *entity_name, const char *person_name)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -548,7 +582,9 @@ int CameraSetPersonView(
 */
 
 int CameraSetMaxCamera(
-    const char *entity_name, const char *cam_file_name, int i_unknown,
+    const char *entity_name,
+    const char *cam_file_name,
+    int i_unknown,
     int num_frames
 )
 {
@@ -586,9 +622,7 @@ int CameraCut(const char *entity_name)
 * Entry point:            0x005049E2
 */
 
-int CameraSetTravelingView(
-    const char *entity_name, int s_type, int t_type
-)
+int CameraSetTravelingView(const char *entity_name, int s_type, int t_type)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity->IsClassOf(B_ENTITY_CID_CAMERA))
@@ -694,8 +728,7 @@ int ChangeEntityStatic(const char *entity_name, int is_static)
         PyObject *func084 = objectEntity->func084;
         Py_XINCREF(func084);
         B_world.RemoveEntity(name.String(), true);
-        B_PhysicSIEntity *physicEntity = new B_PhysicSIEntity(
-            name, kind, true);
+        B_PhysicSIEntity *physicEntity = new B_PhysicSIEntity(name, kind, true);
         if (physicEntity == NULL)
         {
             mout << "ChangeEntityKind() -> Error al crear B_PhysicSIEntity()\n";
@@ -783,9 +816,7 @@ int ChangeEntityArrow(const char *entity_name, int is_arrow)
 * Entry point:            0x0050888E
 */
 
-int SetNextAttack(
-    const char *entity_name, const char *attack, int *res
-)
+int SetNextAttack(const char *entity_name, const char *attack, int *res)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity != NULL && entity->IsClassOf(B_ENTITY_CID_PERSON))
@@ -818,7 +849,7 @@ B_Entity *SeverLimb(const char *entity_name, int limb)
 // TODO fix prototype
 void SetCombatGroup()
 {
-        assert("SetCombatGroup" == NULL);
+    assert("SetCombatGroup" == NULL);
 }
 #endif
 
@@ -829,9 +860,7 @@ void SetCombatGroup()
 #ifndef BLD_NATIVE
 int SubscribeEntityToList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *timer_name
-) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
     return bld_proc(entity_name, timer_name);
 }
 #endif
@@ -850,7 +879,7 @@ int MessageEvent(
 {
     int (*bld_proc)(
         const char *entity_name, int message_type, int unknown1, int unknown2
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, message_type, unknown1, unknown2);
 }
 #endif
@@ -897,7 +926,7 @@ int Rel2AbsVector(
     int (*bld_proc)(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         double *x_abs, double *y_abs, double *z_abs
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_rel, y_rel, z_rel, x_abs, y_abs, z_abs);
 }
 #endif
@@ -920,7 +949,7 @@ int Rel2AbsPoint(
     int (*bld_proc)(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         double *x_abs, double *y_abs, double *z_abs
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_rel, y_rel, z_rel, x_abs, y_abs, z_abs);
 }
 #endif
@@ -944,7 +973,7 @@ int Rel2AbsVectorN(
     int (*bld_proc)(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         const char *anchor_name, double *x_abs, double *y_abs, double *z_abs
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_rel, y_rel, z_rel, anchor_name, x_abs, y_abs, z_abs);
 }
 #endif
@@ -968,7 +997,7 @@ int Rel2AbsPointN(
     int (*bld_proc)(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         const char *anchor_name, double *x_abs, double *y_abs, double *z_abs
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_rel, y_rel, z_rel, anchor_name, x_abs, y_abs, z_abs);
 }
 #endif
@@ -991,7 +1020,7 @@ int Abs2RelVector(
     int (*bld_proc)(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         double *x_rel, double *y_rel, double *z_rel
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_abs, y_abs, z_abs, x_rel, y_rel, z_rel);
 }
 #endif
@@ -1014,7 +1043,7 @@ int Abs2RelPoint(
     int (*bld_proc)(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         double *x_rel, double *y_rel, double *z_rel
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_abs, y_abs, z_abs, x_rel, y_rel, z_rel);
 }
 #endif
@@ -1038,7 +1067,7 @@ int Abs2RelVectorN(
     int (*bld_proc)(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         const char *anchor_name, double *x_rel, double *y_rel, double *z_rel
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_abs, y_abs, z_abs, anchor_name, x_rel, y_rel, z_rel);
 }
 #endif
@@ -1062,7 +1091,7 @@ int Abs2RelPointN(
     int (*bld_proc)(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         const char *anchor_name, double *x_rel, double *y_rel, double *z_rel
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_abs, y_abs, z_abs, anchor_name, x_rel, y_rel, z_rel);
 }
 #endif
@@ -1086,9 +1115,7 @@ double SQDistance2(const char *entity_name1, const char *entity_name2)
 #ifndef BLD_NATIVE
 int RemoveEntityFromList(const char *entity_name, const char *timer_name)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *timer_name
-) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *timer_name) = NULL;
     return bld_proc(entity_name, timer_name);
 }
 #endif
@@ -1126,7 +1153,7 @@ int GetTimerInfo(int timer_index, const char **timer_name, double *period)
 {
     int (*bld_proc)(
         int timer_index, const char **timer_name, double *period
-) = NULL;
+    ) = NULL;
     return bld_proc(timer_index, timer_name, period);
 }
 #endif
@@ -1145,7 +1172,7 @@ int GetEntityIntProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, int *value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1164,7 +1191,7 @@ int GetEntityFloatProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, double *value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1191,7 +1218,7 @@ int GetEntityStringProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index,
         const char **value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1213,7 +1240,7 @@ int GetEntityVectorProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index,
         double *x, double *y, double *z
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, x, y, z);
 }
 #endif
@@ -1236,7 +1263,7 @@ int GetEntityQuatProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, double *quat1,
         double *quat2, double *quat3, double *quat4
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, quat1, quat2, quat3, quat4);
 }
 #endif
@@ -1255,7 +1282,7 @@ int GetEntityFuncProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, PyObject **func
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, func);
 }
 #endif
@@ -1274,7 +1301,7 @@ int SetEntityIntProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, int value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1293,7 +1320,7 @@ int SetEntityFloatProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, double value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1313,7 +1340,7 @@ int SetEntityStringProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index,
         const char *value
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, value);
 }
 #endif
@@ -1335,7 +1362,7 @@ int SetEntityVectorProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index,
         double x, double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, x, y, z);
 }
 #endif
@@ -1358,7 +1385,7 @@ int SetEntityQuatProperty(
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, double quat1,
         double quat2, double quat3, double quat4
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, quat1, quat2, quat3, quat4);
 }
 #endif
@@ -1401,7 +1428,7 @@ int SetEntityFuncProperty(
 {
     int (*bld_proc)(
         const char *entity_name, int property_kind, int index, PyObject *func
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, property_kind, index, func);
 }
 #endif
@@ -1413,9 +1440,7 @@ int SetEntityFuncProperty(
 #ifndef BLD_NATIVE
 int SetEntityInternalState(const char *entity_name, PyObject *internal_state)
 {
-    int (*bld_proc)(
-        const char *entity_name, PyObject *internal_state
-) = NULL;
+    int (*bld_proc)(const char *entity_name, PyObject *internal_state) = NULL;
     return bld_proc(entity_name, internal_state);
 }
 #endif
@@ -1427,9 +1452,7 @@ int SetEntityInternalState(const char *entity_name, PyObject *internal_state)
 #ifndef BLD_NATIVE
 int GetEntityInternalState(const char *entity_name, PyObject **internal_state)
 {
-    int (*bld_proc)(
-        const char *entity_name, PyObject **internal_state
-) = NULL;
+    int (*bld_proc)(const char *entity_name, PyObject **internal_state) = NULL;
     return bld_proc(entity_name, internal_state);
 }
 #endif
@@ -1448,7 +1471,7 @@ int AddSoundAnim(
 {
     int (*bld_proc)(
         const char *entity_name, const char *anm_event, double time, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anm_event, time, sound);
 }
 #endif
@@ -1462,7 +1485,7 @@ int AddSoundEvent(const char *entity_name, const char *event, B_Sound *sound)
 {
     int (*bld_proc)(
         const char *entity_name, const char *event, B_Sound *sound
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, event, sound);
 }
 #endif
@@ -1473,7 +1496,10 @@ int AddSoundEvent(const char *entity_name, const char *event, B_Sound *sound)
 */
 
 int AddScheduledFunc(
-    double time, PyObject *func, PyObject *args, const char *name
+    double time,
+    PyObject *func,
+    PyObject *args,
+    const char *name
 )
 {
     B_world.AddScheduledFunc(time, func, args, name);
@@ -1485,31 +1511,30 @@ int AddScheduledFunc(
 * Module:                 Blade.exe
 * Entry point:            0x00517740
 */
-#ifndef BLD_NATIVE
+
 int RemoveScheduledFunc(const char *name)
 {
-    int (*bld_proc)(const char *name) = NULL;
-    return bld_proc(name);
+    B_world.RemoveScheduledFunc(name);
+    return true;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00517758
 */
-#ifndef BLD_NATIVE
+
 int GetnScheduledFuncs()
 {
-    int (*bld_proc)() = NULL;
-    return bld_proc();
+    return B_world.NumScheduledFuncs();
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00517767
 */
-#ifndef BLD_NATIVE
+
 int GetScheduledFunc(
     int index,
     PyObject **func,
@@ -1518,13 +1543,9 @@ int GetScheduledFunc(
     double *time
 )
 {
-    int (*bld_proc)(
-        int index, PyObject **func, PyObject **args, const char **name,
-        double *time
-) = NULL;
-    return bld_proc(index, func, args, name, time);
+    return B_world.GetScheduledFunc(index, func, args, name, time);
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -1543,7 +1564,7 @@ int EntityRotate(
     int (*bld_proc)(
         const char *entity_name, double x_dir, double y_dir, double z_dir,
         double velocity, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x_dir, y_dir, z_dir, velocity, unknown);
 }
 #endif
@@ -1568,7 +1589,7 @@ int EntityRotateAbs(
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, double x_dir,
         double y_dir, double z_dir, double angle, int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, x_dir, y_dir, z_dir, angle, i_unknown);
 }
 #endif
@@ -1593,7 +1614,7 @@ int EntityRotateRel(
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, double x_dir,
         double y_dir, double z_dir, double angle, int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, x_dir, y_dir, z_dir, angle, i_unknown);
 }
 #endif
@@ -1613,7 +1634,7 @@ int EntityMove(
 {
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, unknown);
 }
 #endif
@@ -1633,7 +1654,7 @@ int EntitySetPosition(
 {
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, unknown);
 }
 #endif
@@ -1655,7 +1676,7 @@ int EntitySetOrientation(
     int (*bld_proc)(
         const char *entity_name, double quat1, double quat2, double quat3,
         double quat4, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, quat1, quat2, quat3, quat4, unknown);
 }
 #endif
@@ -1685,7 +1706,7 @@ int EntityAddAnmEventFunc(
 {
     int (*bld_proc)(
         const char *entity_name, const char *anm_event, PyObject *func
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anm_event, func);
 }
 #endif
@@ -1697,9 +1718,7 @@ int EntityAddAnmEventFunc(
 #ifndef BLD_NATIVE
 int EntityDelAnmEventFunc(const char *entity_name, const char *anm_event)
 {
-    int (*bld_proc)(
-        const char *entity_name, const char *anm_event
-) = NULL;
+    int (*bld_proc)(const char *entity_name, const char *anm_event) = NULL;
     return bld_proc(entity_name, anm_event);
 }
 #endif
@@ -1750,7 +1769,7 @@ int AddActorPathnode(
 {
     int (*bld_proc)(
         const char *entity_name, double time, double x, double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, time, x, y, z);
 }
 #endif
@@ -1776,7 +1795,7 @@ int GoToActorPath(const char *entity_name, int i_unknown, double d_unknown)
 {
     int (*bld_proc)(
         const char *entity_name, int i_unknown, double d_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, i_unknown, d_unknown);
 }
 #endif
@@ -1799,7 +1818,7 @@ int TestPos(
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, double max_fall,
         int action_area, int *isCorrect
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, max_fall, action_area, isCorrect);
 }
 #endif
@@ -1821,7 +1840,7 @@ int TestPosInOwnBox(
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z, double box_size,
         int *isCorrect
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z, box_size, isCorrect);
 }
 #endif
@@ -1914,7 +1933,7 @@ int SetActorNodeStartTangent(
     int (*bld_proc)(
         const char *entity_name, int unknown1, double unknown2, double unknown3,
         double unknown4
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, unknown1, unknown2, unknown3, unknown4);
 }
 #endif
@@ -1935,7 +1954,7 @@ int SetActorNodeEndTangent(
     int (*bld_proc)(
         const char *entity_name, int unknown1, double unknown2, double unknown3,
         double unknown4
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, unknown1, unknown2, unknown3, unknown4);
 }
 #endif
@@ -2023,7 +2042,7 @@ int CheckAnimCol(
     int (*bld_proc)(
         const char *entity_name, const char *anm_name, const char *obj_name,
         int unknown, int *res
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anm_name, obj_name, unknown, res);
 }
 #endif
@@ -2093,8 +2112,7 @@ int RemoveFromInventLeft2(const char *entity_name)
 * Entry point:            0x00519375
 */
 
-int CanISee(
-    const char *entity_name, const char *seen_entity_name, int *canISee)
+int CanISee(const char *entity_name, const char *seen_entity_name, int *canISee)
 {
     B_Entity *thisEntity = GetEntity(entity_name);
     if (thisEntity == NULL)
@@ -2142,7 +2160,7 @@ int CanISeeFrom(
     int (*bld_proc)(
         const char *entity_name, const char *seen_entity_name,
         double x, double y, double z, int *canISee
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, seen_entity_name, x, y, z, canISee);
 }
 #endif
@@ -2160,7 +2178,7 @@ int SetActiveEnemy(
 {
     int (*bld_proc)(
         const char *entity_name, const char *active_enemy_name, int *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, active_enemy_name, unknown);
 }
 #endif
@@ -2179,7 +2197,7 @@ int ExcludeHitFor(
     int (*bld_proc)(
         const char *entity_name, const char *exclude_hit_for_name,
         void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, exclude_hit_for_name, unknown);
 }
 #endif
@@ -2197,7 +2215,7 @@ int ExcludeHitInAnimationFor(
 {
     int (*bld_proc)(
         const char *entity_name, const char *exclude_hit_for_name, void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, exclude_hit_for_name, unknown);
 }
 #endif
@@ -2211,7 +2229,7 @@ int Link(const char *entity_name, const char *child_entity_name, void *unknown)
 {
     int (*bld_proc)(
         const char *entity_name, const char *child_entity_name, void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, child_entity_name, unknown);
 }
 #endif
@@ -2231,7 +2249,7 @@ int LinkToNode(
     int (*bld_proc)(
         const char *entity_name, const char *child_name, int node_index,
         void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, child_name, node_index, unknown);
 }
 #endif
@@ -2252,7 +2270,7 @@ int LinkAnchors(
     int (*bld_proc)(
         const char *entity_name, const char *entity_anchor_name,
         const char *child_name, const char *child_anchor_name, void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, entity_anchor_name, child_name, child_anchor_name, unknown);
 }
 #endif
@@ -2278,7 +2296,7 @@ int GetNodeIndex(const char *entity_name, const char *node_name, int *index)
 {
     int (*bld_proc)(
         const char *entity_name, const char *node_name, int *index
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, node_name, index);
 }
 #endif
@@ -2296,7 +2314,7 @@ int UnlinkChild(
 {
     int (*bld_proc)(
         const char *entity_name, const char *child_entity_name, void *unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, child_entity_name, unknown);
 }
 #endif
@@ -2310,7 +2328,7 @@ int InsideActionArea(const char *entity_name, int action_area, int *is_inside)
 {
     int (*bld_proc)(
         const char *entity_name, int action_area, int *is_inside
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, action_area, is_inside);
 }
 #endif
@@ -2334,7 +2352,7 @@ int SetTmpAnmFlags(
     int (*bld_proc)(
         const char *entity_name, int wuea, int mod_y, int solf, int copy_rot,
         int bng_mov, int headf, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, wuea, mod_y, solf, copy_rot, bng_mov, headf, unknown);
 }
 #endif
@@ -2358,7 +2376,7 @@ int SetAnmFlags(
     int (*bld_proc)(
         const char *entity_name, const char *anm_name, int wuea, int mod_y,
         int solf, int copy_rot, int bng_mov, int headf
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anm_name, wuea, mod_y, solf, copy_rot, bng_mov, headf);
 }
 #endif
@@ -2376,7 +2394,7 @@ int LaunchAnimation2(
 {
     int (*bld_proc)(
         const char *entity_name, const char *anm_name1, const char *anm_name2
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anm_name1, anm_name2);
 }
 #endif
@@ -2414,7 +2432,7 @@ int Chase(const char *entity_name, const char *enemy_name, int action_area)
 {
     int (*bld_proc)(
         const char *entity_name, const char *enemy_name, int action_area
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, enemy_name, action_area);
 }
 #endif
@@ -2512,7 +2530,7 @@ int LookAtEntity(const char *entity_name, const char *look_at_entity_name)
 {
     int (*bld_proc)(
         const char *entity_name, const char *look_at_entity_name
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, look_at_entity_name);
 }
 #endif
@@ -2641,7 +2659,7 @@ int GetDummyAxis(
         const char *entity_name, const char *anchor_name, double x_dir,
         double y_dir, double z_dir, double *x_dummy_axis, double *y_dummy_axis,
         double *z_dummy_axis, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, anchor_name, x_dir, y_dir, z_dir, x_dummy_axis, y_dummy_axis, z_dummy_axis, unknown);
 }
 #endif
@@ -2662,7 +2680,7 @@ int GraspPos(
     int (*bld_proc)(
         const char *entity_name, const char *grasp, double *x, double *y,
         double *z
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, grasp, x, y, z);
 }
 #endif
@@ -2700,7 +2718,7 @@ int EntityCatchOnFire(const char *entity_name, double x, double y, double z)
 {
     int (*bld_proc)(
         const char *entity_name, double x, double y, double z
-) = NULL;
+    ) = NULL;
     return bld_proc(entity_name, x, y, z);
 }
 #endif
@@ -2774,7 +2792,7 @@ int AddBipedAction(
         const char *char_name, const char *action_name,
         const char *animation_name, double d_unknown1, double d_unknown2,
         int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(char_name, action_name, animation_name, d_unknown1, d_unknown2, i_unknown);
 }
 #endif
@@ -2819,7 +2837,7 @@ int AddBipedActionC(
         const char *char_name, const char *action_name,
         const char *animation_name, const char *s_unknown, double d_unknown1,
         double d_unknown2, int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(char_name, action_name, animation_name, s_unknown, d_unknown1, d_unknown2, i_unknown);
 }
 #endif
@@ -2830,7 +2848,9 @@ int AddBipedActionC(
 */
 
 int SetActionEventTable(
-    const char *race_name, const char *action_name, const char *table_name
+    const char *race_name,
+    const char *action_name,
+    const char *table_name
 )
 {
     B_BipedData *biped = gbl_bipeds.Find(race_name);
@@ -2844,7 +2864,7 @@ int SetActionEventTable(
             {
                 table = new B_EventFuncs(table_name);
                 gbl_event_tables.Add(table);
-             }
+            }
             action->eventTable = table;
             return 1;
         }
@@ -2866,7 +2886,9 @@ int SetActionEventTable(
 */
 
 int SetEventTableFuncC(
-    const char *event_table_name, const char *event_type, const char *func_name
+    const char *event_table_name,
+    const char *event_type,
+    const char *func_name
 )
 {
     B_EventFuncs *table = gbl_event_tables.Get(event_table_name);
@@ -2892,7 +2914,9 @@ int SetEventTableFuncC(
 */
 
 int SetEventTableFunc(
-    const char *event_table_name, const char *event_type, PyObject *func
+    const char *event_table_name,
+    const char *event_type,
+    PyObject *func
 )
 {
     B_EventFuncs *table = gbl_event_tables.Get(event_table_name);
@@ -2936,8 +2960,11 @@ int DoAction(const char *entity_name, const char *action_name)
 */
 
 int DoActionWI(
-    const char *entity_name, const char *action_name,
-    int interpolation_type, double time, double unknown1
+    const char *entity_name,
+    const char *action_name,
+    int interpolation_type,
+    double time,
+    double unknown1
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -3091,8 +3118,13 @@ int EntityRemoveFromWorldWithChilds(const char *entity_name)
 */
 
 int ImpulseC(
-    const char *entity_name, double x, double y, double z, double x_vec,
-    double y_vec, double z_vec
+    const char *entity_name,
+    double x,
+    double y,
+    double z,
+    double x_vec,
+    double y_vec,
+    double z_vec
 )
 {
     B_Entity *entity = GetEntity(entity_name);
@@ -3147,8 +3179,12 @@ int SetAuraActive(const char *entity_name, int is_active)
 */
 
 int SetAuraParams(
-    const char *entity_name, double size, double alpha,
-    double colour_intensity, int hide_front_faces, int hide_back_faces,
+    const char *entity_name,
+    double size,
+    double alpha,
+    double colour_intensity,
+    int hide_front_faces,
+    int hide_back_faces,
     int alpha_mode
 )
 {
@@ -3180,9 +3216,18 @@ int SetAuraParams(
 */
 
 int SetAuraGradient(
-    const char *entity_name, int gap, double r1, double g1, double b1,
-    double alpha1, double starting_point, double r2, double g2, double b2,
-    double alpha2, double ending_point
+    const char *entity_name,
+    int gap,
+    double r1,
+    double g1,
+    double b1,
+    double alpha1,
+    double starting_point,
+    double r2,
+    double g2,
+    double b2,
+    double alpha2,
+    double ending_point
 )
 {
     B_Entity *entity = GetEntity(entity_name);

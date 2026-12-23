@@ -1,6 +1,4 @@
-#ifndef AURA_ENTITY_H
-
-#define AURA_ENTITY_H
+#pragma once
 
 #include <Entities/Entity.h>
 
@@ -72,5 +70,3 @@ private:
     B_AuraGradient gradients[3];
     char unknown_fields27C[0x84];
 };
-
-#endif /* AURA_ENTITY_H */

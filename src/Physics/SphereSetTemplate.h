@@ -1,6 +1,4 @@
-#ifndef SPHERE_SET_TEMPLATE_H
-
-#define SPHERE_SET_TEMPLATE_H
+#pragma once
 
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Matrix.h>
@@ -29,7 +27,7 @@ public:
     virtual ~B_SphereSetTemplate();
     virtual int unknown_method008(B_PhysicsTemplateBase *other);
     virtual int DetectCollisions(
-        array_t<B_Sector *> *sectors,
+        array_t<B_MapSector *> *sectors,
         int unknown2,
         int unknown3
     );
@@ -48,5 +46,3 @@ public:
     B_BoundingBox boundingBox;
     array_t<B_Sphere> *spheres;
 };
-
-#endif /* SPHERE_SET_TEMPLATE_H */

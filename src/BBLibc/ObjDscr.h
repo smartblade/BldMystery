@@ -1,10 +1,8 @@
-
-#ifndef B_OBJ_DSCR_H
-
-#define B_OBJ_DSCR_H
+#pragma once
 
 #include "array.h"
 #include "MeshEdge.h"
+#include "RDataTriangle.h"
 #include "Resource.h"
 #include <AnalyticGeometry/BoundingBox.h>
 #include <AnalyticGeometry/Matrix.h>
@@ -30,7 +28,7 @@ class B_ObjFace
 public:
     unsigned int vertices[3];
     unsigned int edges[3];
-    char unknownFields018[0x1C];
+    B_MeshTriangleData data;
     unsigned long unknownField034;
 };
 
@@ -101,6 +99,3 @@ public:
     B_Vector centerOfMass;
     B_Sphere boundingSphere;
 };
-
-
-#endif /* B_OBJ_DSCR_H */

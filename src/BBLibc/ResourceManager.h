@@ -1,11 +1,9 @@
-
-#ifndef B_RESOURCE_MANAGER_H
-
-#define B_RESOURCE_MANAGER_H
+#pragma once
 
 #include "array.h"
 #include <bld_system.h>
 #include "Resource.h"
+#include "ResourceManagerFuncs.h"
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
@@ -50,6 +48,8 @@ public:
     void FreeResource(B_Resource *resource);
     unsigned int NResources(unsigned short);
     void AddBodLink(const char *c, int i, const char *pc, int i1);
+    int SavePackedData(int arg_1, const char *arg_2);
+    int LoadPackedData(int arg_1, const char *arg_2);
 
     /*
     * Module:                 BBLibc.dll
@@ -78,7 +78,3 @@ private:
 };
 
 extern LIB_EXP B_ResourceManager B_resource_manager; // global instance
-
-B_ResourceManager *GetResourceManager();
-
-#endif /* B_RESOURCE_MANAGER_H */

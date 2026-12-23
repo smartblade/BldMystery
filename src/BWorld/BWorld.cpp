@@ -4,6 +4,9 @@
 #include <BWorld/BWorld.h>
 #include <BWorld/BMap.h>
 #include <BWorld/light.h>
+#include <BBLibc/MessageManager.h>
+#include <BBLibc/PythonCall.h>
+#include <BBLibc/Vararg.h>
 #include "bld_misc_funcs.h"
 
 
@@ -304,12 +307,13 @@ void B_World::GoToTime(double time)
 ................................................................................
 */
 
+
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0043B8E6
 * VC++ mangling:          ?AddScheduledFunc@B_World@@QAEXNPAUPyObject@@0PBD@Z
 */
-#ifndef BLD_NATIVE
+
 void B_World::AddScheduledFunc(
     double time,
     PyObject *func,
@@ -317,8 +321,162 @@ void B_World::AddScheduledFunc(
     const char *name
 )
 {
+    if (PyCallable_Check(func))
+    {
+        this->scheduledFuncs.Append(
+            new B_ScheduledFunc(name, time, func, args)
+        );
+    }
+    else
+    {
+        mout << vararg(
+            "Warning: AddScheduledFunc() called for %s with uncalleable "
+                "function.\n",
+            name
+        );
+    }
 }
-#endif
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043BA73
+* VC++ mangling:          ?AddScheduledFunc@B_World@@QAEXNP6AHPAX@Z0PBD@Z
+*/
+
+void B_World::AddScheduledFunc(
+    double time,
+    ScheduledNativeFunc nativeFunc,
+    void *nativeArg,
+    const char *name
+)
+{
+    this->scheduledFuncs.Append(
+        new B_ScheduledFunc(name, time, nativeFunc, nativeArg)
+    );
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043BBC8
+* VC++ mangling:          ?RemoveScheduledFunc@B_World@@QAEXPBD@Z
+*/
+
+void B_World::RemoveScheduledFunc(const char *name)
+{
+    for (unsigned int i = 0; i < this->scheduledFuncs.size; i++)
+    {
+        B_ScheduledFunc *scheduledFunc = this->scheduledFuncs.elements[i];
+        if (scheduledFunc->name == name)
+        {
+            this->scheduledFuncs.Remove(i, true);
+            return;
+        }
+    }
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043BDE1
+* VC++ mangling:          ?ClearScheduledFuncs@B_World@@QAEXXZ
+*/
+
+void B_World::ClearScheduledFuncs()
+{
+    this->scheduledFuncs.Clear(true);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043BE95
+* VC++ mangling:          ?RunScheduledFuncs@B_World@@QAEXN@Z
+*/
+
+void B_World::RunScheduledFuncs(double time)
+{
+    unsigned int i = 0;
+    while (i < this->scheduledFuncs.size)
+    {
+        if (this->scheduledFuncs[i]->time < time)
+        {
+            B_ScheduledFunc *scheduledFunc = this->scheduledFuncs.elements[i];
+            this->scheduledFuncs.Remove(i, false);
+            if (scheduledFunc->func != nullptr)
+            {
+                PyObject *result =
+                    CallPythonObject(scheduledFunc->func, scheduledFunc->args);
+                if (result != nullptr)
+                {
+                    Py_DECREF(result);
+                }
+            }
+            else if (scheduledFunc->nativeFunc != nullptr)
+            {
+                int result =
+                    scheduledFunc->nativeFunc(scheduledFunc->nativeArg);
+            }
+            delete scheduledFunc;
+        }
+        else
+        {
+            i++;
+        }
+    }
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043C14F
+* VC++ mangling:          ?NumScheduledFuncs@B_World@@QAEHXZ
+*/
+
+int B_World::NumScheduledFuncs()
+{
+    return static_cast<int>(this->scheduledFuncs.size);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0043C163
+* VC++ mangling:          ?GetScheduledFunc@B_World@@QAEHHPAPAUPyObject@@0PAPBDPAN@Z
+*/
+
+int B_World::GetScheduledFunc(
+    int index,
+    PyObject **func,
+    PyObject **args,
+    const char **name,
+    double *time
+)
+{
+    if (
+        index >= 0 &&
+        static_cast<unsigned int>(index) < this->scheduledFuncs.size
+    )
+    {
+        B_ScheduledFunc *scheduledFunc = this->scheduledFuncs.elements[index];
+        *func = scheduledFunc->func;
+        *args = scheduledFunc->args;
+        *name = scheduledFunc->name.String();
+        if (*func != nullptr && *args != nullptr && *name != nullptr)
+        {
+            *time = scheduledFunc->time;
+            Py_XINCREF(*func);
+            Py_XINCREF(*args);
+            return true;
+        }
+    }
+    *func = nullptr;
+    *args = nullptr;
+    *name = nullptr;
+    return false;
+}
+
 
 /*
 ................................................................................
@@ -758,106 +916,106 @@ const char *B_World::GetTriggerSectorName(int index)
 
 B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
 {
-        unsigned int num_lights;
-        unsigned int i;
+    unsigned int num_lights;
+    unsigned int i;
 
-        world->lastTime = 0;
-        B_Array<atmosphere_t> *atms = &world->atmospheres;
-        if (atms->num_alloc != 0)
+    world->lastTime = 0;
+    B_Array<atmosphere_t> *atms = &world->atmospheres;
+    if (atms->num_alloc != 0)
+    {
+        for (i = 0; i < atms->size; i++)
         {
-                for (i = 0; i < atms->size; i++)
-                {
-                        atmosphere_t *atm = atms->elements[i];
-                        delete atm;
-                }
-                delete(atms->elements);
-                atms->elements = NULL;
-                atms->size = 0;
-                atms->num_alloc = 0;
+            atmosphere_t *atm = atms->elements[i];
+            delete atm;
         }
-        file >> atms->size;
-        atms->num_alloc = ((atms->increment + atms->size - 1) / atms->increment) * atms->increment;
-        if (atms->num_alloc != 0)
-        {
-                atms->elements = new atmosphere_t *[atms->num_alloc];
-                for(i = 0; i < atms->size; i++)
-                {
-                        atms->elements[i] = new atmosphere_t();
-                        file >> atms->elements[i];
-                }
-        }
-
-        if (B_3D_raster_device)
-                B_3D_raster_device->unknown084();
-
+        delete(atms->elements);
+        atms->elements = NULL;
+        atms->size = 0;
+        atms->num_alloc = 0;
+    }
+    file >> atms->size;
+    atms->num_alloc = ((atms->increment + atms->size - 1) / atms->increment) * atms->increment;
+    if (atms->num_alloc != 0)
+    {
+        atms->elements = new atmosphere_t *[atms->num_alloc];
         for(i = 0; i < atms->size; i++)
         {
-                atmosphere_t *atm = (atmosphere_t *)atms->elements[i];
-                B_3D_raster_device->AddAtmosphere(atm->Id(), atm->color, atm->intensity);
+            atms->elements[i] = new atmosphere_t();
+            file >> atms->elements[i];
         }
+    }
 
-        file >> gbl_world_points;
-        file >> world->map;
+    if (B_3D_raster_device)
+        B_3D_raster_device->unknown084();
 
+    for(i = 0; i < atms->size; i++)
+    {
+        atmosphere_t *atm = (atmosphere_t *)atms->elements[i];
+        B_3D_raster_device->AddAtmosphere(atm->Id(), atm->color, atm->intensity);
+    }
+
+    file >> gbl_world_points;
+    file >> world->map;
+
+    B_Array<light_t> *lights = &world->lights;
+    if (lights->num_alloc != 0)
+    {
+        for (i = 0; i < lights->size; i++)
+        {
+            light_t *light = (light_t *)lights->elements[i];
+            delete light;
+        }
+        delete(lights->elements);
+        lights->elements = NULL;
+        lights->size = 0;
+        lights->num_alloc = 0;
+    }
+
+    file >> num_lights;
+
+    for(i = 0; i < num_lights; i++)
+    {
+        light_t *light = read_light(&file);
         B_Array<light_t> *lights = &world->lights;
-        if (lights->num_alloc != 0)
+        if (lights->num_alloc <= lights->size)
         {
-                for (i = 0; i < lights->size; i++)
+            lights->num_alloc += lights->increment;
+            if (lights->size != 0)
+            {
+                light_t **elements = new light_t *[lights->num_alloc];
+                for(unsigned int j = 0; j < lights->size; j++)
                 {
-                        light_t *light = (light_t *)lights->elements[i];
-                        delete light;
+                    elements[j] = lights->elements[j];
                 }
-                delete(lights->elements);
-                lights->elements = NULL;
-                lights->size = 0;
-                lights->num_alloc = 0;
+                delete lights->elements;
+                lights->elements = elements;
+            }
+            else
+            {
+                lights->elements = new light_t *[lights->num_alloc];
+            }
         }
+        lights->elements[i] = light;
+        lights->size++;
+    }
 
-        file >> num_lights;
+    for(i = 0; i < num_lights; i++)
+    {
+        light_t *light = world->lights.elements[i];
+        light->unknown008();
+    }
 
-        for(i = 0; i < num_lights; i++)
-        {
-                light_t *light = read_light(&file);
-                B_Array<light_t> *lights = &world->lights;
-                if (lights->num_alloc <= lights->size)
-                {
-                        lights->num_alloc += lights->increment;
-                        if (lights->size != 0)
-                        {
-                                light_t **elements = new light_t *[lights->num_alloc];
-                                for(unsigned int j = 0; j < lights->size; j++)
-                                {
-                                        elements[j] = lights->elements[j]; 
-                                }
-                                delete lights->elements;
-                                lights->elements = elements;
-                        }
-                        else
-                        {
-                                lights->elements = new light_t *[lights->num_alloc];
-                        }
-                }
-                lights->elements[i] = light;
-                lights->size++;
-        }
+    file >> world->initial_point_position >> world->initial_point_orientation;
 
-        for(i = 0; i < num_lights; i++)
-        {
-                light_t *light = world->lights.elements[i];
-                light->unknown008();
-        }
+    for(i = 0; i < world->map.size; i++)
+    {
+        B_MapSector *sector = world->map.elements[i];
+        file >> sector->groupId;
+    }
 
-        file >> world->initial_point_position >> world->initial_point_orientation;
+    world->octTree.Build(world->map, 5000.0);
 
-        for(i = 0; i < world->map.size; i++)
-        {
-                B_Sector *sector = world->map.elements[i];
-                file >> sector->groupId;
-        }
-
-        world->octTree.Build(world->map, 5000.0);
-
-        return file;
+    return file;
 }
 
 /*

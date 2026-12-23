@@ -1,6 +1,6 @@
 
 #include <bld_system.h>
-#include <bld_python.h>
+#include <Python.h>
 #include <NetMod/gamenet.h>
 #include "bld_misc_funcs.h"
 #define BUILD_LIB
@@ -20,7 +20,7 @@
 #ifndef BLD_NATIVE
 void SetGameSpySupport(boolean enabled)
 {
-        assert("SetGameSpySupport" == NULL);
+    assert("SetGameSpySupport" == NULL);
 }
 #endif
 
@@ -33,7 +33,7 @@ void SetGameSpySupport(boolean enabled)
 // TODO fix prototype
 void GetGameSpySupport()
 {
-        assert("GetGameSpySupport" == NULL);
+    assert("GetGameSpySupport" == NULL);
 }
 
 #endif
@@ -47,7 +47,7 @@ void GetGameSpySupport()
 
 #ifndef BLD_NATIVE
 
-void StartGSQR(void)
+void StartGSQR()
 {
 }
 
@@ -70,7 +70,7 @@ void StartGSQR(void)
 // TODO fix prototype
 void EndGSQR()
 {
-        assert("EndGSQR" == NULL);
+    assert("EndGSQR" == NULL);
 }
 
 #endif
@@ -86,7 +86,7 @@ void EndGSQR()
 // TODO fix prototype
 void LoopGSQR()
 {
-        assert("LoopGSQR" == NULL);
+    assert("LoopGSQR" == NULL);
 }
 
 #endif
@@ -130,7 +130,7 @@ void SetDedicatedServerState(int dedicated)
 
 #ifndef BLD_NATIVE
 
-int GetDedicatedServerState(void)
+int GetDedicatedServerState()
 {
     return 0;
 }
@@ -147,8 +147,11 @@ int GetDedicatedServerState(void)
 #ifndef BLD_NATIVE
 
 void SetLocalOptions(
-        const char *name, const char *kind, const char *weapon,
-        const char *shield, const char *map
+    const char *name,
+    const char *kind,
+    const char *weapon,
+    const char *shield,
+    const char *map
 )
 {
 }
@@ -164,7 +167,7 @@ void SetLocalOptions(
 
 #ifndef BLD_NATIVE
 
-const char *ServerInfoBlock(void)
+const char *ServerInfoBlock()
 {
     return NULL;
 }
@@ -241,8 +244,9 @@ void ClientSetPyClientDamageFunc(PyObject *func)
 #ifndef BLD_NATIVE
 
 void NetAddSoundToClient(
-        const char *entity_name, const char *animation_name,
-        PyObject *sound_object
+    const char *entity_name,
+    const char *animation_name,
+    PyObject *sound_object
 )
 {
 }
@@ -258,7 +262,7 @@ void NetAddSoundToClient(
 
 #ifndef BLD_NATIVE
 
-const char *NetGetClientId(void)
+const char *NetGetClientId()
 {
     return NULL;
 }
@@ -290,9 +294,7 @@ boolean NetSetObjectState(const char *entity_name, boolean state)
 
 #ifndef BLD_NATIVE
 
-void NetAddEventUserFunc(
-        const char *action, PyObject *func, int ignore_host
-)
+void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 {
 }
 
@@ -338,8 +340,10 @@ void NetSetPersonView(const char *entity_name)
 #ifndef BLD_NATIVE
 
 void GetLocalOptionsNet(
-        const char **name, const char **kind, const char **weapon,
-        const char **shield
+    const char **name,
+    const char **kind,
+    const char **weapon,
+    const char **shield
 )
 {
 }
@@ -401,7 +405,10 @@ void ServerSetPyGetUserString(PyObject *func)
 #ifndef BLD_NATIVE
 
 void SendNetUserString(
-        short kind, const char *str, int guaranteed, const char *str_unknown
+    short kind,
+    const char *str,
+    int guaranteed,
+    const char *str_unknown
 )
 {
 }
@@ -447,7 +454,7 @@ void ServerSetPyCreatePlayerFunc(PyObject *func)
 
 #ifndef BLD_NATIVE
 
-boolean ClientStartMainChar(void)
+boolean ClientStartMainChar()
 {
     return false;
 }
@@ -483,17 +490,17 @@ int ServerSetSendDataState(int state)
 * Entry point:            0x005B61B6
 */
 
-int GetNetState(void)
+int GetNetState()
 {
-        if (gbl_net->is_net_game())
-        {
-                if (gbl_net->is_server())
-                        return 1;
+    if (gbl_net->is_net_game())
+    {
+        if (gbl_net->is_server())
+            return 1;
 
-                return 2;
-        }
+        return 2;
+    }
 
-        return 0;
+    return 0;
 }
 
 
@@ -504,7 +511,7 @@ int GetNetState(void)
 
 #ifndef BLD_NATIVE
 
-void ClearPools(void)
+void ClearPools()
 {
 }
 
@@ -524,18 +531,20 @@ void ClearPools(void)
 */
 
 boolean StartServer(
-        const char *game_name, const char *player_name, int max_players,
-        boolean TCP
+    const char *game_name,
+    const char *player_name,
+    int max_players,
+    boolean TCP
 )
 {
-        bool status;
+    bool status;
 
-        status = gbl_net->start_server(game_name, player_name, max_players, TCP != FALSE);
+    status = gbl_net->start_server(game_name, player_name, max_players, TCP != FALSE);
 
-        strcpy(net_game_name, (game_name + 3));
-        gbl_net_max_players = max_players - 1;
+    strcpy(net_game_name, (game_name + 3));
+    gbl_net_max_players = max_players - 1;
 
-        return status;
+    return status;
 }
 
 
@@ -546,7 +555,7 @@ boolean StartServer(
 
 boolean BrowseSessions(const char *ip_address)
 {
-        return gbl_net->browse_sessions(ip_address);
+    return gbl_net->browse_sessions(ip_address);
 }
 
 
@@ -557,7 +566,7 @@ boolean BrowseSessions(const char *ip_address)
 
 boolean GetBrowseResult(int index, bld_server_info *info)
 {
-        return gbl_net->get_browse_result(index, info);
+    return gbl_net->get_browse_result(index, info);
 }
 
 
@@ -568,13 +577,13 @@ boolean GetBrowseResult(int index, bld_server_info *info)
 
 boolean JoinSession(int index, const char *player_name)
 {
-        bool status;
+    bool status;
 
-        ResetClientMapName();
+    ResetClientMapName();
 
-        status = gbl_net->join_session(index, player_name);
+    status = gbl_net->join_session(index, player_name);
 
-        return status;
+    return status;
 }
 
 
@@ -585,7 +594,7 @@ boolean JoinSession(int index, const char *player_name)
 
 #ifndef BLD_NATIVE
 
-void RestartNet(void)
+void RestartNet()
 {
 }
 
@@ -615,7 +624,7 @@ void NetServerChangeLevel(const char *level_name)
 
 #ifndef BLD_NATIVE
 
-float NetGetTime(void)
+float NetGetTime()
 {
     return 0.0;
 }
@@ -647,5 +656,5 @@ int NetSetPPS(int PPS)
 
 int IsValidProtocol(int protocol)
 {
-        return gbl_net->is_valid_protocol(protocol != FALSE);
+    return gbl_net->is_valid_protocol(protocol != FALSE);
 }

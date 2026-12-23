@@ -169,15 +169,27 @@ class Original:
         native = open(os.path.join(asm_dir, "native.asm"), encoding="latin-1").read()
         implemented = set(int(a, 16) for a in re.findall(
             r"call l([0-9A-F]{8}); Implemented in c\+\+ code", native))
+        # Procedures of external libraries are found by their names and
+        # the names of their sources: static procedures of different files
+        # have the same names ('; l1000D320: defined in
+        # BBLibc/libjpeg/jcinit.c')
+        external = dict(
+            (int(a, 16), _source_base(source)) for a, source in re.findall(
+                r"^; l([0-9A-F]{8}): defined in (\S+)", native, re.M))
         self.implemented = {}
+        self.external = {}
         with open(os.path.join(asm_dir, "procedures.inc"), encoding="latin-1") as f:
             for line in f:
-                m = re.match(r"^l([0-9A-F]{8}) equ (\S+)", line)
+                # Procedures of external libraries not referenced in
+                # native.asm are in comments
+                m = re.match(r"^(?:; )?l([0-9A-F]{8}) equ (\S+)", line)
                 if m:
                     addr = int(m.group(1), 16)
                     self.names[addr] = m.group(2)
                     if addr in implemented:
                         self.implemented[m.group(2)] = addr
+                    elif addr in external:
+                        self.external[(m.group(2), external[addr])] = addr
 
     def stack_fields(self, addr, size):
         """Offsets of the bytes of the layout of the stack in a procedure:
@@ -225,8 +237,28 @@ def import_name(name):
     return name
 
 
+def _source_base(path):
+    """Name of a source file without the directory and the extension."""
+    return os.path.splitext(path.replace("\\", "/").split("/")[-1])[0].lower()
+
+
+def _object_source(obj_name):
+    """Source of an object file: 'jcinit.obj', or 'libjpeg_jcinit.obj'
+    when object files are prefixed with the directories of sources."""
+    base = os.path.splitext(obj_name.split(":")[-1])[0].lower()
+    return base
+
+
+def _is_object_of(obj_name, source_base):
+    base = _object_source(obj_name)
+    return base == source_base or base.endswith("_" + source_base)
+
+
 def read_map(file_name):
-    by_name, by_addr = {}, {}
+    """Addresses by names, names by addresses and addresses by names and
+    object files (static symbols of different files have the same
+    names)."""
+    by_name, by_addr, by_object = {}, {}, {}
     with open(file_name, encoding="latin-1") as f:
         for line in f:
             m = re.match(r"^ [0-9a-fA-F]{4}:[0-9a-fA-F]{8}\s+(\S+)\s+([0-9a-fA-F]{8})\s", line)
@@ -234,7 +266,9 @@ def read_map(file_name):
                 name, addr = m.group(1), int(m.group(2), 16)
                 by_name.setdefault(name, addr)
                 by_addr.setdefault(addr, name)
-    return by_name, by_addr
+                obj = line.split()[-1]
+                by_object.setdefault((name, _object_source(obj)), addr)
+    return by_name, by_addr, by_object
 
 
 def assert_lines(code, relocations):
@@ -256,20 +290,25 @@ def compare_module(mod):
     original = Original(os.path.join(src_dir, "asm"))
     image = Image(binary)
     map_file = os.path.splitext(binary)[0] + ".map"
-    by_name, by_addr = read_map(map_file)
+    by_name, by_addr, by_object = read_map(map_file)
     res = {}
     for f in sorted(os.listdir(obj_dir)):
         if not f.lower().endswith(".obj"):
             continue
         obj = ObjFile(os.path.join(obj_dir, f))
         for name, value, section in obj.functions:
-            addr = original.implemented.get(name)
-            if addr is None or name in res:
+            key, addr, va = name, original.implemented.get(name), None
+            if addr is None:
+                key, addr = _external_procedure(original, name, f)
+            if addr is None or key in res:
                 continue
             code, mask, relocations = obj.function(value, section)
-            va = by_name.get(name)
+            if key == name:
+                va = by_name.get(name)
+            else:
+                va = by_object.get((name, _object_source(f)))
             if va is None:
-                res[name] = (addr, "MISSING", [])
+                res[key] = (addr, "MISSING", [])
                 continue
             linked = image.read(va, len(code))
             diffs = [i for i in range(len(code))
@@ -303,10 +342,27 @@ def compare_module(mod):
                     targets.append("+%04X %s instead of %s" % (off, actual, expected))
             if targets:
                 status = "DIFF"
-            res[name] = (addr, status, targets)
+            res[key] = (addr, status, targets)
     for name, addr in original.implemented.items():
         res.setdefault(name, (addr, "MISSING", []))
+    for (name, source_base), addr in original.external.items():
+        res.setdefault(_external_key(name, source_base), (addr, "MISSING", []))
     return res
+
+
+def _external_key(name, source_base):
+    """Name of a procedure of an external library in the statuses:
+    'jcmainct:_start_pass_main'."""
+    return "%s:%s" % (source_base, name)
+
+
+def _external_procedure(original, name, obj_name):
+    """Name in the statuses and address of a procedure of an external
+    library defined in the object file, or None."""
+    for (ext_name, source_base), addr in original.external.items():
+        if ext_name == name and _is_object_of(obj_name, source_base):
+            return _external_key(name, source_base), addr
+    return None, None
 
 
 def compare():

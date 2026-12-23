@@ -1,18 +1,14 @@
-
-#ifndef B_RESOURCE_H
-
-#define B_RESOURCE_H
+#pragma once
 
 #include <bld_system.h>
 #include "NamedObj.h"
+#include "ResourceFuncs.h"
 
 #ifdef BBLIBC_LIB_EXPORT
 #define BUILD_LIB
 #endif
 #include <export.h>
 #undef BUILD_LIB
-
-#define B_RESOURCE_CID_OBJDSCR 1
 
 class LIB_EXP B_Resource : public B_NamedObj
 {
@@ -55,5 +51,3 @@ class B_BitMapResource : public B_Resource
 public:
     void *data;
 };
-
-#endif /* B_RESOURCE_H */

@@ -1,7 +1,4 @@
-
-#ifndef CD_PLAYER_H
-
-#define CD_PLAYER_H
+#pragma once
 
 class CDPlayer
 {
@@ -27,5 +24,3 @@ extern "C"
 extern CDPlayer *cdPlayer;
 
 }
-
-#endif /* CD_PLAYER_H */

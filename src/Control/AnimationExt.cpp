@@ -69,7 +69,7 @@ int LoadSampledAnimation(
     int (*bld_proc)(
         const char *file, const char *internal_name, int type,
         const char *s_unknown, int i_unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(file, internal_name, type, s_unknown, i_unknown);
 }
 #endif
@@ -94,7 +94,7 @@ int CreateFCAnimation(
 {
     int (*bld_proc)(
         const char *file, const char *internal_name, int n_armonics
-) = NULL;
+    ) = NULL;
     return bld_proc(file, internal_name, n_armonics);
 }
 #endif
@@ -114,7 +114,7 @@ int CreateDFCAnimation(
     int (*bld_proc)(
         const char *file1, const char *file2, const char *internal_name,
         int n_armonics
-) = NULL;
+    ) = NULL;
     return bld_proc(file1, file2, internal_name, n_armonics);
 }
 #endif
@@ -230,7 +230,7 @@ int AddTranTime(
     int (*bld_proc)(
         const char *biped_name, const char *next_anm , const char *prev_anm,
         double time, int unknown
-) = NULL;
+    ) = NULL;
     return bld_proc(biped_name, next_anm, prev_anm, time, unknown);
 }
 #endif

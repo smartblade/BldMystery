@@ -1,10 +1,6 @@
+#pragma once
 
-#ifndef APPLICATION_H
-
-#define APPLICATION_H
-
-
-#include <bld_python.h>
+#include <Python.h>
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Win32Error.h>
 #include <BBLibc/NDataBase.h>
@@ -42,7 +38,10 @@ public:
     B_App(char *cmdLine);
     virtual void ReadArguments(const char *args);
     virtual void StringSplit(
-        const char *str, const char *sep, B_Array<B_Name> *tokens);
+        const char *str,
+        const char *sep,
+        B_Array<B_Name> *tokens
+    );
     virtual bool InitPythonPath();
     virtual void ProcessMessage() = 0;
 
@@ -106,14 +105,18 @@ public:
     void AddInputAction(const char *action_name, int npi);
     void RemoveInputAction(const char *action_name);
     int AssocKey(
-        const char *action, const char *input_device, const char *key,
+        const char *action,
+        const char *input_device,
+        const char *key,
         int press
     );
     bool Bind(const char *key, PyObject *proc);
     bool UnBind(const char *key, PyObject *proc);
     void Bind2(
-        const char *act, const char *subact1,
-        const char *subact2, int unknown
+        const char *act,
+        const char *subact1,
+        const char *subact2,
+        int unknown
     );
     double GetTimeActionHeld(const char *action);
     bool UnBindPred(const char *key, const char *pred);
@@ -207,5 +210,3 @@ public:
     int screenShotWidth;
     int screenShotHeight;
 };
-
-#endif /* APPLICATION_H */

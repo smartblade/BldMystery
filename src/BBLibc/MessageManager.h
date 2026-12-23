@@ -1,7 +1,4 @@
-
-#ifndef B_MESSAGE_MANAGER_H
-
-#define B_MESSAGE_MANAGER_H
+#pragma once
 
 #include <BBLibc/Name.h>
 #include <BBLibc/MessageChannel.h>
@@ -58,5 +55,3 @@ LIB_EXP B_MessageManager &operator <<(B_MessageManager &mout, const char *str);
 LIB_EXP B_MessageManager &operator <<(B_MessageManager &arg_1, char arg_2);
 
 extern LIB_EXP B_MessageManager mout;
-
-#endif /* B_MESSAGE_MANAGER_H */

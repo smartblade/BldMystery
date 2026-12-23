@@ -1,7 +1,4 @@
-
-#ifndef PLANE_H
-
-#define PLANE_H
+#pragma once
 
 #include <AnalyticGeometry/Vector.h>
 #include <BBLibc/IDataFile.h>
@@ -35,5 +32,3 @@ public:
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Plane &plane);
 B_ODataFile &operator <<(B_ODataFile &file, B_Plane &plane);
-
-#endif /* PLANE_H */

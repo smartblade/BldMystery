@@ -1,8 +1,6 @@
-#ifndef SECTOR_FUNCS_H
+#pragma once
 
-#define SECTOR_FUNCS_H
-
-#include <bld_python.h>
+#include <Python.h>
 #include <export.h>
 
 
@@ -135,5 +133,3 @@ LIB_EXP int SetSectorFuncProperty(
 #ifdef __cplusplus
 }
 #endif
-
-#endif /* SECTOR_FUNCS_H */

@@ -885,37 +885,39 @@ void B_OpenGLRasterDevice::unknown124()
 */
 
 void B_OpenGLRasterDevice::RasterParticles(
-    B_Particle *particles, unsigned int numParticles,
-    B_ParticleGType *particleType)
+    B_Particle *particles,
+    unsigned int numParticles,
+    B_ParticleGType *particleType
+)
 {
     int multiply = false;
     switch (particleType->operation_type)
     {
-    case B_PARTICLE_GTYPE_BLEND:
-        this->SetMode(
-            RASTER_MODE_GTYPE_BLEND |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        break;
-    case B_PARTICLE_GTYPE_ADD:
-        this->SetMode(
-            RASTER_MODE_GTYPE_ADD |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        break;
-    case B_PARTICLE_GTYPE_MUL:
-        this->SetMode(
-            RASTER_MODE_GTYPE_MUL |
-            RASTER_MODE_TEXTURE |
-            RASTER_MODE_DEPTH_READ_ONLY
-        );
-        multiply = true;
-        break;
-    default:
-        this->SetMode(RASTER_MODE_TEXTURE | RASTER_MODE_DEPTH_READ_ONLY);
-        break;
+        case B_PARTICLE_GTYPE_BLEND:
+            this->SetMode(
+                RASTER_MODE_GTYPE_BLEND |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            break;
+        case B_PARTICLE_GTYPE_ADD:
+            this->SetMode(
+                RASTER_MODE_GTYPE_ADD |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            break;
+        case B_PARTICLE_GTYPE_MUL:
+            this->SetMode(
+                RASTER_MODE_GTYPE_MUL |
+                RASTER_MODE_TEXTURE |
+                RASTER_MODE_DEPTH_READ_ONLY
+            );
+            multiply = true;
+            break;
+        default:
+            this->SetMode(RASTER_MODE_TEXTURE | RASTER_MODE_DEPTH_READ_ONLY);
+            break;
     }
     if (multiply && this->BWRender != 0)
     {
@@ -1058,7 +1060,10 @@ void B_OpenGLRasterDevice::unknown238()
 */
 
 int B_OpenGLRasterDevice::AddAtmosphere(
-    const B_Name &name, const B_Color &color, float intensity)
+    const B_Name &name,
+    const B_Color &color,
+    float intensity
+)
 {
     B_Atmosphere *newAtm = new B_Atmosphere(color, intensity, name);
     return this->atmospheres.Append(newAtm);
@@ -1113,8 +1118,11 @@ void B_OpenGLRasterDevice::unknown0B0()
 */
 
 void B_OpenGLRasterDevice::GetAtmosphereColor(
-    int atmosphereHandle, double intensityFactor, float &alpha,
-    B_Color &color)
+    int atmosphereHandle,
+    double intensityFactor,
+    float &alpha,
+    B_Color &color
+)
 {
     if (atmosphereHandle == -1)
         return;
@@ -1386,7 +1394,10 @@ void B_OpenGLRasterDevice::unknown204(int)
 */
 
 B_3DRasterDevice *CreateRaster(
-    HWND window, HMODULE mainModule, HMODULE rasterModule)
+    HWND window,
+    HMODULE mainModule,
+    HMODULE rasterModule
+)
 {
     ERM_GetResource = (RM_GetResourceFunc)
         GetProcAddress(mainModule, "RM_GetResource");

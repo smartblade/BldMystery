@@ -1,6 +1,4 @@
-#ifndef EVENT_FUNC_C_H
-
-#define EVENT_FUNC_C_H
+#pragma once
 
 #include <BBLibc/NamedObj.h>
 
@@ -13,5 +11,3 @@ struct B_EventFuncC : public B_NamedObj
 {
     EventFn func;
 };
-
-#endif /* EVENT_FUNC_C_H */

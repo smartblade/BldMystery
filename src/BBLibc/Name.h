@@ -1,7 +1,4 @@
-
-#ifndef B_NAME_H
-
-#define B_NAME_H
+#pragma once
 
 #include <bld_system.h>
 
@@ -88,5 +85,3 @@ LIB_EXP B_ODataFile &operator <<(B_ODataFile &file, B_Name const &name);
 LIB_EXP B_Name operator +(B_Name const &lother, B_Name const &rother);
 LIB_EXP B_Name operator +(B_Name const &other, const char *str);
 LIB_EXP B_Name operator +(const char *str, const B_Name &bName);
-
-#endif /* B_NAME_H */

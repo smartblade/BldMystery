@@ -1,7 +1,4 @@
-
-#ifndef BINPUTC_H
-
-#define BINPUTC_H
+#pragma once
 
 #include <export.h>
 
@@ -48,5 +45,3 @@ private:
 };
 
 LIB_EXP B_InputManager *InputManager;
-
-#endif /* BINPUTC_H */

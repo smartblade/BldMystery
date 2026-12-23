@@ -1,6 +1,4 @@
-#ifndef BUIXC_H
-
-#define BUIXC_H
+#pragma once
 
 #include <BBLibc/NamedObj.h>
 #include <export.h>
@@ -47,5 +45,3 @@ private:
     char unknown_fields[24];
     B_CharData *charData;
 };
-
-#endif /* BUIXC_H */

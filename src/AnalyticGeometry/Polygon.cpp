@@ -24,7 +24,8 @@ static unsigned int gbl_num_polygon_vertices = 0;
 */
 
 B_WorldPoint::B_WorldPoint()
- : unknown1C(0)
+:
+    unknown1C(0)
 {
 }
 
@@ -81,7 +82,9 @@ B_IDataFile &operator >>(B_IDataFile &file, B_WorldPoints &wordPoints)
 */
 
 B_Polygon::B_Polygon()
- : numVertices(0), vertices(NULL)
+:
+    numVertices(0),
+    vertices(NULL)
 {
 }
 

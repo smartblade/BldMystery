@@ -1,6 +1,4 @@
-#ifndef RIGID_BODY_H
-
-#define RIGID_BODY_H
+#pragma once
 
 #include <bld_system.h>
 #include <AnalyticGeometry/Vector.h>
@@ -52,6 +50,12 @@ public:
 };
 
 
+#define B_RIGID_BODY_MATERIAL_METAL    7
+#define B_RIGID_BODY_MATERIAL_WOOD     8
+#define B_RIGID_BODY_MATERIAL_STONE    9
+#define B_RIGID_BODY_MATERIAL_GLASS    10
+
+
 class B_RigidBody : public B_PhysicsNode
 {
 public:
@@ -93,5 +97,3 @@ public:
     B_Vector previousCenterOfMass;
     B_Vector gravity;
 };
-
-#endif /* RIGID_BODY_H */

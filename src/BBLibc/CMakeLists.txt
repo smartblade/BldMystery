@@ -2,7 +2,7 @@ set(TARGET BBLibc)
 
 project(${TARGET})
 
-file(GLOB SOURCES *.cpp ../AnalyticGeometry/*.cpp)
+file(GLOB SOURCES *.cpp ../AnalyticGeometry/*.cpp libjpeg/*.c swig/*.cpp)
 
 if (BLD_NATIVE)
     enable_language(ASM_MASM)
@@ -26,6 +26,11 @@ if (BLD_NATIVE)
     target_link_options(${TARGET} PRIVATE "/DEF:${EXPORT_FUNCTIONS_FILE}")
     set_property(
         TARGET ${TARGET} APPEND PROPERTY LINK_DEPENDS ${EXPORT_FUNCTIONS_FILE}
+    )
+    # stderr of bicrt.dll in the unchanged sources of libjpeg
+    set_source_files_properties(
+        libjpeg/jerror.c PROPERTIES
+        COMPILE_OPTIONS "/FI${PROJECT_SOURCE_DIR}/bicrt_stdio.h"
     )
 endif()
 
