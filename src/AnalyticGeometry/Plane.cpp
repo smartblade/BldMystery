@@ -125,8 +125,8 @@ void B_Plane::Set(const B_Vector &point, const B_Vector &u, const B_Vector &v)
 
 int B_Plane::operator ==(const B_Plane &that) const
 {
-    return that.normal * this->normal > 0.999999 &&
-        fabs(that.p - this->p) < 0.5;
+    return
+        that.normal * this->normal > 0.999999 && fabs(that.p - this->p) < 0.5;
 }
 
 
