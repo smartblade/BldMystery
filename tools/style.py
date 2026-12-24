@@ -7,6 +7,8 @@ Rules:
               separated from types without names: 'static_cast<B_Name *>',
               'const char *)', not 'static_cast<B_Name*>', 'const char*)'
     braces    opening braces are on separate lines
+    body      bodies of if, else, for and while are in braces, also a
+              single statement
     newline   files end with a single newline
     trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
@@ -44,11 +46,11 @@ Usage:
     python tools/style.py fix --rule RULE [PATH...]
 
 Options:
-    --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label, assign, stream,
-                  string, join, void or parameters ('check' checks all rules without it,
-                  'fix' requires it and doesn't apply wrap, indent and
-                  string)
+    --rule RULE   the rule to check or apply: pointer, braces, body,
+                  newline, trailing, wrap, indent, once, label, assign,
+                  stream, string, join, void or parameters ('check' checks
+                  all rules without it, 'fix' requires it and doesn't apply
+                  wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -59,6 +61,7 @@ rule to the files.
 Without paths all sources of src are processed, except IGNORED_PATHS.
 """
 import argparse
+import collections
 import os
 import re
 import sys
@@ -87,8 +90,9 @@ REPEATED_HEADERS = [
 ]
 
 RULES = (
-    "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign", "stream", "string", "join", "void", "parameters")
+    "pointer", "braces", "body", "newline", "trailing", "wrap", "indent",
+    "once", "label", "assign", "stream", "string", "join", "void",
+    "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -353,6 +357,150 @@ def _split_brace_line(line, column):
 
 
 # Rule 'newline'
+
+# Rule 'body'
+
+# The start of a header of if, else, for and while
+_CONTROL_REGEXP = re.compile(r"^(?:else[ \t]+if|if|for|while|else)\b")
+
+
+def _header_end(code_lines, k):
+    """(index of the code line ending the header, code after it): the
+    header of else is the keyword, the headers of if, for and while end
+    with the bracket closing their condition."""
+    code = code_lines[k][1]
+    match = _CONTROL_REGEXP.match(code)
+    if match.group(0) == "else":
+        return k, code[match.end():].strip()
+    depth = 0
+    position = match.end()
+    for j in range(k, len(code_lines)):
+        code = code_lines[j][1]
+        for i in range(position, len(code)):
+            if code[i] == "(":
+                depth += 1
+            elif code[i] == ")":
+                depth -= 1
+                if depth == 0:
+                    return j, code[i + 1:].strip()
+        position = 0
+    return None, None
+
+
+def _block_end(code_lines, k, position=0):
+    """Index of the code line with the brace closing the block opened on
+    the code line k."""
+    depth = 0
+    for j in range(k, len(code_lines)):
+        code = code_lines[j][1]
+        for i in range(position, len(code)):
+            if code[i] == "{":
+                depth += 1
+            elif code[i] == "}":
+                depth -= 1
+                if depth == 0:
+                    return j
+        position = 0
+    return len(code_lines) - 1
+
+
+def _simple_statement_end(code_lines, k, position=0):
+    """Index of the code line ending the statement started on the code
+    line k by ';' outside brackets."""
+    depth = 0
+    for j in range(k, len(code_lines)):
+        code = code_lines[j][1]
+        for i in range(position, len(code)):
+            if code[i] in "([{":
+                depth += 1
+            elif code[i] in ")]}":
+                depth -= 1
+            elif code[i] == ";" and depth == 0:
+                return j
+        position = 0
+    return len(code_lines) - 1
+
+
+def _statement_end(code_lines, k):
+    """Index of the code line ending the statement started on the code
+    line k, with the else of an if."""
+    code = code_lines[k][1]
+    if code.startswith("{"):
+        return _block_end(code_lines, k)
+    match = _CONTROL_REGEXP.match(code)
+    if match is None:
+        return _simple_statement_end(code_lines, k)
+    j, rest = _header_end(code_lines, k)
+    if j is None:
+        return len(code_lines) - 1
+    if rest == ";":
+        end = j
+    elif rest:
+        end = _simple_statement_end(
+            code_lines, j, len(code_lines[j][1]) - len(rest))
+    elif j + 1 < len(code_lines):
+        end = _statement_end(code_lines, j + 1)
+    else:
+        end = j
+    if (
+        match.group(0) != "else" and match.group(0) != "for" and
+        match.group(0) != "while" and end + 1 < len(code_lines) and
+        _CONTROL_REGEXP.match(code_lines[end + 1][1]) is not None and
+        code_lines[end + 1][1].startswith("else")
+    ):
+        end = _statement_end(code_lines, end + 1)
+    return end
+
+
+def _bodies_without_braces(lines):
+    """(header, body, end, same_line) of the bodies of if, else, for and
+    while without braces: the indexes of the lines starting the header,
+    starting and ending the body, and whether the body is on the line of
+    the header."""
+    code_lines = _code_lines(lines)
+    for k, (index, code) in enumerate(code_lines):
+        if _CONTROL_REGEXP.match(code) is None:
+            continue
+        j, rest = _header_end(code_lines, k)
+        if j is None or rest == ";" or rest.startswith("{"):
+            continue
+        if rest:
+            yield index, code_lines[j][0], code_lines[j][0], True
+            continue
+        if j + 1 >= len(code_lines) or code_lines[j + 1][1].startswith("{"):
+            continue
+        end = _statement_end(code_lines, j + 1)
+        yield index, code_lines[j][0] + 1, code_lines[end][0], False
+
+
+def _check_body(lines):
+    for index, _, _, same_line in _bodies_without_braces(lines):
+        yield index, (
+            "body on the line of the header" if same_line
+            else "body without braces")
+
+
+def _fix_body(lines):
+    before = collections.defaultdict(list)
+    after = collections.defaultdict(list)
+    for index, body, end, same_line in _bodies_without_braces(lines):
+        if same_line:
+            continue
+        indentation = _indentation(lines[index].text)
+        ending = lines[index].ending
+        before[body].append(
+            _Line(indentation + "{", ending, indentation + "{"))
+        after[end].append(
+            _Line(indentation + "}", ending, indentation + "}"))
+    result = []
+    for index, line in enumerate(lines):
+        result.extend(
+            sorted(before[index], key=lambda brace: len(brace.text)))
+        result.append(line)
+        result.extend(
+            sorted(after[index], key=lambda brace: -len(brace.text)))
+    return result
+
 
 def _check_newline(lines):
     if not lines:
@@ -1261,6 +1409,7 @@ def _fix_void(lines):
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
+    "body": _check_body,
     "newline": _check_newline,
     "trailing": _check_trailing,
     "wrap": _check_wrap,
@@ -1277,6 +1426,7 @@ _CHECKS = {
 _FIXES = {
     "pointer": _fix_pointer,
     "braces": _fix_braces,
+    "body": _fix_body,
     "newline": _fix_newline,
     "trailing": _fix_trailing,
     "once": _fix_once,
