@@ -698,6 +698,10 @@
 				Name="ObjDscr.h"
 				>
 				<File
+					RelativePath=".\BBLibc\ObjDscr.h\ObjBSPNodeTests.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\BBLibc\ObjDscr.h\ObjDscrTests.cpp"
 					>
 				</File>

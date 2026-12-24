@@ -32,6 +32,15 @@ public:
     unsigned long unknownField034;
 };
 
+class B_ObjBSPNode
+{
+public:
+    unsigned int face;
+    double unknownField004;
+    B_ObjBSPNode *front;
+    B_ObjBSPNode *back;
+};
+
 class B_ObjNode : public B_NamedObj
 {
 public:
@@ -89,7 +98,9 @@ public:
     B_ObjFaceArray faces;
     B_ObjArray<B_ObjNode> nodes;
     B_ObjFaceGroupArray faceGroups;
-    char unknownFields078[0x44];
+    char unknownFields078[0x2C];
+    B_ObjBSPNode bsp;
+    char unknownFields0B8[0x4];
     B_MeshEdgeArray edges;
     char unknownFields0D0[0x60];
     B_Matrix inertia;

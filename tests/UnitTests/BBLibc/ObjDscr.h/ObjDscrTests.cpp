@@ -15,6 +15,7 @@ TEST(ObjDscrTests, Fields)
     EXPECT_OFFSET_EQ(B_ObjDscr, faces, 0x038);
     EXPECT_OFFSET_EQ(B_ObjDscr, nodes, 0x04C);
     EXPECT_OFFSET_EQ(B_ObjDscr, faceGroups, 0x064);
+    EXPECT_OFFSET_EQ(B_ObjDscr, bsp, 0x0A4);
     EXPECT_OFFSET_EQ(B_ObjDscr, edges, 0x0BC);
     EXPECT_OFFSET_EQ(B_ObjDscr, inertia, 0x130);
     EXPECT_OFFSET_EQ(B_ObjDscr, unknownField1B0, 0x1B0);
