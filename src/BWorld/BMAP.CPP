@@ -1359,7 +1359,7 @@ int B_BreakSectorAux::GetNumPieces()
     {
         return 0;
     }
-    return this->names->size;
+    return static_cast<int>(this->names->size);
 }
 
 
@@ -1479,7 +1479,7 @@ int B_MapSector::InitBreak(int numPieces)
         mout << "Error B_MapSector::InitBreak() -> Can`t create BreakData.\n";
         return 0;
     }
-    this->breakData->SetNumPieces(numPieces);
+    this->breakData->SetNumPieces(static_cast<unsigned int>(numPieces));
     return 1;
 }
 
