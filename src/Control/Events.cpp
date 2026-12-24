@@ -132,7 +132,9 @@ int B_EventFuncs::CallFunc(B_Entity *entity, unsigned int eventIndex)
             return true;
         }
         if (this->eventFuncs.elements[i][j].func != NULL)
+        {
             return this->eventFuncs.elements[i][j].func(entity, eventIndex);
+        }
         return false;
     }
     return false;

@@ -285,7 +285,9 @@ int B_App::ActivateInput()
 int B_App::SetAppMode(const B_Name &mode)
 {
     if (this->mode == mode)
+    {
         return true;
+    }
     if (mode == "Demo")
     {
         this->mode = mode;
@@ -481,7 +483,9 @@ bool B_App::ProcessEvents()
         return true;
     }
     if (!this->b05D0)
+    {
         return true;
+    }
     frameUpdateTime = -this->clock1->GetTime();
     float prevTime = this->time;
     this->time = this->clock1->GetTime();
@@ -982,8 +986,10 @@ void B_App::ClearLevel(int flag)
 B_PersonStatus *B_App::GetPlayerStatus1()
 {
     if (this->player1 != NULL)
+    {
         /* FIXME dangerous cast */
         return &static_cast<B_PersonEntity *>(this->player1)->per.status1;
+    }
     return this->playerStatus1;
 }
 

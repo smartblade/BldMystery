@@ -67,7 +67,9 @@ int B_OpenGLRasterDevice::GetVideoModeDscr(
 )
 {
     if (mode_index < 0 || (unsigned int)mode_index >= this->videoModes.size)
+    {
         return false;
+    }
     depth = this->videoModes[mode_index]->depth;
     w = this->videoModes[mode_index]->width;
     h = this->videoModes[mode_index]->height;
@@ -111,7 +113,9 @@ int B_OpenGLRasterDevice::GetCurrentMode(
 )
 {
     if (!this->FullScreen())
+    {
         return false;
+    }
     depth = this->fullScreenMode->depth;
     w = this->fullScreenMode->width;
     h = this->fullScreenMode->height;
@@ -144,7 +148,9 @@ int B_OpenGLRasterDevice::SetVideoModeParameters(
                 (width == this->videoModes[i]->width) &&
                 (height == this->videoModes[i]->height)
             )
+            {
                 return this->SetVideoMode(i);
+            }
         }
     }
     else
@@ -157,7 +163,9 @@ int B_OpenGLRasterDevice::SetVideoModeParameters(
                 (height == this->videoModes[i]->height) &&
                 (frequency == this->videoModes[i]->frequency)
             )
+            {
                 return this->SetVideoMode(i);
+            }
         }
     }
     return false;
@@ -185,7 +193,9 @@ int B_OpenGLRasterDevice::SetWindowSize(int w, int h)
 int B_OpenGLRasterDevice::GetWindowSize(int &w, int &h)
 {
     if (this->FullScreen())
+    {
         return false;
+    }
     w = this->width;
     h = this->height;
     return true;

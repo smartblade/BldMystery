@@ -62,7 +62,9 @@ public:
     virtual double GetTime()
     {
         if (this->isActive)
+        {
             return (this->GetSystemTime() - this->idleTime) * this->timeSpeed;
+        }
         return (this->stopTime - this->idleTime) * this->timeSpeed;
     }
 
@@ -102,7 +104,9 @@ public:
     virtual void StopTime()
     {
         if (!this->isActive)
+        {
             return;
+        }
         this->stopTime = this->GetSystemTime();
         this->isActive = false;
     }
@@ -117,7 +121,9 @@ public:
     virtual void RestartTime()
     {
         if (this->isActive)
+        {
             return;
+        }
         double timeAfterStop = this->GetSystemTime() - this->stopTime;
         this->idleTime = timeAfterStop + this->idleTime;
         this->isActive = true;

@@ -526,7 +526,9 @@ public:
     virtual int WriteText(const char *text)
     {
         if (this->currentFont == NULL)
+        {
             return false;
+        }
         float textScaleX, textScaleY;
         const B_Font::B_CharData *charData = this->currentFont->GetChars();
         this->SetActiveTexture(this->currentFont->GethBitmap());

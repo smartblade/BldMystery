@@ -48,7 +48,9 @@ public:
     T *Get(const char *key)
     {
         if (lastItem != NULL && strcmp(lastItem->Id().String(), key) == 0)
+        {
             return lastItem;
+        }
         int hashValue = HashValue(key);
         int index = FindItemIndex(hash[hashValue], key);
         if (index != -1)
@@ -62,7 +64,9 @@ public:
     T *Get(unsigned int index)
     {
         if (size <= index)
+        {
             return NULL;
+        }
         unsigned int numItemsBefore = 0;
         unsigned int hashValue = 0;
         while ((numItemsBefore + hash[hashValue].size) <= index)
@@ -103,7 +107,9 @@ public:
         for(unsigned int i = 0; i < items.size; i++)
         {
             if (strcmp(key, items.elements[i]->Id().String()) == 0)
+            {
                 return i;
+            }
         }
         return -1;
     }

@@ -87,11 +87,17 @@ int SetSaveInfo(PyObject *info)
     PyObject *data;
     int nextEntitySuffix;
     if (!PyArg_ParseTuple(info, "iO", &saveInfoFlag, &data))
+    {
         return 0;
+    }
     if (saveInfoFlag != 1)
+    {
         return 0;
+    }
     if (!PyArg_ParseTuple(data, "i", &nextEntitySuffix))
+    {
         return 0;
+    }
     B_world.nextEntitySuffix = nextEntitySuffix;
     return 0;
 }
@@ -143,7 +149,9 @@ int SaveParticleSystemsData(const char *filename)
 {
     B_ODataFile file(filename, O_BINARY);
     if (!file.OK())
+    {
         return 0;
+    }
     file << gbl_particle_types.size;
     for (unsigned int i = 0; i < gbl_particle_types.size; i++)
     {
@@ -162,7 +170,9 @@ int LoadParticleSystemsData(const char *filename)
 {
     B_IDataFile file(filename, O_BINARY);
     if (!file.OK())
+    {
         return 0;
+    }
     if (gbl_particle_types.num_alloc != 0)
     {
         for (unsigned int i = 0; i < gbl_particle_types.size; i++)
@@ -199,7 +209,9 @@ int SaveCombustionData(const char *file_name)
 {
     B_ODataFile file(file_name, O_BINARY);
     if (!file.OK())
+    {
         return 0;
+    }
     file << gbl_combustion_data.size;
     for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
     {
@@ -218,7 +230,9 @@ int LoadCombustionData(const char *file_name)
 {
     B_IDataFile file(file_name, O_BINARY);
     if (!file.OK())
+    {
         return 0;
+    }
     if (gbl_combustion_data.num_alloc != 0)
     {
         for (unsigned int i = 0; i < gbl_combustion_data.size; i++)
@@ -978,7 +992,9 @@ int InsideAA(int AA, double x, double y, double z)
     int sectorIndex;
     sectorIndex = B_world.FindSectorIndex(B_Vector(x, y, z));
     if (sectorIndex == -1)
+    {
         return 0;
+    }
     sector = B_world.map.elements[sectorIndex];
     return sector->unknown204.InsideAA(AA);
 }
@@ -1217,7 +1233,9 @@ double AnmGetEventFrame(const char *anm_name, const char *event_name)
 
 after_search:
     if (foundAnim != NULL)
+    {
         return foundAnim->GetEventFrame(event_name);
+    }
     return -1.0;
 }
 
@@ -1252,14 +1270,18 @@ after_search:
         found = (foundIndex != -1);
     }
     if (found)
+    {
         return 1;
+    }
     B_ParticleGType *newParticleType = new B_ParticleGType(
         new_type,
         parent_type,
         operation_type,
         duration);
     if (newParticleType == NULL)
+    {
         return 0;
+    }
     for (int i = 0; i < duration + 1; i++)
     {
         newParticleType->a00C.elements[i].r = 128;
@@ -2012,7 +2034,9 @@ int GetScreenXY(
     B_Vector map_point(map_x, map_y, map_z);
     B_Vector screenPoint = map_point * GetApplication()->viewPose.fromWorld;
     if (fabs(screenPoint.z) < 0.01)
+    {
         screenPoint.z = 0.01;
+    }
     double factor = cameraView.z / screenPoint.z;
     *screen_x = screenPoint.x * factor;
     *screen_y = screenPoint.y * factor;
@@ -2040,7 +2064,9 @@ int DrawBOD(
         B_resource_manager.GetResource(B_CID_OBJDSCR, BODName)
     );
     if (bod == NULL)
+    {
         return 0;
+    }
     bod->Draw(B_3D_raster_device, x, y, (x + w), (y + h), scale, i_unknown);
     return 1;
 }
@@ -2063,7 +2089,9 @@ int CreateTriggerSector(
     B_TriggerSector *TS = new B_TriggerSector(
         trigger_sector_name, group_name, floor_height, roof_height);
     if (TS == NULL)
+    {
         return 0;
+    }
     for (int i = 0; i < num_points; i++)
     {
         double y = points[i].y;

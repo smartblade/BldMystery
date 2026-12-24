@@ -729,7 +729,9 @@ int B_OpenGLRasterDevice::LoadExtensions()
 void B_OpenGLRasterDevice::SetMode(int mode)
 {
     if (this->mode == mode)
+    {
         return;
+    }
     this->mode = mode;
     if ((mode & RASTER_MODE_DEPTH_MASK) != this->depthMode)
     {
@@ -1094,7 +1096,9 @@ B_Name B_OpenGLRasterDevice::GetAtmosphereName(int atmosphereHandle)
         (unsigned int)atmosphereHandle < this->atmospheres.size &&
         atmosphereHandle >= 0
     )
+    {
         return this->atmospheres[atmosphereHandle]->Id();
+    }
     mout << "B_OpenGLRasterDevice::AtmName() -> Handle no v\xE1lido.\n";
     return "";
 }
@@ -1125,7 +1129,9 @@ void B_OpenGLRasterDevice::GetAtmosphereColor(
 )
 {
     if (atmosphereHandle == -1)
+    {
         return;
+    }
     B_Atmosphere *atm = this->atmospheres[atmosphereHandle];
     alpha = 1.0 - exp(-intensityFactor * atm->intensity * this->fogFactor);
     color = atm->color;
@@ -1262,7 +1268,9 @@ void B_OpenGLRasterDevice::SetTransformation()
     this->transformations++;
     DisableFog();
     if (this->transformations != 1)
+    {
         return;
+    }
     glCallList(GL_LIST_START_2D);
     if (this->BWRender != 0 && !this->ModeReflection)
     {
@@ -1281,7 +1289,9 @@ void B_OpenGLRasterDevice::ResetTransformation()
 {
     this->transformations--;
     if (this->transformations != 0)
+    {
         return;
+    }
     glCallList(GL_LIST_END_2D);
     if (this->BWRender != 0 && !this->ModeReflection)
     {

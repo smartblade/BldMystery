@@ -495,7 +495,9 @@ int GetNetState()
     if (gbl_net->is_net_game())
     {
         if (gbl_net->is_server())
+        {
             return 1;
+        }
 
         return 2;
     }

@@ -34,7 +34,9 @@ public:
     void Clear()
     {
         if (num_alloc == 0)
+        {
             return;
+        }
         delete [] elements;
         elements = NULL;
         size = 0;
@@ -178,7 +180,9 @@ public:
     void Remove(unsigned int index, int deleteItem)
     {
         if (index >= this->size)
+        {
             return;
+        }
         if (deleteItem)
         {
             delete this->elements[index];
@@ -220,7 +224,9 @@ public:
     void Clear(int deleteItems)
     {
         if (num_alloc == 0)
+        {
             return;
+        }
         if (deleteItems)
         {
             for(unsigned int i = 0; i < size; i++)
@@ -239,7 +245,9 @@ public:
         for (unsigned int i = 0; i < this->size; i++)
         {
             if (id == this->elements[i]->Id())
+            {
                 return this->elements[i];
+            }
         }
         return NULL;
     }
@@ -249,7 +257,9 @@ public:
         for (unsigned int i = 0; i < this->size; i++)
         {
             if (id == this->elements[i]->Id())
+            {
                 return i;
+            }
         }
         return -1;
     }

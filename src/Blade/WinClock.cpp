@@ -103,6 +103,8 @@ cpuid_checked:
 double B_WinClock::GetSystemTime()
 {
     if (this->hasProcessorTimer)
+    {
         return this->processorTimer->GetTime();
+    }
     return timeGetTime() / 1000.0;
 }

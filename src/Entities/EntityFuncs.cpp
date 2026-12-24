@@ -145,7 +145,9 @@ B_Entity *CreateEntity(
 int DeleteEntity(const char *name)
 {
     if (B_world.RemoveEntity(name, true))
+    {
         return 1;
+    }
     return -1;
 }
 
@@ -3067,7 +3069,9 @@ int IsValidEntity(const char *entity_name)
 {
     B_Entity *entity = GetEntity(entity_name);
     if (entity == NULL)
+    {
         return false;
+    }
     return true;
 }
 

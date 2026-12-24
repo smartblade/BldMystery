@@ -20,7 +20,9 @@
 B_Sound *CreateSound(const char *file_name, const char *sound_name)
 {
     if (gbl_sound_device == NULL)
+    {
         return &no_sound;
+    }
     return gbl_sound_device->CreateSound(
         file_name, sound_name, 1000.0f, 15000.0f, 1.0f, 1.0f, 1.0f);
 }
@@ -563,7 +565,9 @@ int SetSoundIntProperty(int property_kind, B_Sound *sound, int value)
 {
     assert(sound);
     if (gbl_sound_device == NULL)
+    {
         return false;
+    }
     switch (property_kind)
     {
         case SND_INT_SEND_NOTIFY:

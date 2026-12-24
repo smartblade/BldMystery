@@ -120,7 +120,9 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
             position + 1650.0 * direction + 1000.0 * yDirection,
             5000.0, &topFloorPos, 750.0)
     )
+    {
         return false;
+    }
     double climbH = personEntity->GetFloorHeight(NULL, NULL) - topFloorPos.y;
     B_Vector leftHandPos, rightHandPos, topPersonPos;
     if (
@@ -130,7 +132,9 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
         B_BipedAction *highClmbAction = personEntity->data->actions.Find(
             "clmb_high_1h");
         if (highClmbAction == NULL)
+        {
             return false;
+        }
         double leanTime = highClmbAction->GetEventTime("Lean_Clmb");
         if (leanTime == -1.0)
         {
@@ -218,7 +222,9 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
         B_BipedAction *medClmbAction = personEntity->data->actions.Find(
             "clmb_medium_1h");
         if (medClmbAction == NULL)
+        {
             return false;
+        }
         double leanTime = medClmbAction->GetEventTime("Lean_Clmb");
         if (leanTime == -1.0)
         {
@@ -283,7 +289,9 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
         B_BipedAction *medLowClmbAction = personEntity->data->actions.Find(
             "clmb_medlow_1h");
         if (medLowClmbAction == NULL)
+        {
             return false;
+        }
         B_BipedData *bipedData = personEntity->data;
         double leanTime = medLowClmbAction->GetEventTime("Lean_Clmb");
         B_Vector footRelPos, lFootRelPos, rFootRelPos, leanRelPos, endRelPos;
@@ -311,7 +319,9 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
         endRelPos -= footRelPos;
         B_Vector lowClmbTopFloorPos;
         if (!FindLowClimbingTopPos(position, topFloorPos, &lowClmbTopFloorPos))
+        {
             return false;
+        }
         topFloorPos = lowClmbTopFloorPos;
         climbH = personEntity->GetFloorHeight(NULL, NULL) - topFloorPos.y;
         if (

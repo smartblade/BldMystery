@@ -94,16 +94,24 @@ bool B_WinApp::InitWindow()
     this->windowClass.hInstance = this->module;
     this->windowClass.style = CS_OWNDC;
     if (this->winProc != NULL)
+    {
         this->windowClass.lpfnWndProc = this->winProc;
+    }
     else
+    {
         this->windowClass.lpfnWndProc = ::WindowProcedure;
+    }
     this->windowClass.cbClsExtra = 0;
     this->windowClass.cbWndExtra = 0;
     if (!RegisterClass(&this->windowClass))
+    {
         return false;
+    }
     this->window = this->NewWindowForClientRectangle();
     if (this->window == NULL)
+    {
         return false;
+    }
     ShowWindow(this->window, SW_HIDE);
     UpdateWindow(this->window);
     return true;
@@ -192,7 +200,9 @@ bool B_WinApp::Start()
         this->ExitWithError("Blade", "No se ha podido inicializar Blade.");
     }
     if (!B_App::Start())
+    {
         return false;
+    }
     if (this->startPath != defaultStartPath)
     {
         SetCurrentDirectory(this->startPath);
@@ -394,7 +404,9 @@ bool B_WinApp::ProcessEvents()
     static int counter = 0;
 
     if (!this->mouseAcquired)
+    {
         Sleep(50);
+    }
 
     if (counter == 60)
     {
@@ -568,7 +580,9 @@ LRESULT B_WinApp::WindowProcedure(
             return true;
         case WM_ACTIVATEAPP:
             if (IsDedicatedServer())
+            {
                 break;
+            }
             if ((B_3D_raster_device != NULL) &&
                 (B_3D_raster_device->ClassId() == B_RASTER_CID_3DFX))
             {
@@ -628,7 +642,9 @@ LRESULT B_WinApp::WindowProcedure(
         {
             int menuId = LOWORD(wParam);
             if (menuId != 40001/*File->Exit*/)
+            {
                 break;
+            }
             PostQuitMessage(0);
             break;
         }
@@ -726,7 +742,9 @@ LRESULT CALLBACK WindowProcedure(
 {
     B_WinApp *App = GetWinApplication();
     if (App != NULL)
+    {
         return App->WindowProcedure(hwnd, uMsg, wParam, lParam);
+    }
     return DefWindowProc(hwnd, uMsg, wParam, lParam);
 }
 
@@ -751,7 +769,9 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     assert(App);
 
     if (!App->Start())
+    {
         return 0;
+    }
 
     MarkNetMapSet();
     for(;;)

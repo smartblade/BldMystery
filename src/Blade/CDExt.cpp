@@ -13,7 +13,9 @@
 int PlayCDTrack(int ntrack)
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->PlayCDTrack(ntrack);
+    }
     return 0;
 }
 
@@ -26,7 +28,9 @@ int PlayCDTrack(int ntrack)
 int nCDTracks()
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->nCDTracks();
+    }
     return 0;
 }
 
@@ -39,7 +43,9 @@ int nCDTracks()
 int CDLenght()
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->CDLenght();
+    }
     return 0;
 }
 
@@ -52,7 +58,9 @@ int CDLenght()
 int CDTrackLenght(int ntrack)
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->CDTrackLenght(ntrack);
+    }
     return 0;
 }
 
@@ -65,7 +73,9 @@ int CDTrackLenght(int ntrack)
 int CDPresent()
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->CDPresent();
+    }
     return 0;
 }
 
@@ -78,7 +88,9 @@ int CDPresent()
 int CDStop()
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->CDStop();
+    }
     return 0;
 }
 
@@ -91,7 +103,9 @@ int CDStop()
 int CDPause()
 {
     if (cdPlayer != NULL)
+    {
         return cdPlayer->CDPause();
+    }
     return 0;
 }
 

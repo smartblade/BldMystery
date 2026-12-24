@@ -946,7 +946,9 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
     }
 
     if (B_3D_raster_device)
+    {
         B_3D_raster_device->unknown084();
+    }
 
     for(i = 0; i < atms->size; i++)
     {
