@@ -27,7 +27,6 @@ int CheckErrors = 3;
 PyObject *CallPythonObject(PyObject *func, PyObject *args)
 {
     PyObject *result = nullptr;
-
     return result;
 }
 #endif

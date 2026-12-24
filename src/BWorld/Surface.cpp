@@ -96,7 +96,6 @@ B_Surface *ReadSurface(B_IDataFile &file)
 {
     B_Surface *surface;
     unsigned long classID;
-
     file >> classID;
     switch (classID)
     {

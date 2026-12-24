@@ -498,10 +498,8 @@ int GetNetState()
         {
             return 1;
         }
-
         return 2;
     }
-
     return 0;
 }
 
@@ -540,12 +538,9 @@ boolean StartServer(
 )
 {
     bool status;
-
     status = gbl_net->start_server(game_name, player_name, max_players, TCP != FALSE);
-
     strcpy(net_game_name, (game_name + 3));
     gbl_net_max_players = max_players - 1;
-
     return status;
 }
 
@@ -580,11 +575,8 @@ boolean GetBrowseResult(int index, bld_server_info *info)
 boolean JoinSession(int index, const char *player_name)
 {
     bool status;
-
     ResetClientMapName();
-
     status = gbl_net->join_session(index, player_name);
-
     return status;
 }
 

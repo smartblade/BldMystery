@@ -211,7 +211,6 @@ B_Name B_Name::Right(unsigned int count) const
     {
         count = len;
     }
-
     B_Name result(count);
     strncpy(result.string, string + (len - count), count);
     return result;
@@ -231,7 +230,6 @@ B_Name B_Name::Left(unsigned int count) const
     {
         count = len;
     }
-
     B_Name result(count);
     strncpy(result.string, string, count);
     return result;

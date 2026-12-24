@@ -60,7 +60,6 @@ B_ODataFile &operator <<(B_ODataFile &file, B_Color const &color)
 #ifndef BLD_NATIVE
 void B_Color::MakeCons()
 {
-
 }
 #endif
 

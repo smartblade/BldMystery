@@ -194,7 +194,6 @@ HWND B_WinApp::NewWindowForClientRectangle()
 bool B_WinApp::Start()
 {
     static char defaultStartPath[] = "";
-
     if (!this->InitWindow())
     {
         this->ExitWithError("Blade", "No se ha podido inicializar Blade.");
@@ -334,16 +333,12 @@ void B_WinApp::LoadLevel(const char *map)
     char buffer[260];
     double timeBefore, timeAfter;
     static int loadLevelCounter = 0;
-
     timeBefore = timeGetTime();
-
     this->mapName = GetNetMap(map);
     map = this->mapName;
-
     GetCurrentDirectory(sizeof(buffer), buffer);
     mout << buffer;
     mout << "\n";
-
     if (loadLevelCounter)
     {
         SetCurrentDirectory(vararg("..\\%s", map));
@@ -352,17 +347,14 @@ void B_WinApp::LoadLevel(const char *map)
     {
         SetCurrentDirectory(vararg("..\\Maps\\%s", map));
     }
-
     GetCurrentDirectory(sizeof(buffer), buffer);
     mout << buffer;
     mout << "\n";
-
     if (gbl_sound_device)
     {
         gbl_sound_device->unknown08 = 1;
         gbl_sound_device->unknown0C = 1;
     }
-
     if (gbl_net->is_net_game())
     {
         if (gbl_net->is_server())
@@ -378,13 +370,10 @@ void B_WinApp::LoadLevel(const char *map)
     else
     {
         loadLevelCounter++;
-
         B_App::LoadLevel("Cfg.py");
     }
-
     timeAfter = timeGetTime();
     mout << vararg("Load Time = %f\n", (timeAfter - timeBefore)/1000.0);
-
     if (gbl_sound_device)
     {
         gbl_sound_device->unknown08 = 0;
@@ -402,18 +391,15 @@ void B_WinApp::LoadLevel(const char *map)
 bool B_WinApp::ProcessEvents()
 {
     static int counter = 0;
-
     if (!this->mouseAcquired)
     {
         Sleep(50);
     }
-
     if (counter == 60)
     {
         SetWindowText(this->window, vararg("%s %.1f", "Blade", this->FPS20));
         counter = 0;
     }
-
     counter++;
     return B_App::ProcessEvents();
 }
@@ -760,25 +746,19 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     B_App *App;
     char *cmd;
     MSG msg;
-
     cmd = lpCmdLine;
-
     LoadNetModule("NetBlade\\Netblade.dll");
     App = CreateApplication(hInstance, nCmdShow, cmd);
-
     assert(App);
-
     if (!App->Start())
     {
         return 0;
     }
-
     MarkNetMapSet();
     for(;;)
     {
         if (PeekMessage(&msg, NULL, WM_NULL, WM_NULL, PM_REMOVE))
         {
-
             if (msg.message == WM_QUIT)
             {
                 App->End();
@@ -794,7 +774,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
         else
         {
             App->ProcessEvents();
-
             OnEvent(0, 0xbff00000);
         }
     }
@@ -810,7 +789,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
 int B_WinApp::LoadRasterDLL(const char *rasterDllName)
 {
     static char getIniSettings[] = "";
-
     this->rasterLibraryName = vararg("Raster\\%s", rasterDllName);
     this->rasterLibrary = LoadLibrary(this->rasterLibraryName.String());
     if (this->rasterLibrary != NULL)
@@ -858,7 +836,6 @@ int B_WinApp::LoadRasterDLL(const char *rasterDllName)
 int B_WinApp::SetDirMap(const char *map)
 {
     char buffer[260];
-
     GetCurrentDirectory(sizeof(buffer), buffer);
     mout << buffer;
     mout << "\n";

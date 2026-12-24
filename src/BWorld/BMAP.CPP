@@ -102,7 +102,6 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 {
     unsigned int numSurfaces;
     B_Name atmosphereName;
-
     file >> atmosphereName;
     sector.atmosphere = B_3D_raster_device->GetAtmosphere(atmosphereName);
     file >> sector.lights;

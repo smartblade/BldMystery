@@ -41,7 +41,6 @@ B_BitMap24::B_BitMap24(const B_BitMap24 &that)
 #ifndef BLD_NATIVE
 void B_BitMap24::ClearBitMap24Data()
 {
-
 }
 #endif
 
@@ -179,7 +178,6 @@ B_ODataFile &operator <<(B_ODataFile &file, B_BitMap24 const &bitMap)
 #ifndef BLD_NATIVE
 void B_BitMap24::EscribeArchivoRAW(const char *) const
 {
-
 }
 #endif
 

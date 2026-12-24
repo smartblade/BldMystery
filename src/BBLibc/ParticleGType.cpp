@@ -30,7 +30,6 @@ int gbl_loading_packed;
 #ifndef BLD_NATIVE
 B_RDataLight::B_RDataLight()
 {
-
 }
 #endif
 
@@ -43,7 +42,6 @@ B_RDataLight::B_RDataLight()
 #ifndef BLD_NATIVE
 B_RDataLight::B_RDataLight(float a, float b, float c, float d)
 {
-
 }
 #endif
 
@@ -61,7 +59,6 @@ void B_RDataLight::Interp(
     B_RDataLight &end
 )
 {
-
 }
 #endif
 
@@ -168,7 +165,6 @@ B_ParticleGType::B_ParticleGType(
 )
     : B_NamedObj(new_type), duration(duration), bmpHandle(-1), operation_type(operation_type)
 {
-
 }
 #endif
 

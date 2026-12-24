@@ -862,7 +862,6 @@ int SetDefaultMass(const char *entity_kind, double mass)
         }
     }
     foundElement = NULL;
-
 after_search:
     if (foundElement)
     {
@@ -922,7 +921,6 @@ int SetDefaultMaterial(const char *entity_kind, const char *material)
         }
     }
     foundElement = NULL;
-
 after_search:
     if (foundElement)
     {
@@ -1145,7 +1143,6 @@ void AnmAddEvent(const char *anm_name, const char *event_name, double event_fram
         }
     }
     foundAnim = NULL;
-
 after_search:
     if (foundAnim == NULL)
     {
@@ -1176,7 +1173,6 @@ void AnmDelEvent(const char *anm_name, const char *event_name)
         }
     }
     foundAnim = NULL;
-
 after_search:
     if (foundAnim != NULL)
     {
@@ -1203,7 +1199,6 @@ void AnmClearEvents(const char *anm_name)
         }
     }
     foundAnim = NULL;
-
 after_search:
     if (foundAnim != NULL)
     {
@@ -1230,7 +1225,6 @@ double AnmGetEventFrame(const char *anm_name, const char *event_name)
         }
     }
     foundAnim = NULL;
-
 after_search:
     if (foundAnim != NULL)
     {
@@ -1265,7 +1259,6 @@ int AddParticleGType(
             }
         }
         foundIndex = -1;
-
 after_search:
         found = (foundIndex != -1);
     }
@@ -2101,7 +2094,6 @@ int CreateTriggerSector(
     assert(TS);
     char *name = TS->Id().String();
     assert(name);
-
     bool found;
     {
         B_TriggerSector *foundElement;

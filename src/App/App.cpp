@@ -726,41 +726,26 @@ void B_App::CloseLevel(const char *statement, const char *newMap)
 void B_App::LoadLevel(const char *script)
 {
     B_CameraEntity *camera;
-
     this->SetAppMode("Game");
-
     this->InitPythonPath();
-
     this->clock1->Reset();
-
     this->time = 0.0;
-
     this->clock1->StopTime();
-
     this->unknownPtrForCamera = NUM_3F266666;
-
     B_world.unknown_00439F5D();
-
     this->player1 = NULL;
-
     if (!this->camera)
     {
         camera = new B_CameraEntity(0, "Camera");
-
         this->camera = camera;
         this->camera->unknownPtrFromApplication = &this->unknownPtrForCamera;
     }
-
     this->camera->unknownValueFromApplication = this->unknownPtrForCamera;
     this->b001C = true;
-
     this->RunPythonFile(script);
-
     this->viewPose.setPosition(B_world.initial_point_position);
     this->viewPose.setOrientation(B_world.initial_point_orientation);
-
     this->PrepareLevel();
-
     if (!gbl_net->is_net_game() || gbl_net->is_server())
     {
         this->player1 = B_world.GetEntity(PLAYER);
@@ -768,12 +753,9 @@ void B_App::LoadLevel(const char *script)
         {
             this->ExitWithError("Error", "Player1 not declared in pj.py");
         }
-
         this->camera->unknown_004EB1AA(this->player1);
-
         this->camera->unknownPtrFromApplication = &this->unknownPtrForCamera;
         this->camera->unknownValueFromApplication = this->unknownPtrForCamera;
-
         this->client = NULL;
     }
     else
@@ -823,7 +805,6 @@ void B_App::ReadLevel(const char * file_name)
 {
     double timeBefore, timeAfter;
     char itemKind[256], itemName[256];
-
     mout << vararg("Abriendo archivo csv.dat\n");
     timeBefore = timeGetTime();
     ReadCSV("..\\csv.dat", &B_csvs);
@@ -831,17 +812,14 @@ void B_App::ReadLevel(const char * file_name)
     mout << vararg(
         "csv.dat loaded (%f seconds).\n",
         (timeAfter - timeBefore)/1000.0);
-
     timeBefore = timeAfter;
     mout << vararg("Abriendo archivo %s", file_name);
-
     FILE *file = fopen(file_name, "r");
     if (file == NULL)
     {
         mout << "No se puede abrir archivo\n";
         return;
     }
-
     int status = fscanf(file, "%s -> %s", itemKind, itemName);
     while ((status != 0) && (status != EOF))
     {
@@ -1275,9 +1253,7 @@ int B_App::SetAutoGenTexture(const char *textureName, int textureEffect)
 bool B_App::RunPythonFile(const char *file_name)
 {
     FILE *file;
-
     file = fopen(file_name, "rt");
-
     if (!file)
     {
         mout << vararg("No se ha podido encontrar %s\n", file_name);
@@ -1295,7 +1271,6 @@ bool B_App::RunPythonFile(const char *file_name)
         PyErr_Clear();
     }
     fclose(file);
-
     return TRUE;
 }
 
@@ -1311,7 +1286,6 @@ void B_App::ReadArguments(const char *args)
     static char defaultMapName[] = "";
     static char defaultRasterName[] = "";
     static char defaultSoundDeviceId[] = "";
-
     assert(args);
     this->StringSplit(args, " -", &this->arguments);
     for(unsigned int i = 0; i < this->arguments.size; i++)
@@ -1685,10 +1659,8 @@ int B_App::GetMutilationLevel()
 int B_App::LoadWorld(const char *file_name)
 {
     double timeBefore, timeAfter;
-
     mout << vararg("About to load World %s.\n", file_name);
     timeBefore = timeGetTime();
-
     B_IDataFile *file = new B_IDataFile(file_name, O_BINARY);
     if (!file->OK())
     {
@@ -1697,37 +1669,28 @@ int B_App::LoadWorld(const char *file_name)
     }
     *file >> &B_world;
     delete file;
-
     timeAfter = timeGetTime();
-
     mout << vararg(
         "World %s loaded (%f seconds).\n",
         file_name,
         (timeAfter - timeBefore)/1000.0
     );
-
     B_world.world_file_name = B_Name(file_name);
-
     if (gbl_sound_device)
     {
         mout << "About to set world size for sound device\n";
-
         timeBefore = timeGetTime();
-
         gbl_sound_device->set_world_size(
             B_world.octTree.m_center.x, B_world.octTree.m_center.y,
             B_world.octTree.m_center.z, B_world.octTree.m_halfSize,
             5000.0);
-
         timeAfter = timeGetTime();
         mout << vararg(
             "set world size done (%f seconds).\n",
             (timeAfter - timeBefore)/1000.0
         );
     }
-
     mout << "OK!\n";
-
     return 1;
 }
 

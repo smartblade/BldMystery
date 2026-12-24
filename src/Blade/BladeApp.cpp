@@ -13,7 +13,6 @@ B_App *CreateApplication(HINSTANCE module, int nCmdShow, char *cmdLine)
 {
     B_BladeApp *new_application = new B_BladeApp(module, nCmdShow, cmdLine);
     gbl_application = new_application;
-
     return gbl_application;
 }
 

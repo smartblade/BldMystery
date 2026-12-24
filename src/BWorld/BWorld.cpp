@@ -918,7 +918,6 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
 {
     unsigned int num_lights;
     unsigned int i;
-
     world->lastTime = 0;
     B_Array<atmosphere_t> *atms = &world->atmospheres;
     if (atms->num_alloc != 0)
@@ -944,21 +943,17 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
             file >> atms->elements[i];
         }
     }
-
     if (B_3D_raster_device)
     {
         B_3D_raster_device->unknown084();
     }
-
     for(i = 0; i < atms->size; i++)
     {
         atmosphere_t *atm = (atmosphere_t *)atms->elements[i];
         B_3D_raster_device->AddAtmosphere(atm->Id(), atm->color, atm->intensity);
     }
-
     file >> gbl_world_points;
     file >> world->map;
-
     B_Array<light_t> *lights = &world->lights;
     if (lights->num_alloc != 0)
     {
@@ -972,9 +967,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
         lights->size = 0;
         lights->num_alloc = 0;
     }
-
     file >> num_lights;
-
     for(i = 0; i < num_lights; i++)
     {
         light_t *light = read_light(&file);
@@ -1000,23 +993,18 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
         lights->elements[i] = light;
         lights->size++;
     }
-
     for(i = 0; i < num_lights; i++)
     {
         light_t *light = world->lights.elements[i];
         light->unknown008();
     }
-
     file >> world->initial_point_position >> world->initial_point_orientation;
-
     for(i = 0; i < world->map.size; i++)
     {
         B_MapSector *sector = world->map.elements[i];
         file >> sector->groupId;
     }
-
     world->octTree.Build(world->map, 5000.0);
-
     return file;
 }
 

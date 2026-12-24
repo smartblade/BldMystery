@@ -126,7 +126,6 @@ B_Resource *B_ResourceLocation::GetResource(unsigned short resourceId)
 #ifndef BLD_NATIVE
 B_ResourceManager::B_ResourceManager()
 {
-
 }
 #endif
 
@@ -139,7 +138,6 @@ B_ResourceManager::B_ResourceManager()
 #ifndef BLD_NATIVE
 B_ResourceManager::~B_ResourceManager()
 {
-
 }
 #endif
 
@@ -152,7 +150,6 @@ B_ResourceManager::~B_ResourceManager()
 #ifndef BLD_NATIVE
 void B_ResourceManager::Clean()
 {
-
 }
 #endif
 
@@ -256,13 +253,11 @@ B_Resource *B_ResourceManager::GetResource(
     // TODO Implement
     unsigned short id = resourceId;
     const B_Name &resourceName = name;
-
     // Check if the resourceId is valid
     if (resources_[id] == 0)
     {
         return nullptr;
     }
-
     return nullptr;
 }
 #endif

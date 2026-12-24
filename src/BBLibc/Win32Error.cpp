@@ -14,15 +14,11 @@
 void OutputWin32Error(const char *message)
 {
     unsigned int errorCode = GetLastError();
-
     mout << message;
-
     LPSTR errorString = nullptr;
     FormatMessage(
         FORMAT_MESSAGE_ALLOCATE_BUFFER | FORMAT_MESSAGE_FROM_SYSTEM,
         nullptr, errorCode, 0x400, (LPSTR)&errorString, 0, nullptr);
-
     mout << errorString;
-
     LocalFree(errorString);
 }
