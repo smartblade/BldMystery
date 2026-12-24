@@ -49359,10 +49359,6 @@ l0043027A: mov eax, dword ptr [ebp+008h]
            pop ebp
            ret
 l004301D3 ENDP
-;
-;* Call:
-; 00439A36 
-;
            call l00430281; Implemented in c++ code
 ;
 ;* Call:
@@ -49592,10 +49588,6 @@ l0043051A: mov esp, ebp
            pop ebp
            ret
 l00430323 ENDP
-;
-;* Call:
-; 0043A3CD, 0043A5E2 
-;
            call l0043051E; Implemented in c++ code
 ;
 ;* Call:
@@ -52588,20 +52580,8 @@ l00432E55 ENDP
            mov esp, ebp
            pop ebp
            ret
-;
-;* Call:
-; 0045C2A9, 0045C2DF, 0045C859, 0045C96D, 0045CA2B, 0045CB0B 
-;
            call l00433D1D; Implemented in c++ code
-;
-;* Call:
-; 00437B2C, 00437BD8 
-;
            call l00433D2E; Implemented in c++ code
-;
-;* Call:
-; 0043801B 
-;
            call l00433DD5; Implemented in c++ code
 ;
 ;* Call:
@@ -56824,65 +56804,17 @@ l00437538: mov eax, 000000001h
            pop ebp
            ret 0000Ch
 l00436F45 ENDP
-;
-;* Call:
-; 0045C2F0 
-;
            call l00437545; Implemented in c++ code
-;
-;* Call:
-; 0045C873 
-;
            call l00437566; Implemented in c++ code
-;
-;* Call:
-; 0045CB25 
-;
            call l004375A0; Implemented in c++ code
-;
-;* Call:
-; 00437B72 
-;
            call l004375D0; Implemented in c++ code
-;
-;* Call:
-; 0045C98B 
-;
            call l00437A40; Implemented in c++ code
-;
-;* Call:
-; 0045CA71 
-;
            call l00437AA8; Implemented in c++ code
-;
-;* Call:
-; 0045C3C5 
-;
            call l00437AEB; Implemented in c++ code
-;
-;* Call:
-; 00437F5C 
-;
            call l00437B82; Implemented in c++ code
-;
-;* Call:
-; 00437FAE 
-;
            call l00437ED2; Implemented in c++ code
-;
-;* Call:
-; 0045C150 
-;
            call l00437F18; Implemented in c++ code
-;
-;* Call:
-; 0045C1EC 
-;
            call l00437F67; Implemented in c++ code
-;
-;* Call:
-; 0042E284, 0043071A 
-;
            call l00437FB9; Implemented in c++ code
 ;
            int 03h
