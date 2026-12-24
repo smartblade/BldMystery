@@ -19,6 +19,12 @@ public:
     B_MapSector *sector;
 };
 
+class unknown018_element
+{
+public:
+    virtual void unknown000(void *arg) = 0;
+};
+
 class B_SectorLights
 {
 public:
@@ -220,7 +226,7 @@ public:
     );
 
 private:
-    B_Array<void> unknown018;
+    B_Array<unknown018_element> unknown018;
     int unknown030;
 };
 
