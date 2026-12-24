@@ -41,6 +41,44 @@ public:
         num_alloc = 0;
     }
 
+    void Remove(unsigned int index)
+    {
+        if (index >= this->size)
+            return;
+        if (this->size == 1)
+        {
+            delete [] this->elements;
+            this->elements = NULL;
+            this->size = 0;
+            this->num_alloc = 0;
+            return;
+        }
+        if (this->num_alloc >= (this->size + this->increment - 1))
+        {
+            this->num_alloc -= this->increment;
+            TYPE *elements = new TYPE[this->num_alloc];
+            unsigned int i;
+            for (i = 0; i < index; i++)
+            {
+                elements[i] = this->elements[i];
+            }
+            for (i = index + 1; i < this->size; i++)
+            {
+                elements[i - 1] = this->elements[i];
+            }
+            delete [] this->elements;
+            this->elements = elements;
+        }
+        else
+        {
+            for (unsigned int i = index + 1; i < this->size; i++)
+            {
+                this->elements[i - 1] = this->elements[i];
+            }
+        }
+        this->size--;
+    }
+
     void Resize(unsigned int newSize, int keepElements)
     {
         int newAlloc =

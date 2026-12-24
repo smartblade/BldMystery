@@ -2,6 +2,7 @@
 #include <Physics/PhysicsTemplate.h>
 #include <BBLibc/NDataBase.h>
 #include <BBLibc/ObjDscr.h>
+#include <math.h>
 
 
 /*
@@ -141,11 +142,40 @@ double B_RigidBody::unknown_method018()
 * Entry point:            0x004AB352
 * VC++ mangling:          ?unknown_method020@B_RigidBody@@UAEXXZ
 */
-#ifndef BLD_NATIVE
+
 void B_RigidBody::unknown_method020()
 {
+    int steps = static_cast<int>(
+        floor(
+            (this->unknownField0D8 - this->unknownField0C8) / this->timeStep
+        )
+    );
+    this->unknownField0C8 += this->timeStep * steps;
+    this->linearImpulse += steps * this->timeStep * this->gravity;
+    this->pose = this->solid->pose;
+    this->unknownField0C0 = this->unknownField0D8;
+    this->pose.InvertRigid(this->inverseInertiaWorld);
+    this->inverseInertiaWorld =
+        this->inverseInertiaWorld *
+        this->solid->resource->unknownField1B0 *
+        this->pose *
+        B_Matrix(
+            1.0 / (this->mass * (this->solid->scale * this->solid->scale))
+        );
+    this->worldCenterOfMass =
+        this->solid->resource->centerOfMass * this->pose;
+    if (this->solid->pairs.size != 0)
+    {
+        for (int i = this->solid->pairs.size - 1; i >= 0; i--)
+        {
+            if (this->solid->pairs.elements[i].active == 0)
+            {
+                this->solid->pairs.Remove(i);
+            }
+        }
+    }
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -165,12 +195,70 @@ void B_RigidBody::unknown_method01C(double unknown)
 * Entry point:            0x004AB806
 * VC++ mangling:          ?unknown_method024@B_RigidBody@@UAEHN@Z
 */
-#ifndef BLD_NATIVE
+
 int B_RigidBody::unknown_method024(double time)
 {
-    return 0;
+    if (time == this->unknownField0D8)
+    {
+        return 0;
+    }
+    B_Vector delta = this->worldCenterOfMass - this->previousCenterOfMass;
+    if (delta * delta > 10000.0)
+    {
+        this->previousCenterOfMass = this->worldCenterOfMass;
+        this->unknownField0E0 = time;
+    }
+    this->solid->contacts.Clear();
+    this->unknownField0D8 = time;
+    double deltaTime = this->unknownField0D8 - this->unknownField0C0;
+    int steps = static_cast<int>(
+        floor((time - this->unknownField0C8) / this->timeStep - 1.0)
+    );
+    double partial = 0.0;
+    double gravityTime = 0.0;
+    if (steps >= 0)
+    {
+        // the binary declares new variables here, gravityTime stays 0
+        double partial =
+            this->unknownField0D8 - this->unknownField0C8 -
+            (steps + 1) * this->timeStep;
+        double gravityTime =
+            (steps + 1) * (steps * this->timeStep + partial + partial) * 0.5;
+    }
+    double rotationSpeed = this->angularImpulse.Length();
+    if (rotationSpeed > 1e-06)
+    {
+        this->solid->SetPose(
+            &(
+                this->pose *
+                B_Matrix(-this->worldCenterOfMass) *
+                B_Matrix(
+                    this->angularImpulse / rotationSpeed,
+                    rotationSpeed * deltaTime
+                ) *
+                B_Matrix(
+                    this->worldCenterOfMass +
+                    this->linearImpulse * deltaTime +
+                    gravityTime * this->gravity
+                )
+            )
+        );
+    }
+    else
+    {
+        this->solid->SetPose(
+            &(
+                this->pose *
+                B_Matrix(
+                    this->linearImpulse * deltaTime +
+                    gravityTime * this->gravity
+                )
+            )
+        );
+    }
+    return 1;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
