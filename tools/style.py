@@ -9,6 +9,7 @@ Rules:
     braces    opening braces are on separate lines
     body      bodies of if, else, for and while are in braces, also a
               single statement
+    blank     there are no blank lines inside procedures
     newline   files end with a single newline
     trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
@@ -47,10 +48,10 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, body,
-                  newline, trailing, wrap, indent, once, label, assign,
-                  stream, string, join, void or parameters ('check' checks
-                  all rules without it, 'fix' requires it and doesn't apply
-                  wrap, indent and string)
+                  blank, newline, trailing, wrap, indent, once, label,
+                  assign, stream, string, join, void or parameters ('check'
+                  checks all rules without it, 'fix' requires it and doesn't
+                  apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -90,8 +91,8 @@ REPEATED_HEADERS = [
 ]
 
 RULES = (
-    "pointer", "braces", "body", "newline", "trailing", "wrap", "indent",
-    "once", "label", "assign", "stream", "string", "join", "void",
+    "pointer", "braces", "body", "blank", "newline", "trailing", "wrap",
+    "indent", "once", "label", "assign", "stream", "string", "join", "void",
     "parameters")
 
 # Words after which '*' and '&' are operators of expressions
@@ -500,6 +501,51 @@ def _fix_body(lines):
         result.extend(
             sorted(after[index], key=lambda brace: -len(brace.text)))
     return result
+# Rule 'blank'
+
+# The end of a header of a procedure: its parameters, 'const' or the last
+# initializer of its initializer list
+_PROCEDURE_HEADER_END_REGEXP = re.compile(r"(?:\)|\bconst)$")
+
+
+def _procedure_bodies(lines):
+    """(open, close) of the lines of the braces of the bodies of
+    procedures: a block opened by '{' on its own line after the header of
+    a procedure, not inside another procedure."""
+    bodies = []
+    blocks = []
+    previous = ""
+    for index, code in _code_lines(lines):
+        for char in code:
+            if char == "{":
+                is_procedure = (
+                    not any(is_body for is_body, _ in blocks) and
+                    code == "{" and
+                    _PROCEDURE_HEADER_END_REGEXP.search(previous) is not None)
+                blocks.append((is_procedure, index))
+            elif char == "}" and blocks:
+                is_procedure, opening = blocks.pop()
+                if is_procedure:
+                    bodies.append((opening, index))
+        previous = code
+    return bodies
+
+
+def _blank_lines_inside_procedures(lines):
+    for opening, closing in _procedure_bodies(lines):
+        for index in range(opening + 1, closing):
+            if not lines[index].text.strip():
+                yield index
+
+
+def _check_blank(lines):
+    for index in _blank_lines_inside_procedures(lines):
+        yield index, "blank line inside a procedure"
+
+
+def _fix_blank(lines):
+    removed = set(_blank_lines_inside_procedures(lines))
+    return [line for i, line in enumerate(lines) if i not in removed]
 
 
 def _check_newline(lines):
@@ -1410,6 +1456,7 @@ _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
     "body": _check_body,
+    "blank": _check_blank,
     "newline": _check_newline,
     "trailing": _check_trailing,
     "wrap": _check_wrap,
@@ -1427,6 +1474,7 @@ _FIXES = {
     "pointer": _fix_pointer,
     "braces": _fix_braces,
     "body": _fix_body,
+    "blank": _fix_blank,
     "newline": _fix_newline,
     "trailing": _fix_trailing,
     "once": _fix_once,
