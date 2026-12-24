@@ -199,6 +199,11 @@
   }
   ```
 
+- Fields are initialized in the initializer list of a constructor, not
+  assigned in its body, unless their values depend on the statements of
+  the body: `names(new B_Array<B_Name>(32))`, not
+  `this->names = new B_Array<B_Name>(32);`.
+
 ## Long lines
 
 Lines are not longer than 80 characters. A statement, a declaration or a
