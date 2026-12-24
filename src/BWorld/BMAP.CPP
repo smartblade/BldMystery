@@ -1258,9 +1258,9 @@ B_BreakSectorAux *B_MapSector::GetBreakData()
 
 B_BreakSectorAux::B_BreakSectorAux()
 :
-    positions(32)
+    positions(32),
+    names(new B_Array<B_Name>(32))
 {
-    this->names = new B_Array<B_Name>(32);
 }
 
 
