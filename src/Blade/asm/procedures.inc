@@ -1258,6 +1258,8 @@ externdef ??1B_ContactList@@QAE@XZ: near
 l004ABF07 equ ??1B_ContactList@@QAE@XZ
 externdef ?Clear@B_ContactList@@QAEXXZ: near
 l004AC1B9 equ ?Clear@B_ContactList@@QAEXXZ
+externdef ?AddPoint@B_ContactList@@QAEXABVB_Vector@@0HPAX@Z: near
+l004AC327 equ ?AddPoint@B_ContactList@@QAEXABVB_Vector@@0HPAX@Z
 externdef _newExclusionGroupId: near
 l004AC6C2 equ _newExclusionGroupId
 externdef ??0B_PhysicsTemplate@@QAE@ABVB_Name@@@Z: near
