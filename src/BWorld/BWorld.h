@@ -12,7 +12,7 @@
 #include <Hash.h>
 #include <Physics/PhysicsManager.h>
 #include <AnalyticGeometry/Vector.h>
-#include <bld_python.h>
+#include <Python.h>
 
 
 class B_ViewPose;
@@ -120,8 +120,11 @@ class B_TriggerSector : public B_NamedObj
 {
 public:
     B_TriggerSector(
-        const char *trigger_sector_name, const char *group_name,
-        float floor_height, float roof_height)
+        const char *trigger_sector_name,
+        const char *group_name,
+        float floor_height,
+        float roof_height
+    )
     :
     B_NamedObj(trigger_sector_name)
     {
@@ -164,7 +167,28 @@ public:
     int SetTime(double time);
     void GoToTime(double time);
     void AddScheduledFunc(
-        double time, PyObject *func, PyObject *args, const char *name);
+        double time,
+        PyObject *func,
+        PyObject *args,
+        const char *name
+    );
+    void AddScheduledFunc(
+        double time,
+        ScheduledNativeFunc nativeFunc,
+        void *nativeArg,
+        const char *name
+    );
+    void RemoveScheduledFunc(const char *name);
+    void ClearScheduledFuncs();
+    void RunScheduledFuncs(double time);
+    int NumScheduledFuncs();
+    int GetScheduledFunc(
+        int index,
+        PyObject **func,
+        PyObject **args,
+        const char **name,
+        double *time
+    );
     void Update(
         B_ViewPose *viewPose,
         void *cameraView,

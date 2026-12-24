@@ -67,7 +67,10 @@ void B_EventFuncs::AddPyFunc(
 */
 
 void B_EventFuncs::AddFunc(
-    unsigned int eventIndex, EventFn func, const char *name)
+    unsigned int eventIndex,
+    EventFn func,
+    const char *name
+)
 {
     unsigned int i = eventIndex / NUM_EVENT_FUNCS;
     unsigned int j = eventIndex % NUM_EVENT_FUNCS;

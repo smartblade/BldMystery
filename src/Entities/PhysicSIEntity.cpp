@@ -56,7 +56,10 @@ void B_PhysicBody::PutToWorld()
 */
 #ifdef BLD_NATIVE_CONSTRUCTOR
 B_PhysicSIEntity::B_PhysicSIEntity(
-    const B_Name &name, const B_Name &kind, int load)
+    const B_Name &name,
+    const B_Name &kind,
+    int load
+)
 {
 }
 #endif

@@ -439,3 +439,151 @@ void B_ResourceManager::AddBodLink(const char *c, int i, const char *pc, int i1)
 ................................................................................
 ................................................................................
 */
+
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x100061BA
+* VC++ mangling:          ?ReadBOD@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int ReadBOD(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x100061F0
+* VC++ mangling:          ?LoadBOD@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int LoadBOD(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x10006230
+* VC++ mangling:          ?ReadMMP@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int ReadMMP(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x10006266
+* VC++ mangling:          ?ReadAutoBOD@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int ReadAutoBOD(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000629C
+* VC++ mangling:          ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int B_ResourceManager::SavePackedData(int arg_1, const char *arg_2)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000644A
+* VC++ mangling:          ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int B_ResourceManager::LoadPackedData(int arg_1, const char *arg_2)
+{
+    return 0;
+}
+#endif
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000660B
+* VC++ mangling:          ?SaveBODData@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int SaveBODData(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x10006620
+* VC++ mangling:          ?LoadBODData@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int LoadBODData(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x10006635
+* VC++ mangling:          ?SaveAutoBODData@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int SaveAutoBODData(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000664A
+* VC++ mangling:          ?LoadAutoBODData@@YAHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int LoadAutoBODData(const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+* Module:                 BBLibc.dll
+* Entry point:            0x1000665F
+* VC++ mangling:          ?LoadResourceToMemory@@YAHHPBD@Z
+*/
+#ifndef BLD_NATIVE
+int LoadResourceToMemory(int type, const char *file)
+{
+    return 0;
+}
+#endif
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/

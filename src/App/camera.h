@@ -11,8 +11,11 @@ class B_CameraMovement : public B_NamedObj
 {
 public:
     B_CameraMovement(
-        const char *action_name, double angle, double start_pos,
-        double end_pos)
+        const char *action_name,
+        double angle,
+        double start_pos,
+        double end_pos
+    )
     :
         angle(angle), start_pos(start_pos), end_pos(end_pos)
     {

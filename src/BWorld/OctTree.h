@@ -96,12 +96,14 @@ public:
     virtual void CollectSectorsInBox(
         const B_BoundingBox &bb,
         B_OctTreeSectorsList *outList,
-        double halfSize) = 0;
+        double halfSize
+    ) = 0;
 
     virtual void CollectSectorsAtPoint(
         const B_Vector &localPos,
         B_OctTreeSectorsList *outList,
-        double halfSize) = 0;
+        double halfSize
+    ) = 0;
 };
 
 
@@ -117,12 +119,14 @@ public:
     void CollectSectorsInBox(
         const B_BoundingBox &bb,
         B_OctTreeSectorsList *outList,
-        double halfSize) override;
+        double halfSize
+    ) override;
 
     virtual void CollectSectorsAtPoint(
         const B_Vector &localPos,
         B_OctTreeSectorsList *outList,
-        double halfSize) override;
+        double halfSize
+    ) override;
 
     B_OctantNodeBase *children[8];
 };

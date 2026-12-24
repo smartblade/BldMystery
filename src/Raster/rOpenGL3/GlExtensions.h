@@ -230,7 +230,7 @@ typedef void (GLAPIENTRY *PFNGLFOGCOORDFVEXTPROC) (const GLfloat *coord);
 #define GL_KTX_Z_REGION 0x2
 #define GL_KTX_STENCIL_REGION 0x3
 
-typedef GLuint(GLAPIENTRY *PFNGLBUFFERREGIONENABLEDPROC) (void);
+typedef GLuint(GLAPIENTRY *PFNGLBUFFERREGIONENABLEDPROC) ();
 typedef void (GLAPIENTRY *PFNGLDELETEBUFFERREGIONPROC) (GLenum region);
 typedef void (GLAPIENTRY *PFNGLDRAWBUFFERREGIONPROC) (GLuint region, GLint x, GLint y, GLsizei width, GLsizei height, GLint xDest, GLint yDest);
 typedef GLuint(GLAPIENTRY *PFNGLNEWBUFFERREGIONPROC) (GLenum region);
@@ -343,7 +343,7 @@ typedef void (GLAPIENTRY *PFNGLGETFINALCOMBINERINPUTPARAMETERIVNVPROC) (GLenum v
 #ifndef WGL_EXT_extensions_string
 #define WGL_EXT_extensions_string 1
 
-typedef const char *(WINAPI *PFNWGLGETEXTENSIONSSTRINGEXTPROC) (void);
+typedef const char *(WINAPI *PFNWGLGETEXTENSIONSSTRINGEXTPROC) ();
 
 #endif /* WGL_EXT_extensions_string */
 
@@ -352,7 +352,7 @@ typedef const char *(WINAPI *PFNWGLGETEXTENSIONSSTRINGEXTPROC) (void);
 #ifndef WGL_EXT_swap_control
 #define WGL_EXT_swap_control 1
 
-typedef int (WINAPI *PFNWGLGETSWAPINTERVALEXTPROC) (void);
+typedef int (WINAPI *PFNWGLGETSWAPINTERVALEXTPROC) ();
 typedef BOOL(WINAPI *PFNWGLSWAPINTERVALEXTPROC) (int interval);
 
 #endif /* WGL_EXT_swap_control */

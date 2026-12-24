@@ -310,6 +310,28 @@ externdef ?NResources@B_ResourceManager@@QAEIG@Z: near
 l10005F32 equ ?NResources@B_ResourceManager@@QAEIG@Z
 externdef ?AddBodLink@B_ResourceManager@@QAEXPBDH0H@Z: near
 l10005F66 equ ?AddBodLink@B_ResourceManager@@QAEXPBDH0H@Z
+externdef ?ReadBOD@@YAHPBD@Z: near
+l100061BA equ ?ReadBOD@@YAHPBD@Z
+externdef ?LoadBOD@@YAHPBD@Z: near
+l100061F0 equ ?LoadBOD@@YAHPBD@Z
+externdef ?ReadMMP@@YAHPBD@Z: near
+l10006230 equ ?ReadMMP@@YAHPBD@Z
+externdef ?ReadAutoBOD@@YAHPBD@Z: near
+l10006266 equ ?ReadAutoBOD@@YAHPBD@Z
+externdef ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z: near
+l1000629C equ ?SavePackedData@B_ResourceManager@@QAEHHPBD@Z
+externdef ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z: near
+l1000644A equ ?LoadPackedData@B_ResourceManager@@QAEHHPBD@Z
+externdef ?SaveBODData@@YAHPBD@Z: near
+l1000660B equ ?SaveBODData@@YAHPBD@Z
+externdef ?LoadBODData@@YAHPBD@Z: near
+l10006620 equ ?LoadBODData@@YAHPBD@Z
+externdef ?SaveAutoBODData@@YAHPBD@Z: near
+l10006635 equ ?SaveAutoBODData@@YAHPBD@Z
+externdef ?LoadAutoBODData@@YAHPBD@Z: near
+l1000664A equ ?LoadAutoBODData@@YAHPBD@Z
+externdef ?LoadResourceToMemory@@YAHHPBD@Z: near
+l1000665F equ ?LoadResourceToMemory@@YAHHPBD@Z
 externdef ??0B_Resource@@QAE@ABV0@@Z: near
 l100066E0 equ ??0B_Resource@@QAE@ABV0@@Z
 externdef ??4B_Resource@@QAEAAV0@ABV0@@Z: near
@@ -404,6 +426,357 @@ externdef ?GetIndex@B_Pal@@QBEIEEEI@Z: near
 l1000946B equ ?GetIndex@B_Pal@@QBEIEEEI@Z
 externdef ?Id@B_Pal@@QAEABV1@XZ: near
 l10009633 equ ?Id@B_Pal@@QAEABV1@XZ
+externdef _jpeg_CreateCompress: near
+l100096A0 equ _jpeg_CreateCompress
+externdef _jpeg_destroy_compress: near
+l1000980C equ _jpeg_destroy_compress
+; l1000981D equ _jpeg_abort_compress
+; l1000982E equ _jpeg_suppress_tables
+externdef _jpeg_finish_compress: near
+l100098C9 equ _jpeg_finish_compress
+; l10009A56 equ _jpeg_write_marker
+; l10009B04 equ _jpeg_write_m_header
+; l10009B73 equ _jpeg_write_m_byte
+; l10009B8F equ _jpeg_write_tables
+externdef _jpeg_start_compress: near
+l10009C20 equ _jpeg_start_compress
+externdef _jpeg_write_scanlines: near
+l10009CD5 equ _jpeg_write_scanlines
+; l10009DFA equ _jpeg_write_raw_data
+; l10009F40 equ _jinit_c_coef_controller
+; l1000A05E equ _start_pass_coef
+; l1000A14E equ _start_iMCU_row
+; l1000A1C8 equ _compress_data
+; l1000A47B equ _compress_first_pass
+; l1000A72E equ _compress_output
+; l1000A930 equ _jinit_color_converter
+; l1000ACCF equ _rgb_ycc_start
+; l1000ADE0 equ _rgb_ycc_convert
+; l1000AF44 equ _rgb_gray_convert
+; l1000B01F equ _cmyk_ycck_convert
+; l1000B1B5 equ _grayscale_convert
+; l1000B23C equ _null_convert
+; l1000B2ED equ _null_method
+; l1000B300 equ _jinit_forward_dct
+; l1000B3E7 equ _start_pass_fdctmgr
+; l1000B67F equ _forward_DCT
+; l1000BA22 equ _forward_DCT_float
+; l1000BD80 equ _jpeg_make_c_derived_tbl
+; l1000C0BE equ _jpeg_gen_optimal_table
+; l1000C580 equ _jinit_huff_encoder
+; l1000C607 equ _start_pass_huff
+; l1000C80D equ _encode_mcu_huff
+; l1000C9AC equ _encode_one_block
+; l1000CC15 equ _emit_bits
+; l1000CD6C equ _dump_buffer
+; l1000CDB5 equ _emit_restart
+; l1000CEA5 equ _flush_bits
+; l1000CEDD equ _finish_pass_huff
+; l1000CF7A equ _encode_mcu_gather
+; l1000D08D equ _htest_one_block
+; l1000D205 equ _finish_pass_gather
+; l1000D320 equ _jinit_compress_master
+; l1000D450 equ _jinit_c_main_controller
+; l1000D523 equ _start_pass_main
+; l1000D5A2 equ _process_data_simple_main
+; l1000D6A0 equ _jinit_marker_writer
+; l1000D719 equ _write_marker_header
+; l1000D764 equ _emit_marker
+; l1000D78A equ _emit_byte
+; l1000D7FA equ _emit_2bytes
+; l1000D82D equ _write_marker_byte
+; l1000D842 equ _write_file_header
+; l1000D8A7 equ _emit_jfif_app0
+; l1000D9A7 equ _emit_adobe_app14
+; l1000DA83 equ _write_frame_header
+; l1000DBFF equ _emit_dqt
+; l1000DD3E equ _emit_sof
+; l1000DE6D equ _write_scan_header
+; l1000DF93 equ _emit_dht
+; l1000E0E2 equ _emit_dac
+; l1000E0E7 equ _emit_dri
+; l1000E121 equ _emit_sos
+; l1000E27A equ _write_file_trailer
+; l1000E290 equ _write_tables_only
+; l1000E360 equ _jinit_c_master_control
+; l1000E487 equ _initial_setup
+; l1000E7C0 equ _validate_script
+; l1000EDE2 equ _prepare_for_pass
+; l1000F076 equ _select_scan_parameters
+; l1000F1FC equ _per_scan_setup
+; l1000F4DE equ _pass_startup
+; l1000F516 equ _finish_pass_master
+; l1000F5D0 equ _jpeg_abort
+; l1000F640 equ _jpeg_destroy
+; l1000F672 equ _jpeg_alloc_quant_table
+; l1000F6A0 equ _jpeg_alloc_huff_table
+; l1000F6D0 equ _jpeg_add_quant_table
+; l1000F7ED equ _jpeg_set_linear_quality
+; l1000F828 equ _jpeg_quality_scaling
+externdef _jpeg_set_quality: near
+l1000F86D equ _jpeg_set_quality
+externdef _jpeg_set_defaults: near
+l1000F895 equ _jpeg_set_defaults
+; l1000FA22 equ _std_huff_tables
+; l1000FA9B equ _add_huff_table
+; l1000FB6A equ _jpeg_default_colorspace
+; l1000FC1D equ _jpeg_set_colorspace
+; l10010226 equ _jpeg_simple_progression
+; l100104D2 equ _fill_a_scan
+; l10010519 equ _fill_scans
+; l1001057F equ _fill_dc_scans
+; l10010620 equ _jinit_phuff_encoder
+; l10010695 equ _start_pass_phuff
+; l100108CB equ _encode_mcu_DC_first
+; l10010AB0 equ _emit_bits
+; l10010C02 equ _dump_buffer
+; l10010C69 equ _emit_symbol
+; l10010CD3 equ _emit_restart
+; l10010DDB equ _flush_bits
+; l10010E04 equ _emit_eobrun
+; l10010ED2 equ _emit_buffered_bits
+; l10010F14 equ _encode_mcu_AC_first
+; l1001117B equ _encode_mcu_DC_refine
+; l100112A0 equ _encode_mcu_AC_refine
+; l10011641 equ _finish_pass_phuff
+; l100116A7 equ _finish_pass_gather_phuff
+; l100117C0 equ _jinit_c_prep_controller
+; l100118C1 equ _start_pass_prep
+; l10011926 equ _pre_process_data
+; l10011B35 equ _expand_bottom_edge
+; l10011B79 equ _pre_process_context
+; l10011DDE equ _create_context_buffer
+; l10011F30 equ _jinit_downsampler
+; l10012153 equ _start_pass_downsample
+; l10012158 equ _sep_downsample
+; l100121E7 equ _int_downsample
+; l10012353 equ _expand_right_edge
+; l100123CA equ _fullsize_downsample
+; l1001241B equ _h2v1_downsample
+; l100124E9 equ _h2v2_downsample
+; l100125F5 equ _h2v2_smooth_downsample
+; l100129B4 equ _fullsize_smooth_downsample
+; l10012C10 equ _jpeg_write_coefficients
+; l10012C9A equ _jpeg_copy_critical_parameters
+; l10012FCC equ _transencode_master_selection
+; l1001307B equ _transencode_coef_controller
+; l1001311D equ _start_pass_coef
+; l10013167 equ _start_iMCU_row
+; l100131E1 equ _compress_output
+externdef _jpeg_CreateDecompress: near
+l10013490 equ _jpeg_CreateDecompress
+externdef _jpeg_destroy_decompress: near
+l10013602 equ _jpeg_destroy_decompress
+; l10013613 equ _jpeg_abort_decompress
+externdef _jpeg_read_header: near
+l10013624 equ _jpeg_read_header
+; l100136D7 equ _jpeg_consume_input
+; l100137E3 equ _default_decompress_parms
+; l10013AC7 equ _jpeg_input_complete
+; l10013B18 equ _jpeg_has_multiple_scans
+externdef _jpeg_finish_decompress: near
+l10013B69 equ _jpeg_finish_decompress
+externdef _jpeg_start_decompress: near
+l10013C80 equ _jpeg_start_decompress
+; l10013DDE equ _output_pass_setup
+externdef _jpeg_read_scanlines: near
+l10013EFA equ _jpeg_read_scanlines
+; l10013FD3 equ _jpeg_read_raw_data
+; l100140E0 equ _jpeg_start_output
+; l10014170 equ _jpeg_finish_output
+externdef _jpeg_stdio_dest: near
+l10014240 equ _jpeg_stdio_dest
+; l1001429A equ _init_destination
+; l100142DC equ _empty_output_buffer
+; l10014343 equ _term_destination
+externdef _jpeg_stdio_src: near
+l100143E0 equ _jpeg_stdio_src
+; l10014486 equ _init_source
+; l1001449E equ _fill_input_buffer
+; l10014552 equ _skip_input_data
+; l100145AA equ _term_source
+; l100145B0 equ _jinit_d_coef_controller
+; l1001473B equ _start_input_pass
+; l10014759 equ _start_iMCU_row
+; l100147D6 equ _start_output_pass
+; l10014837 equ _decompress_onepass
+; l10014AED equ _dummy_consume_data
+; l10014AF4 equ _consume_data
+; l10014D2D equ _decompress_data
+; l10014F46 equ _smoothing_ok
+; l100150C1 equ _decompress_smooth_data
+; l10015B20 equ _jinit_color_deconverter
+; l10015DFC equ _build_ycc_rgb_table
+; l10015F1D equ _ycc_rgb_convert
+; l10016072 equ _null_convert
+; l10016126 equ _grayscale_convert
+; l1001614E equ _gray_rgb_convert
+; l100161E7 equ _ycck_cmyk_convert
+; l1001636E equ _start_pass_dcolor
+; l10016380 equ _jinit_inverse_dct
+; l10016424 equ _start_pass
+; l10016730 equ _jpeg_make_d_derived_tbl
+; l10016BF7 equ _jpeg_fill_bit_buffer
+; l10016DB2 equ _jpeg_huff_decode
+; l10016F06 equ _jinit_huff_decoder
+; l10016F7E equ _start_pass_huff_decoder
+; l10017160 equ _decode_mcu
+; l10017795 equ _process_restart
+; l10017860 equ _jinit_input_controller
+; l100178C6 equ _start_input_pass
+; l1001791E equ _per_scan_setup
+; l10017BC0 equ _latch_quant_tables
+; l10017C97 equ _finish_input_pass
+; l10017CAB equ _consume_markers
+; l10017DBD equ _initial_setup
+; l100180D6 equ _reset_input_controller
+; l10018140 equ _jinit_d_main_controller
+; l10018280 equ _alloc_funny_pointers
+; l10018398 equ _start_pass_main
+; l1001844D equ _make_funny_pointers
+; l100185CF equ _process_data_simple_main
+; l10018671 equ _process_data_context_main
+; l10018845 equ _set_wraparound_pointers
+; l1001897D equ _set_bottom_pointers
+; l10018A6D equ _process_data_crank_post
+; l10018AA0 equ _jpeg_resync_to_restart
+; l10018C16 equ _next_marker
+; l10018E36 equ _jinit_marker_reader
+; l10018EEC equ _get_interesting_appn
+; l10019118 equ _examine_app0
+; l100194DC equ _examine_app14
+; l1001962B equ _skip_variable
+; l10019770 equ _read_markers
+; l10019BF8 equ _get_soi
+; l10019D0E equ _get_sof
+; l1001A32B equ _get_sos
+; l1001A86C equ _get_dht
+; l1001AF2C equ _get_dqt
+; l1001B3A6 equ _get_dri
+; l1001B595 equ _first_marker
+; l1001B6C6 equ _read_restart_marker
+; l1001B79A equ _reset_marker_reader
+; l1001B7F7 equ _jpeg_save_markers
+; l1001B8FD equ _save_marker
+; l1001BCCC equ _jpeg_set_marker_processor
+; l1001BD40 equ _jpeg_calc_output_dimensions
+; l1001C089 equ _use_merged_upsample
+; l1001C18D equ _jpeg_new_colormap
+; l1001C23B equ _jinit_master_decompress
+; l1001C28B equ _master_selection
+; l1001C61D equ _prepare_range_limit_table
+; l1001C6F1 equ _prepare_for_output_pass
+; l1001C912 equ _finish_output_pass
+; l1001C960 equ _jinit_merged_upsampler
+; l1001CA18 equ _build_ycc_rgb_table
+; l1001CB39 equ _start_pass_merged_upsample
+; l1001CB60 equ _merged_2v_upsample
+; l1001CC76 equ _merged_1v_upsample
+; l1001CCC7 equ _h2v1_merged_upsample
+; l1001CEF2 equ _h2v2_merged_upsample
+; l1001D220 equ _jinit_phuff_decoder
+; l1001D2FB equ _start_pass_phuff_decoder
+; l1001D69E equ _decode_mcu_DC_first
+; l1001D97A equ _process_restart
+; l1001DA41 equ _decode_mcu_AC_first
+; l1001DDAD equ _decode_mcu_DC_refine
+; l1001DEFE equ _decode_mcu_AC_refine
+; l1001E580 equ _jinit_d_post_controller
+; l1001E668 equ _start_pass_dpost
+; l1001E788 equ _post_process_1pass
+; l1001E829 equ _post_process_prepass
+; l1001E926 equ _post_process_2pass
+; l1001EA30 equ _jinit_upsampler
+; l1001ED04 equ _start_pass_upsample
+; l1001ED33 equ _sep_upsample
+; l1001EE8E equ _fullsize_upsample
+; l1001EE9B equ _noop_upsample
+; l1001EEA9 equ _int_upsample
+; l1001EFBF equ _h2v1_upsample
+; l1001F054 equ _h2v2_upsample
+; l1001F121 equ _h2v1_fancy_upsample
+; l1001F26C equ _h2v2_fancy_upsample
+; l1001F470 equ _jpeg_read_coefficients
+; l1001F5B0 equ _transdecode_master_selection
+externdef _jpeg_std_error: near
+l1001F6E0 equ _jpeg_std_error
+; l1001F76C equ _error_exit
+; l1001F794 equ _output_message
+; l1001F7D6 equ _emit_message
+; l1001F834 equ _format_message
+; l1001F977 equ _reset_error_mgr
+; l1001F9A0 equ _jpeg_fdct_float
+; l1001FD10 equ _jpeg_fdct_ifast
+; l100200A0 equ _jpeg_fdct_islow
+; l10020550 equ _jpeg_idct_float
+; l10020C70 equ _jpeg_idct_ifast
+; l10021410 equ _jpeg_idct_islow
+; l10021D80 equ _jpeg_idct_4x4
+; l100222BF equ _jpeg_idct_2x2
+; l1002257C equ _jpeg_idct_1x1
+; l100225E0 equ _jinit_memory_mgr
+; l100227DF equ _alloc_small
+; l100229A5 equ _out_of_memory
+; l100229CF equ _alloc_large
+; l10022AC1 equ _alloc_sarray
+; l10022BC2 equ _alloc_barray
+; l10022CD7 equ _request_virt_sarray
+; l10022D76 equ _request_virt_barray
+; l10022E15 equ _realize_virt_arrays
+; l100230E4 equ _access_virt_sarray
+; l100232EE equ _do_sarray_io
+; l1002343B equ _access_virt_barray
+; l10023648 equ _do_barray_io
+; l10023798 equ _free_pool
+; l1002394E equ _self_destruct
+; l100239B0 equ _jpeg_get_small
+; l100239C2 equ _jpeg_free_small
+; l100239D4 equ _jpeg_get_large
+; l100239E6 equ _jpeg_free_large
+; l100239F8 equ _jpeg_mem_available
+; l10023A00 equ _jpeg_open_backing_store
+; l10023A1F equ _jpeg_mem_init
+; l10023A26 equ _jpeg_mem_term
+; l10023A30 equ _jinit_1pass_quantizer
+; l10023B19 equ _create_colormap
+; l10023CDA equ _select_ncolors
+; l10023E52 equ _output_value
+; l10023E6E equ _create_colorindex
+; l10024015 equ _largest_input_value
+; l10024032 equ _alloc_fs_workspace
+; l10024094 equ _start_pass_1_quant
+; l100241EA equ _create_odither_tables
+; l10024296 equ _make_odither_array
+; l10024357 equ _color_quantize
+; l10024436 equ _color_quantize3
+; l10024538 equ _quantize_ord_dither
+; l10024677 equ _quantize3_ord_dither
+; l100247FF equ _quantize_fs_dither
+; l10024A44 equ _finish_pass_1_quant
+; l10024A49 equ _new_color_map_1_quant
+; l10024A70 equ _jinit_2pass_quantizer
+; l10024C3A equ _init_error_limit
+; l10024D38 equ _start_pass_2_quant
+; l10024ED3 equ _prescan_quantize
+; l10024FA9 equ _pass2_no_dither
+; l100250C5 equ _fill_inverse_cmap
+; l100252A3 equ _find_nearby_colors
+; l100257D0 equ _find_best_colors
+; l10025A2F equ _pass2_fs_dither
+; l10025E00 equ _finish_pass1
+; l10025E3A equ _select_colors
+; l10025F35 equ _update_box
+; l1002642C equ _median_cut
+; l10026606 equ _find_biggest_color_pop
+; l1002666F equ _find_biggest_volume
+; l100266CF equ _compute_color
+; l10026874 equ _finish_pass2
+; l10026879 equ _new_color_map_2_quant
+; l100268A0 equ _jdiv_round_up
+; l100268B3 equ _jround_up
+; l100268D1 equ _jcopy_sample_rows
+; l1002694F equ _jcopy_block_row
+; l10026972 equ _jzero_far
 externdef ??0B_BitMap24@@QAE@ABV0@@Z: near
 l10026AD5 equ ??0B_BitMap24@@QAE@ABV0@@Z
 externdef ?ClearBitMap24Data@B_BitMap24@@SAXXZ: near
@@ -568,8 +941,28 @@ externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Quaternion@@@Z: near
 l10030FEE equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Quaternion@@@Z
 externdef ??6@YAAAVB_ODataFile@@AAV0@ABVB_Quaternion@@@Z: near
 l100310AF equ ??6@YAAAVB_ODataFile@@AAV0@ABVB_Quaternion@@@Z
+externdef ??0B_Plane@@QAE@NABVB_Vector@@@Z: near
+l10031100 equ ??0B_Plane@@QAE@NABVB_Vector@@@Z
+externdef ??0B_Plane@@QAE@ABVB_Vector@@0@Z: near
+l1003113C equ ??0B_Plane@@QAE@ABVB_Vector@@0@Z
+externdef ??0B_Plane@@QAE@ABVB_Vector@@00@Z: near
+l10031189 equ ??0B_Plane@@QAE@ABVB_Vector@@00@Z
+externdef ?Set@B_Plane@@QAEXNABVB_Vector@@@Z: near
+l10031201 equ ?Set@B_Plane@@QAEXNABVB_Vector@@@Z
+externdef ?Set@B_Plane@@QAEXABVB_Vector@@0@Z: near
+l10031231 equ ?Set@B_Plane@@QAEXABVB_Vector@@0@Z
+externdef ?Set@B_Plane@@QAEXABVB_Vector@@00@Z: near
+l10031284 equ ?Set@B_Plane@@QAEXABVB_Vector@@00@Z
+externdef ??8B_Plane@@QBEHABV0@@Z: near
+l100312FC equ ??8B_Plane@@QBEHABV0@@Z
+externdef ?Translate@B_Plane@@QAEXABVB_Vector@@@Z: near
+l10031358 equ ?Translate@B_Plane@@QAEXABVB_Vector@@@Z
+externdef ?PassThrough@B_Plane@@QAEXABVB_Vector@@@Z: near
+l10031382 equ ?PassThrough@B_Plane@@QAEXABVB_Vector@@@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Plane@@@Z: near
 l100313A6 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Plane@@@Z
+externdef ??6@YAAAVB_ODataFile@@AAV0@AAVB_Plane@@@Z: near
+l100313D1 equ ??6@YAAAVB_ODataFile@@AAV0@AAVB_Plane@@@Z
 externdef ??D@YA?AVB_Vector@@NABV0@@Z: near
 l10031505 equ ??D@YA?AVB_Vector@@NABV0@@Z
 externdef ??DB_Vector@@QBE?AV0@N@Z: near
@@ -662,6 +1055,57 @@ externdef ?ReadCSV@@YAIPBDPAV?$B_NDataBase@UB_ElementCSV@@@@@Z: near
 l1003DBF3 equ ?ReadCSV@@YAIPBDPAV?$B_NDataBase@UB_ElementCSV@@@@@Z
 externdef ?CallPythonObject@@YAPAUPyObject@@PAU1@0@Z: near
 l1003E436 equ ?CallPythonObject@@YAPAUPyObject@@PAU1@0@Z
+; l1003E660 equ ?swig_varlink_repr@@YAPAUPyObject@@PAUswig_varlinkobject@@@Z
+; l1003E679 equ ?swig_varlink_print@@YAHPAUswig_varlinkobject@@PAU_iobuf@@H@Z
+; l1003E710 equ ?swig_varlink_getattr@@YAPAUPyObject@@PAUswig_varlinkobject@@PAD@Z
+; l1003E831 equ ?swig_varlink_setattr@@YAHPAUswig_varlinkobject@@PADPAUPyObject@@@Z
+; l1003E95C equ ?_wrap_GetnOpenedInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003E9A6 equ ?_wrap_GetnOpenInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003E9F0 equ ?_wrap_ResetnOpenedInputFiles@@YAPAUPyObject@@PAU1@0@Z
+; l1003EA3C equ ?_wrap_SetOnOpenInputFileFunc@@YAPAUPyObject@@PAU1@0@Z
+; l1003EAB8 equ ?_wrap_RemoveOnOpenInputFileFunc@@YAPAUPyObject@@PAU1@0@Z
+; l1003EB04 equ ?_wrap_ReadBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EB59 equ ?_wrap_LoadBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EBAE equ ?_wrap_ReadAutoBOD@@YAPAUPyObject@@PAU1@0@Z
+; l1003EC03 equ ?_wrap_ReadMMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003EC58 equ ?_wrap_SaveBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ECAD equ ?_wrap_LoadBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ED02 equ ?_wrap_SaveAutoBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003ED57 equ ?_wrap_LoadAutoBODData@@YAPAUPyObject@@PAU1@0@Z
+; l1003EDAC equ ?_wrap_LoadResourceToMemory@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE09 equ ?_wrap_GetCurrentLanguage@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE53 equ ?_wrap_GetConfigDirectory@@YAPAUPyObject@@PAU1@0@Z
+; l1003EE9D equ ?_wrap_GetResourceManager@@YAPAUPyObject@@PAU1@0@Z
+; l1003EF05 equ ?SWIG_MakePtr@@YAXPADPBX0@Z
+; l1003EFD4 equ ?_wrap_new_B_BitMap24@@YAPAUPyObject@@PAU1@0@Z
+; l1003F24C equ ?_wrap_delete_B_BitMap24@@YAPAUPyObject@@PAU1@0@Z
+; l1003F305 equ ?SWIG_GetPtr@@YAPADPADPAPAX0@Z
+; l1003FA24 equ ?swigsort@@YAHPBX0@Z
+; l1003FA98 equ ?swigcmp@@YAHPBX0@Z
+; l1003FAC8 equ ?_wrap_B_BitMap24_GetDimension@@YAPAUPyObject@@PAU1@0@Z
+; l1003FBCD equ ?t_output_helper@@YAPAUPyObject@@PAU1@0@Z
+; l1003FCF4 equ ?_wrap_B_BitMap24_GetData@@YAPAUPyObject@@PAU1@0@Z
+; l1003FD8A equ ?B_BitMap24_GetData@@YAJPAVB_BitMap24@@@Z
+; l1003FDA8 equ ?_wrap_B_BitMap24_Clear@@YAPAUPyObject@@PAU1@0@Z
+; l1003FE79 equ ?_wrap_B_BitMap24_SaveToBMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003FF12 equ ?_wrap_B_BitMap24_ReadFromBMP@@YAPAUPyObject@@PAU1@0@Z
+; l1003FFAB equ ?_wrap_B_BitMap24_SaveToJPEG@@YAPAUPyObject@@PAU1@0@Z
+; l10040054 equ ?_wrap_B_BitMap24_ReadFromJPEG@@YAPAUPyObject@@PAU1@0@Z
+; l100400ED equ ?_wrap_B_BitMap24_ReadFromFile@@YAPAUPyObject@@PAU1@0@Z
+; l10040186 equ ?_wrap_B_BitMap24_SaveToFile@@YAPAUPyObject@@PAU1@0@Z
+; l1004022F equ ?_wrap_B_BitMap24_ChangeRGBOrder@@YAPAUPyObject@@PAU1@0@Z
+; l100402C4 equ ?_wrap_B_ResourceManager_NResources@@YAPAUPyObject@@PAU1@0@Z
+; l1004035E equ ?_wrap_B_ResourceManager_GetResourceName@@YAPAUPyObject@@PAU1@0@Z
+; l10040401 equ ?_wrap_B_ResourceManager_GetResourceFile@@YAPAUPyObject@@PAU1@0@Z
+; l100404A4 equ ?_wrap_B_ResourceManager_IsResourceLoaded@@YAPAUPyObject@@PAU1@0@Z
+; l10040546 equ ?_wrap_B_ResourceManager_SaveResource@@YAPAUPyObject@@PAU1@0@Z
+; l100405F1 equ ?_wrap_B_ResourceManager_LoadResourceToMemory@@YAPAUPyObject@@PAU1@0@Z
+; l10040694 equ ?_wrap_B_ResourceManager_GetnFiles@@YAPAUPyObject@@PAU1@0@Z
+; l10040726 equ ?_wrap_B_ResourceManager_GetFile@@YAPAUPyObject@@PAU1@0@Z
+externdef _initBBLibc: near
+l100407BF equ _initBBLibc
+; l100409D8 equ ?SWIG_newvarlink@@YAPAUPyObject@@XZ
+; l10040A5E equ ?SWIG_RegisterMapping@@YAXPAD0P6APAXPAX@Z@Z
 externdef ??0B_RDataLight@@QAE@XZ: near
 l10040CB0 equ ??0B_RDataLight@@QAE@XZ
 externdef ??0B_RDataLight@@QAE@MMMM@Z: near

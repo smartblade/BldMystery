@@ -6,7 +6,7 @@
 #include <BBLibc/MessageManager.h>
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Vararg.h>
-#include <bld_python.h>
+#include <Python.h>
 #include "bld_misc_funcs.h"
 
 
