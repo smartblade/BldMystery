@@ -60,7 +60,9 @@ public:
     ~B_ContactList();
     void Clear();
     void AddPoint(
-        const B_Vector &position, const B_Vector &normal, int kind,
+        const B_Vector &position,
+        const B_Vector &normal,
+        int kind,
         void *source
     );
 

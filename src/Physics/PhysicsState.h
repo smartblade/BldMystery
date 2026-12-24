@@ -50,8 +50,7 @@ extern int gbl_physics_state_version;
 #endif
 
 
-template<class TYPE>
-inline void Swap(TYPE &a, TYPE &b)
+template<class TYPE> inline void Swap(TYPE &a, TYPE &b)
 {
     TYPE tmp = a;
     a = b;

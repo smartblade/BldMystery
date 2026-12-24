@@ -91,30 +91,18 @@ void B_PhysicsTemplate::Update()
     for (i = 0; i < this->resource->vertices.size; i++)
     {
         TransformPoint(*point, modelVertex->position, this->pose);
-        this->stateCache.state->boundingBox.minCoords.x = min(
-            this->stateCache.state->boundingBox.minCoords.x,
-            point->x
-        );
-        this->stateCache.state->boundingBox.minCoords.y = min(
-            this->stateCache.state->boundingBox.minCoords.y,
-            point->y
-        );
-        this->stateCache.state->boundingBox.minCoords.z = min(
-            this->stateCache.state->boundingBox.minCoords.z,
-            point->z
-        );
-        this->stateCache.state->boundingBox.maxCoords.x = max(
-            this->stateCache.state->boundingBox.maxCoords.x,
-            point->x
-        );
-        this->stateCache.state->boundingBox.maxCoords.y = max(
-            this->stateCache.state->boundingBox.maxCoords.y,
-            point->y
-        );
-        this->stateCache.state->boundingBox.maxCoords.z = max(
-            this->stateCache.state->boundingBox.maxCoords.z,
-            point->z
-        );
+        this->stateCache.state->boundingBox.minCoords.x =
+            min(this->stateCache.state->boundingBox.minCoords.x, point->x);
+        this->stateCache.state->boundingBox.minCoords.y =
+            min(this->stateCache.state->boundingBox.minCoords.y, point->y);
+        this->stateCache.state->boundingBox.minCoords.z =
+            min(this->stateCache.state->boundingBox.minCoords.z, point->z);
+        this->stateCache.state->boundingBox.maxCoords.x =
+            max(this->stateCache.state->boundingBox.maxCoords.x, point->x);
+        this->stateCache.state->boundingBox.maxCoords.y =
+            max(this->stateCache.state->boundingBox.maxCoords.y, point->y);
+        this->stateCache.state->boundingBox.maxCoords.z =
+            max(this->stateCache.state->boundingBox.maxCoords.z, point->z);
         point++;
         modelVertex++;
     }
@@ -122,10 +110,8 @@ void B_PhysicsTemplate::Update()
     {
         this->stateCache.state->faces.elements[i].unknownField020 = 0;
     }
-    this->stateCache.state->boundingBox.minCoords -=
-        B_Vector(10.0, 10.0, 10.0);
-    this->stateCache.state->boundingBox.maxCoords +=
-        B_Vector(10.0, 10.0, 10.0);
+    this->stateCache.state->boundingBox.minCoords -= B_Vector(10.0, 10.0, 10.0);
+    this->stateCache.state->boundingBox.maxCoords += B_Vector(10.0, 10.0, 10.0);
 }
 
 

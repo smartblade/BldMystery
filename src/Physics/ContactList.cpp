@@ -80,7 +80,10 @@ void B_ContactList::Clear()
 */
 
 void B_ContactList::AddPoint(
-    const B_Vector &position, const B_Vector &normal, int kind, void *source
+    const B_Vector &position,
+    const B_Vector &normal,
+    int kind,
+    void *source
 )
 {
     for (unsigned int i = 0; i < this->points.size; i++)

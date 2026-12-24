@@ -162,8 +162,7 @@ void B_RigidBody::unknown_method020()
         B_Matrix(
             1.0 / (this->mass * (this->solid->scale * this->solid->scale))
         );
-    this->worldCenterOfMass =
-        this->solid->resource->centerOfMass * this->pose;
+    this->worldCenterOfMass = this->solid->resource->centerOfMass * this->pose;
     if (this->solid->pairs.size != 0)
     {
         for (int i = this->solid->pairs.size - 1; i >= 0; i--)

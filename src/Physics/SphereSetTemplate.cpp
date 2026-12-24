@@ -201,10 +201,7 @@ int B_SphereSetTemplate::IntersectSegment(
     double minRatio = DBL_MAX;
     for (i = 0; i < this->spheres->size; i++)
     {
-        minRatio = min(
-            minRatio,
-            this->unknown_004B8031(i, start, end - start)
-        );
+        minRatio = min(minRatio, this->unknown_004B8031(i, start, end - start));
     }
     if (minRatio < 1.0)
     {
