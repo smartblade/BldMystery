@@ -267,6 +267,17 @@ wrapped. Long lines are wrapped this way:
       this->pyOnHit == nullptr;
   ```
 
+  A call written to a stream is wrapped inside its brackets like a
+  returned call, `mout << vararg(`, even if it fits into the line after
+  `<<`:
+
+  ```cpp
+  mout << vararg(
+      "B_Map::DeleteMap() -> Unknown parameter %d.\n",
+      mode
+  );
+  ```
+
 - A long binary expression has an operand on each line, the operator is at
   the end of the line. The operands of an expression starting on its own
   line, the value of an assignment, the expression of `return` or the

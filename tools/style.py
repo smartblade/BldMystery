@@ -24,6 +24,9 @@ Rules:
     assign    an assigned call is wrapped inside its brackets, 'x = Call(',
               only if it doesn't fit into the line after '=', and broken
               after '=' only if 'x = Call(' doesn't fit
+    stream    a call written to a stream is wrapped inside its brackets,
+              'mout << vararg(', not broken after '<<' if
+              'mout << vararg(' fits
     string    the parts of a string literal split into several lines are
               at one level if the literal starts on its own line after '=',
               the continuation parts of other literals are indented once
@@ -42,8 +45,8 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, newline,
-                  trailing, wrap, indent, once, label, assign, string, join,
-                  void or parameters ('check' checks all rules without it,
+                  trailing, wrap, indent, once, label, assign, stream,
+                  string, join, void or parameters ('check' checks all rules without it,
                   'fix' requires it and doesn't apply wrap, indent and
                   string)
     --github      print violations as error annotations of GitHub Actions
@@ -85,7 +88,7 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "newline", "trailing", "wrap", "indent", "once",
-    "label", "assign", "string", "join", "void", "parameters")
+    "label", "assign", "stream", "string", "join", "void", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -831,6 +834,109 @@ def _fix_assigned_calls(lines):
     return [line for i, line in enumerate(lines) if i not in removed]
 
 
+# Rule 'stream'
+
+# A statement writing to a stream broken after '<<': 'mout <<'
+_STREAM_END_REGEXP = re.compile(r"^[A-Za-z_][\w:.>\[\]-]* <<$")
+_CALL_PREFIX_REGEXP = re.compile(r"^[A-Za-z_][\w:.>\[\]-]*\(")
+
+
+def _closing_bracket(code, start):
+    """Position of the bracket closing the one at the start."""
+    depth = 0
+    for i in range(start, len(code)):
+        if code[i] in "([{":
+            depth += 1
+        elif code[i] in ")]}":
+            depth -= 1
+            if depth == 0:
+                return i
+    return None
+
+
+def _streamed_calls(lines):
+    """(stream, call, end) of the statements broken after '<<' whose
+    written value is a call and 'mout << Call(' fits."""
+    code_lines = _code_lines(lines)
+    for k, (index, code) in enumerate(code_lines[:-1]):
+        if _STREAM_END_REGEXP.match(code) is None or k > 0 and not (
+            code_lines[k - 1][1].endswith(_STATEMENT_START_ENDINGS) or
+            code_lines[k - 1][1] in ("else", "do")
+        ):
+            continue
+        line = lines[index]
+        call, value = code_lines[k + 1]
+        indentation = _indentation(line.text)
+        match = _CALL_PREFIX_REGEXP.match(value)
+        if (
+            call != index + 1 or match is None or
+            _has_comment(line.text) or
+            _indentation(lines[call].text) != indentation + _INDENT or
+            len(line.text.rstrip()) + 1 + match.end() > _MAX_LINE_LENGTH
+        ):
+            continue
+        for end in range(call, len(lines)):
+            text = lines[end].text
+            if end > call and (
+                not lines[end].code.strip() or _has_comment(text) or
+                not text.startswith(indentation + _INDENT)
+            ):
+                break
+            if not lines[end].code.rstrip().endswith(";"):
+                continue
+            joined = _join_parts(
+                [lines[i].code.strip() for i in range(call, end + 1)])
+            if _closing_bracket(joined, match.end() - 1) == len(joined) - 2:
+                yield index, call, end
+            break
+
+
+def _check_stream(lines):
+    for index, _, _ in _streamed_calls(lines):
+        yield index, (
+            "call written to a stream broken after '<<' while "
+            "'mout << Call(' fits")
+
+
+def _fix_stream(lines):
+    replaced = {}
+    for index, call, end in _streamed_calls(lines):
+        line = lines[index]
+        indentation = _indentation(line.text)
+        code = lines[call].code.strip()
+        text = lines[call].text.strip()
+        start = _CALL_PREFIX_REGEXP.match(code).end()
+        head = line.text.rstrip() + " " + text[:start]
+        if call == end:
+            arguments = _split_parameters(code[start:-2], text[start:-2])
+            texts = [head] + [
+                indentation + _INDENT + argument +
+                ("," if i < len(arguments) - 1 else "")
+                for i, (_, argument) in enumerate(arguments)
+            ] + [indentation + ");"]
+        elif start == len(code):
+            texts = [head] + [
+                lines[i].text[len(_INDENT):] if lines[i].text.strip()
+                else lines[i].text
+                for i in range(call + 1, end + 1)]
+        else:
+            continue
+        replaced[index] = (end, [
+            _Line(text, line.ending, _strip_line(text, False, False)[0])
+            for text in texts])
+    result = []
+    index = 0
+    while index < len(lines):
+        if index in replaced:
+            end, new_lines = replaced[index]
+            result.extend(new_lines)
+            index = end + 1
+        else:
+            result.append(lines[index])
+            index += 1
+    return result
+
+
 # Rule 'parameters'
 
 _KEYWORDS_BEFORE_CALL = {
@@ -1162,6 +1268,7 @@ _CHECKS = {
     "once": _check_once,
     "label": _check_label,
     "assign": _check_assign,
+    "stream": _check_stream,
     "string": _check_string,
     "join": _check_join,
     "void": _check_void,
@@ -1175,6 +1282,7 @@ _FIXES = {
     "once": _fix_once,
     "label": _fix_label,
     "assign": _fix_assign,
+    "stream": _fix_stream,
     "join": _fix_join,
     "void": _fix_void,
     "parameters": _fix_parameters,
