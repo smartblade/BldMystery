@@ -1220,6 +1220,8 @@ externdef ?SetEndTangent@B_Spline@@QAEHHABVB_Vector@@@Z: near
 l00496EBC equ ?SetEndTangent@B_Spline@@QAEHHABVB_Vector@@@Z
 externdef _unknown_00497AE0: near
 l00497AE0 equ _unknown_00497AE0
+externdef ?unknown_004A5D67@B_PhysicsState@@QAEHHH@Z: near
+l004A5D67 equ ?unknown_004A5D67@B_PhysicsState@@QAEHHH@Z
 externdef ??1B_PhysicsGroup@@QAE@XZ: near
 l004A9830 equ ??1B_PhysicsGroup@@QAE@XZ
 externdef ??0B_PhysicsManager@@QAE@N@Z: near

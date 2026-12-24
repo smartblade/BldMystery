@@ -494,12 +494,28 @@
 					</File>
 				</Filter>
 				<Filter
-					Name="PhysicsTemplate.h"
+					Name="PhysicsState.h"
 					>
 					<File
-						RelativePath=".\Blade\Physics\PhysicsTemplate.h\PhysicsStateCacheHandleTests.cpp"
+						RelativePath=".\Blade\Physics\PhysicsState.h\PhysicsFaceStateTests.cpp"
 						>
 					</File>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsState.h\PhysicsStateCacheHandleTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsState.h\PhysicsStatePoolTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\Physics\PhysicsState.h\PhysicsStateTests.cpp"
+						>
+					</File>
+				</Filter>
+				<Filter
+					Name="PhysicsTemplate.h"
+					>
 					<File
 						RelativePath=".\Blade\Physics\PhysicsTemplate.h\PhysicsTemplateArrayTests.cpp"
 						>
@@ -529,10 +545,6 @@
 						>
 					</File>
 				</Filter>
-				<File
-					RelativePath=".\Blade\Physics\PhysicsStateTests.cpp"
-					>
-				</File>
 				<File
 					RelativePath=".\Blade\Physics\SphereSetTemplateTests.cpp"
 					>

@@ -3,6 +3,7 @@
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Matrix.h>
 #include <Physics/ContactList.h>
+#include <Physics/PhysicsState.h>
 
 class B_Name;
 class B_MapSector;
@@ -10,7 +11,6 @@ class B_Vector;
 class B_BoundingBox;
 class B_ObjDscr;
 class B_ObjBSPNode;
-class B_PhysicsState;
 class B_PhysicsTemplateBase;
 
 
@@ -83,22 +83,6 @@ public:
     B_PhysicsTemplateBase *ignore;
     int mask;
     int solidMask;
-};
-
-
-class B_PhysicsStateCacheHandle
-{
-public:
-    B_PhysicsStateCacheHandle()
-    :
-        version(0),
-        state(nullptr)
-    {
-    }
-
-    int version;
-    int slot;
-    B_PhysicsState *state;
 };
 
 

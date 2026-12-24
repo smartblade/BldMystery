@@ -4,6 +4,7 @@
 #include <BBLibc/ObjDscr.h>
 #include <BBLibc/ResourceManager.h>
 #include <math.h>
+#include <float.h>
 
 
 /*
@@ -70,11 +71,63 @@ B_PhysicsTemplate::~B_PhysicsTemplate()
 * VC++ mangling:          ?Update@B_PhysicsTemplate@@QAEXXZ
 */
 
-#ifndef BLD_NATIVE
 void B_PhysicsTemplate::Update()
 {
+    if (gbl_physics_state_pool.Acquire(this->stateCache))
+    {
+        return;
+    }
+    this->stateCache.state->unknown_004A5D67(
+        this->resource->vertices.size,
+        this->resource->faces.size
+    );
+    this->stateCache.state->boundingBox.minCoords =
+        B_Vector(DBL_MAX, DBL_MAX, DBL_MAX);
+    this->stateCache.state->boundingBox.maxCoords =
+        B_Vector(-DBL_MAX, -DBL_MAX, -DBL_MAX);
+    B_Vector *point = this->stateCache.state->vertices.elements;
+    B_ObjVertex *modelVertex = this->resource->vertices.elements;
+    unsigned int i;
+    for (i = 0; i < this->resource->vertices.size; i++)
+    {
+        TransformPoint(*point, modelVertex->position, this->pose);
+        this->stateCache.state->boundingBox.minCoords.x = min(
+            this->stateCache.state->boundingBox.minCoords.x,
+            point->x
+        );
+        this->stateCache.state->boundingBox.minCoords.y = min(
+            this->stateCache.state->boundingBox.minCoords.y,
+            point->y
+        );
+        this->stateCache.state->boundingBox.minCoords.z = min(
+            this->stateCache.state->boundingBox.minCoords.z,
+            point->z
+        );
+        this->stateCache.state->boundingBox.maxCoords.x = max(
+            this->stateCache.state->boundingBox.maxCoords.x,
+            point->x
+        );
+        this->stateCache.state->boundingBox.maxCoords.y = max(
+            this->stateCache.state->boundingBox.maxCoords.y,
+            point->y
+        );
+        this->stateCache.state->boundingBox.maxCoords.z = max(
+            this->stateCache.state->boundingBox.maxCoords.z,
+            point->z
+        );
+        point++;
+        modelVertex++;
+    }
+    for (i = 0; i < this->resource->faces.size; i++)
+    {
+        this->stateCache.state->faces.elements[i].unknownField020 = 0;
+    }
+    this->stateCache.state->boundingBox.minCoords -=
+        B_Vector(10.0, 10.0, 10.0);
+    this->stateCache.state->boundingBox.maxCoords +=
+        B_Vector(10.0, 10.0, 10.0);
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe

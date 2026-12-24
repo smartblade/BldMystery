@@ -78,6 +78,10 @@ public _gbl_events
 g0070A358 equ _gbl_events
 public _gbl_particle_types
 g00736158 equ _gbl_particle_types
+public _gbl_physics_state_pool
+g007361A0 equ _gbl_physics_state_pool
+public _gbl_physics_state_version
+g007361DC equ _gbl_physics_state_version
 public _gbl_contact_point_pool
 g007362C8 equ _gbl_contact_point_pool
 public _gbl_sphere_centers
