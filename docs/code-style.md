@@ -380,6 +380,11 @@ wrapped. Long lines are wrapped this way:
   `this->x = sinHalf * axis.x;`, not
   `this->x = static_cast<float>(sinHalf * axis.x);`. A cast inside an
   expression changes the type of the operation and stays.
+- Conversions between signed and unsigned integer types are explicit:
+  `return static_cast<int>(this->names->size);` of a function returning
+  `int`, `SetNumPieces(static_cast<unsigned int>(numPieces))` of an `int`
+  `numPieces`. A negative value changes its meaning after the conversion.
+  Constants are converted implicitly: `unsigned int i = 0`.
 - A division as an operand of a multiplication is in brackets on both
   sides: `(x / w) * (y / w)`, `((a + b - 1) / c) * c`, not
   `x / w * (y / w)`. Brackets of other operators of the same priority are
