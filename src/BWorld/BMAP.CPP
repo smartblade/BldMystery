@@ -1391,7 +1391,7 @@ B_Vector *B_BreakSectorAux::GetPiecePosition(int index)
     {
         return nullptr;
     }
-    return &this->positions.elements[index];
+    return &this->positions[index];
 }
 
 
@@ -1452,7 +1452,7 @@ int B_BreakSectorAux::SetPiecePosition(int index, const B_Vector *position)
 {
     if (index >= 0 && static_cast<unsigned int>(index) < this->positions.size)
     {
-        this->positions.elements[index] = *position;
+        this->positions[index] = *position;
         return 1;
     }
     return 0;
