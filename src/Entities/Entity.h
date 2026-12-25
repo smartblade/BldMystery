@@ -60,7 +60,13 @@ public:
         B_Vector *intersection,
         int flags
     );
-    virtual void unknown_method080();
+    virtual double unknown_method080(
+        const B_Vector &position,
+        const B_Vector &velocity,
+        const B_Vector &acceleration,
+        B_Vector *point,
+        int flags
+    );
     virtual void unknown_method084();
     virtual void unknown_method088();
     virtual void unknown_method08C();

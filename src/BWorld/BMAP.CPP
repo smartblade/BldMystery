@@ -7,6 +7,7 @@
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Vararg.h>
 #include <Python.h>
+#include <math.h>
 #include "bld_misc_funcs.h"
 
 
@@ -320,6 +321,176 @@ int B_MapSector::IntersectSegment(
         return true;
     }
     return false;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F2F0
+* VC++ mangling:          ?GetPlaneHitTime@@YANABVB_Vector@@00PBVB_Plane@@@Z
+*/
+
+double GetPlaneHitTime(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    const B_Plane *plane
+)
+{
+    double a;
+    double b;
+    double c;
+    double d;
+    double t;
+    a = acceleration * plane->normal * 0.5;
+    b = velocity * plane->normal;
+    c = plane->Distance(position);
+    if (fabs(a) > 1e-6)
+    {
+        d = b * b - 4.0 * a * c;
+        if (d < 0.0)
+        {
+            return -1.0;
+        }
+        d = sqrt(d);
+        t = (-b - d) / (2.0 * a);
+        if (t >= 0.0)
+        {
+            return t;
+        }
+        return (-b + d) / (2.0 * a);
+    }
+    return -c / b;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F3E8
+* VC++ mangling:          ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z
+*/
+
+double B_MapSector::IntersectTrajectory(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    B_Vector *point,
+    double startTime,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double hitTime;
+    double minTime = BLD_MAX_DOUBLE;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        hitTime = GetPlaneHitTime(
+            position,
+            velocity,
+            acceleration,
+            this->elements[i]
+        );
+        if (startTime + 1e-6 < hitTime)
+        {
+            if (minTime > hitTime)
+            {
+                minTime = hitTime;
+                exitSurface = this->elements[i];
+            }
+        }
+        else if (
+            this->unknownField0AC == this->elements[i] &&
+            hitTime + 1e-6 > startTime &&
+            (
+                this->unknownField0AC->normal *
+                (velocity + acceleration * hitTime)
+            ) < 0.0 &&
+            minTime > hitTime
+        )
+        {
+            minTime = hitTime;
+            exitSurface = this->elements[i];
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                (hitTime = entityNode->entity->unknown_method080(
+                    position,
+                    velocity,
+                    acceleration,
+                    point,
+                    flags
+                )) > 0.0 &&
+                minTime > hitTime &&
+                startTime + 1e-6 < hitTime
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+                minTime = hitTime;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return minTime;
+    }
+    if (exitSurface != nullptr)
+    {
+        *point =
+            position +
+            velocity * minTime +
+            0.5 * acceleration * (minTime * minTime);
+        if (exitSurface->unknown018(point, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return minTime;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectTrajectory(
+                position,
+                velocity,
+                acceleration,
+                point,
+                minTime,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return minTime;
+    }
+    return -1.0;
 }
 
 

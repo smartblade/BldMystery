@@ -718,6 +718,10 @@ externdef ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Sur
 l0042EBF6 equ ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
 externdef ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z: near
 l0042EE55 equ ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z
+externdef ?GetPlaneHitTime@@YANABVB_Vector@@00PBVB_Plane@@@Z: near
+l0042F2F0 equ ?GetPlaneHitTime@@YANABVB_Vector@@00PBVB_Plane@@@Z
+externdef ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z: near
+l0042F3E8 equ ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z: near
 l0042FFDC equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 externdef ??0B_Map@@QAE@XZ: near

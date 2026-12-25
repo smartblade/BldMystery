@@ -185,6 +185,16 @@ public:
         int checkEntities,
         B_HitInfo *hitInfo
     );
+    double IntersectTrajectory(
+        const B_Vector &position,
+        const B_Vector &velocity,
+        const B_Vector &acceleration,
+        B_Vector *point,
+        double startTime,
+        int flags,
+        int checkEntities,
+        B_HitInfo *hitInfo
+    );
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOutFunc(PyObject *func, int sectorIndex);
@@ -233,7 +243,7 @@ public:
     char padding[0x10];
     int atmosphere;
     int unknownField0A8;
-    int unknownField0AC;
+    B_Surface *unknownField0AC;
     double ambientIntensity;
     B_SectorWater *water;
     B_SectorLights lights;
