@@ -200,5 +200,6 @@ extern "C"
 {
 
 extern B_Surface *ReadSurface(B_IDataFile &file);
+extern void WriteSurface(B_ODataFile &file, B_Surface *surface);
 
 }

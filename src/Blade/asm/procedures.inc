@@ -1060,6 +1060,8 @@ externdef ?unknown01C@B_Surface@@UAEXXZ: near
 l00454806 equ ?unknown01C@B_Surface@@UAEXXZ
 externdef ?unknown018@B_OpaqueSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z: near
 l004548AF equ ?unknown018@B_OpaqueSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
+externdef _WriteSurface: near
+l004548E0 equ _WriteSurface
 externdef _ReadSurface: near
 l0045499F equ _ReadSurface
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Surface@@@Z: near
