@@ -14,6 +14,9 @@ Rules:
               procedures are separated from the next metadata comment or
               block of dots by two blank lines, '#endif' of a stub stands
               for one of them
+    stubs     '#ifndef BLD_NATIVE' of a stub directly follows its metadata
+              comment and directly precedes its code, '#endif' directly
+              follows its code
     newline   files end with a single newline
     trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
@@ -52,10 +55,10 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, body, blank,
-                  separation, newline, trailing, wrap, indent, once, label,
-                  assign, stream, string, join, void or parameters ('check'
-                  checks all rules without it, 'fix' requires it and doesn't
-                  apply wrap, indent and string)
+                  separation, stubs, newline, trailing, wrap, indent, once,
+                  label, assign, stream, string, join, void or parameters
+                  ('check' checks all rules without it, 'fix' requires it and
+                  doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -95,9 +98,9 @@ REPEATED_HEADERS = [
 ]
 
 RULES = (
-    "pointer", "braces", "body", "blank", "separation", "newline", "trailing",
-    "wrap", "indent", "once", "label", "assign", "stream", "string", "join",
-    "void", "parameters")
+    "pointer", "braces", "body", "blank", "separation", "stubs", "newline",
+    "trailing", "wrap", "indent", "once", "label", "assign", "stream", "string",
+    "join", "void", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -618,6 +621,52 @@ def _fix_separation(lines):
         else:
             index += 1
     return result
+
+
+# Rule 'stubs'
+
+_STUB_START = "#ifndef BLD_NATIVE"
+
+
+def _stub_blank_lines(lines):
+    """Indexes of the blank lines between the metadata comment of a stub and
+    '#ifndef BLD_NATIVE', between it and the code of the stub and between
+    the code and '#endif'. A stub is a block of '#ifndef BLD_NATIVE' whose
+    code has no blank lines and no preprocessor directives."""
+    for start, line in enumerate(lines):
+        if line.text.strip() != _STUB_START:
+            continue
+        end = start + 1
+        while end < len(lines) and not lines[end].text.lstrip().startswith(
+            "#"
+        ):
+            end += 1
+        if end == len(lines) or lines[end].text.strip() != "#endif":
+            continue
+        code = [
+            index for index in range(start + 1, end)
+            if lines[index].text.strip()]
+        if not code or code[-1] - code[0] + 1 != len(code):
+            continue
+        blank = list(range(start + 1, code[0])) + list(
+            range(code[-1] + 1, end))
+        comment = start - 1
+        while comment >= 0 and not lines[comment].text.strip():
+            comment -= 1
+        if comment >= 0 and lines[comment].text.strip() == "*/":
+            blank = list(range(comment + 1, start)) + blank
+        for index in blank:
+            yield index
+
+
+def _check_stubs(lines):
+    for index in _stub_blank_lines(lines):
+        yield index, "blank line in the lines of a stub"
+
+
+def _fix_stubs(lines):
+    removed = set(_stub_blank_lines(lines))
+    return [line for i, line in enumerate(lines) if i not in removed]
 
 
 def _check_newline(lines):
@@ -1530,6 +1579,7 @@ _CHECKS = {
     "body": _check_body,
     "blank": _check_blank,
     "separation": _check_separation,
+    "stubs": _check_stubs,
     "newline": _check_newline,
     "trailing": _check_trailing,
     "wrap": _check_wrap,
@@ -1549,6 +1599,7 @@ _FIXES = {
     "body": _fix_body,
     "blank": _fix_blank,
     "separation": _fix_separation,
+    "stubs": _fix_stubs,
     "newline": _fix_newline,
     "trailing": _fix_trailing,
     "once": _fix_once,
