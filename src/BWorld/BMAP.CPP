@@ -4,6 +4,7 @@
 #include <AnalyticGeometry/Polygon.h>
 #include <Entities/Entity.h>
 #include <BBLibc/MessageManager.h>
+#include <BBLibc/ODataFile.h>
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Vararg.h>
 #include <Python.h>
@@ -56,11 +57,16 @@ B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x0042E03E
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_SectorLights@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_SectorLights &lights)
+{
+    file << lights.ambient << lights.flat;
+    return file;
+}
 
 
 /*
@@ -535,11 +541,22 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x004301D3
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_MapSector@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_MapSector &sector)
+{
+    file << B_3D_raster_device->GetAtmosphereName(sector.atmosphere);
+    file << sector.lights;
+    file << sector.size;
+    for (unsigned int i = 0; i < sector.size; i++)
+    {
+        WriteSurface(file, sector[i]);
+    }
+    return file;
+}
 
 
 /*
@@ -638,11 +655,20 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Map &map)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00432504
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_Map@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_Map &map)
+{
+    file << map.size;
+    for (unsigned int i = 0; i < map.size; i++)
+    {
+        file << *map.elements[i];
+    }
+    return file;
+}
 
 
 /*

@@ -46194,30 +46194,7 @@ l0042E00B: mov esp, ebp
            ret 00008h
 l0042DF95 ENDP
            call l0042E011; Implemented in c++ code
-;
-;* Call:
-; 00430220 
-;
-l0042E03E PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 000000080h
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 00000000Ch
-           push ecx
-           mov edx, dword ptr [ebp+008h]
-           push edx
-           call l0049487E
-           add esp, 000000008h
-           push eax
-           call l00494BE0
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l0042E03E ENDP
+           call l0042E03E; Implemented in c++ code
 ;
 ;* Call:
 ; 004324C2 
@@ -47865,84 +47842,7 @@ l0042FFD6: mov esp, ebp
            ret 00004h
 l0042FECE ENDP
            call l0042FFDC; Implemented in c++ code
-;
-;* Call:
-; 0043254A 
-;
-l004301D3 PROC
-           push ebp
-           mov ebp, esp
-           sub esp, 000000010h
-           mov eax, dword ptr [ebp+00Ch]
-           mov ecx, dword ptr [eax+0000000A4h]
-           push ecx
-           lea edx, [ebp-00Ch]
-           push edx
-           mov eax, dword ptr [__imp_?B_3D_raster_device@@3PAVB_3DRasterDevice@@A]; [Raster.?B_3D_raster_device@@3PAVB_3DRasterDevice@@A].
-           mov ecx, dword ptr [eax]
-           mov edx, dword ptr [__imp_?B_3D_raster_device@@3PAVB_3DRasterDevice@@A]; [Raster.?B_3D_raster_device@@3PAVB_3DRasterDevice@@A].
-           mov eax, dword ptr [edx]
-           mov edx, dword ptr [eax]
-           call [edx+04Ch]
-           push eax
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABVB_Name@@@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABVB_Name@@@Z].
-           add esp, 000000008h
-           lea ecx, [ebp-00Ch]
-           call [__imp_??1B_Name@@QAE@XZ]; [BBLibc.??1B_Name@@QAE@XZ].
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 0000000BCh
-           push ecx
-           mov edx, dword ptr [ebp+008h]
-           push edx
-           call l0042E03E
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 000000008h
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABI@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABI@Z].
-           add esp, 000000008h
-           mov dword ptr [ebp-004h], 000000000h
-           jmp l0043024E
-;
-;* Jump:
-; 00430278(U) 
-;
-l00430245: mov edx, dword ptr [ebp-004h]
-           add edx, 000000001h
-           mov dword ptr [ebp-004h], edx
-;
-;* Jump:
-; 00430243(U) 
-;
-l0043024E: mov eax, dword ptr [ebp+00Ch]
-           mov ecx, dword ptr [ebp-004h]
-           cmp ecx, dword ptr [eax+008h]
-           jnb l0043027A
-           mov edx, dword ptr [ebp+00Ch]
-           mov eax, dword ptr [edx+004h]
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [eax+ecx*04h]
-           mov dword ptr [ebp-010h], edx
-           mov eax, dword ptr [ebp-010h]
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call l004548E0
-           add esp, 000000008h
-           jmp l00430245
-;
-;* Jump:
-; 00430257(C) 
-;
-l0043027A: mov eax, dword ptr [ebp+008h]
-           mov esp, ebp
-           pop ebp
-           ret
-l004301D3 ENDP
+           call l004301D3; Implemented in c++ code
            call l00430281; Implemented in c++ code
 ;
 ;* Call:
@@ -50738,57 +50638,7 @@ l00432375: mov esp, ebp
            ret
 l00432185 ENDP
            call l00432379; Implemented in c++ code
-;
-;* Call:
-; 00440FEA 
-;
-l00432504 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 000000008h
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABI@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABI@Z].
-           add esp, 000000008h
-           mov dword ptr [ebp-004h], 000000000h
-           jmp l0043252E
-;
-;* Jump:
-; 00432552(U) 
-;
-l00432525: mov edx, dword ptr [ebp-004h]
-           add edx, 000000001h
-           mov dword ptr [ebp-004h], edx
-;
-;* Jump:
-; 00432523(U) 
-;
-l0043252E: mov eax, dword ptr [ebp+00Ch]
-           mov ecx, dword ptr [ebp-004h]
-           cmp ecx, dword ptr [eax+008h]
-           jnb l00432554
-           mov edx, dword ptr [ebp+00Ch]
-           mov eax, dword ptr [edx+004h]
-           mov ecx, dword ptr [ebp-004h]
-           mov edx, dword ptr [eax+ecx*04h]
-           push edx
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call l004301D3
-           add esp, 000000008h
-           jmp l00432525
-;
-;* Jump:
-; 00432537(C) 
-;
-l00432554: mov eax, dword ptr [ebp+008h]
-           mov esp, ebp
-           pop ebp
-           ret
-l00432504 ENDP
+           call l00432504; Implemented in c++ code
            call l0043255B; Implemented in c++ code
            call l0043259B; Implemented in c++ code
            call l004325DB; Implemented in c++ code

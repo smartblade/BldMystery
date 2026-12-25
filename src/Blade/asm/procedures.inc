@@ -704,6 +704,8 @@ externdef ??0B_HitInfo@@QAE@XZ: near
 l0042D26A equ ??0B_HitInfo@@QAE@XZ
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_SectorLights@@@Z: near
 l0042E011 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_SectorLights@@@Z
+externdef ??6@YAAAVB_ODataFile@@AAV0@AAVB_SectorLights@@@Z: near
+l0042E03E equ ??6@YAAAVB_ODataFile@@AAV0@AAVB_SectorLights@@@Z
 externdef ??0B_MapSector@@QAE@XZ: near
 l0042E06B equ ??0B_MapSector@@QAE@XZ
 externdef ??1B_MapSector@@UAE@XZ: near
@@ -724,6 +726,8 @@ externdef ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitI
 l0042F3E8 equ ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z: near
 l0042FFDC equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
+externdef ??6@YAAAVB_ODataFile@@AAV0@AAVB_MapSector@@@Z: near
+l004301D3 equ ??6@YAAAVB_ODataFile@@AAV0@AAVB_MapSector@@@Z
 externdef ??0B_Map@@QAE@XZ: near
 l00430281 equ ??0B_Map@@QAE@XZ
 externdef ??1B_Map@@UAE@XZ: near
@@ -734,6 +738,8 @@ externdef ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z: near
 l00431B8B equ ?unknown004@B_Map@@UAEXPAVB_ViewPose@@PAX@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z: near
 l00432379 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_Map@@@Z
+externdef ??6@YAAAVB_ODataFile@@AAV0@AAVB_Map@@@Z: near
+l00432504 equ ??6@YAAAVB_ODataFile@@AAV0@AAVB_Map@@@Z
 externdef ?SetSectorOnEnterFunc@B_Map@@QAEHPAUPyObject@@I@Z: near
 l0043255B equ ?SetSectorOnEnterFunc@B_Map@@QAEHPAUPyObject@@I@Z
 externdef ?SetSectorOnLeaveFunc@B_Map@@QAEHPAUPyObject@@I@Z: near

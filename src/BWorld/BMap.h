@@ -69,6 +69,7 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights);
+B_ODataFile &operator <<(B_ODataFile &file, B_SectorLights &lights);
 
 typedef int (*SectorEntityFunc)(int sectorIndex, const B_Entity &entity);
 typedef int (*SectorHitFunc)(
@@ -255,6 +256,7 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector);
+B_ODataFile &operator <<(B_ODataFile &file, B_MapSector &sector);
 
 class B_Map : public B_Array<B_MapSector>
 {
@@ -291,3 +293,4 @@ private:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Map &map);
+B_ODataFile &operator <<(B_ODataFile &file, B_Map &map);
