@@ -345,6 +345,10 @@
 						>
 					</File>
 					<File
+						RelativePath=".\Blade\BWorld\Surface.h\SurfaceHitTests.cpp"
+						>
+					</File>
+					<File
 						RelativePath=".\Blade\BWorld\Surface.h\TransparentSurfaceTests.cpp"
 						>
 					</File>

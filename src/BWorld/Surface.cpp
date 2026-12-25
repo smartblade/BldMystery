@@ -49,13 +49,17 @@ void B_Surface::GetPortals(B_Portal **portals, int *numPortals)
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004547D7
-* VC++ mangling:          ?unknown018@B_Surface@@UAEXXZ
+* VC++ mangling:          ?unknown018@B_Surface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
 */
-#ifndef BLD_NATIVE
-void B_Surface::unknown018()
+
+int B_Surface::unknown018(const B_Vector *point, B_SurfaceHit *hit)
 {
+    hit->edgeCount = 0;
+    hit->texture = NULL;
+    hit->nextSector = NULL;
+    return true;
 }
-#endif
+
 
 /*
 * Module:                 Blade.exe
@@ -72,13 +76,17 @@ void B_Surface::unknown01C()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004548AF
-* VC++ mangling:          ?unknown018@B_OpaqueSurface@@UAEXXZ
+* VC++ mangling:          ?unknown018@B_OpaqueSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
 */
-#ifndef BLD_NATIVE
-void B_OpaqueSurface::unknown018()
+
+int B_OpaqueSurface::unknown018(const B_Vector *point, B_SurfaceHit *hit)
 {
+    hit->edgeCount = 0;
+    hit->texture = &this->mapTexture;
+    hit->nextSector = NULL;
+    return true;
 }
-#endif
+
 
 /*
 ................................................................................
@@ -377,11 +385,12 @@ void B_TransparentSurface::unknown014()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00456FF1
-* VC++ mangling:          ?unknown018@B_TransparentSurface@@UAEXXZ
+* VC++ mangling:          ?unknown018@B_TransparentSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
 */
 #ifndef BLD_NATIVE
-void B_TransparentSurface::unknown018()
+int B_TransparentSurface::unknown018(const B_Vector *point, B_SurfaceHit *hit)
 {
+    return 0;
 }
 #endif
 
@@ -525,11 +534,12 @@ void B_SinglePortalSurface::unknown014()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00458CE9
-* VC++ mangling:          ?unknown018@B_SinglePortalSurface@@UAEXXZ
+* VC++ mangling:          ?unknown018@B_SinglePortalSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
 */
 #ifndef BLD_NATIVE
-void B_SinglePortalSurface::unknown018()
+int B_SinglePortalSurface::unknown018(const B_Vector *point, B_SurfaceHit *hit)
 {
+    return 0;
 }
 #endif
 
@@ -642,11 +652,12 @@ void B_MultiplePortalSurface::unknown014()
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0045B67E
-* VC++ mangling:          ?unknown018@B_MultiplePortalSurface@@UAEXXZ
+* VC++ mangling:          ?unknown018@B_MultiplePortalSurface@@UAEHPBVB_Vector@@PAVB_SurfaceHit@@@Z
 */
 #ifndef BLD_NATIVE
-void B_MultiplePortalSurface::unknown018()
+int B_MultiplePortalSurface::unknown018(const B_Vector *point, B_SurfaceHit *hit)
 {
+    return 0;
 }
 #endif
 

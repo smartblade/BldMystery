@@ -94182,26 +94182,7 @@ l004547CF: pop edi
            mov esp, ebp
            pop ebp
            ret 00008h
-;
-;* Call:
-; 00457042, 00458D41 
-;
-l004547D7 PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp+00Ch]
-           mov dword ptr [eax+008h], 000000000h
-           mov ecx, dword ptr [ebp+00Ch]
-           mov dword ptr [ecx+004h], 000000000h
-           mov edx, dword ptr [ebp+00Ch]
-           mov dword ptr [edx], 000000000h
-           mov eax, 000000001h
-           mov esp, ebp
-           pop ebp
-           ret 00008h
-l004547D7 ENDP
+           call l004547D7; Implemented in c++ code
 ;
 l00454806 PROC
            push ebp
@@ -94284,25 +94265,7 @@ l004548A9: mov esp, ebp
            pop ebp
            ret 00004h
 l00454806 ENDP
-;
-l004548AF PROC
-           push ebp
-           mov ebp, esp
-           push ecx
-           mov dword ptr [ebp-004h], ecx
-           mov eax, dword ptr [ebp+00Ch]
-           mov dword ptr [eax+008h], 000000000h
-           mov ecx, dword ptr [ebp-004h]
-           add ecx, 00000002Ch
-           mov edx, dword ptr [ebp+00Ch]
-           mov dword ptr [edx+004h], ecx
-           mov eax, dword ptr [ebp+00Ch]
-           mov dword ptr [eax], 000000000h
-           mov eax, 000000001h
-           mov esp, ebp
-           pop ebp
-           ret 00008h
-l004548AF ENDP
+           call l004548AF; Implemented in c++ code
 ;
 ;* Call:
 ; 00430270 
