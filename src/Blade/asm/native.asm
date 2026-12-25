@@ -186842,36 +186842,7 @@ l00494399: mov eax, dword ptr [ebp-004h]
            pop ebp
            ret
            call l004943A0; Implemented in c++ code
-;
-;* Call:
-; 00494846, 00494F61 
-;
-l00494519 PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 000000020h
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 00000001Ch
-           push ecx
-           mov edx, dword ptr [ebp+00Ch]
-           add edx, 000000014h
-           push edx
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABVB_Color@@@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABVB_Color@@@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l00494519 ENDP
+           call l00494519; Implemented in c++ code
 ;
 ;* Call:
 ; 004948B5 
@@ -187168,53 +187139,9 @@ l004947EE: mov esp, ebp
            ret 00008h
 l00494781 ENDP
            call l004947F4; Implemented in c++ code
-;
-;* Call:
-; 00494889, 00494BF2 
-;
-l0049482D PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 00000004Ch
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           add ecx, 000000028h
-           push ecx
-           mov edx, dword ptr [ebp+00Ch]
-           push edx
-           mov eax, dword ptr [ebp+008h]
-           push eax
-           call l00494519
-           add esp, 000000008h
-           push eax
-           call l00407E22
-           add esp, 000000008h
-           push eax
-           call [__imp_??6@YAAAVB_ODataFile@@AAV0@ABM@Z]; [BBLibc.??6@YAAAVB_ODataFile@@AAV0@ABM@Z].
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l0049482D ENDP
+           call l0049482D; Implemented in c++ code
            call l00494866; Implemented in c++ code
-;
-;* Call:
-; 0042E055, 00493F42 
-;
-l0049487E PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           push eax
-           mov ecx, dword ptr [ebp+008h]
-           push ecx
-           call l0049482D
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l0049487E ENDP
+           call l0049487E; Implemented in c++ code
 ;
 l00494896 PROC
            push ebp
@@ -187549,29 +187476,7 @@ l00494BB2: mov esp, ebp
            ret 00008h
 l00494A44 ENDP
            call l00494BB8; Implemented in c++ code
-;
-;* Call:
-; 0042E05E, 0044CDCC, 00493F54 
-;
-l00494BE0 PROC
-           push ebp
-           mov ebp, esp
-           mov eax, dword ptr [ebp+00Ch]
-           add eax, 000000074h
-           push eax
-           mov ecx, dword ptr [ebp+00Ch]
-           push ecx
-           mov edx, dword ptr [ebp+008h]
-           push edx
-           call l0049482D
-           add esp, 000000008h
-           push eax
-           call l0040ACF4
-           add esp, 000000008h
-           mov eax, dword ptr [ebp+008h]
-           pop ebp
-           ret
-l00494BE0 ENDP
+           call l00494BE0; Implemented in c++ code
 ;
 l00494C08 PROC
            push ebp
