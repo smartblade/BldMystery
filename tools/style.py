@@ -10,6 +10,10 @@ Rules:
     body      bodies of if, else, for and while are in braces, also a
               single statement
     blank     there are no blank lines inside procedures
+    separation
+              procedures are separated from the next metadata comment or
+              block of dots by two blank lines, '#endif' of a stub stands
+              for one of them
     newline   files end with a single newline
     trailing  lines don't end with spaces or tabs
     wrap      a wrapped binary expression has the operator at the end of the
@@ -47,8 +51,8 @@ Usage:
     python tools/style.py fix --rule RULE [PATH...]
 
 Options:
-    --rule RULE   the rule to check or apply: pointer, braces, body,
-                  blank, newline, trailing, wrap, indent, once, label,
+    --rule RULE   the rule to check or apply: pointer, braces, body, blank,
+                  separation, newline, trailing, wrap, indent, once, label,
                   assign, stream, string, join, void or parameters ('check'
                   checks all rules without it, 'fix' requires it and doesn't
                   apply wrap, indent and string)
@@ -91,9 +95,9 @@ REPEATED_HEADERS = [
 ]
 
 RULES = (
-    "pointer", "braces", "body", "blank", "newline", "trailing", "wrap",
-    "indent", "once", "label", "assign", "stream", "string", "join", "void",
-    "parameters")
+    "pointer", "braces", "body", "blank", "separation", "newline", "trailing",
+    "wrap", "indent", "once", "label", "assign", "stream", "string", "join",
+    "void", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -546,6 +550,74 @@ def _check_blank(lines):
 def _fix_blank(lines):
     removed = set(_blank_lines_inside_procedures(lines))
     return [line for i, line in enumerate(lines) if i not in removed]
+
+
+# Rule 'separation'
+
+_SEPARATING_LINES = 2
+
+
+def _procedure_separations(lines):
+    """(close, next, endif) of the procedures at the top level followed by
+    a comment: the indexes of the line of the brace closing the procedure
+    and of the line starting the comment, and the index of '#endif' of a
+    stub between them or None, if they aren't separated by two blank lines,
+    '#endif' standing for one of them."""
+    depth = 0
+    depths = []
+    for line in lines:
+        depths.append(depth)
+        depth += line.code.count("{") - line.code.count("}")
+    for opening, closing in _procedure_bodies(lines):
+        if depths[opening] != 0:
+            continue
+        index = closing + 1
+        endif = None
+        separating = 0
+        while index < len(lines):
+            text = lines[index].text.strip()
+            if text == "#endif" and endif is None:
+                endif = index
+            elif text:
+                break
+            separating += 1
+            index += 1
+        if index == len(lines) or not lines[index].text.startswith("/*"):
+            continue
+        if separating != _SEPARATING_LINES or (
+            endif is not None and endif != closing + 1
+        ):
+            yield closing, index, endif
+
+
+def _check_separation(lines):
+    for closing, _, _ in _procedure_separations(lines):
+        yield closing, (
+            "procedure not separated from the next comment by two blank "
+            "lines")
+
+
+def _fix_separation(lines):
+    replaced = {}
+    for closing, following, endif in _procedure_separations(lines):
+        ending = lines[closing].ending
+        separating = []
+        if endif is not None:
+            separating.append(lines[endif])
+        while len(separating) < _SEPARATING_LINES:
+            separating.append(_Line("", ending, ""))
+        replaced[closing] = (following, separating)
+    result = []
+    index = 0
+    while index < len(lines):
+        result.append(lines[index])
+        if index in replaced:
+            following, separating = replaced[index]
+            result.extend(separating)
+            index = following
+        else:
+            index += 1
+    return result
 
 
 def _check_newline(lines):
@@ -1457,6 +1529,7 @@ _CHECKS = {
     "braces": _check_braces,
     "body": _check_body,
     "blank": _check_blank,
+    "separation": _check_separation,
     "newline": _check_newline,
     "trailing": _check_trailing,
     "wrap": _check_wrap,
@@ -1475,6 +1548,7 @@ _FIXES = {
     "braces": _fix_braces,
     "body": _fix_body,
     "blank": _fix_blank,
+    "separation": _fix_separation,
     "newline": _fix_newline,
     "trailing": _fix_trailing,
     "once": _fix_once,
