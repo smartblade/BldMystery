@@ -700,6 +700,8 @@ externdef ??5@YAAAVB_IDataFile@@AAV0@PAVatmosphere_t@@@Z: near
 l0042D175 equ ??5@YAAAVB_IDataFile@@AAV0@PAVatmosphere_t@@@Z
 externdef ??1atmosphere_t@@UAE@XZ: near
 l0042D1B0 equ ??1atmosphere_t@@UAE@XZ
+externdef ??0B_HitInfo@@QAE@XZ: near
+l0042D26A equ ??0B_HitInfo@@QAE@XZ
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_SectorLights@@@Z: near
 l0042E011 equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_SectorLights@@@Z
 externdef ??0B_MapSector@@QAE@XZ: near
@@ -714,6 +716,8 @@ externdef ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z: near
 l0042EAF7 equ ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z
 externdef ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z: near
 l0042EBF6 equ ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
+externdef ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z: near
+l0042EE55 equ ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z: near
 l0042FFDC equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 externdef ??0B_Map@@QAE@XZ: near

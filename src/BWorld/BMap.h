@@ -11,6 +11,39 @@ class B_Entity;
 class B_MapSector;
 class B_ViewPose;
 
+class B_HitInfo
+{
+public:
+    B_HitInfo();
+
+    B_MapSector *sector;
+    B_Surface *surface;
+    B_Entity *entity;
+};
+
+class B_SectorWater
+{
+public:
+    virtual void unknown000();
+    virtual void unknown004();
+    virtual void unknown008();
+    virtual void unknown00C();
+    virtual int unknown010();
+
+    double level;
+    char unknownFields00C[0x8];
+    B_Entity *entity;
+};
+
+class B_SectorEntityLink
+{
+public:
+    char unknownFields000[0x4];
+    B_SectorEntityLink *next;
+    char unknownFields008[0x4];
+    B_Entity *entity;
+};
+
 class unknown204
 {
 public:
@@ -144,6 +177,14 @@ public:
         B_Array<B_Surface> *surfaces,
         double maxDistance
     );
+    int IntersectSegment(
+        const B_Vector &start,
+        const B_Vector &end,
+        B_Vector *intersection,
+        int flags,
+        int checkEntities,
+        B_HitInfo *hitInfo
+    );
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOutFunc(PyObject *func, int sectorIndex);
@@ -194,9 +235,11 @@ public:
     int unknownField0A8;
     int unknownField0AC;
     double ambientIntensity;
-    int unknownField0B8;
+    B_SectorWater *water;
     B_SectorLights lights;
-    char unknownFields1F4[0x10];
+    char unknownFields1F4[0x4];
+    B_SectorEntityLink *entities;
+    char unknownFields1FC[0x8];
     unknown204 unknown204;
     char unknownFields208[24];
 };

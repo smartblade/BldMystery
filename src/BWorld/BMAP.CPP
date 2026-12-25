@@ -20,6 +20,29 @@
 
 /*
 * Module:                 Blade.exe
+* Entry point:            0x0042D26A
+* VC++ mangling:          ??0B_HitInfo@@QAE@XZ
+*/
+
+B_HitInfo::B_HitInfo()
+:
+    sector(nullptr),
+    surface(nullptr),
+    entity(nullptr)
+{
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
 * Entry point:            0x0042E011
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_SectorLights@@@Z
 */
@@ -163,6 +186,140 @@ int B_MapSector::CollectNearSurfaces(
         }
     }
     return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EE55
+* VC++ mangling:          ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z
+*/
+
+int B_MapSector::IntersectSegment(
+    const B_Vector &start,
+    const B_Vector &end,
+    B_Vector *intersection,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double endDistance;
+    double startDistance;
+    double ratio;
+    double maxT = 0.0;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        endDistance = this->elements[i]->Distance(end);
+        startDistance = this->elements[i]->Distance(start);
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            if (maxT < ratio)
+            {
+                maxT = ratio;
+                exitSurface = this->elements[i];
+            }
+        }
+    }
+    if (exitSurface != nullptr)
+    {
+        *intersection = start * maxT + (1.0 - maxT) * end;
+    }
+    else
+    {
+        *intersection = end;
+    }
+    int crossesWater = false;
+    if (this->water != nullptr && (flags & 0x14) != 0)
+    {
+        endDistance = this->water->level - intersection->y;
+        startDistance = this->water->level - start.y;
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            *intersection = start * ratio + (1.0 - ratio) * *intersection;
+            crossesWater = true;
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                entityNode->entity->unknown_method07C(
+                    start,
+                    *intersection,
+                    intersection,
+                    flags
+                )
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (crossesWater)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->entity = this->water->entity;
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (exitSurface != nullptr)
+    {
+        if (exitSurface->unknown018(intersection, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return true;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectSegment(
+                start,
+                end,
+                intersection,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return true;
+    }
+    return false;
 }
 
 

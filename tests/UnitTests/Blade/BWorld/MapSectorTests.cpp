@@ -19,6 +19,8 @@ TEST(MapSectorTests, Fields)
     EXPECT_OFFSET_EQ(B_MapSector, boundingBox, 0x05C);
     EXPECT_OFFSET_EQ(B_MapSector, unknownField08C, 0x08C);
     EXPECT_OFFSET_EQ(B_MapSector, atmosphere, 0x0A4);
+    EXPECT_OFFSET_EQ(B_MapSector, water, 0x0B8);
     EXPECT_OFFSET_EQ(B_MapSector, lights, 0x0BC);
+    EXPECT_OFFSET_EQ(B_MapSector, entities, 0x1F8);
     EXPECT_OFFSET_EQ(B_MapSector, unknown204, 0x204);
 }
