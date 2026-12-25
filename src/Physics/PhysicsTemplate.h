@@ -3,14 +3,19 @@
 #include <BBLibc/array.h>
 #include <AnalyticGeometry/Matrix.h>
 #include <Physics/ContactList.h>
+#include <Physics/PhysicsState.h>
 
 class B_Name;
 class B_MapSector;
 class B_Vector;
 class B_BoundingBox;
 class B_ObjDscr;
-class B_PhysicsState;
+class B_ObjBSPNode;
 class B_PhysicsTemplateBase;
+
+
+#define B_PHYSICS_TEMPLATE_CID_SOLID       5001
+#define B_PHYSICS_TEMPLATE_CID_SPHERE_SET  5002
 
 
 class B_PhysicsTemplatePair
@@ -60,7 +65,6 @@ public:
     * Entry point:            0x004B4550
     * VC++ mangling:          ?IntersectSegment@B_PhysicsTemplateBase@@UAEHABVB_Vector@@0AAV2@@Z
     */
-#ifndef BLD_NATIVE
     virtual int IntersectSegment(
         const B_Vector &start,
         const B_Vector &end,
@@ -69,13 +73,6 @@ public:
     {
         return 0;
     }
-#else
-    virtual int IntersectSegment(
-        const B_Vector &start,
-        const B_Vector &end,
-        B_Vector &hit
-    );
-#endif
 
     B_ContactList contacts;
     int unknownField038;
@@ -86,22 +83,6 @@ public:
     B_PhysicsTemplateBase *ignore;
     int mask;
     int solidMask;
-};
-
-
-class B_PhysicsStateCacheHandle
-{
-public:
-    B_PhysicsStateCacheHandle()
-    :
-        version(0),
-        state(nullptr)
-    {
-    }
-
-    int version;
-    int slot;
-    B_PhysicsState *state;
 };
 
 
@@ -116,14 +97,11 @@ public:
     * Entry point:            0x004B4680
     * VC++ mangling:          ?ClassId@B_PhysicsTemplate@@UAEHXZ
     */
-#ifndef BLD_NATIVE
     virtual int ClassId()
     {
-        return 0;
+        return B_PHYSICS_TEMPLATE_CID_SOLID;
     }
-#else
-    virtual int ClassId();
-#endif
+
     virtual ~B_PhysicsTemplate();
     virtual int unknown_method008(B_PhysicsTemplateBase *other);
     virtual int DetectCollisions(
@@ -141,20 +119,27 @@ public:
     * Entry point:            0x004B4690
     * VC++ mangling:          ?GetPose@B_PhysicsTemplate@@UAEAAVB_Matrix@@XZ
     */
-#ifndef BLD_NATIVE
     virtual B_Matrix &GetPose()
     {
         return this->pose;
     }
-#else
-    virtual B_Matrix &GetPose();
-#endif
+
     virtual int IntersectSegment(
         const B_Vector &start,
         const B_Vector &end,
         B_Vector &hit
     );
     void Update();
+    int unknown_004B1AB8(int unknown1, int unknown2, int unknown3);
+    int unknown_004B1E05(int unknown1, int unknown2, int unknown3);
+    int unknown_004B2B98(int unknown);
+    int unknown_004B2E51(int unknown);
+    void unknown_004B30C5(
+        const B_Vector &start,
+        const B_Vector &end,
+        B_ObjBSPNode *node,
+        double *ratio
+    );
 
     B_PhysicsStateCacheHandle stateCache;
     B_ObjDscr *resource;

@@ -1,4 +1,20 @@
 #include <Physics/SphereSetTemplate.h>
+#include <float.h>
+
+
+#ifndef BLD_NATIVE
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+B_Vector gbl_sphere_centers[16];
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
 
 
 /*
@@ -139,19 +155,62 @@ B_Matrix &B_SphereSetTemplate::GetPose()
 
 /*
 * Module:                 Blade.exe
+* Entry point:            0x004B8031
+* VC++ mangling:          ?unknown_004B8031@B_SphereSetTemplate@@QAENIABVB_Vector@@0@Z
+*/
+#ifndef BLD_NATIVE
+double B_SphereSetTemplate::unknown_004B8031(
+    unsigned int index,
+    const B_Vector &start,
+    const B_Vector &direction
+)
+{
+    return 0.0;
+}
+#endif
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
 * Entry point:            0x004B8202
 * VC++ mangling:          ?IntersectSegment@B_SphereSetTemplate@@UAEHABVB_Vector@@0AAV2@@Z
 */
-#ifndef BLD_NATIVE
+
 int B_SphereSetTemplate::IntersectSegment(
     const B_Vector &start,
     const B_Vector &end,
     B_Vector &hit
 )
 {
+    if (this->group == 1)
+    {
+        return 0;
+    }
+    unsigned int i;
+    for (i = 0; i < this->spheres->size; i++)
+    {
+        gbl_sphere_centers[i] = this->spheres->elements[i].center * this->pose;
+    }
+    double minRatio = DBL_MAX;
+    for (i = 0; i < this->spheres->size; i++)
+    {
+        minRatio = min(minRatio, this->unknown_004B8031(i, start, end - start));
+    }
+    if (minRatio < 1.0)
+    {
+        hit = start + minRatio * (end - start);
+        return 1;
+    }
     return 0;
 }
-#endif
+
 
 /*
 ................................................................................

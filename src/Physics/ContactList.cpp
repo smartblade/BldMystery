@@ -74,6 +74,38 @@ void B_ContactList::Clear()
 
 
 /*
+* Module:                 Blade.exe
+* Entry point:            0x004AC327
+* VC++ mangling:          ?AddPoint@B_ContactList@@QAEXABVB_Vector@@0HPAX@Z
+*/
+
+void B_ContactList::AddPoint(
+    const B_Vector &position,
+    const B_Vector &normal,
+    int kind,
+    void *source
+)
+{
+    for (unsigned int i = 0; i < this->points.size; i++)
+    {
+        if (
+            (this->points[i]->position - position).Length() < 20.0 &&
+            this->points[i]->normal * normal > 0.999999
+        )
+        {
+            return;
+        }
+    }
+    B_ContactPoint *newPoint = gbl_contact_point_pool.Allocate();
+    newPoint->position = position;
+    newPoint->normal = normal;
+    newPoint->kind = kind;
+    newPoint->source = source;
+    this->points.Append(newPoint);
+}
+
+
+/*
 ................................................................................
 ................................................................................
 ................................................................................

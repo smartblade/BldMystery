@@ -16,14 +16,11 @@ public:
     * Entry point:            0x004B84C0
     * VC++ mangling:          ?ClassId@B_SphereSetTemplate@@UAEHXZ
     */
-#ifndef BLD_NATIVE
     virtual int ClassId()
     {
-        return 0;
+        return B_PHYSICS_TEMPLATE_CID_SPHERE_SET;
     }
-#else
-    virtual int ClassId();
-#endif
+
     virtual ~B_SphereSetTemplate();
     virtual int unknown_method008(B_PhysicsTemplateBase *other);
     virtual int DetectCollisions(
@@ -41,8 +38,27 @@ public:
         const B_Vector &end,
         B_Vector &hit
     );
+    double unknown_004B8031(
+        unsigned int index,
+        const B_Vector &start,
+        const B_Vector &direction
+    );
 
     B_Matrix pose;
     B_BoundingBox boundingBox;
     array_t<B_Sphere> *spheres;
 };
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/*
+* Module:                 Blade.exe
+* Data address:           0x00747DE8
+*/
+extern B_Vector gbl_sphere_centers[16];
+
+#ifdef __cplusplus
+}
+#endif

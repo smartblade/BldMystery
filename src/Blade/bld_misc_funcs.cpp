@@ -7,6 +7,7 @@
 #include <BBLibc/IDataFile.h>
 #include <BBLibc/ODataFile.h>
 #include <Physics/PhysicsManager.h>
+#include <Physics/PhysicsState.h>
 #include "bld_misc_funcs.h"
 
 
@@ -308,6 +309,49 @@ void unknown_00497AE0()
 #endif
 
 /* End of file:           0x00497D10 */
+
+
+
+/* Begin of file:         0x004A5850 */
+
+
+#ifndef BLD_NATIVE
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+B_PhysicsStatePool gbl_physics_state_pool;
+int gbl_physics_state_version;
+
+#ifdef __cplusplus
+}
+#endif
+
+#endif
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x004A5D67
+* VC++ mangling:          ?unknown_004A5D67@B_PhysicsState@@QAEHHH@Z
+*/
+#ifndef BLD_NATIVE
+int B_PhysicsState::unknown_004A5D67(int numVertices, int numFaces)
+{
+    return 0;
+}
+#endif
+
+/* End of file:           0x004A7420 */
 
 
 
