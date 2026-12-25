@@ -15,6 +15,17 @@ public:
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Portal &portal);
 
+class B_MapSector;
+
+class B_SurfaceHit
+{
+public:
+    B_MapSector *nextSector;
+    B_MapTexture *texture;
+    unsigned int edgeCount;
+    B_Vector edges[2];
+};
+
 #define B_SURFACE_CID_OPAQUE              7001
 #define B_SURFACE_CID_TRANSPARENT         7002
 #define B_SURFACE_CID_SINGLE_PORTAL       7003
@@ -43,7 +54,7 @@ public:
     virtual void GetPortals(B_Portal **portals, int *numPortals);
     virtual void unknown010();
     virtual void unknown014();
-    virtual void unknown018();
+    virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
     virtual void unknown01C();
 
     int unknown024;
@@ -96,7 +107,7 @@ public:
     }
 
     virtual void unknown014();
-    virtual void unknown018();
+    virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
 
     B_MapTexture mapTexture;
     B_Polygon polygon;
@@ -126,7 +137,7 @@ public:
     virtual void GetPortals(B_Portal **portals, int *numPortals);
     virtual void unknown010();
     virtual void unknown014();
-    virtual void unknown018();
+    virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
 
     B_MapTexture mapTexture;
     B_Portal portal;
@@ -155,7 +166,7 @@ public:
     virtual void GetPortals(B_Portal **portals, int *numPortals);
     virtual void unknown010();
     virtual void unknown014();
-    virtual void unknown018();
+    virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
 
     char unknownFields[0x08];
     B_Portal portal;
@@ -174,7 +185,7 @@ public:
     virtual void GetPortals(B_Portal **portals, int *numPortals);
     virtual void unknown010();
     virtual void unknown014();
-    virtual void unknown018();
+    virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
 
     char unknownFields[0x08];
     int numPortals;

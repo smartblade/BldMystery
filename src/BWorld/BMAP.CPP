@@ -7,7 +7,31 @@
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Vararg.h>
 #include <Python.h>
+#include <math.h>
 #include "bld_misc_funcs.h"
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042D26A
+* VC++ mangling:          ??0B_HitInfo@@QAE@XZ
+*/
+
+B_HitInfo::B_HitInfo()
+:
+    sector(nullptr),
+    surface(nullptr),
+    entity(nullptr)
+{
+}
 
 
 /*
@@ -82,6 +106,392 @@ void B_MapSector::CalculateBoundingBox()
 }
 #endif
 
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EA77
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point)
+{
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EAF7
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point, double *minDistance)
+{
+    double distance;
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        distance = this->elements[i]->Distance(point);
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+        *minDistance = min(distance, *minDistance);
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EBF6
+* VC++ mangling:          ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
+*/
+
+int B_MapSector::CollectNearSurfaces(
+    const B_Vector &point,
+    B_Array<B_Surface> *surfaces,
+    double maxDistance
+)
+{
+    if (this->size == 0)
+    {
+        return true;
+    }
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        double distance = this->elements[i]->Distance(point);
+        if (distance < 0.0)
+        {
+            surfaces->Clear(false);
+            return false;
+        }
+        if (distance < maxDistance)
+        {
+            surfaces->Append(this->elements[i]);
+        }
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EE55
+* VC++ mangling:          ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z
+*/
+
+int B_MapSector::IntersectSegment(
+    const B_Vector &start,
+    const B_Vector &end,
+    B_Vector *intersection,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double endDistance;
+    double startDistance;
+    double ratio;
+    double maxT = 0.0;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        endDistance = this->elements[i]->Distance(end);
+        startDistance = this->elements[i]->Distance(start);
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            if (maxT < ratio)
+            {
+                maxT = ratio;
+                exitSurface = this->elements[i];
+            }
+        }
+    }
+    if (exitSurface != nullptr)
+    {
+        *intersection = start * maxT + (1.0 - maxT) * end;
+    }
+    else
+    {
+        *intersection = end;
+    }
+    int crossesWater = false;
+    if (this->water != nullptr && (flags & 0x14) != 0)
+    {
+        endDistance = this->water->level - intersection->y;
+        startDistance = this->water->level - start.y;
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            *intersection = start * ratio + (1.0 - ratio) * *intersection;
+            crossesWater = true;
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                entityNode->entity->unknown_method07C(
+                    start,
+                    *intersection,
+                    intersection,
+                    flags
+                )
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (crossesWater)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->entity = this->water->entity;
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (exitSurface != nullptr)
+    {
+        if (exitSurface->unknown018(intersection, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return true;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectSegment(
+                start,
+                end,
+                intersection,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return true;
+    }
+    return false;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F2F0
+* VC++ mangling:          ?GetPlaneHitTime@@YANABVB_Vector@@00PBVB_Plane@@@Z
+*/
+
+double GetPlaneHitTime(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    const B_Plane *plane
+)
+{
+    double a;
+    double b;
+    double c;
+    double d;
+    double t;
+    a = acceleration * plane->normal * 0.5;
+    b = velocity * plane->normal;
+    c = plane->Distance(position);
+    if (fabs(a) > 1e-6)
+    {
+        d = b * b - 4.0 * a * c;
+        if (d < 0.0)
+        {
+            return -1.0;
+        }
+        d = sqrt(d);
+        t = (-b - d) / (2.0 * a);
+        if (t >= 0.0)
+        {
+            return t;
+        }
+        return (-b + d) / (2.0 * a);
+    }
+    return -c / b;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F3E8
+* VC++ mangling:          ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z
+*/
+
+double B_MapSector::IntersectTrajectory(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    B_Vector *point,
+    double startTime,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double hitTime;
+    double minTime = BLD_MAX_DOUBLE;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        hitTime = GetPlaneHitTime(
+            position,
+            velocity,
+            acceleration,
+            this->elements[i]
+        );
+        if (startTime + 1e-6 < hitTime)
+        {
+            if (minTime > hitTime)
+            {
+                minTime = hitTime;
+                exitSurface = this->elements[i];
+            }
+        }
+        else if (
+            this->unknownField0AC == this->elements[i] &&
+            hitTime + 1e-6 > startTime &&
+            (
+                this->unknownField0AC->normal *
+                (velocity + acceleration * hitTime)
+            ) < 0.0 &&
+            minTime > hitTime
+        )
+        {
+            minTime = hitTime;
+            exitSurface = this->elements[i];
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                (hitTime = entityNode->entity->unknown_method080(
+                    position,
+                    velocity,
+                    acceleration,
+                    point,
+                    flags
+                )) > 0.0 &&
+                minTime > hitTime &&
+                startTime + 1e-6 < hitTime
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+                minTime = hitTime;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return minTime;
+    }
+    if (exitSurface != nullptr)
+    {
+        *point =
+            position +
+            velocity * minTime +
+            0.5 * acceleration * (minTime * minTime);
+        if (exitSurface->unknown018(point, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return minTime;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectTrajectory(
+                position,
+                velocity,
+                acceleration,
+                point,
+                minTime,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return minTime;
+    }
+    return -1.0;
+}
 
 
 /*
