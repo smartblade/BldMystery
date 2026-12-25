@@ -4,10 +4,35 @@
 #include <AnalyticGeometry/Polygon.h>
 #include <Entities/Entity.h>
 #include <BBLibc/MessageManager.h>
+#include <BBLibc/ODataFile.h>
 #include <BBLibc/PythonCall.h>
 #include <BBLibc/Vararg.h>
 #include <Python.h>
+#include <math.h>
 #include "bld_misc_funcs.h"
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042D26A
+* VC++ mangling:          ??0B_HitInfo@@QAE@XZ
+*/
+
+B_HitInfo::B_HitInfo()
+:
+    sector(nullptr),
+    surface(nullptr),
+    entity(nullptr)
+{
+}
 
 
 /*
@@ -32,11 +57,16 @@ B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x0042E03E
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_SectorLights@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_SectorLights &lights)
+{
+    file << lights.ambient << lights.flat;
+    return file;
+}
 
 
 /*
@@ -94,6 +124,392 @@ void B_MapSector::CalculateBoundingBox()
 
 /*
 * Module:                 Blade.exe
+* Entry point:            0x0042EA77
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point)
+{
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EAF7
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point, double *minDistance)
+{
+    double distance;
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        distance = this->elements[i]->Distance(point);
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+        *minDistance = min(distance, *minDistance);
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EBF6
+* VC++ mangling:          ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
+*/
+
+int B_MapSector::CollectNearSurfaces(
+    const B_Vector &point,
+    B_Array<B_Surface> *surfaces,
+    double maxDistance
+)
+{
+    if (this->size == 0)
+    {
+        return true;
+    }
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        double distance = this->elements[i]->Distance(point);
+        if (distance < 0.0)
+        {
+            surfaces->Clear(false);
+            return false;
+        }
+        if (distance < maxDistance)
+        {
+            surfaces->Append(this->elements[i]);
+        }
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EE55
+* VC++ mangling:          ?IntersectSegment@B_MapSector@@QAEHABVB_Vector@@0PAV2@HHPAVB_HitInfo@@@Z
+*/
+
+int B_MapSector::IntersectSegment(
+    const B_Vector &start,
+    const B_Vector &end,
+    B_Vector *intersection,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double endDistance;
+    double startDistance;
+    double ratio;
+    double maxT = 0.0;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        endDistance = this->elements[i]->Distance(end);
+        startDistance = this->elements[i]->Distance(start);
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            if (maxT < ratio)
+            {
+                maxT = ratio;
+                exitSurface = this->elements[i];
+            }
+        }
+    }
+    if (exitSurface != nullptr)
+    {
+        *intersection = start * maxT + (1.0 - maxT) * end;
+    }
+    else
+    {
+        *intersection = end;
+    }
+    int crossesWater = false;
+    if (this->water != nullptr && (flags & 0x14) != 0)
+    {
+        endDistance = this->water->level - intersection->y;
+        startDistance = this->water->level - start.y;
+        if (endDistance < 0.0 && startDistance >= 0.0)
+        {
+            ratio = -endDistance / (startDistance - endDistance);
+            *intersection = start * ratio + (1.0 - ratio) * *intersection;
+            crossesWater = true;
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                entityNode->entity->unknown_method07C(
+                    start,
+                    *intersection,
+                    intersection,
+                    flags
+                )
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (crossesWater)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->entity = this->water->entity;
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return true;
+    }
+    if (exitSurface != nullptr)
+    {
+        if (exitSurface->unknown018(intersection, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return true;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectSegment(
+                start,
+                end,
+                intersection,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return true;
+    }
+    return false;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F2F0
+* VC++ mangling:          ?GetPlaneHitTime@@YANABVB_Vector@@00PBVB_Plane@@@Z
+*/
+
+double GetPlaneHitTime(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    const B_Plane *plane
+)
+{
+    double a;
+    double b;
+    double c;
+    double d;
+    double t;
+    a = acceleration * plane->normal * 0.5;
+    b = velocity * plane->normal;
+    c = plane->Distance(position);
+    if (fabs(a) > 1e-6)
+    {
+        d = b * b - 4.0 * a * c;
+        if (d < 0.0)
+        {
+            return -1.0;
+        }
+        d = sqrt(d);
+        t = (-b - d) / (2.0 * a);
+        if (t >= 0.0)
+        {
+            return t;
+        }
+        return (-b + d) / (2.0 * a);
+    }
+    return -c / b;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042F3E8
+* VC++ mangling:          ?IntersectTrajectory@B_MapSector@@QAENABVB_Vector@@00PAV2@NHHPAVB_HitInfo@@@Z
+*/
+
+double B_MapSector::IntersectTrajectory(
+    const B_Vector &position,
+    const B_Vector &velocity,
+    const B_Vector &acceleration,
+    B_Vector *point,
+    double startTime,
+    int flags,
+    int checkEntities,
+    B_HitInfo *hitInfo
+)
+{
+    unsigned int i;
+    double hitTime;
+    double minTime = BLD_MAX_DOUBLE;
+    B_SurfaceHit hitData;
+    B_Surface *exitSurface = nullptr;
+    for (i = 0; i < this->size; i++)
+    {
+        hitTime = GetPlaneHitTime(
+            position,
+            velocity,
+            acceleration,
+            this->elements[i]
+        );
+        if (startTime + 1e-6 < hitTime)
+        {
+            if (minTime > hitTime)
+            {
+                minTime = hitTime;
+                exitSurface = this->elements[i];
+            }
+        }
+        else if (
+            this->unknownField0AC == this->elements[i] &&
+            hitTime + 1e-6 > startTime &&
+            (
+                this->unknownField0AC->normal *
+                (velocity + acceleration * hitTime)
+            ) < 0.0 &&
+            minTime > hitTime
+        )
+        {
+            minTime = hitTime;
+            exitSurface = this->elements[i];
+        }
+    }
+    B_SectorEntityLink *entityNode = this->entities;
+    int hitEntity = false;
+    if (checkEntities != 0)
+    {
+        while (entityNode != nullptr)
+        {
+            if (
+                (hitTime = entityNode->entity->unknown_method080(
+                    position,
+                    velocity,
+                    acceleration,
+                    point,
+                    flags
+                )) > 0.0 &&
+                minTime > hitTime &&
+                startTime + 1e-6 < hitTime
+            )
+            {
+                if (hitInfo != nullptr)
+                {
+                    hitInfo->entity = entityNode->entity;
+                }
+                hitEntity = true;
+                minTime = hitTime;
+            }
+            entityNode = entityNode->next;
+        }
+    }
+    if (hitEntity)
+    {
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = nullptr;
+        }
+        return minTime;
+    }
+    if (exitSurface != nullptr)
+    {
+        *point =
+            position +
+            velocity * minTime +
+            0.5 * acceleration * (minTime * minTime);
+        if (exitSurface->unknown018(point, &hitData))
+        {
+            if (hitInfo != nullptr)
+            {
+                hitInfo->sector = this;
+                hitInfo->surface = exitSurface;
+                hitInfo->entity = nullptr;
+            }
+            return minTime;
+        }
+        if (hitData.nextSector != nullptr)
+        {
+            return hitData.nextSector->IntersectTrajectory(
+                position,
+                velocity,
+                acceleration,
+                point,
+                minTime,
+                flags,
+                checkEntities,
+                hitInfo
+            );
+        }
+        if (hitInfo != nullptr)
+        {
+            hitInfo->sector = this;
+            hitInfo->surface = exitSurface;
+            hitInfo->entity = nullptr;
+        }
+        return minTime;
+    }
+    return -1.0;
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
 * Entry point:            0x0042FFDC
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 */
@@ -124,11 +540,22 @@ B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x004301D3
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_MapSector@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_MapSector &sector)
+{
+    file << B_3D_raster_device->GetAtmosphereName(sector.atmosphere);
+    file << sector.lights;
+    file << sector.size;
+    for (unsigned int i = 0; i < sector.size; i++)
+    {
+        WriteSurface(file, sector[i]);
+    }
+    return file;
+}
 
 
 /*
@@ -227,11 +654,20 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Map &map)
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00432504
+* VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@AAVB_Map@@@Z
 */
+
+B_ODataFile &operator <<(B_ODataFile &file, B_Map &map)
+{
+    file << map.size;
+    for (unsigned int i = 0; i < map.size; i++)
+    {
+        file << *map.elements[i];
+    }
+    return file;
+}
 
 
 /*
@@ -619,11 +1055,139 @@ int B_MapSector::ClearOnHitFunc()
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00432CA2
+* VC++ mangling:          ?CallOnEnter@B_MapSector@@QAEHABVB_Entity@@@Z
 */
+
+int B_MapSector::CallOnEnter(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnEnter(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432CD4
+* VC++ mangling:          ?CallOnWalkOn@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnWalkOn(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnWalkOn(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D06
+* VC++ mangling:          ?CallOnWalkOut@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnWalkOut(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnWalkOut(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D38
+* VC++ mangling:          ?CallOnLeave@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnLeave(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnLeave(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D6A
+* VC++ mangling:          ?SetActiveSurface@B_MapSector@@QAEHABVB_Vector@@@Z
+*/
+
+int B_MapSector::SetActiveSurface(const B_Vector &normal)
+{
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        if (this->elements[i]->normal * normal > 0.999999)
+        {
+            this->activeSurface = this->elements[i];
+            return 1;
+        }
+    }
+    this->activeSurface = nullptr;
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432DE8
+* VC++ mangling:          ?GetActiveSurface@B_MapSector@@QAE?AVB_Vector@@XZ
+*/
+
+B_Vector B_MapSector::GetActiveSurface()
+{
+    if (this->activeSurface != nullptr)
+    {
+        return this->activeSurface->normal;
+    }
+    return B_Vector(0.0, 0.0, 0.0);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432E55
+* VC++ mangling:          ?CallOnHit@B_MapSector@@QAEHPAVB_Entity@@PBVB_Vector@@11PBD@Z
+*/
+
+int B_MapSector::CallOnHit(
+    B_Entity *source,
+    const B_Vector *point,
+    const B_Vector *direction,
+    const B_Vector *normal,
+    const char *materialName
+)
+{
+    if (
+        this->funcs != nullptr &&
+        gbl_clearing_level == 0 &&
+        (
+            this->activeSurface == nullptr ||
+            this->activeSurface->Distance(*point) < 10.0
+        )
+    )
+    {
+        return this->funcs->CallOnHit(
+            source,
+            point,
+            direction,
+            normal,
+            materialName
+        );
+    }
+    return 0;
+}
 
 
 /*
@@ -1280,7 +1844,7 @@ B_BreakSectorAux::~B_BreakSectorAux()
 * Entry point:            0x00433E5F
 * VC++ mangling:          ?FindTextures@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@2PAH@Z
 */
-#ifndef BLD_NATIVE
+
 void B_BreakSectorAux::FindTextures(
     B_MapSector *sector,
     const B_Vector *direction,
@@ -1289,15 +1853,58 @@ void B_BreakSectorAux::FindTextures(
     int *surfaceIndex
 )
 {
+    double maximumProduct = 0.0;
+    double minimumProduct = 0.0;
+    for (unsigned int i = 0; i < sector->size; i++)
+    {
+        B_Surface *candidate = sector->elements[i];
+        double product = sector->elements[i]->Dot(*direction);
+        if (product > maximumProduct)
+        {
+            maximumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                frontTexture
+            );
+            *surfaceIndex = i;
+        }
+        else if (product < minimumProduct)
+        {
+            minimumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                rearTexture
+            );
+        }
+    }
 }
-#endif
+
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00433F5E
+* VC++ mangling:          ?FindFrontTexture@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@@Z
 */
+
+void B_BreakSectorAux::FindFrontTexture(
+    B_MapSector *sector,
+    const B_Vector *direction,
+    B_Texture *texture
+)
+{
+    double maximumProduct = 0.0;
+    double minimumProduct = 0.0;
+    for (unsigned int i = 0; i < sector->size; i++)
+    {
+        B_Surface *candidate = sector->elements[i];
+        double product = sector->elements[i]->Dot(*direction);
+        if (product > maximumProduct)
+        {
+            maximumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                texture
+            );
+        }
+    }
+}
 
 
 /*

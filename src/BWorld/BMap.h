@@ -11,6 +11,39 @@ class B_Entity;
 class B_MapSector;
 class B_ViewPose;
 
+class B_HitInfo
+{
+public:
+    B_HitInfo();
+
+    B_MapSector *sector;
+    B_Surface *surface;
+    B_Entity *entity;
+};
+
+class B_SectorWater
+{
+public:
+    virtual void unknown000();
+    virtual void unknown004();
+    virtual void unknown008();
+    virtual void unknown00C();
+    virtual int unknown010();
+
+    double level;
+    char unknownFields00C[0x8];
+    B_Entity *entity;
+};
+
+class B_SectorEntityLink
+{
+public:
+    char unknownFields000[0x4];
+    B_SectorEntityLink *next;
+    char unknownFields008[0x4];
+    B_Entity *entity;
+};
+
 class unknown204
 {
 public:
@@ -36,6 +69,7 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_SectorLights &lights);
+B_ODataFile &operator <<(B_ODataFile &file, B_SectorLights &lights);
 
 typedef int (*SectorEntityFunc)(int sectorIndex, const B_Entity &entity);
 typedef int (*SectorHitFunc)(
@@ -103,6 +137,11 @@ public:
         B_Texture *rearTexture,
         int *surfaceIndex
     );
+    void FindFrontTexture(
+        B_MapSector *sector,
+        const B_Vector *direction,
+        B_Texture *texture
+    );
     void BreakSector(
         B_MapSector *sector,
         const B_Vector *vec1,
@@ -137,6 +176,31 @@ public:
     B_MapSector();
     virtual ~B_MapSector();
     void CalculateBoundingBox();
+    int ContainsPoint(const B_Vector &point);
+    int ContainsPoint(const B_Vector &point, double *minDistance);
+    int CollectNearSurfaces(
+        const B_Vector &point,
+        B_Array<B_Surface> *surfaces,
+        double maxDistance
+    );
+    int IntersectSegment(
+        const B_Vector &start,
+        const B_Vector &end,
+        B_Vector *intersection,
+        int flags,
+        int checkEntities,
+        B_HitInfo *hitInfo
+    );
+    double IntersectTrajectory(
+        const B_Vector &position,
+        const B_Vector &velocity,
+        const B_Vector &acceleration,
+        B_Vector *point,
+        double startTime,
+        int flags,
+        int checkEntities,
+        B_HitInfo *hitInfo
+    );
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOutFunc(PyObject *func, int sectorIndex);
@@ -150,6 +214,19 @@ public:
     int SetOnHitFunc(PyObject *func, int sectorIndex);
     int SetOnHitFunc(SectorHitFunc func, int sectorIndex);
     int ClearOnHitFunc();
+    int CallOnEnter(const B_Entity &entity);
+    int CallOnWalkOn(const B_Entity &entity);
+    int CallOnWalkOut(const B_Entity &entity);
+    int CallOnLeave(const B_Entity &entity);
+    int SetActiveSurface(const B_Vector &normal);
+    B_Vector GetActiveSurface();
+    int CallOnHit(
+        B_Entity *source,
+        const B_Vector *point,
+        const B_Vector *direction,
+        const B_Vector *normal,
+        const char *materialName
+    );
     PyObject *GetOnEnterFunc();
     PyObject *GetOnWalkOnFunc();
     PyObject *GetOnWalkOutFunc();
@@ -184,17 +261,20 @@ public:
     double unknownField08C;
     char padding[0x10];
     int atmosphere;
-    int unknownField0A8;
-    int unknownField0AC;
+    B_Surface *activeSurface;
+    B_Surface *unknownField0AC;
     double ambientIntensity;
-    int unknownField0B8;
+    B_SectorWater *water;
     B_SectorLights lights;
-    char unknownFields1F4[0x10];
+    char unknownFields1F4[0x4];
+    B_SectorEntityLink *entities;
+    char unknownFields1FC[0x8];
     unknown204 unknown204;
     char unknownFields208[24];
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_MapSector &sector);
+B_ODataFile &operator <<(B_ODataFile &file, B_MapSector &sector);
 
 class B_Map : public B_Array<B_MapSector>
 {
@@ -231,3 +311,4 @@ private:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_Map &map);
+B_ODataFile &operator <<(B_ODataFile &file, B_Map &map);

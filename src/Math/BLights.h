@@ -16,6 +16,7 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_LightSource &light);
+B_ODataFile &operator <<(B_ODataFile &file, B_LightSource &light);
 
 
 class B_DirectedLightSource : public B_LightSource
@@ -27,6 +28,7 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_DirectedLightSource &light);
+B_ODataFile &operator <<(B_ODataFile &file, B_DirectedLightSource &light);
 
 
 class B_AmbientLight : public B_DirectedLightSource
@@ -34,6 +36,7 @@ class B_AmbientLight : public B_DirectedLightSource
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_AmbientLight &ambient);
+B_ODataFile &operator <<(B_ODataFile &file, B_AmbientLight &ambient);
 
 
 class B_FlatLight : public B_DirectedLightSource
@@ -45,3 +48,4 @@ public:
 };
 
 B_IDataFile &operator >>(B_IDataFile &file, B_FlatLight &flat);
+B_ODataFile &operator <<(B_ODataFile &file, B_FlatLight &flat);

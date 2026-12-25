@@ -286,6 +286,10 @@
 					>
 				</File>
 				<File
+					RelativePath=".\Blade\BWorld\HitInfoTests.cpp"
+					>
+				</File>
+				<File
 					RelativePath=".\Blade\BWorld\ScheduledFuncTests.cpp"
 					>
 				</File>
@@ -295,6 +299,14 @@
 				</File>
 				<File
 					RelativePath=".\Blade\BWorld\SectorFuncsTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\SectorEntityLinkTests.cpp"
+					>
+				</File>
+				<File
+					RelativePath=".\Blade\BWorld\SectorWaterTests.cpp"
 					>
 				</File>
 				<File
@@ -342,6 +354,10 @@
 					</File>
 					<File
 						RelativePath=".\Blade\BWorld\Surface.h\SinglePortalTests.cpp"
+						>
+					</File>
+					<File
+						RelativePath=".\Blade\BWorld\Surface.h\SurfaceHitTests.cpp"
 						>
 					</File>
 					<File

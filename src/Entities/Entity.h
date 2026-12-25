@@ -54,8 +54,19 @@ public:
     virtual void unknown_method070();
     virtual void unknown_method074();
     virtual void unknown_method078();
-    virtual void unknown_method07C();
-    virtual void unknown_method080();
+    virtual int unknown_method07C(
+        const B_Vector &start,
+        const B_Vector &end,
+        B_Vector *intersection,
+        int flags
+    );
+    virtual double unknown_method080(
+        const B_Vector &position,
+        const B_Vector &velocity,
+        const B_Vector &acceleration,
+        B_Vector *point,
+        int flags
+    );
     virtual void unknown_method084();
     virtual void unknown_method088();
     virtual void unknown_method08C();
