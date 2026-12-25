@@ -209,6 +209,19 @@ public:
     int SetOnHitFunc(PyObject *func, int sectorIndex);
     int SetOnHitFunc(SectorHitFunc func, int sectorIndex);
     int ClearOnHitFunc();
+    int CallOnEnter(const B_Entity &entity);
+    int CallOnWalkOn(const B_Entity &entity);
+    int CallOnWalkOut(const B_Entity &entity);
+    int CallOnLeave(const B_Entity &entity);
+    int SetActiveSurface(const B_Vector &normal);
+    B_Vector GetActiveSurface();
+    int CallOnHit(
+        B_Entity *source,
+        const B_Vector *point,
+        const B_Vector *direction,
+        const B_Vector *normal,
+        const char *materialName
+    );
     PyObject *GetOnEnterFunc();
     PyObject *GetOnWalkOnFunc();
     PyObject *GetOnWalkOutFunc();
@@ -243,7 +256,7 @@ public:
     double unknownField08C;
     char padding[0x10];
     int atmosphere;
-    int unknownField0A8;
+    B_Surface *activeSurface;
     B_Surface *unknownField0AC;
     double ambientIntensity;
     B_SectorWater *water;

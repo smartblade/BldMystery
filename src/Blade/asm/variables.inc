@@ -90,6 +90,8 @@ public _gbl_bipeds
 g007C9878 equ _gbl_bipeds
 public _gbl_combustion_data
 g007D1650 equ _gbl_combustion_data
+public _gbl_clearing_level
+g007D1E80 equ _gbl_clearing_level
 public _gbl_solid_masks
 g007D40D0 equ _gbl_solid_masks
 public _gbl_en_control

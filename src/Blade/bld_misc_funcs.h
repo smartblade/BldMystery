@@ -213,6 +213,12 @@ extern B_Array<B_Combustion> gbl_combustion_data;
 
 /*
 * Module:                 Blade.exe
+* Data address:           0x007D1E80
+*/
+extern int gbl_clearing_level;
+
+/*
+* Module:                 Blade.exe
 * Data address:           0x007D40D0
 */
 extern B_DataBase<B_SolidMask> gbl_solid_masks;

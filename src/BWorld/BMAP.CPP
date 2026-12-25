@@ -1056,11 +1056,139 @@ int B_MapSector::ClearOnHitFunc()
 
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00432CA2
+* VC++ mangling:          ?CallOnEnter@B_MapSector@@QAEHABVB_Entity@@@Z
 */
+
+int B_MapSector::CallOnEnter(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnEnter(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432CD4
+* VC++ mangling:          ?CallOnWalkOn@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnWalkOn(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnWalkOn(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D06
+* VC++ mangling:          ?CallOnWalkOut@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnWalkOut(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnWalkOut(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D38
+* VC++ mangling:          ?CallOnLeave@B_MapSector@@QAEHABVB_Entity@@@Z
+*/
+
+int B_MapSector::CallOnLeave(const B_Entity &entity)
+{
+    if (this->funcs != nullptr && gbl_clearing_level == 0)
+    {
+        return this->funcs->CallOnLeave(entity);
+    }
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432D6A
+* VC++ mangling:          ?SetActiveSurface@B_MapSector@@QAEHABVB_Vector@@@Z
+*/
+
+int B_MapSector::SetActiveSurface(const B_Vector &normal)
+{
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        if (this->elements[i]->normal * normal > 0.999999)
+        {
+            this->activeSurface = this->elements[i];
+            return 1;
+        }
+    }
+    this->activeSurface = nullptr;
+    return 0;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432DE8
+* VC++ mangling:          ?GetActiveSurface@B_MapSector@@QAE?AVB_Vector@@XZ
+*/
+
+B_Vector B_MapSector::GetActiveSurface()
+{
+    if (this->activeSurface != nullptr)
+    {
+        return this->activeSurface->normal;
+    }
+    return B_Vector(0.0, 0.0, 0.0);
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x00432E55
+* VC++ mangling:          ?CallOnHit@B_MapSector@@QAEHPAVB_Entity@@PBVB_Vector@@11PBD@Z
+*/
+
+int B_MapSector::CallOnHit(
+    B_Entity *source,
+    const B_Vector *point,
+    const B_Vector *direction,
+    const B_Vector *normal,
+    const char *materialName
+)
+{
+    if (
+        this->funcs != nullptr &&
+        gbl_clearing_level == 0 &&
+        (
+            this->activeSurface == nullptr ||
+            this->activeSurface->Distance(*point) < 10.0
+        )
+    )
+    {
+        return this->funcs->CallOnHit(
+            source,
+            point,
+            direction,
+            normal,
+            materialName
+        );
+    }
+    return 0;
+}
 
 
 /*

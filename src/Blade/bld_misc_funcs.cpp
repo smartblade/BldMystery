@@ -728,6 +728,7 @@ B_YSoundDev *gbl_sound_device;
 B_Sound no_sound;
 void *gbl_bipeds;
 B_Array<B_Combustion> gbl_combustion_data;
+int gbl_clearing_level;
 B_DataBase<B_SolidMask> gbl_solid_masks;
 EnControl gbl_en_control;
 B_Array<B_AGTexture> gbl_ag_textures;
