@@ -129,7 +129,6 @@ B_ResourceManager::B_ResourceManager()
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10004A9B
@@ -140,7 +139,6 @@ B_ResourceManager::~B_ResourceManager()
 {
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -189,7 +187,6 @@ unsigned int B_ResourceManager::AddFile(const B_Name &arg_1)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10004E0B
@@ -221,7 +218,6 @@ unsigned int B_ResourceManager::LocateResourcesIn(
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x1000582E
@@ -237,7 +233,6 @@ unsigned int B_ResourceManager::AddAutoResource(
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -323,7 +318,6 @@ unsigned int B_ResourceManager::SaveResource(
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10005CCD
@@ -390,7 +384,6 @@ const char *B_ResourceManager::GetResourceFile(
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10005ED1
@@ -403,7 +396,6 @@ void B_ResourceManager::FreeResource(B_Resource *resource)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10005F32
@@ -415,7 +407,6 @@ unsigned int B_ResourceManager::NResources(unsigned short)
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

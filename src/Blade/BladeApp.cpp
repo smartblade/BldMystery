@@ -16,6 +16,7 @@ B_App *CreateApplication(HINSTANCE module, int nCmdShow, char *cmdLine)
     return gbl_application;
 }
 
+
 /*
 * Module:                 Blade.exe
 * Entry point:            0x005B9BAD

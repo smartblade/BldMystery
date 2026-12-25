@@ -41,9 +41,7 @@ B_ViewPose::~B_ViewPose()
 void B_ViewPose::setPosition(const B_Vector &pos)
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe

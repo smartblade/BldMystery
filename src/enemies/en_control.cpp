@@ -108,9 +108,7 @@ int EnControl::StartRecordingDemo()
 {
     return 0;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -124,9 +122,7 @@ int EnControl::EndRecordingDemo(const char *name)
 {
     return 0;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe

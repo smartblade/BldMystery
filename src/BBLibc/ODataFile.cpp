@@ -170,7 +170,6 @@ B_ODataFile &operator <<(B_ODataFile &file, const char *c)
 }
 
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10001F9A

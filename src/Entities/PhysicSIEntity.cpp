@@ -17,7 +17,6 @@ B_PhysicBody::B_PhysicBody(B_PhysicsTemplate *solid, B_PhysicSIEntity *entity)
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00544731

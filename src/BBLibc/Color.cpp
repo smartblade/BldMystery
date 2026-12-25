@@ -26,7 +26,6 @@ float B_Color::DistanceTo(const B_Color &arg_1)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x100091A4
@@ -87,7 +86,6 @@ unsigned char B_Pal::GetRed(unsigned int val) const
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x100093E1
@@ -100,7 +98,6 @@ unsigned char B_Pal::GetGreen(unsigned int val) const
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

@@ -445,6 +445,7 @@ void B_App::SetTimeSpeed(double speed)
     this->clock1->SetTimeSpeed(speed);
 }
 
+
 /*
 ................................................................................
 ................................................................................
@@ -782,7 +783,6 @@ void B_App::SaveScreenShot(const char *filename, int width, int height)
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004138A0
@@ -983,9 +983,7 @@ B_PersonStatus *B_App::GetPlayerStatus1()
 void B_App::PrepareLevel()
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -998,9 +996,7 @@ void B_App::PrepareLevel()
 void B_App::DoneLoadGame()
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1013,7 +1009,6 @@ void B_App::DoneLoadGame()
 void B_App::BeginLoadGame()
 {
 }
-
 #endif
 
 /*
@@ -1064,9 +1059,7 @@ double B_App::GetTimeActionHeld(const char *action)
 {
     return 0.0;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1079,9 +1072,7 @@ double B_App::GetTimeActionHeld(const char *action)
 void B_App::AddInputAction(const char *action_name, int npi)
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1094,9 +1085,7 @@ void B_App::AddInputAction(const char *action_name, int npi)
 void B_App::RemoveInputAction(const char *action_name)
 {
 }
-
 #endif
-
 
 /*
 ................................................................................
@@ -1117,9 +1106,7 @@ bool B_App::Bind(const char *key, PyObject *proc)
 {
     return false;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1137,9 +1124,7 @@ void B_App::Bind2(
 )
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1153,9 +1138,7 @@ bool B_App::BindPred(const char *key, const char *pred)
 {
     return false;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1169,9 +1152,7 @@ bool B_App::UnBindPred(const char *key, const char *pred)
 {
     return false;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1185,9 +1166,7 @@ bool B_App::UnBind(const char *key, PyObject *proc)
 {
     return false;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1206,9 +1185,7 @@ int B_App::AssocKey(
 {
     return 0;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1221,7 +1198,6 @@ int B_App::AssocKey(
 void B_App::UnBindAll()
 {
 }
-
 #endif
 
 /*
@@ -1418,7 +1394,6 @@ bool B_App::OutSound(int soundId, double x, double y, double z, int unknown)
 {
     return false;
 }
-
 #endif
 
 /*
@@ -1463,7 +1438,6 @@ void B_App::SetAfterFrameFunc(const char *name, PyObject *function)
 {
 }
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -1735,7 +1709,6 @@ const char *B_App::GetStringValue(const char *variable)
     return NULL;
 }
 #endif
-
 
 /*
 * Module:                 Blade.exe

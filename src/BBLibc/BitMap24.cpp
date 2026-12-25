@@ -91,7 +91,6 @@ int B_BitMap24::SaveToBMP(const char *fileName) const
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x1002778F
@@ -131,7 +130,6 @@ int B_BitMap24::ReadFromFile(const char *arg_1)
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

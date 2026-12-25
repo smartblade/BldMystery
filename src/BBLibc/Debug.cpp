@@ -55,7 +55,6 @@ unsigned int B_MessageManager::Add(B_MessageChannel *channel)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10029E17
@@ -68,7 +67,6 @@ unsigned int B_MessageManager::OpenChannel(const B_Name &channel_name)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10029E98
@@ -80,7 +78,6 @@ unsigned int B_MessageManager::CloseChannel(const B_Name &channel_name)
     return 1;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

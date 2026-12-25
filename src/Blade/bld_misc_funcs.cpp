@@ -127,7 +127,6 @@ light_t * read_light(B_IDataFile *file)
 {
     return NULL;
 }
-
 #endif
 
 /* End of file:           0x0044D320 */
@@ -176,9 +175,7 @@ light_t * read_light(B_IDataFile *file)
 anim_t::anim_t()
 {
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -237,7 +234,6 @@ B_IDataFile &operator >>(B_IDataFile &file, anim_t *anim)
 {
     return file;
 }
-
 #endif
 
 /* End of file:           0x00477B90 */
@@ -442,9 +438,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Combustion &combustion)
 {
     return file;
 }
-
 #endif
-
 
 /*
 * Module:                 Blade.exe
@@ -458,7 +452,6 @@ B_ODataFile &operator <<(B_ODataFile &file, const B_Combustion &combustion)
 {
     return file;
 }
-
 #endif
 
 /* End of file:           0x004F8F80 */
@@ -498,7 +491,6 @@ int unknown204::InsideAA(int AA)
 {
     return 0;
 }
-
 #endif
 
 /* End of file:           0x005758C0 */

@@ -257,7 +257,6 @@ void B_OpenGLRasterDevice::UpdateColorAdjustment()
 }
 #endif
 
-
 /*
 * Module:                 rOpenGL.dll
 * Entry point:            0x100179C6

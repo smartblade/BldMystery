@@ -50,7 +50,6 @@ B_MapSector::B_MapSector()
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0042E26F
@@ -61,7 +60,6 @@ B_MapSector::~B_MapSector()
 {
 }
 #endif
-
 
 /*
 ................................................................................
@@ -81,8 +79,6 @@ void B_MapSector::CalculateBoundingBox()
 {
 }
 #endif
-
-
 
 /*
 ................................................................................

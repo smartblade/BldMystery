@@ -236,7 +236,6 @@ B_World::~B_World()
 void B_World::unknown_00439F5D()
 {
 }
-
 #endif
 
 /*
@@ -513,9 +512,7 @@ void B_World::Update(
 void B_World::SetSun(int exists, const B_Vector &position)
 {
 }
-
 #endif
-
 
 /*
 ................................................................................
@@ -562,7 +559,6 @@ int B_World::FindSectorIndex(const B_Vector &point)
 {
     return -1;
 }
-
 #endif
 
 /*
@@ -844,7 +840,6 @@ int B_World::LoadEntitiesData(const char *filename)
 {
     return 0;
 }
-
 #endif
 
 /*
@@ -859,7 +854,6 @@ int B_World::SaveEntitiesData(const char *filename)
 {
     return 0;
 }
-
 #endif
 
 /*
@@ -1007,6 +1001,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
     world->octTree.Build(world->map, 5000.0);
     return file;
 }
+
 
 /*
 ................................................................................

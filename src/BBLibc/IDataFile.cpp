@@ -85,7 +85,6 @@ int B_IDataFile::SetOnOpenFunc(PyObject *func)
 }
 
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10001096
@@ -97,6 +96,7 @@ void B_IDataFile::RemoveOnOpenFunc()
     Py_XDECREF(B_IDataFile::OnOpenFunc);
     B_IDataFile::OnOpenFunc = nullptr;
 }
+
 
 /*
 ................................................................................

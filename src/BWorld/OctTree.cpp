@@ -27,7 +27,6 @@ unsigned int B_BoundingBox::Intersects(const B_MapSector *sector) const
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004501C1
@@ -376,7 +375,6 @@ void B_OctTree::Build(const B_Map &map, double minNodeSize)
     this->m_root = BuildNode(map, minNodeSize, bb);
     mout << vararg("OctTree with %d nodes.\n", gbl_node_count);
 }
-
 
 
 /*
@@ -775,7 +773,6 @@ void B_OctTree::FindSectorsAtPoint(
 }
 
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x0045311A
@@ -806,7 +803,6 @@ void B_OctTree::FindSectorsInBox(
         }
     }
 }
-
 
 
 /*
@@ -877,7 +873,6 @@ int B_OctTreeSectorsList::BuildSurfaceCache(
     }
     return -1;
 }
-
 
 
 /*

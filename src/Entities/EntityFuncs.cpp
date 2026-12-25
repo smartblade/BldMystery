@@ -136,7 +136,6 @@ B_Entity *CreateEntity(
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x00501FE9

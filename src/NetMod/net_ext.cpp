@@ -35,10 +35,7 @@ void GetGameSpySupport()
 {
     assert("GetGameSpySupport" == NULL);
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -50,9 +47,7 @@ void GetGameSpySupport()
 void StartGSQR()
 {
 }
-
 #endif
-
 
 /*
 ................................................................................
@@ -72,10 +67,7 @@ void EndGSQR()
 {
     assert("EndGSQR" == NULL);
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -88,10 +80,7 @@ void LoopGSQR()
 {
     assert("LoopGSQR" == NULL);
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -103,10 +92,7 @@ void LoopGSQR()
 void PersonChangeAnmSoundIndex(const char *person_name, int index)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -118,10 +104,7 @@ void PersonChangeAnmSoundIndex(const char *person_name, int index)
 void SetDedicatedServerState(int dedicated)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -134,10 +117,7 @@ int GetDedicatedServerState()
 {
     return 0;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -155,10 +135,7 @@ void SetLocalOptions(
 )
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -171,10 +148,7 @@ const char *ServerInfoBlock()
 {
     return NULL;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -186,10 +160,7 @@ const char *ServerInfoBlock()
 void ClientSetPyClientSoundFunc(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -201,10 +172,7 @@ void ClientSetPyClientSoundFunc(PyObject *func)
 void CallNetEventSound(const char *entity_name, byte id)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -216,10 +184,7 @@ void CallNetEventSound(const char *entity_name, byte id)
 void ClientSetPyClientMutilaFunc(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -231,10 +196,7 @@ void ClientSetPyClientMutilaFunc(PyObject *func)
 void ClientSetPyClientDamageFunc(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -250,10 +212,7 @@ void NetAddSoundToClient(
 )
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -266,10 +225,7 @@ const char *NetGetClientId()
 {
     return NULL;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -282,10 +238,7 @@ boolean NetSetObjectState(const char *entity_name, boolean state)
 {
     return false;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -297,10 +250,7 @@ boolean NetSetObjectState(const char *entity_name, boolean state)
 void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -312,10 +262,7 @@ void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 void NetAddPosition(double x, double y, double z)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -327,10 +274,7 @@ void NetAddPosition(double x, double y, double z)
 void NetSetPersonView(const char *entity_name)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -347,10 +291,7 @@ void GetLocalOptionsNet(
 )
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -362,10 +303,7 @@ void GetLocalOptionsNet(
 void GetNextPosition(double *x, double *y, double *z)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -377,10 +315,7 @@ void GetNextPosition(double *x, double *y, double *z)
 void ServerSetPyByePlayerFunc(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -392,10 +327,7 @@ void ServerSetPyByePlayerFunc(PyObject *func)
 void ServerSetPyGetUserString(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -412,10 +344,7 @@ void SendNetUserString(
 )
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -427,10 +356,7 @@ void SendNetUserString(
 void GetLifeAndLevel(const char *entity_name, int *energy, int *life)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -442,10 +368,7 @@ void GetLifeAndLevel(const char *entity_name, int *energy, int *life)
 void ServerSetPyCreatePlayerFunc(PyObject *func)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -458,10 +381,7 @@ boolean ClientStartMainChar()
 {
     return false;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -474,9 +394,7 @@ int ServerSetSendDataState(int state)
 {
     return 0;
 }
-
 #endif
-
 
 /*
 ................................................................................
@@ -514,9 +432,7 @@ int GetNetState()
 void ClearPools()
 {
 }
-
 #endif
-
 
 /*
 ................................................................................
@@ -591,10 +507,7 @@ boolean JoinSession(int index, const char *player_name)
 void RestartNet()
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -606,10 +519,7 @@ void RestartNet()
 void NetServerChangeLevel(const char *level_name)
 {
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -622,10 +532,7 @@ float NetGetTime()
 {
     return 0.0;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe
@@ -638,10 +545,7 @@ int NetSetPPS(int PPS)
 {
     return 0;
 }
-
 #endif
-
-
 
 /*
 * Module:                 Blade.exe

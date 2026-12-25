@@ -22,7 +22,6 @@ B_ElementCSV::~B_ElementCSV()
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x1003DBF3

@@ -68,7 +68,6 @@ void B_Surface::unknown01C()
 }
 #endif
 
-
 /*
 * Module:                 Blade.exe
 * Entry point:            0x004548AF
@@ -270,7 +269,6 @@ B_Portal::B_Portal()
 }
 #endif
 
-
 /*
 ................................................................................
 ................................................................................
@@ -292,6 +290,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Portal &portal)
         (unsigned int &)portal.sectorIndex;
     return file;
 }
+
 
 /*
 ................................................................................
@@ -371,7 +370,6 @@ void B_TransparentSurface::unknown014()
 {
 }
 #endif
-
 
 /*
 * Module:                 Blade.exe

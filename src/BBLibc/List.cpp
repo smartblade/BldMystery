@@ -61,7 +61,6 @@ unsigned int B_List::Add(B_ListElement *element)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10002A86
@@ -77,7 +76,6 @@ unsigned int B_List::AddAfter(
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10002B34
@@ -92,7 +90,6 @@ unsigned int B_List::AddBefore(
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

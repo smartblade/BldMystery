@@ -90,7 +90,6 @@ unsigned int B_Name::operator >(const B_Name &rhs) const
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x100034DA
@@ -102,7 +101,6 @@ unsigned int B_Name::operator <(const B_Name &rhs) const
     return 0;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -116,7 +114,6 @@ unsigned int B_Name::operator ==(const B_Name &rhs) const
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x100035D2
@@ -129,7 +126,6 @@ unsigned int B_Name::operator ==(const char *str) const
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10003643
@@ -141,7 +137,6 @@ unsigned int B_Name::operator !=(const B_Name &rhs) const
     return !(*this == rhs);
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -216,7 +211,6 @@ B_Name B_Name::Right(unsigned int count) const
     return result;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -347,7 +341,6 @@ B_Name operator +(B_Name const &lother, B_Name const &rother)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10003B1E
@@ -359,7 +352,6 @@ B_Name operator +(B_Name const &other, const char *str)
     return other;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -373,7 +365,6 @@ B_Name operator +(const char *str, const B_Name &bName)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10003C70
@@ -385,7 +376,6 @@ B_Name const &B_Name::operator +=(const char *str)
     return *this;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -399,7 +389,6 @@ const B_Name &B_Name::operator+=(char c)
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10003DCE
@@ -411,7 +400,6 @@ B_Name const &B_Name::operator +=(const B_Name &other)
     return *this;
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

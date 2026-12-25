@@ -857,7 +857,6 @@ void B_OpenGLRasterDevice::unknown0D4()
 }
 #endif
 
-
 /*
 * Module:                 rOpenGL.dll
 * Entry point:            0x10021EB5
@@ -1420,6 +1419,7 @@ B_3DRasterDevice *CreateRaster(
     assert(UpdateAGTexture);
     return new B_OpenGLRasterDevice(window, rasterModule);
 }
+
 
 /*
 * Module:                 rOpenGL.dll

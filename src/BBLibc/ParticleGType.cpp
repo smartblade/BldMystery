@@ -33,7 +33,6 @@ B_RDataLight::B_RDataLight()
 }
 #endif
 
-
 /*
 * Module:                 BBLibc.dll
 * Entry point:            0x10040CBE
@@ -44,7 +43,6 @@ B_RDataLight::B_RDataLight(float a, float b, float c, float d)
 {
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll
@@ -167,7 +165,6 @@ B_ParticleGType::B_ParticleGType(
 {
 }
 #endif
-
 
 /*
 * Module:                 BBLibc.dll

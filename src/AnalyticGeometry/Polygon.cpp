@@ -68,6 +68,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_WorldPoints &wordPoints)
     return (file >> wordPoints.points);
 }
 
+
 /*
 ................................................................................
 ................................................................................
@@ -107,7 +108,6 @@ B_Polygon::~B_Polygon()
     this->numVertices = 0;
     delete [] this->vertices;
 }
-
 
 
 /*
