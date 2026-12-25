@@ -163,5 +163,4 @@ int AddHitSoundComb(
     ) = NULL;
     return bld_proc(material1, material2, sound);
 }
-
 #endif

@@ -977,9 +977,7 @@ B_PersonStatus *B_App::GetPlayerStatus1()
 * Entry point:            0x00414F7F
 * VC++ mangling:          ?PrepareLevel@B_App@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::PrepareLevel()
 {
 }
@@ -990,9 +988,7 @@ void B_App::PrepareLevel()
 * Entry point:            0x004150B4
 * VC++ mangling:          ?DoneLoadGame@B_App@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::DoneLoadGame()
 {
 }
@@ -1003,9 +999,7 @@ void B_App::DoneLoadGame()
 * Entry point:            0x00415145
 * VC++ mangling:          ?BeginLoadGame@B_App@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::BeginLoadGame()
 {
 }
@@ -1052,9 +1046,7 @@ B_InputActions *B_App::GetInputActions()
 * Entry point:            0x0041526D
 * VC++ mangling:          ?GetTimeActionHeld@B_App@@QAENPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 double B_App::GetTimeActionHeld(const char *action)
 {
     return 0.0;
@@ -1066,9 +1058,7 @@ double B_App::GetTimeActionHeld(const char *action)
 * Entry point:            0x0041529D
 * VC++ mangling:          ?AddInputAction@B_App@@QAEXPBDH@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::AddInputAction(const char *action_name, int npi)
 {
 }
@@ -1079,9 +1069,7 @@ void B_App::AddInputAction(const char *action_name, int npi)
 * Entry point:            0x004152C0
 * VC++ mangling:          ?RemoveInputAction@B_App@@QAEXPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::RemoveInputAction(const char *action_name)
 {
 }
@@ -1099,9 +1087,7 @@ void B_App::RemoveInputAction(const char *action_name)
 * Entry point:            0x00415425
 * VC++ mangling:          ?Bind@B_App@@QAE_NPBDPAUPyObject@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 bool B_App::Bind(const char *key, PyObject *proc)
 {
     return false;
@@ -1113,9 +1099,7 @@ bool B_App::Bind(const char *key, PyObject *proc)
 * Entry point:            0x00415471
 * VC++ mangling:          ?Bind2@B_App@@QAEXPBD00H@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::Bind2(
     const char *act,
     const char *subact1,
@@ -1131,9 +1115,7 @@ void B_App::Bind2(
 * Entry point:            0x0041549C
 * VC++ mangling:          ?BindPred@B_App@@QAE_NPBD0@Z
 */
-
 #ifndef BLD_NATIVE
-
 bool B_App::BindPred(const char *key, const char *pred)
 {
     return false;
@@ -1145,9 +1127,7 @@ bool B_App::BindPred(const char *key, const char *pred)
 * Entry point:            0x004154F2
 * VC++ mangling:          ?UnBindPred@B_App@@QAE_NPBD0@Z
 */
-
 #ifndef BLD_NATIVE
-
 bool B_App::UnBindPred(const char *key, const char *pred)
 {
     return false;
@@ -1159,9 +1139,7 @@ bool B_App::UnBindPred(const char *key, const char *pred)
 * Entry point:            0x00415548
 * VC++ mangling:          ?UnBind@B_App@@QAE_NPBDPAUPyObject@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 bool B_App::UnBind(const char *key, PyObject *proc)
 {
     return false;
@@ -1173,9 +1151,7 @@ bool B_App::UnBind(const char *key, PyObject *proc)
 * Entry point:            0x004155AE
 * VC++ mangling:          ?AssocKey@B_App@@QAEHPBD00H@Z
 */
-
 #ifndef BLD_NATIVE
-
 int B_App::AssocKey(
     const char *action,
     const char *input_device,
@@ -1192,9 +1168,7 @@ int B_App::AssocKey(
 * Entry point:            0x004155D9
 * VC++ mangling:          ?UnBindAll@B_App@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
-
 void B_App::UnBindAll()
 {
 }
@@ -1387,9 +1361,7 @@ void B_App::ReadArguments(const char *args)
 * Entry point:            0x0041617B
 * VC++ mangling:          ?OutSound@B_App@@QAE_NHNNNH@Z
 */
-
 #ifndef BLD_NATIVE
-
 bool B_App::OutSound(int soundId, double x, double y, double z, int unknown)
 {
     return false;

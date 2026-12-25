@@ -144,7 +144,6 @@ B_ListElement *B_List::GetAt(unsigned int arg_1)
 * Entry point:            0x10002E5D
 * VC++ mangling:          ?Exists@B_List@@QAEIPBVB_ListElement@@@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned int B_List::Exists(const B_ListElement *element)
 {

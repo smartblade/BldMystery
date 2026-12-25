@@ -230,9 +230,7 @@ B_World::~B_World()
 * Entry point:            0x00439F5D
 * VC++ mangling:          ?unknown_00439F5D@B_World@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
-
 void B_World::unknown_00439F5D()
 {
 }
@@ -506,9 +504,7 @@ void B_World::Update(
 * Entry point:            0x0043C8B2
 * VC++ mangling:          ?SetSun@B_World@@QAEXHABVB_Vector@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_World::SetSun(int exists, const B_Vector &position)
 {
 }
@@ -552,9 +548,7 @@ void B_World::GetEnemiesVisibleFrom(
 * Entry point:            0x0043DBBE
 * VC++ mangling:          ?FindSectorIndex@B_World@@QAEHABVB_Vector@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 int B_World::FindSectorIndex(const B_Vector &point)
 {
     return -1;
@@ -833,9 +827,7 @@ PyObject *B_World::GetTriggerSectorData(const char *trigger_sector_name)
 * Entry point:            0x0043F98A
 * VC++ mangling:          ?LoadEntitiesData@B_World@@QAEHPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 int B_World::LoadEntitiesData(const char *filename)
 {
     return 0;
@@ -847,9 +839,7 @@ int B_World::LoadEntitiesData(const char *filename)
 * Entry point:            0x0043FD82
 * VC++ mangling:          ?SaveEntitiesData@B_World@@QAEHPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 int B_World::SaveEntitiesData(const char *filename)
 {
     return 0;

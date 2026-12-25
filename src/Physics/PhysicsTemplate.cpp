@@ -69,7 +69,6 @@ B_PhysicsTemplate::~B_PhysicsTemplate()
 * Entry point:            0x004AD0E7
 * VC++ mangling:          ?Update@B_PhysicsTemplate@@QAEXXZ
 */
-
 #ifndef BLD_NATIVE
 void B_PhysicsTemplate::Update()
 {

@@ -78,7 +78,6 @@ B_Pal::B_Pal(const B_Pal &)
 * Entry point:            0x100093C8
 * VC++ mangling:          ?GetRed@B_Pal@@QBEEI@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned char B_Pal::GetRed(unsigned int val) const
 {
@@ -91,7 +90,6 @@ unsigned char B_Pal::GetRed(unsigned int val) const
 * Entry point:            0x100093E1
 * VC++ mangling:          ?GetGreen@B_Pal@@QBEEI@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned char B_Pal::GetGreen(unsigned int val) const
 {
@@ -104,7 +102,6 @@ unsigned char B_Pal::GetGreen(unsigned int val) const
 * Entry point:            0x100093FB
 * VC++ mangling:          ?GetBlue@B_Pal@@QBEEI@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned char B_Pal::GetBlue(unsigned int val) const
 {

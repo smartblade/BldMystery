@@ -101,9 +101,7 @@ int EnControl::AddAnimFlags(
 * Entry point:            0x0059650C
 * VC++ mangling:          ?StartRecordingDemo@EnControl@@QAEHXZ
 */
-
 #ifndef BLD_NATIVE
-
 int EnControl::StartRecordingDemo()
 {
     return 0;
@@ -115,9 +113,7 @@ int EnControl::StartRecordingDemo()
 * Entry point:            0x0059654C
 * VC++ mangling:          ?EndRecordingDemo@EnControl@@QAEHPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 int EnControl::EndRecordingDemo(const char *name)
 {
     return 0;
@@ -129,12 +125,9 @@ int EnControl::EndRecordingDemo(const char *name)
 * Entry point:            0x005967DD
 * VC++ mangling:          ?PlayDemo@EnControl@@QAEHPBD@Z
 */
-
 #ifndef BLD_NATIVE
-
 int EnControl::PlayDemo(const char *name)
 {
     return 0;
 }
-
 #endif

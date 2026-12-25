@@ -22,7 +22,6 @@ int CheckErrors = 3;
 * Entry point:            0x1003E436
 * VC++ mangling:          ?CallPythonObject@@YAPAUPyObject@@PAU1@0@Z
 */
-
 #ifndef BLD_NATIVE
 PyObject *CallPythonObject(PyObject *func, PyObject *args)
 {

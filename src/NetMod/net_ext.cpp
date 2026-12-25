@@ -28,7 +28,6 @@ void SetGameSpySupport(boolean enabled)
 * Module:                 Blade.exe
 * Entry point:            0x005B534D
 */
-
 #ifndef BLD_NATIVE
 // TODO fix prototype
 void GetGameSpySupport()
@@ -41,9 +40,7 @@ void GetGameSpySupport()
 * Module:                 Blade.exe
 * Entry point:            0x005B5357
 */
-
 #ifndef BLD_NATIVE
-
 void StartGSQR()
 {
 }
@@ -60,7 +57,6 @@ void StartGSQR()
 * Module:                 Blade.exe
 * Entry point:            0x005B5582
 */
-
 #ifndef BLD_NATIVE
 // TODO fix prototype
 void EndGSQR()
@@ -73,7 +69,6 @@ void EndGSQR()
 * Module:                 Blade.exe
 * Entry point:            0x005B55ED
 */
-
 #ifndef BLD_NATIVE
 // TODO fix prototype
 void LoopGSQR()
@@ -86,9 +81,7 @@ void LoopGSQR()
 * Module:                 Blade.exe
 * Entry point:            0x005B5647
 */
-
 #ifndef BLD_NATIVE
-
 void PersonChangeAnmSoundIndex(const char *person_name, int index)
 {
 }
@@ -98,9 +91,7 @@ void PersonChangeAnmSoundIndex(const char *person_name, int index)
 * Module:                 Blade.exe
 * Entry point:            0x005B565C
 */
-
 #ifndef BLD_NATIVE
-
 void SetDedicatedServerState(int dedicated)
 {
 }
@@ -110,9 +101,7 @@ void SetDedicatedServerState(int dedicated)
 * Module:                 Blade.exe
 * Entry point:            0x005B5673
 */
-
 #ifndef BLD_NATIVE
-
 int GetDedicatedServerState()
 {
     return 0;
@@ -123,9 +112,7 @@ int GetDedicatedServerState()
 * Module:                 Blade.exe
 * Entry point:            0x005B568F
 */
-
 #ifndef BLD_NATIVE
-
 void SetLocalOptions(
     const char *name,
     const char *kind,
@@ -141,9 +128,7 @@ void SetLocalOptions(
 * Module:                 Blade.exe
 * Entry point:            0x005B5716
 */
-
 #ifndef BLD_NATIVE
-
 const char *ServerInfoBlock()
 {
     return NULL;
@@ -154,9 +139,7 @@ const char *ServerInfoBlock()
 * Module:                 Blade.exe
 * Entry point:            0x005B5720
 */
-
 #ifndef BLD_NATIVE
-
 void ClientSetPyClientSoundFunc(PyObject *func)
 {
 }
@@ -166,9 +149,7 @@ void ClientSetPyClientSoundFunc(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B5731
 */
-
 #ifndef BLD_NATIVE
-
 void CallNetEventSound(const char *entity_name, byte id)
 {
 }
@@ -178,9 +159,7 @@ void CallNetEventSound(const char *entity_name, byte id)
 * Module:                 Blade.exe
 * Entry point:            0x005B5959
 */
-
 #ifndef BLD_NATIVE
-
 void ClientSetPyClientMutilaFunc(PyObject *func)
 {
 }
@@ -190,9 +169,7 @@ void ClientSetPyClientMutilaFunc(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B596A
 */
-
 #ifndef BLD_NATIVE
-
 void ClientSetPyClientDamageFunc(PyObject *func)
 {
 }
@@ -202,9 +179,7 @@ void ClientSetPyClientDamageFunc(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B597B
 */
-
 #ifndef BLD_NATIVE
-
 void NetAddSoundToClient(
     const char *entity_name,
     const char *animation_name,
@@ -218,9 +193,7 @@ void NetAddSoundToClient(
 * Module:                 Blade.exe
 * Entry point:            0x005B5BB2
 */
-
 #ifndef BLD_NATIVE
-
 const char *NetGetClientId()
 {
     return NULL;
@@ -231,9 +204,7 @@ const char *NetGetClientId()
 * Module:                 Blade.exe
 * Entry point:            0x005B5BBC
 */
-
 #ifndef BLD_NATIVE
-
 boolean NetSetObjectState(const char *entity_name, boolean state)
 {
     return false;
@@ -244,9 +215,7 @@ boolean NetSetObjectState(const char *entity_name, boolean state)
 * Module:                 Blade.exe
 * Entry point:            0x005B5BD1
 */
-
 #ifndef BLD_NATIVE
-
 void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 {
 }
@@ -256,9 +225,7 @@ void NetAddEventUserFunc(const char *action, PyObject *func, int ignore_host)
 * Module:                 Blade.exe
 * Entry point:            0x005B5BF0
 */
-
 #ifndef BLD_NATIVE
-
 void NetAddPosition(double x, double y, double z)
 {
 }
@@ -268,9 +235,7 @@ void NetAddPosition(double x, double y, double z)
 * Module:                 Blade.exe
 * Entry point:            0x005B5C15
 */
-
 #ifndef BLD_NATIVE
-
 void NetSetPersonView(const char *entity_name)
 {
 }
@@ -280,9 +245,7 @@ void NetSetPersonView(const char *entity_name)
 * Module:                 Blade.exe
 * Entry point:            0x005B5DE9
 */
-
 #ifndef BLD_NATIVE
-
 void GetLocalOptionsNet(
     const char **name,
     const char **kind,
@@ -297,9 +260,7 @@ void GetLocalOptionsNet(
 * Module:                 Blade.exe
 * Entry point:            0x005B5E06
 */
-
 #ifndef BLD_NATIVE
-
 void GetNextPosition(double *x, double *y, double *z)
 {
 }
@@ -309,9 +270,7 @@ void GetNextPosition(double *x, double *y, double *z)
 * Module:                 Blade.exe
 * Entry point:            0x005B5E74
 */
-
 #ifndef BLD_NATIVE
-
 void ServerSetPyByePlayerFunc(PyObject *func)
 {
 }
@@ -321,9 +280,7 @@ void ServerSetPyByePlayerFunc(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B5E85
 */
-
 #ifndef BLD_NATIVE
-
 void ServerSetPyGetUserString(PyObject *func)
 {
 }
@@ -333,9 +290,7 @@ void ServerSetPyGetUserString(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B5E96
 */
-
 #ifndef BLD_NATIVE
-
 void SendNetUserString(
     short kind,
     const char *str,
@@ -350,9 +305,7 @@ void SendNetUserString(
 * Module:                 Blade.exe
 * Entry point:            0x005B5EB4
 */
-
 #ifndef BLD_NATIVE
-
 void GetLifeAndLevel(const char *entity_name, int *energy, int *life)
 {
 }
@@ -362,9 +315,7 @@ void GetLifeAndLevel(const char *entity_name, int *energy, int *life)
 * Module:                 Blade.exe
 * Entry point:            0x005B6146
 */
-
 #ifndef BLD_NATIVE
-
 void ServerSetPyCreatePlayerFunc(PyObject *func)
 {
 }
@@ -374,9 +325,7 @@ void ServerSetPyCreatePlayerFunc(PyObject *func)
 * Module:                 Blade.exe
 * Entry point:            0x005B6157
 */
-
 #ifndef BLD_NATIVE
-
 boolean ClientStartMainChar()
 {
     return false;
@@ -387,9 +336,7 @@ boolean ClientStartMainChar()
 * Module:                 Blade.exe
 * Entry point:            0x005B6188
 */
-
 #ifndef BLD_NATIVE
-
 int ServerSetSendDataState(int state)
 {
     return 0;
@@ -426,9 +373,7 @@ int GetNetState()
 * Module:                 Blade.exe
 * Entry point:            0x005B61FD
 */
-
 #ifndef BLD_NATIVE
-
 void ClearPools()
 {
 }
@@ -501,9 +446,7 @@ boolean JoinSession(int index, const char *player_name)
 * Module:                 Blade.exe
 * Entry point:            0x005B6448
 */
-
 #ifndef BLD_NATIVE
-
 void RestartNet()
 {
 }
@@ -513,9 +456,7 @@ void RestartNet()
 * Module:                 Blade.exe
 * Entry point:            0x005B6464
 */
-
 #ifndef BLD_NATIVE
-
 void NetServerChangeLevel(const char *level_name)
 {
 }
@@ -525,9 +466,7 @@ void NetServerChangeLevel(const char *level_name)
 * Module:                 Blade.exe
 * Entry point:            0x005B6475
 */
-
 #ifndef BLD_NATIVE
-
 float NetGetTime()
 {
     return 0.0;
@@ -538,9 +477,7 @@ float NetGetTime()
 * Module:                 Blade.exe
 * Entry point:            0x005B647F
 */
-
 #ifndef BLD_NATIVE
-
 int NetSetPPS(int PPS)
 {
     return 0;

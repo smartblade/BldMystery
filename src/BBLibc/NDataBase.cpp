@@ -27,7 +27,6 @@ B_ElementCSV::~B_ElementCSV()
 * Entry point:            0x1003DBF3
 * VC++ mangling:          ?ReadCSV@@YAIPBDPAV?$B_NDataBase@UB_ElementCSV@@@@@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned int ReadCSV(const char *file_name, B_NDataBase<B_ElementCSV> *csvs)
 {

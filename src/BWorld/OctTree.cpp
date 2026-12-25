@@ -19,7 +19,6 @@
 * Entry point:            0x0044F052
 * VC++ mangling:          ?Intersects@B_BoundingBox@@QBEIPBVB_MapSector@@@Z
 */
-
 #ifndef BLD_NATIVE
 unsigned int B_BoundingBox::Intersects(const B_MapSector *sector) const
 {

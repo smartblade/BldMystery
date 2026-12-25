@@ -35,9 +35,7 @@ B_ViewPose::~B_ViewPose()
 * Entry point:            0x0040AD82
 * VC++ mangling:          ?setPosition@B_ViewPose@@QAEXABVB_Vector@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_ViewPose::setPosition(const B_Vector &pos)
 {
 }
@@ -48,11 +46,8 @@ void B_ViewPose::setPosition(const B_Vector &pos)
 * Entry point:            0x0040ADA8
 * VC++ mangling:          ?setOrientation@B_ViewPose@@QAEXABVB_Vector@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 void B_ViewPose::setOrientation(const B_Vector &orientation)
 {
 }
-
 #endif

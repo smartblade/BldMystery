@@ -120,9 +120,7 @@ void JumpCB(const B_Name &action, float time, float, void *)
 * Module:                 Blade.exe
 * Entry point:            0x0044AD38
 */
-
 #ifndef BLD_NATIVE
-
 light_t * read_light(B_IDataFile *file)
 {
     return NULL;
@@ -169,9 +167,7 @@ light_t * read_light(B_IDataFile *file)
 * Entry point:            0x00475B9C
 * VC++ mangling:          ??0anim_t@@QAE@XZ
 */
-
 #ifndef BLD_NATIVE
-
 anim_t::anim_t()
 {
 }
@@ -227,9 +223,7 @@ float anim_t::GetEventFrame(const B_Name &event_name)
 * Entry point:            0x004760A2
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@PAVanim_t@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 B_IDataFile &operator >>(B_IDataFile &file, anim_t *anim)
 {
     return file;
@@ -431,9 +425,7 @@ B_Combustion::B_Combustion(
 * Entry point:            0x004F69A4
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_Combustion@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 B_IDataFile &operator >>(B_IDataFile &file, B_Combustion &combustion)
 {
     return file;
@@ -445,9 +437,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Combustion &combustion)
 * Entry point:            0x004F6C54
 * VC++ mangling:          ??6@YAAAVB_ODataFile@@AAV0@ABVB_Combustion@@@Z
 */
-
 #ifndef BLD_NATIVE
-
 B_ODataFile &operator <<(B_ODataFile &file, const B_Combustion &combustion)
 {
     return file;
@@ -484,9 +474,7 @@ B_ODataFile &operator <<(B_ODataFile &file, const B_Combustion &combustion)
 * Entry point:            0x00572D73
 * VC++ mangling:          ?InsideAA@unknown204@@QAEHH@Z
 */
-
 #ifndef BLD_NATIVE
-
 int unknown204::InsideAA(int AA)
 {
     return 0;
