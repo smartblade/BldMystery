@@ -137,6 +137,11 @@ public:
         B_Texture *rearTexture,
         int *surfaceIndex
     );
+    void FindFrontTexture(
+        B_MapSector *sector,
+        const B_Vector *direction,
+        B_Texture *texture
+    );
     void BreakSector(
         B_MapSector *sector,
         const B_Vector *vec1,

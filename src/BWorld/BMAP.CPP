@@ -1845,7 +1845,7 @@ B_BreakSectorAux::~B_BreakSectorAux()
 * Entry point:            0x00433E5F
 * VC++ mangling:          ?FindTextures@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@2PAH@Z
 */
-#ifndef BLD_NATIVE
+
 void B_BreakSectorAux::FindTextures(
     B_MapSector *sector,
     const B_Vector *direction,
@@ -1854,15 +1854,58 @@ void B_BreakSectorAux::FindTextures(
     int *surfaceIndex
 )
 {
+    double maximumProduct = 0.0;
+    double minimumProduct = 0.0;
+    for (unsigned int i = 0; i < sector->size; i++)
+    {
+        B_Surface *candidate = sector->elements[i];
+        double product = sector->elements[i]->Dot(*direction);
+        if (product > maximumProduct)
+        {
+            maximumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                frontTexture
+            );
+            *surfaceIndex = i;
+        }
+        else if (product < minimumProduct)
+        {
+            minimumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                rearTexture
+            );
+        }
+    }
 }
-#endif
+
 
 /*
-................................................................................
-................................................................................
-................................................................................
-................................................................................
+* Module:                 Blade.exe
+* Entry point:            0x00433F5E
+* VC++ mangling:          ?FindFrontTexture@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@@Z
 */
+
+void B_BreakSectorAux::FindFrontTexture(
+    B_MapSector *sector,
+    const B_Vector *direction,
+    B_Texture *texture
+)
+{
+    double maximumProduct = 0.0;
+    double minimumProduct = 0.0;
+    for (unsigned int i = 0; i < sector->size; i++)
+    {
+        B_Surface *candidate = sector->elements[i];
+        double product = sector->elements[i]->Dot(*direction);
+        if (product > maximumProduct)
+        {
+            maximumProduct = product;
+            static_cast<B_OpaqueSurface *>(sector->elements[i])->GetTexture(
+                texture
+            );
+        }
+    }
+}
 
 
 /*

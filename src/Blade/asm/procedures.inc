@@ -862,6 +862,8 @@ externdef ??1B_BreakSectorAux@@QAE@XZ: near
 l00433DD5 equ ??1B_BreakSectorAux@@QAE@XZ
 externdef ?FindTextures@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@2PAH@Z: near
 l00433E5F equ ?FindTextures@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@2PAH@Z
+externdef ?FindFrontTexture@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@@Z: near
+l00433F5E equ ?FindFrontTexture@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@PAVB_Texture@@@Z
 externdef ?BreakSector@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@11PAVB_Texture@@2HPBDNH@Z: near
 l00434014 equ ?BreakSector@B_BreakSectorAux@@QAEXPAVB_MapSector@@PBVB_Vector@@11PAVB_Texture@@2HPBDNH@Z
 externdef ?DoBreak@B_BreakSectorAux@@QAEHPBVB_Vector@@00@Z: near

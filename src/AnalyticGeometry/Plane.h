@@ -35,6 +35,11 @@ public:
             this->p;
     }
 
+    double Dot(const B_Vector &vector) const
+    {
+        return this->normal * vector;
+    }
+
     B_Vector normal;
     double p;
 };

@@ -109,6 +109,11 @@ public:
     virtual void unknown014();
     virtual int unknown018(const B_Vector *point, B_SurfaceHit *hit);
 
+    void GetTexture(B_Texture *texture)
+    {
+        *texture = this->mapTexture.texture;
+    }
+
     B_MapTexture mapTexture;
     B_Polygon polygon;
 };
