@@ -23,12 +23,23 @@ public:
     virtual void unknown028();
     virtual void unknown02C();
     virtual bool set_world_size(
-        double a, double b, double x, double d, double e);
+        double a,
+        double b,
+        double x,
+        double d,
+        double e
+    );
     virtual void unknown034();
     virtual void unknown038();
     virtual B_Sound *CreateSound(
-        const char *file_name, const char *sound_name,
-        float, float, float, float, float);
+        const char *file_name,
+        const char *sound_name,
+        float,
+        float,
+        float,
+        float,
+        float
+    );
     virtual void unknown040();
     virtual void unknown044();
     virtual void unknown048();

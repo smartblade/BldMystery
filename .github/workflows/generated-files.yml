@@ -1,0 +1,60 @@
+name: Generated files
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  process-asm:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Generate the files of the modules
+        run: python process_asm.py --force=yes
+      - name: Check that the generated files don't change
+        # native.asm, procedures.inc and the other files written by
+        # process_asm.py must be committed as it writes them, its
+        # intermediate files are ignored by git
+        shell: bash
+        run: |
+          git status --porcelain > "$RUNNER_TEMP/changed.txt"
+          while IFS= read -r line; do
+            file=${line:3}
+            echo "::error file=$file,title=generated file::$file differs" \
+              "from the output of process_asm.py --force=yes"
+          done < "$RUNNER_TEMP/changed.txt"
+          git diff --stat
+          test ! -s "$RUNNER_TEMP/changed.txt"
+
+  swig:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build SWIG 1.1p5
+        # The version which generated the Python wrappers of BBLibc.dll, built
+        # out of the working tree, which must stay unchanged
+        run: |
+          cp -R tools/SWIG1.1p5 "$RUNNER_TEMP"
+          cd "$RUNNER_TEMP/SWIG1.1p5"
+          # The test program of its configure is in K&R C
+          CC="gcc -std=gnu89" ./configure
+          make swig
+      - name: Generate the wrappers of BBLibc
+        working-directory: src/BBLibc/swig
+        run: |
+          swig="$RUNNER_TEMP/SWIG1.1p5"
+          "$swig/swig" -I"$swig/swig_lib" -python -c++ -dnone \
+            -o BBLibc_wrap.cpp BBLibc.i
+      - name: Check that the generated files don't change
+        run: |
+          git status --porcelain > "$RUNNER_TEMP/changed.txt"
+          while IFS= read -r line; do
+            file=${line:3}
+            echo "::error file=$file,title=generated file::$file differs" \
+              "from the output of SWIG 1.1p5"
+          done < "$RUNNER_TEMP/changed.txt"
+          git diff --stat
+          test ! -s "$RUNNER_TEMP/changed.txt"

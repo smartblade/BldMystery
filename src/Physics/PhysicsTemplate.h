@@ -5,7 +5,7 @@
 #include <Physics/ContactList.h>
 
 class B_Name;
-class B_Sector;
+class B_MapSector;
 class B_Vector;
 class B_BoundingBox;
 class B_ObjDscr;
@@ -45,7 +45,7 @@ public:
 
     virtual int unknown_method008(B_PhysicsTemplateBase *other) = 0;
     virtual int DetectCollisions(
-        array_t<B_Sector *> *sectors,
+        array_t<B_MapSector *> *sectors,
         int unknown2,
         int unknown3
     ) = 0;
@@ -127,7 +127,7 @@ public:
     virtual ~B_PhysicsTemplate();
     virtual int unknown_method008(B_PhysicsTemplateBase *other);
     virtual int DetectCollisions(
-        array_t<B_Sector *> *sectors,
+        array_t<B_MapSector *> *sectors,
         int unknown2,
         int unknown3
     );

@@ -1,3 +1,4 @@
+import itertools
 import hashlib
 import json
 from optparse import OptionParser
@@ -905,6 +906,12 @@ class SrcSymbols:
         self.implementedVariables = set()
         self.mangledNames = {}
         self.implementedProcedures = set()
+        # Sources of procedures of external libraries by addresses:
+        # 'Defined in BBLibc/libjpeg/jcinit.c of libjpeg 6b.'
+        self.externalSources = {}
+        # Sources and sizes of static data of external libraries by
+        # addresses
+        self.externalVariables = {}
 
     @staticmethod
     def ensure_symbols_for_module(symbols_dict, module):
@@ -916,7 +923,8 @@ class SrcSymbols:
 
     @staticmethod
     def create_symbols_dict(
-        varNames, implementedVariables, mangledNames, implementedProcedures
+        varNames, implementedVariables, mangledNames, implementedProcedures,
+        externalSources=None, externalVariables=None
     ):
         symbols_dict = {}
         for (module, addr), var_name in varNames.items():
@@ -931,6 +939,12 @@ class SrcSymbols:
         for module, addr in implementedProcedures:
             symbols = SrcSymbols.ensure_symbols_for_module(symbols_dict, module)
             symbols.implementedProcedures.add(addr)
+        for (module, addr), source in (externalSources or {}).items():
+            symbols = SrcSymbols.ensure_symbols_for_module(symbols_dict, module)
+            symbols.externalSources[addr] = source
+        for (module, addr), source_size in (externalVariables or {}).items():
+            symbols = SrcSymbols.ensure_symbols_for_module(symbols_dict, module)
+            symbols.externalVariables[addr] = source_size
         return symbols_dict
 
 class AsmFiles:
@@ -1161,13 +1175,20 @@ def writeExportCmd(asm_files, symbols):
     f.close()
 
 def collectProceduresFromFile(fileName):
+    """Names of procedures, implemented procedures and sources of
+    procedures of external libraries ('Defined in PATH' of metadata
+    comments without bodies in external.h) by modules and addresses."""
     mangledNames = {}
     nativeProcedures = set()
+    externalSources = {}
     f = open(fileName)
     lines = f.readlines()
     module_regexp = re.compile('Module:\s+(?P<module>[\S]+)')
     addr_regexp = re.compile('Entry\s+point:\s+0x(?P<addr>[\dABCDEF]+)')
     mangling_regexp = re.compile('VC\+\+\s+mangling:\s+(?P<mangling>[\S]+)')
+    defined_in_regexp = re.compile('\*\s+Defined\s+in\s+(?P<source>[\w./-]+\w)')
+    external_regexp = re.compile(
+        '\*\s+External\s+definition\s+of\s+(?P<proc>\w+)\.')
     proc_regexp = re.compile('\W(?P<proc>\w+)\s*\([^\(\)]*\)\s*\{')
     meta = False
     module = None
@@ -1178,11 +1199,15 @@ def collectProceduresFromFile(fileName):
             module = None
             addr_by_module = {}
             mangling = None
+            source = None
+            external_name = None
         if line.find("*/") >= 0:
             meta = False
             definition = ""
             for module, addr in addr_by_module.items():
-                mangledNames[(module, addr)] = mangling
+                mangledNames[(module, addr)] = mangling or external_name
+                if source is not None:
+                    externalSources[(module, addr)] = source
         if line.find("BLD_NATIVE") >= 0:
             for module, addr in addr_by_module.items():
                 nativeProcedures.add((module, addr))
@@ -1196,6 +1221,12 @@ def collectProceduresFromFile(fileName):
             match = re.search(mangling_regexp, line)
             if match:
                 mangling = match.group('mangling')
+            match = re.search(defined_in_regexp, line)
+            if match:
+                source = match.group('source')
+            match = re.search(external_regexp, line)
+            if match:
+                external_name = "_{}".format(match.group('proc'))
         elif (
             len(addr_by_module) > 0 and
             mangledNames[(module, addr_by_module[module])] is None
@@ -1211,17 +1242,28 @@ def collectProceduresFromFile(fileName):
                     fallback = "fn{}".format(toHex(addr))
                     mangledNames[(module, addr)] = cdecl_mangling or fallback
     f.close()
-    return (mangledNames, set(mangledNames.keys()) - nativeProcedures)
+    return (
+        mangledNames,
+        set(mangledNames.keys()) - nativeProcedures,
+        externalSources,
+    )
 
 def collectVariablesFromFile(fileName):
+    """Names of variables, implemented variables and sources and sizes of
+    static data of external libraries ('Defined in PATH' and 'Data size'
+    of metadata comments without bodies in external.h) by modules and
+    addresses."""
     varNames = {}
     nativeVariables = set()
+    externalVariables = {}
     f = open(fileName)
     lines = f.readlines()
     module_regexp = re.compile('Module:\s+(?P<module>[\S]+)')
     addr_regexp = re.compile('Data\s+address:\s+0x(?P<addr>[\dABCDEF]+)')
     mangling_regexp = re.compile('VC\+\+\s+mangling:\s+(?P<mangling>[\S]+)')
     name_regexp = re.compile('(\W+(?P<name>\w+)(\s*\[\s*\d*\s*\])*\s*)?(=\s*\d*\s*)?;')
+    defined_in_regexp = re.compile('\*\s+Defined\s+in\s+(?P<source>[\w./-]+\w)')
+    size_regexp = re.compile('Data\s+size:\s+0x(?P<size>[\dABCDEF]+)')
     meta = False
     module = None
     addr_by_module = {}
@@ -1231,8 +1273,14 @@ def collectVariablesFromFile(fileName):
             module = None
             addr_by_module = {}
             mangling = None
+            source = None
+            size = None
         if line.find("*/") >= 0:
             meta = False
+            if source is not None and size is not None:
+                for module, addr in addr_by_module.items():
+                    externalVariables[(module, addr)] = (source, size)
+                addr_by_module = {}
             for module, addr in addr_by_module.items():
                 varNames[(module, addr)] = mangling
         if line.find("BLD_NATIVE") >= 0:
@@ -1248,6 +1296,12 @@ def collectVariablesFromFile(fileName):
             match = re.search(mangling_regexp, line)
             if match:
                 mangling = match.group('mangling')
+            match = re.search(defined_in_regexp, line)
+            if match:
+                source = match.group('source')
+            match = re.search(size_regexp, line)
+            if match:
+                size = fromHex(match.group('size'))
         elif (
             len(addr_by_module) > 0 and
             varNames[(module, addr_by_module[module])] is None
@@ -1259,7 +1313,11 @@ def collectVariablesFromFile(fileName):
                     nativeVariables.add((module, addr))
                 addr_by_module = {}
     f.close()
-    return varNames, set(varNames.keys()) - nativeVariables
+    return (
+        varNames,
+        set(varNames.keys()) - nativeVariables,
+        externalVariables,
+    )
 
 def collectSymbolsFromSources(src_dir):
     if options.write_proc_dict:
@@ -1268,21 +1326,29 @@ def collectSymbolsFromSources(src_dir):
     implementedVariables = []
     mangledNames = {}
     implementedProcedures = []
+    externalSources = {}
+    externalVariables = {}
     for (root, dirs, files) in os.walk(src_dir):
         for file in files:
             if file.lower().endswith(".cpp") or file.lower().endswith(".h"):
                 fileName = os.path.join(root, file)
-                (names, implemented) = collectProceduresFromFile(fileName)
+                (names, implemented, sources) = collectProceduresFromFile(
+                    fileName)
                 mangledNames.update(names)
                 implementedProcedures += implemented
-                (names, implemented) = collectVariablesFromFile(fileName)
+                externalSources.update(sources)
+                (names, implemented, variables) = collectVariablesFromFile(
+                    fileName)
                 varNames.update(names)
                 implementedVariables += implemented
+                externalVariables.update(variables)
     return SrcSymbols.create_symbols_dict(
         varNames,
         set(implementedVariables),
         mangledNames,
-        set(implementedProcedures)
+        set(implementedProcedures),
+        externalSources,
+        externalVariables
     )
 
 def openForWriting(filename):
@@ -1425,7 +1491,9 @@ def calc_hash(symbols):
             symbols.varNames,
             sorted(symbols.implementedVariables),
             symbols.mangledNames,
-            sorted(symbols.implementedProcedures)
+            sorted(symbols.implementedProcedures),
+            symbols.externalSources,
+            symbols.externalVariables
         ),
         sort_keys=True
     )
@@ -1474,18 +1542,61 @@ def process_asm_dir(asm_files, symbols):
     f = open(asm_files.output_asm, "wt")
     isImplementedProc = False
     isImplementedVar = False
+    comments = []
+    externalLabels = set(
+        "l{}".format(toHex(addr)) for addr in symbols.externalSources)
+    referencedExternalLabels = set()
+    # End of static data of an external library left out
+    externalVarEnd = None
     for line in lines:
-        if line.startswith("l"):
-            if line.find("PROC") >= 0:
-                addr = fromHex(line[1:9])
-                isImplementedProc = addr in symbols.implementedProcedures
-                if isImplementedProc:
-                    f.write(
-                        "{} call l{}; Implemented in c++ code\n".format(
-                            ' ' * 10,
-                            toHex(addr)))
+        if externalVarEnd is not None:
+            if line.startswith(";"):
+                comments.append(line)
+                continue
+            comments = []
+            if not line.startswith("g") or fromHex(line[1:9]) < externalVarEnd:
+                continue
+            if fromHex(line[1:9]) != externalVarEnd:
+                raise RuntimeError(
+                    "No label at the end g{} of static data".format(
+                        toHex(externalVarEnd)))
+            externalVarEnd = None
+        if (
+            line.startswith(";") and
+            not isImplementedProc and not isImplementedVar
+        ):
+            comments.append(line)
+            continue
+        isProcStart = line.startswith("l") and line.find("PROC") >= 0
+        if isProcStart:
+            addr = fromHex(line[1:9])
+            isImplementedProc = addr in symbols.implementedProcedures
+            if isImplementedProc:
+                comments = list(itertools.takewhile(
+                    lambda comment: not comment.startswith(";*"), comments))
+                while comments and comments[-1].rstrip() == ";":
+                    comments.pop()
+        f.writelines(comments)
+        comments = []
+        if isProcStart and isImplementedProc:
+            source = symbols.externalSources.get(addr)
+            if source is not None:
+                # Static procedures of external libraries can't be
+                # referenced: they are called by the libraries only
+                f.write("; l{}: defined in {}\n".format(toHex(addr), source))
+            else:
+                f.write(
+                    "{} call l{}; Implemented in c++ code\n".format(
+                        ' ' * 10,
+                        toHex(addr)))
         if line.startswith("g"):
             addr = fromHex(line[1:9])
+            if addr in symbols.externalVariables:
+                # Static data of external libraries can't be linked to
+                source, size = symbols.externalVariables[addr]
+                f.write("; g{}: defined in {}\n".format(toHex(addr), source))
+                externalVarEnd = addr + size
+                continue
             isImplementedVar = addr in symbols.implementedVariables
             if isImplementedVar:
                 f.write(
@@ -1497,9 +1608,19 @@ def process_asm_dir(asm_files, symbols):
             f.write(";\n")
         if not isImplementedProc and not isImplementedVar:
             f.write(line)
+            if externalLabels:
+                referencedExternalLabels.update(
+                    externalLabels.intersection(
+                        re.findall(r"\bl[0-9A-F]{8}\b", line)))
         elif line.find("ENDP") >= 0:
             isImplementedProc = False
+    f.writelines(comments)
     f.close()
+    if externalLabels:
+        with open(asm_files.export_include) as f:
+            referencedExternalLabels.update(
+                externalLabels.intersection(
+                    re.findall(r"\bl[0-9A-F]{8}\b", f.read())))
     if options.write_proc_dict:
         with open(asm_files.procedures_dict_json, "wt") as f:
             proc_dict = {}
@@ -1520,6 +1641,12 @@ def process_asm_dir(asm_files, symbols):
     for addr in sorted(symbols.mangledNames.keys()):
         name = symbols.mangledNames[addr]
         label = "l{}".format(toHex(addr))
+        if label in externalLabels and label not in referencedExternalLabels:
+            # The assembler makes an external symbol of every equate of
+            # an external definition: static procedures of external
+            # libraries can't be linked
+            f.write("; {} equ {}\n".format(label, name))
+            continue
         f.write("externdef {}: near\n{} equ {}\n".format(name, label, name))
     f.close()
     print("Writing variable declarations...")

@@ -12,7 +12,7 @@ extern "C" {
 #endif
 
 
-LIB_EXP void initBBLibc(void);
+LIB_EXP void initBBLibc();
 
 #ifdef __cplusplus
 }

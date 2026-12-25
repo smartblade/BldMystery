@@ -1,5 +1,5 @@
 #include <io.h>
-#include <bld_python.h>
+#include <Python.h>
 #include "PythonCall.h"
 #include "IDataFile.h"
 #include "FileInfo.h"
@@ -344,11 +344,10 @@ int B_IDataFile::Eof()
 
 void B_IDataFile::Read(void *data, unsigned int size)
 {
-    size =
-        min(
-            size,
-            this->file_size - this->posInCacheBlock - this->cacheBlockStartPos
-        );
+    size = min(
+        size,
+        this->file_size - this->posInCacheBlock - this->cacheBlockStartPos
+    );
     if (size == 0)
     {
         return;

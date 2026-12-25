@@ -5231,7 +5231,7 @@ PyObject *bex_CleanArea(PyObject *self, PyObject *args) {
 * Entry point:            0x1000737B
 */
 
-INIT_PY_MODULE_FUNC initBladex()
+void initBladex()
 {
         int i;
 

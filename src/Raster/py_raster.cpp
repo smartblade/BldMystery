@@ -1471,7 +1471,7 @@ PyObject *raster_UnifyRenderBuffers(PyObject *self, PyObject *args) {
 * Entry point:            0x10003141
 */
 
-INIT_PY_MODULE_FUNC initRaster()
+void initRaster()
 {
 //TODO implement properly
         Py_InitModule("Raster", methods);

@@ -22,26 +22,40 @@ public:
     * Entry point:            0x10006CB0
     * VC++ mangling:          ??0B_BitMap24@@QAE@HH@Z
     */
-#ifndef BLD_NATIVE
+
     B_BitMap24(int width = 0, int height = 0)
     {
+        B_BitMap24::BitMap24DataList.Append(this);
+        this->width = static_cast<unsigned int>(width);
+        this->height = static_cast<unsigned int>(height);
+        if (width != 0 && height != 0)
+        {
+            this->data = new unsigned char[this->width * this->height * 3];
+        }
+        else
+        {
+            this->data = nullptr;
+        }
     }
-#else
-    B_BitMap24(int width = 0, int height = 0);
-#endif
+
 
     /*
     * Module:                 BBLibc.dll
     * Entry point:            0x10006E20
     * VC++ mangling:          ?Clear@B_BitMap24@@QAEXXZ
     */
-#ifndef BLD_NATIVE
+
     void Clear()
     {
+        if (this->data != nullptr)
+        {
+            delete [] this->data;
+            this->data = nullptr;
+        }
+        this->height = 0;
+        this->width = 0;
     }
-#else
-    void Clear();
-#endif
+
 
     /*
     * Module:                 BBLibc.dll
@@ -77,27 +91,25 @@ public:
     * Entry point:            0x10007090
     * VC++ mangling:          ?GetDimension@B_BitMap24@@QBEXAAH0@Z
     */
-#ifndef BLD_NATIVE
-    void GetDimension(int &arg_1, int &arg_2) const
+
+    void GetDimension(int &width, int &height) const
     {
+        width = static_cast<int>(this->width);
+        height = static_cast<int>(this->height);
     }
-#else
-    void GetDimension(int &arg_1, int &arg_2) const;
-#endif
+
 
     /*
     * Module:                 BBLibc.dll
     * Entry point:            0x100070C0
     * VC++ mangling:          ?GetBits@B_BitMap24@@QBEPBEXZ
     */
-#ifndef BLD_NATIVE
+
     const unsigned char *GetBits() const
     {
-        return nullptr;
+        return this->data;
     }
-#else
-    const unsigned char *GetBits() const;
-#endif
+
 
     /*
     *
@@ -109,9 +121,9 @@ public:
     * VC++ mangling:          ??_FB_BitMap24@@QAEXXZ
     */
 
-    unsigned int dimension1;
-    unsigned int dimension2;
-    void *data;
+    unsigned int width;
+    unsigned int height;
+    unsigned char *data;
 private:
     /*
     * Exported with the class without the methods of B_Array so warning C4251
