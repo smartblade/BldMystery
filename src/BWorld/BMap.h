@@ -137,6 +137,13 @@ public:
     B_MapSector();
     virtual ~B_MapSector();
     void CalculateBoundingBox();
+    int ContainsPoint(const B_Vector &point);
+    int ContainsPoint(const B_Vector &point, double *minDistance);
+    int CollectNearSurfaces(
+        const B_Vector &point,
+        B_Array<B_Surface> *surfaces,
+        double maxDistance
+    );
     int SetOnEnterFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOnFunc(PyObject *func, int sectorIndex);
     int SetOnWalkOutFunc(PyObject *func, int sectorIndex);

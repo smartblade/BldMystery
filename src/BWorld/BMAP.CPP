@@ -94,6 +94,88 @@ void B_MapSector::CalculateBoundingBox()
 
 /*
 * Module:                 Blade.exe
+* Entry point:            0x0042EA77
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point)
+{
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EAF7
+* VC++ mangling:          ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z
+*/
+
+int B_MapSector::ContainsPoint(const B_Vector &point, double *minDistance)
+{
+    double distance;
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        distance = this->elements[i]->Distance(point);
+        if (this->elements[i]->Distance(point) < -0.5)
+        {
+            return false;
+        }
+        *minDistance = min(distance, *minDistance);
+    }
+    return true;
+}
+
+
+/*
+* Module:                 Blade.exe
+* Entry point:            0x0042EBF6
+* VC++ mangling:          ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
+*/
+
+int B_MapSector::CollectNearSurfaces(
+    const B_Vector &point,
+    B_Array<B_Surface> *surfaces,
+    double maxDistance
+)
+{
+    if (this->size == 0)
+    {
+        return true;
+    }
+    for (unsigned int i = 0; i < this->size; i++)
+    {
+        double distance = this->elements[i]->Distance(point);
+        if (distance < 0.0)
+        {
+            surfaces->Clear(false);
+            return false;
+        }
+        if (distance < maxDistance)
+        {
+            surfaces->Append(this->elements[i]);
+        }
+    }
+    return true;
+}
+
+
+/*
+................................................................................
+................................................................................
+................................................................................
+................................................................................
+*/
+
+
+/*
+* Module:                 Blade.exe
 * Entry point:            0x0042FFDC
 * VC++ mangling:          ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 */

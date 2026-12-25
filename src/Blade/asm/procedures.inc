@@ -708,6 +708,12 @@ externdef ??1B_MapSector@@UAE@XZ: near
 l0042E26F equ ??1B_MapSector@@UAE@XZ
 externdef ?CalculateBoundingBox@B_MapSector@@QAEXXZ: near
 l0042E464 equ ?CalculateBoundingBox@B_MapSector@@QAEXXZ
+externdef ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@@Z: near
+l0042EA77 equ ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@@Z
+externdef ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z: near
+l0042EAF7 equ ?ContainsPoint@B_MapSector@@QAEHABVB_Vector@@PAN@Z
+externdef ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z: near
+l0042EBF6 equ ?CollectNearSurfaces@B_MapSector@@QAEHABVB_Vector@@PAV?$B_Array@VB_Surface@@@@N@Z
 externdef ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z: near
 l0042FFDC equ ??5@YAAAVB_IDataFile@@AAV0@AAVB_MapSector@@@Z
 externdef ??0B_Map@@QAE@XZ: near
