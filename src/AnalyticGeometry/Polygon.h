@@ -29,6 +29,7 @@ class B_Polygon
 public:
     B_Polygon();
     virtual ~B_Polygon();
+    int ContainsPoint(const B_Vector &point, const B_Vector &normal);
 
     unsigned int numVertices;
     unsigned int *vertices;
