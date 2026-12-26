@@ -371,6 +371,9 @@ wrapped. Long lines are wrapped this way:
 
 - Fields and methods of the object are accessed with explicit `this->`:
   `this->children[i] = nullptr;`.
+- A null pointer is `nullptr`, not `NULL`: `return nullptr;`,
+  `int (*bld_proc)(int) = nullptr;`. `NULL` is written only in C sources
+  and in headers included by them.
 - Pointers are compared with `nullptr` explicitly:
   `this->children[0] != nullptr`, not `this->children[0]`.
 - Floating point literals have a fractional part: `0.0`, `1.0`, `0.5f`.

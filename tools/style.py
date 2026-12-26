@@ -45,6 +45,8 @@ Rules:
               is not wrapped
     void      an empty list of parameters of C++ is '()', not '(void)'
               (not applied to C sources)
+    nullptr   a null pointer of C++ is 'nullptr', not 'NULL' (not applied
+              to C sources)
     parameters
               the wrapped parameters of a definition and of a declaration
               of a function are on separate lines, ')' is on its own line
@@ -56,9 +58,9 @@ Usage:
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, body, blank,
                   separation, stubs, newline, trailing, wrap, indent, once,
-                  label, assign, stream, string, join, void or parameters
-                  ('check' checks all rules without it, 'fix' requires it and
-                  doesn't apply wrap, indent and string)
+                  label, assign, stream, string, join, void, nullptr or
+                  parameters ('check' checks all rules without it, 'fix'
+                  requires it and doesn't apply wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -100,7 +102,7 @@ REPEATED_HEADERS = [
 RULES = (
     "pointer", "braces", "body", "blank", "separation", "stubs", "newline",
     "trailing", "wrap", "indent", "once", "label", "assign", "stream", "string",
-    "join", "void", "parameters")
+    "join", "void", "nullptr", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -1573,6 +1575,29 @@ def _fix_void(lines):
     return lines
 
 
+# Rule 'nullptr'
+
+_NULL_REGEXP = re.compile(r"\bNULL\b")
+
+
+def _check_nullptr(lines):
+    for index, line in enumerate(lines):
+        if _NULL_REGEXP.search(line.code):
+            yield index, "NULL instead of nullptr"
+
+
+def _fix_nullptr(lines):
+    for line in lines:
+        matches = list(_NULL_REGEXP.finditer(line.code))
+        for match in reversed(matches):
+            line.text = (
+                line.text[:match.start()] + "nullptr" +
+                line.text[match.end():])
+        if matches:
+            line.code = _NULL_REGEXP.sub("nullptr", line.code)
+    return lines
+
+
 _CHECKS = {
     "pointer": _check_pointer,
     "braces": _check_braces,
@@ -1591,6 +1616,7 @@ _CHECKS = {
     "string": _check_string,
     "join": _check_join,
     "void": _check_void,
+    "nullptr": _check_nullptr,
     "parameters": _check_parameters,
 }
 _FIXES = {
@@ -1608,14 +1634,15 @@ _FIXES = {
     "stream": _fix_stream,
     "join": _fix_join,
     "void": _fix_void,
+    "nullptr": _fix_nullptr,
     "parameters": _fix_parameters,
 }
 
 
 def _is_rule_applied(rule, rel_path):
     """Whether the rule is applied to the file: 'once' only to headers,
-    'void' not to C sources."""
-    if rule == "void":
+    'void' and 'nullptr' not to C sources."""
+    if rule in ("void", "nullptr"):
         return not rel_path.lower().endswith(".c")
     if rule != "once":
         return True
