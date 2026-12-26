@@ -61,15 +61,15 @@ viewPose(B_Vector(0.0, 0.0, 0.0), 0.0, 0.0, 0.0)
 {
     this->listenerMode = 2;
     this->noSound = false;
-    this->clock1 = NULL;
-    this->clock2 = NULL;
-    this->console = NULL;
+    this->clock1 = nullptr;
+    this->clock2 = nullptr;
+    this->console = nullptr;
     this->showConsole = false;
     this->noSound = false;
-    this->unknown058 = NULL;
+    this->unknown058 = nullptr;
     this->rootWidget = 0;
-    this->player1 = NULL;
-    this->camera = NULL;
+    this->player1 = nullptr;
+    this->camera = nullptr;
     this->b05D0 = false;
     this->mouseAcquired = true;
     this->numFrames = 0;
@@ -86,7 +86,7 @@ viewPose(B_Vector(0.0, 0.0, 0.0), 0.0, 0.0, 0.0)
     this->commandLine = cmdLine;
     this->saveToBmp = 0.0f;
     this->numSavedBMPs = 0;
-    this->CDCallback = NULL;
+    this->CDCallback = nullptr;
     this->mutilationLevel = 1;
     this->bloodLevel = 1;
     this->mode = "None";
@@ -95,20 +95,20 @@ viewPose(B_Vector(0.0, 0.0, 0.0), 0.0, 0.0, 0.0)
     this->drawShadows = true;
     this->autoEngageCombat = false;
     this->aecGap = 8.0;
-    this->mapToLoad = NULL;
-    this->pyStatement = NULL;
-    this->newMap = NULL;
-    this->pyInteractiveString = NULL;
+    this->mapToLoad = nullptr;
+    this->pyStatement = nullptr;
+    this->newMap = nullptr;
+    this->pyInteractiveString = nullptr;
     this->needClearLevel = false;
     this->b0605 = false;
-    this->unknown05C = NULL;
+    this->unknown05C = nullptr;
     Py_Initialize();
     this->playerStatus1 = new B_PersonStatus(0);
     this->playerStatus2 = new B_PersonStatus(0);
     this->invertMouse = false;
     this->xMouseSens = 2.0;
     this->yMouseSens = 1.0;
-    this->menuTgapFunc = NULL;
+    this->menuTgapFunc = nullptr;
 }
 
 
@@ -123,10 +123,10 @@ B_App::~B_App()
     ClearLevel(true);
     Py_XDECREF(this->CDCallback);
     delete gbl_sound_device;
-    gbl_sound_device = NULL;
+    gbl_sound_device = nullptr;
     delete this->clock1;
     delete this->clock2;
-    this->clock1 = NULL;
+    this->clock1 = nullptr;
     delete this->playerStatus1;
     delete this->playerStatus2;
     Py_Finalize();
@@ -183,7 +183,7 @@ bool B_App::InitPythonPath()
         "sys.path.append(\"..\\..\\Lib\\PythonLib\\Pmw\\Pmw_0_8\\lib\");"
         "import ConsoleOutput;"
         "ConsoleOutput.InitConsole();";
-    if (this->console != NULL)
+    if (this->console != nullptr)
     {
         PyRun_SimpleString(initPathAndConsole);
     }
@@ -212,7 +212,7 @@ int B_App::SetListenerMode(int mode, const B_Vector &v)
     switch(mode)
     {
         case 0:
-            if (gbl_sound_device != NULL)
+            if (gbl_sound_device != nullptr)
             {
                 gbl_sound_device->SetListenerPosition(B_Matrix(v));
             }
@@ -245,7 +245,10 @@ int B_App::DeactivateInput()
     this->GetPlayerStatus1()->Reset();
     this->GetPlayerStatus2()->Reset();
     this->isInputActive = false;
-    if (this->player1 != NULL && this->player1->IsClassOf(B_ENTITY_CID_BIPED))
+    if (
+        this->player1 != nullptr &&
+        this->player1->IsClassOf(B_ENTITY_CID_BIPED)
+    )
     {
         static_cast<B_BipedEntity *>(this->player1)->unknown0370 = false;
     }
@@ -266,7 +269,10 @@ int B_App::ActivateInput()
     this->GetPlayerStatus1()->Reset();
     this->GetPlayerStatus2()->Reset();
     this->isInputActive = true;
-    if (this->player1 != NULL && this->player1->IsClassOf(B_ENTITY_CID_BIPED))
+    if (
+        this->player1 != nullptr &&
+        this->player1->IsClassOf(B_ENTITY_CID_BIPED)
+    )
     {
         static_cast<B_BipedEntity *>(this->player1)->unknown0370 = false;
     }
@@ -468,17 +474,17 @@ bool B_App::ProcessEvents()
         this->ClearLevel(false);
         this->needClearLevel = false;
     }
-    if (this->mapToLoad != NULL)
+    if (this->mapToLoad != nullptr)
     {
         char *newMap = this->mapToLoad;
-        this->mapToLoad = NULL;
+        this->mapToLoad = nullptr;
         this->ClearLevel(false);
         this->LoadLevel(newMap);
         free(newMap);
-        if (this->mapToLoad != NULL && strcmp(this->mapToLoad, "Casa") != 0)
+        if (this->mapToLoad != nullptr && strcmp(this->mapToLoad, "Casa") != 0)
         {
             /* FIXME setting to null before memory deallocation */
-            this->mapToLoad = NULL;
+            this->mapToLoad = nullptr;
             free(this->mapToLoad);
         }
         return true;
@@ -508,13 +514,13 @@ bool B_App::ProcessEvents()
     }
     if (updateRaster && this->mouseAcquired)
     {
-        if (this->player1 != NULL)
+        if (this->player1 != nullptr)
         {
             gbl_en_control.UpdatePlayer(B_world.GetTime(), this->isInputActive);
             this->GetPlayerStatus1()->ProcessInputActions(this->time);
             InputManager->ProcessInput(this->time);
         }
-        else if (this->client != NULL)
+        else if (this->client != nullptr)
         {
             if (!this->isInputActive)
             {
@@ -535,14 +541,14 @@ bool B_App::ProcessEvents()
             }
         }
     }
-    if (this->b05D1 && gbl_sound_device != NULL)
+    if (this->b05D1 && gbl_sound_device != nullptr)
     {
         if (this->listenerMode == 1)
         {
             if (this->b001C)
             {
                 const B_Matrix *pose;
-                if (this->player1 == NULL)
+                if (this->player1 == nullptr)
                 {
                     pose = &this->client->GetPose();
                 }
@@ -602,7 +608,7 @@ bool B_App::ProcessEvents()
                 i--;
             }
         }
-        if (this->rootWidget != NULL && !this->needClearLevel)
+        if (this->rootWidget != nullptr && !this->needClearLevel)
         {
             int w = 640;
             int h = 480;
@@ -624,7 +630,7 @@ bool B_App::ProcessEvents()
                 this->clock1->StopTime();
             }
             B_BitMap24 *bitMap = B_3D_raster_device->GetBitMap24();
-            if (bitMap != NULL)
+            if (bitMap != nullptr)
             {
                 if (this->saveToBmp == 1.0f)
                 {
@@ -654,11 +660,11 @@ bool B_App::ProcessEvents()
         ++this->numFrames;
     }
     frameUpdateTime = frameUpdateTime + this->clock1->GetTime();
-    if (this->pyInteractiveString != NULL)
+    if (this->pyInteractiveString != nullptr)
     {
         PyRun_InteractiveString(this->pyInteractiveString);
         free(this->pyInteractiveString);
-        this->pyInteractiveString = NULL;
+        this->pyInteractiveString = nullptr;
     }
     return true;
 }
@@ -688,7 +694,7 @@ void B_App::MarkLevelToLoad(const char *map)
     if (this->mapToLoad)
     {
         free(this->mapToLoad);
-        this->mapToLoad = NULL;
+        this->mapToLoad = nullptr;
     }
     this->mapToLoad = strdup(map);
 }
@@ -703,16 +709,16 @@ void B_App::MarkLevelToLoad(const char *map)
 void B_App::CloseLevel(const char *statement, const char *newMap)
 {
     this->needClearLevel = true;
-    if (this->pyStatement != NULL)
+    if (this->pyStatement != nullptr)
     {
         free(this->pyStatement);
-        this->pyStatement = NULL;
+        this->pyStatement = nullptr;
     }
     this->pyStatement = strdup(statement);
-    if (this->newMap != NULL)
+    if (this->newMap != nullptr)
     {
         free(this->newMap);
-        this->newMap = NULL;
+        this->newMap = nullptr;
     }
     this->newMap = strdup(newMap);
 }
@@ -734,7 +740,7 @@ void B_App::LoadLevel(const char *script)
     this->clock1->StopTime();
     this->unknownPtrForCamera = NUM_3F266666;
     B_world.unknown_00439F5D();
-    this->player1 = NULL;
+    this->player1 = nullptr;
     if (!this->camera)
     {
         camera = new B_CameraEntity(0, "Camera");
@@ -757,11 +763,11 @@ void B_App::LoadLevel(const char *script)
         this->camera->unknown_004EB1AA(this->player1);
         this->camera->unknownPtrFromApplication = &this->unknownPtrForCamera;
         this->camera->unknownValueFromApplication = this->unknownPtrForCamera;
-        this->client = NULL;
+        this->client = nullptr;
     }
     else
     {
-        this->player1 = NULL;
+        this->player1 = nullptr;
         this->client = B_world.GetEntity(PLAYER);
     }
     if (this->mode == "Game")
@@ -815,7 +821,7 @@ void B_App::ReadLevel(const char * file_name)
     timeBefore = timeAfter;
     mout << vararg("Abriendo archivo %s", file_name);
     FILE *file = fopen(file_name, "r");
-    if (file == NULL)
+    if (file == nullptr)
     {
         mout << "No se puede abrir archivo\n";
         return;
@@ -827,7 +833,7 @@ void B_App::ReadLevel(const char * file_name)
         {
             B_resource_manager.LocateResourceIn(
                 B_Name(itemName),
-                NULL,
+                nullptr,
                 B_CID_BITMAP
             );
         }
@@ -839,7 +845,7 @@ void B_App::ReadLevel(const char * file_name)
         {
             B_resource_manager.LocateResourceIn(
                 B_Name(itemName),
-                NULL,
+                nullptr,
                 B_CID_BITMAP
             );
             B_3D_raster_device->update_dome();
@@ -963,7 +969,7 @@ void B_App::ClearLevel(int flag)
 
 B_PersonStatus *B_App::GetPlayerStatus1()
 {
-    if (this->player1 != NULL)
+    if (this->player1 != nullptr)
     {
         /* FIXME dangerous cast */
         return &static_cast<B_PersonEntity *>(this->player1)->per.status1;
@@ -1013,7 +1019,7 @@ void B_App::BeginLoadGame()
 #ifndef BLD_NATIVE
 B_PersonStatus *B_App::GetPlayerStatus2()
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -1025,7 +1031,7 @@ B_PersonStatus *B_App::GetPlayerStatus2()
 #ifndef BLD_NATIVE
 B_InputDevice *B_App::GetAttachedDevice(const char *device)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -1376,7 +1382,7 @@ bool B_App::OutSound(int soundId, double x, double y, double z, int unknown)
 
 void B_App::CallCdCb(int arg)
 {
-    if (this->CDCallback != NULL)
+    if (this->CDCallback != nullptr)
     {
         PyObject *args = PyTuple_New(1);
         PyObject *argObj = PyInt_FromLong(arg);
@@ -1419,7 +1425,7 @@ void B_App::SetAfterFrameFunc(const char *name, PyObject *function)
 #ifndef BLD_NATIVE
 PyObject *B_App::GetAfterFrameFunc(const char *name)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -1431,7 +1437,7 @@ PyObject *B_App::GetAfterFrameFunc(const char *name)
 #ifndef BLD_NATIVE
 const char *B_App::GetAfterFrameFuncName(int index)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -1505,7 +1511,7 @@ void B_App::StringSplit(
     assert(Temp);
     strcpy(Temp, str);
     char *tokenStr = strtok(Temp, sep);
-    while (tokenStr != NULL)
+    while (tokenStr != nullptr)
     {
         B_Name *token = new B_Name(tokenStr);
         if (tokens->num_alloc > tokens->size)
@@ -1533,7 +1539,7 @@ void B_App::StringSplit(
             tokens->elements[tokens->size] = token;
             tokens->size++;
         }
-        tokenStr = strtok(NULL, sep);
+        tokenStr = strtok(nullptr, sep);
     }
     delete [] Temp;
 }
@@ -1649,10 +1655,10 @@ int B_App::LoadWorld(const char *file_name)
 
 void B_App::SetPyInteractiveString(const char *str)
 {
-    if (this->pyInteractiveString != NULL)
+    if (this->pyInteractiveString != nullptr)
     {
         free(this->pyInteractiveString);
-        this->pyInteractiveString = NULL;
+        this->pyInteractiveString = nullptr;
     }
     this->pyInteractiveString = strdup(str);
 }
@@ -1678,7 +1684,7 @@ int B_App::SetStringValue(const char *variable, const char *value)
 #ifndef BLD_NATIVE
 const char *B_App::GetStringValue(const char *variable)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -1702,7 +1708,7 @@ int B_App::DeleteStringValue(const char *variable)
 
 const char *B_App::GetInputMode(const char *device)
 {
-    return NULL;
+    return nullptr;
 }
 
 

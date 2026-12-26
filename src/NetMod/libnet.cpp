@@ -40,7 +40,7 @@ bool IsDedicatedServer()
 #ifndef BLD_NATIVE
 const char *GetServerMap()
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -52,13 +52,13 @@ const char *GetServerMap()
 bool LoadNetModule(char *fileName)
 {
     netLibrary = LoadLibrary(fileName);
-    if (netLibrary != NULL)
+    if (netLibrary != nullptr)
     {
         getNetInterface = (GetNetInterfaceFunc)
             GetProcAddress(netLibrary, "GetNetInterface");
         closeConnection = (CloseConnectionFunc)
             GetProcAddress(netLibrary, "CloseConection");
-        if (getNetInterface != NULL)
+        if (getNetInterface != nullptr)
         {
             netCallbacks = new B_NetCallbacks();
             gbl_net = getNetInterface(netCallbacks, netLibrary);

@@ -47,7 +47,7 @@ B_App *GetApplication()
 
 B_BladeApp::B_BladeApp(HINSTANCE module, int nCmdShow, char *cmdLine)
 :
-B_WinApp(module, nCmdShow, cmdLine, NULL)
+B_WinApp(module, nCmdShow, cmdLine, nullptr)
 {
 }
 

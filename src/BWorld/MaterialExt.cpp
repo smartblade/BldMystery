@@ -11,7 +11,7 @@
 #ifndef BLD_NATIVE
 int nMaterials()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -23,7 +23,7 @@ int nMaterials()
 #ifndef BLD_NATIVE
 material_t *CreateMaterial(const char *name)
 {
-    material_t *(*bld_proc)(const char *name) = NULL;
+    material_t *(*bld_proc)(const char *name) = nullptr;
     return bld_proc(name);
 }
 #endif
@@ -35,7 +35,7 @@ material_t *CreateMaterial(const char *name)
 #ifndef BLD_NATIVE
 material_t *GetMaterial(const char *name)
 {
-    material_t *(*bld_proc)(const char *name) = NULL;
+    material_t *(*bld_proc)(const char *name) = nullptr;
     return bld_proc(name);
 }
 #endif
@@ -47,7 +47,7 @@ material_t *GetMaterial(const char *name)
 #ifndef BLD_NATIVE
 material_t *GetMaterialI(int index)
 {
-    material_t *(*bld_proc)(int index) = NULL;
+    material_t *(*bld_proc)(int index) = nullptr;
     return bld_proc(index);
 }
 #endif
@@ -66,7 +66,7 @@ int SetMaterialSoundProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound *sound
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -85,7 +85,7 @@ int GetMaterialSoundProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, B_Sound **sound
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material, property_kind, index, sound);
 }
 #endif
@@ -104,7 +104,7 @@ int GetMaterialStringProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, const char **value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -123,7 +123,7 @@ int SetMaterialFloatProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -142,7 +142,7 @@ int GetMaterialFloatProperty(
 {
     int (*bld_proc)(
         material_t *material, int property_kind, int index, double *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material, property_kind, index, value);
 }
 #endif
@@ -160,7 +160,7 @@ int AddHitSoundComb(
 {
     int (*bld_proc)(
         material_t *material1, material_t *material2, B_Sound *sound
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(material1, material2, sound);
 }
 #endif

@@ -20,9 +20,9 @@
 
 B_EventFunc::B_EventFunc()
 :
-    pyFunc(NULL),
-    func(NULL),
-    name(NULL)
+    pyFunc(nullptr),
+    func(nullptr),
+    name(nullptr)
 {
 }
 
@@ -80,18 +80,18 @@ void B_EventFuncs::AddFunc(
         this->eventFuncs.Resize(i + 1, true);
         for (; funcsIndex < this->eventFuncs.size; funcsIndex++)
         {
-            this->eventFuncs.elements[funcsIndex] = NULL;
+            this->eventFuncs.elements[funcsIndex] = nullptr;
         }
     }
-    if (this->eventFuncs.elements[i] == NULL)
+    if (this->eventFuncs.elements[i] == nullptr)
     {
         B_EventFunc *eventFuncs =
             this->eventFuncs.elements[i] = new B_EventFunc[NUM_EVENT_FUNCS];
         for (unsigned int index = 0; index < NUM_EVENT_FUNCS; index++)
         {
-            eventFuncs[index].pyFunc = NULL;
-            eventFuncs[index].func = NULL;
-            eventFuncs[index].name = NULL;
+            eventFuncs[index].pyFunc = nullptr;
+            eventFuncs[index].func = nullptr;
+            eventFuncs[index].name = nullptr;
         }
     }
     this->eventFuncs.elements[i][j].func = func;
@@ -116,9 +116,9 @@ int B_EventFuncs::CallFunc(B_Entity *entity, unsigned int eventIndex)
 {
     unsigned int i = eventIndex / NUM_EVENT_FUNCS;
     unsigned int j = eventIndex % NUM_EVENT_FUNCS;
-    if (this->eventFuncs.size > i && this->eventFuncs.elements[i] != NULL)
+    if (this->eventFuncs.size > i && this->eventFuncs.elements[i] != nullptr)
     {
-        if (this->eventFuncs.elements[i][j].pyFunc != NULL)
+        if (this->eventFuncs.elements[i][j].pyFunc != nullptr)
         {
             PyObject *args = PyTuple_New(2);
             PyObject *entityName = PyString_FromString(entity->name.String());
@@ -132,7 +132,7 @@ int B_EventFuncs::CallFunc(B_Entity *entity, unsigned int eventIndex)
             Py_XDECREF(result);
             return true;
         }
-        if (this->eventFuncs.elements[i][j].func != NULL)
+        if (this->eventFuncs.elements[i][j].func != nullptr)
         {
             return this->eventFuncs.elements[i][j].func(entity, eventIndex);
         }

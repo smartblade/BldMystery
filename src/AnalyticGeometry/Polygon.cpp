@@ -85,7 +85,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_WorldPoints &wordPoints)
 B_Polygon::B_Polygon()
 :
     numVertices(0),
-    vertices(NULL)
+    vertices(nullptr)
 {
 }
 

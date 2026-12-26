@@ -279,13 +279,13 @@ int B_TrisDevice::SplitLightenedEdges()
             }
             else
             {
-                edge->nextEdge = NULL;
+                edge->nextEdge = nullptr;
                 edge->light = this->currentPointLight;
             }
         }
         else
         {
-            edge->nextEdge = NULL;
+            edge->nextEdge = nullptr;
             edge->light = this->currentPointLight;
         }
         edge++;
@@ -339,11 +339,11 @@ void B_TrisDevice::SplitTriangles()
     unsigned int numTriangles = this->numTriangles;
     for (unsigned int i = 0; i < numTriangles; i++)
     {
-        if (triangle->edge1->nextEdge != NULL)
+        if (triangle->edge1->nextEdge != nullptr)
         {
-            if (triangle->edge2->nextEdge != NULL)
+            if (triangle->edge2->nextEdge != nullptr)
             {
-                if (triangle->edge3->nextEdge != NULL)
+                if (triangle->edge3->nextEdge != nullptr)
                 {
                     this->SplitTriangleThreeEdges(triangle);
                 }
@@ -352,7 +352,7 @@ void B_TrisDevice::SplitTriangles()
                     this->SplitTriangleTwoEdges(triangle);
                 }
             }
-            else if (triangle->edge3->nextEdge != NULL)
+            else if (triangle->edge3->nextEdge != nullptr)
             {
                 B_Edge *edge1 = triangle->edge1;
                 int invEdge1 = triangle->invEdge1;
@@ -369,9 +369,9 @@ void B_TrisDevice::SplitTriangles()
                 this->SplitTriangleOneEdge(triangle);
             }
         }
-        else if (triangle->edge2->nextEdge != NULL)
+        else if (triangle->edge2->nextEdge != nullptr)
         {
-            if (triangle->edge3->nextEdge != NULL)
+            if (triangle->edge3->nextEdge != nullptr)
             {
                 B_Edge *edge1 = triangle->edge1;
                 int invEdge1 = triangle->invEdge1;
@@ -396,7 +396,7 @@ void B_TrisDevice::SplitTriangles()
                 this->SplitTriangleOneEdge(triangle);
             }
         }
-        else if (triangle->edge3->nextEdge != NULL)
+        else if (triangle->edge3->nextEdge != nullptr)
         {
             B_Edge *edge1 = triangle->edge1;
             int invEdge1 = triangle->invEdge1;

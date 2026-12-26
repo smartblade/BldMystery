@@ -19,7 +19,7 @@ public:
 
     array_t(int increment = 1)
     :
-        elements(NULL),
+        elements(nullptr),
         size(0),
         increment(increment),
         num_alloc(0)
@@ -38,7 +38,7 @@ public:
             return;
         }
         delete [] elements;
-        elements = NULL;
+        elements = nullptr;
         size = 0;
         num_alloc = 0;
     }
@@ -65,7 +65,7 @@ public:
             }
             else
             {
-                this->elements = NULL;
+                this->elements = nullptr;
             }
             if (keepElements)
             {
@@ -122,7 +122,7 @@ public:
 
     B_Array(unsigned int increment = 16, int deleteItems = true)
     :
-        elements(NULL),
+        elements(nullptr),
         size(0),
         increment(increment),
         num_alloc(0),
@@ -190,7 +190,7 @@ public:
         if (this->size == 1)
         {
             delete [] this->elements;
-            this->elements = NULL;
+            this->elements = nullptr;
             this->size = 0;
             this->num_alloc = 0;
             return;
@@ -235,7 +235,7 @@ public:
             }
         }
         delete elements;
-        elements = NULL;
+        elements = nullptr;
         size = 0;
         num_alloc = 0;
     }
@@ -249,7 +249,7 @@ public:
                 return this->elements[i];
             }
         }
-        return NULL;
+        return nullptr;
     }
 
     int FindItemIndex(const B_Name &id)
@@ -282,7 +282,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Array<TYPE> &arr)
             delete elem;
         }
         delete(arr.elements);
-        arr.elements = NULL;
+        arr.elements = nullptr;
         arr.size = 0;
         arr.num_alloc = 0;
     }

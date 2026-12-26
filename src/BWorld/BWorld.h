@@ -132,9 +132,9 @@ public:
         this->minH = floor_height;
         this->roofHeight = roof_height;
         this->maxH = roof_height;
-        this->onEnter = NULL;
-        this->onLeave = NULL;
-        this->data = NULL;
+        this->onEnter = nullptr;
+        this->onLeave = nullptr;
+        this->data = nullptr;
         this->groupName = group_name;
     }
     void AddPoint(const B_Vector &point, int numPoints);

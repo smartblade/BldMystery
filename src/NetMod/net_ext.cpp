@@ -20,7 +20,7 @@
 #ifndef BLD_NATIVE
 void SetGameSpySupport(boolean enabled)
 {
-    assert("SetGameSpySupport" == NULL);
+    assert("SetGameSpySupport" == nullptr);
 }
 #endif
 
@@ -32,7 +32,7 @@ void SetGameSpySupport(boolean enabled)
 // TODO fix prototype
 void GetGameSpySupport()
 {
-    assert("GetGameSpySupport" == NULL);
+    assert("GetGameSpySupport" == nullptr);
 }
 #endif
 
@@ -61,7 +61,7 @@ void StartGSQR()
 // TODO fix prototype
 void EndGSQR()
 {
-    assert("EndGSQR" == NULL);
+    assert("EndGSQR" == nullptr);
 }
 #endif
 
@@ -73,7 +73,7 @@ void EndGSQR()
 // TODO fix prototype
 void LoopGSQR()
 {
-    assert("LoopGSQR" == NULL);
+    assert("LoopGSQR" == nullptr);
 }
 #endif
 
@@ -131,7 +131,7 @@ void SetLocalOptions(
 #ifndef BLD_NATIVE
 const char *ServerInfoBlock()
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -196,7 +196,7 @@ void NetAddSoundToClient(
 #ifndef BLD_NATIVE
 const char *NetGetClientId()
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 

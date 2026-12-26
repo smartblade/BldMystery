@@ -17,7 +17,7 @@
 #ifndef BLD_NATIVE
 int GetAnimationDuration(const char *animation_name, double *duration)
 {
-    int (*bld_proc)(const char *animation_name, double *duration) = NULL;
+    int (*bld_proc)(const char *animation_name, double *duration) = nullptr;
     return bld_proc(animation_name, duration);
 }
 #endif
@@ -29,7 +29,7 @@ int GetAnimationDuration(const char *animation_name, double *duration)
 #ifndef BLD_NATIVE
 int RStepEvents(const char *s_unknown1, const char *s_unknown2)
 {
-    int (*bld_proc)(const char *s_unknown1, const char *s_unknown2) = NULL;
+    int (*bld_proc)(const char *s_unknown1, const char *s_unknown2) = nullptr;
     return bld_proc(s_unknown1, s_unknown2);
 }
 #endif
@@ -41,7 +41,7 @@ int RStepEvents(const char *s_unknown1, const char *s_unknown2)
 #ifndef BLD_NATIVE
 int LStepEvents(const char *s_unknown1, const char *s_unknown2)
 {
-    int (*bld_proc)(const char *s_unknown1, const char *s_unknown2) = NULL;
+    int (*bld_proc)(const char *s_unknown1, const char *s_unknown2) = nullptr;
     return bld_proc(s_unknown1, s_unknown2);
 }
 #endif
@@ -69,7 +69,7 @@ int LoadSampledAnimation(
     int (*bld_proc)(
         const char *file, const char *internal_name, int type,
         const char *s_unknown, int i_unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(file, internal_name, type, s_unknown, i_unknown);
 }
 #endif
@@ -94,7 +94,7 @@ int CreateFCAnimation(
 {
     int (*bld_proc)(
         const char *file, const char *internal_name, int n_armonics
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(file, internal_name, n_armonics);
 }
 #endif
@@ -114,7 +114,7 @@ int CreateDFCAnimation(
     int (*bld_proc)(
         const char *file1, const char *file2, const char *internal_name,
         int n_armonics
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(file1, file2, internal_name, n_armonics);
 }
 #endif
@@ -126,7 +126,7 @@ int CreateDFCAnimation(
 #ifndef BLD_NATIVE
 int AddRStepEvent(const char *animation_name, double d_unknown)
 {
-    int (*bld_proc)(const char *animation_name, double d_unknown) = NULL;
+    int (*bld_proc)(const char *animation_name, double d_unknown) = nullptr;
     return bld_proc(animation_name, d_unknown);
 }
 #endif
@@ -138,7 +138,7 @@ int AddRStepEvent(const char *animation_name, double d_unknown)
 #ifndef BLD_NATIVE
 int AddLStepEvent(const char *animation_name, double d_unknown)
 {
-    int (*bld_proc)(const char *animation_name, double d_unknown) = NULL;
+    int (*bld_proc)(const char *animation_name, double d_unknown) = nullptr;
     return bld_proc(animation_name, d_unknown);
 }
 #endif
@@ -150,7 +150,7 @@ int AddLStepEvent(const char *animation_name, double d_unknown)
 #ifndef BLD_NATIVE
 int AddRReleaseEvent(const char *animation_name, double d_unknown)
 {
-    int (*bld_proc)(const char *animation_name, double d_unknown) = NULL;
+    int (*bld_proc)(const char *animation_name, double d_unknown) = nullptr;
     return bld_proc(animation_name, d_unknown);
 }
 #endif
@@ -162,7 +162,7 @@ int AddRReleaseEvent(const char *animation_name, double d_unknown)
 #ifndef BLD_NATIVE
 int AddLReleaseEvent(const char *animation_name, double d_unknown)
 {
-    int (*bld_proc)(const char *animation_name, double d_unknown) = NULL;
+    int (*bld_proc)(const char *animation_name, double d_unknown) = nullptr;
     return bld_proc(animation_name, d_unknown);
 }
 #endif
@@ -178,7 +178,7 @@ void AddAnmEvent(
     double event_frame
 )
 {
-    void (*bld_proc)(const char *anm_name, const char *event_name, double event_frame) = NULL;
+    void (*bld_proc)(const char *anm_name, const char *event_name, double event_frame) = nullptr;
     bld_proc(anm_name, event_name, event_frame);
 }
 #endif
@@ -197,7 +197,7 @@ void AddAnmEvent(
 #ifndef BLD_NATIVE
 void AddStopTests(const char *animation_name)
 {
-    void (*bld_proc)(const char *animation_name) = NULL;
+    void (*bld_proc)(const char *animation_name) = nullptr;
     bld_proc(animation_name);
 }
 #endif
@@ -209,7 +209,7 @@ void AddStopTests(const char *animation_name)
 #ifndef BLD_NATIVE
 void AddFloorCTolerance(const char *animation_name, double tolerance)
 {
-    void (*bld_proc)(const char *animation_name, double tolerance) = NULL;
+    void (*bld_proc)(const char *animation_name, double tolerance) = nullptr;
     bld_proc(animation_name, tolerance);
 }
 #endif
@@ -230,7 +230,7 @@ int AddTranTime(
     int (*bld_proc)(
         const char *biped_name, const char *next_anm , const char *prev_anm,
         double time, int unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(biped_name, next_anm, prev_anm, time, unknown);
 }
 #endif
@@ -242,7 +242,7 @@ int AddTranTime(
 #ifndef BLD_NATIVE
 int CheckAnims()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -254,7 +254,7 @@ int CheckAnims()
 #ifndef BLD_NATIVE
 int GiveAnims(const char *race_name)
 {
-    int (*bld_proc)(const char *race_name) = NULL;
+    int (*bld_proc)(const char *race_name) = nullptr;
     return bld_proc(race_name);
 }
 #endif

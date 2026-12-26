@@ -590,7 +590,7 @@ int B_World::IntersectSegment(
 #ifndef BLD_NATIVE
 const char *B_World::GenerateEntityName(const char *prefix)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -912,7 +912,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
             delete atm;
         }
         delete(atms->elements);
-        atms->elements = NULL;
+        atms->elements = nullptr;
         atms->size = 0;
         atms->num_alloc = 0;
     }
@@ -947,7 +947,7 @@ B_IDataFile &operator >>(B_IDataFile &file, B_World *world)
             delete light;
         }
         delete(lights->elements);
-        lights->elements = NULL;
+        lights->elements = nullptr;
         lights->size = 0;
         lights->num_alloc = 0;
     }

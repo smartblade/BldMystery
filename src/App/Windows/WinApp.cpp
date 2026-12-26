@@ -37,19 +37,19 @@ B_App(cmdLine)
     this->rsoft16b = false;
     this->rOpenGL = false;
     this->rD3D = false;
-    this->destroyRasterCB = NULL;
-    this->createRasterCB = NULL;
-    this->rasterLibrary = NULL;
+    this->destroyRasterCB = nullptr;
+    this->createRasterCB = nullptr;
+    this->rasterLibrary = nullptr;
     this->b07C0 = true;
     this->winProc = winProc;
     this->module = module;
     this->clock1 = new B_WinClock();
-    if (this->clock1 == NULL)
+    if (this->clock1 == nullptr)
     {
         this->ExitWithError("Blade", "No se ha podido inicializar reloj.");
     }
     this->clock2 = new B_WinClock();
-    if (this->clock2 == NULL)
+    if (this->clock2 == nullptr)
     {
         this->ExitWithError("Blade", "No se ha podido inicializar reloj (2).");
     }
@@ -64,12 +64,12 @@ B_App(cmdLine)
 
 B_WinApp::~B_WinApp()
 {
-    if (destroyRasterCB != NULL)
+    if (destroyRasterCB != nullptr)
     {
         destroyRasterCB(B_3D_raster_device);
-        B_3D_raster_device = NULL;
+        B_3D_raster_device = nullptr;
         FreeLibrary(rasterLibrary);
-        this->rasterLibrary = NULL;
+        this->rasterLibrary = nullptr;
     }
     if (showConsole)
     {
@@ -86,14 +86,14 @@ B_WinApp::~B_WinApp()
 
 bool B_WinApp::InitWindow()
 {
-    this->windowClass.hCursor = LoadCursor(NULL, IDC_ARROW);
+    this->windowClass.hCursor = LoadCursor(nullptr, IDC_ARROW);
     this->windowClass.hIcon = LoadIcon(this->module, MAKEINTRESOURCE(109));
-    this->windowClass.lpszMenuName = NULL;
+    this->windowClass.lpszMenuName = nullptr;
     this->windowClass.lpszClassName = "Blade";
     this->windowClass.hbrBackground = (HBRUSH)GetStockObject(BLACK_BRUSH);
     this->windowClass.hInstance = this->module;
     this->windowClass.style = CS_OWNDC;
-    if (this->winProc != NULL)
+    if (this->winProc != nullptr)
     {
         this->windowClass.lpfnWndProc = this->winProc;
     }
@@ -108,7 +108,7 @@ bool B_WinApp::InitWindow()
         return false;
     }
     this->window = this->NewWindowForClientRectangle();
-    if (this->window == NULL)
+    if (this->window == nullptr)
     {
         return false;
     }
@@ -127,7 +127,7 @@ bool B_WinApp::InitWindow()
 void B_WinApp::ProcessMessage()
 {
     MSG msg;
-    PeekMessage(&msg, NULL, WM_NULL, WM_NULL, PM_REMOVE);
+    PeekMessage(&msg, nullptr, WM_NULL, WM_NULL, PM_REMOVE);
     TranslateMessage(&msg);
     DispatchMessage(&msg);
 }
@@ -146,7 +146,7 @@ HWND B_WinApp::NewWindow()
         (
             WS_POPUP | WS_VISIBLE | WS_CLIPSIBLINGS | WS_CLIPCHILDREN |
             WS_EX_TRANSPARENT/*TODO Find correct constant for 0x20*/),
-        0, 0, 640, 480, NULL, NULL, module, NULL);
+        0, 0, 640, 480, nullptr, nullptr, module, nullptr);
     return window;
 }
 
@@ -180,7 +180,7 @@ HWND B_WinApp::NewWindowForClientRectangle()
     HWND window = CreateWindowExA(
         WS_EX_LEFT, "Blade", "Blade",
         (WS_CLIPSIBLINGS | WS_CLIPCHILDREN | WS_OVERLAPPEDWINDOW),
-        0, 0, width, height, NULL, NULL, module, NULL);
+        0, 0, width, height, nullptr, nullptr, module, nullptr);
     return window;
 }
 
@@ -208,7 +208,7 @@ bool B_WinApp::Start()
     }
     if (this->noSound)
     {
-        gbl_sound_device = NULL;
+        gbl_sound_device = nullptr;
     }
     else
     {
@@ -218,7 +218,7 @@ bool B_WinApp::Start()
     {
         this->console = CreateConsole(
             this->window, "Salida", 655, 0, 300, 400, false);
-        if (this->console == NULL)
+        if (this->console == nullptr)
         {
             this->ExitWithError(
                 "Blade",
@@ -227,7 +227,7 @@ bool B_WinApp::Start()
         mout.Add(this->console);
         mout.OpenChannel("Salida");
     }
-    if (gbl_sound_device == NULL || !gbl_sound_device->init())
+    if (gbl_sound_device == nullptr || !gbl_sound_device->init())
     {
         mout << "\nNo se ha podido abrir dispositivo de sonido\n";
     }
@@ -276,7 +276,7 @@ bool B_WinApp::Start()
         B_3D_raster_device->SwapBuffers();
         this->ProcessMessage();
     }
-    if (gbl_sound_device == NULL ||
+    if (gbl_sound_device == nullptr ||
         !gbl_sound_device->SetProviderId(gbl_sound_device_id))
     {
         mout << "Can't initialize selected sound provider.\n";
@@ -285,7 +285,7 @@ bool B_WinApp::Start()
     if (!this->noKeyboard)
     {
         B_DInputKeyb *keyboard = new B_DInputKeyb(this->module, this->window);
-        if (keyboard == NULL)
+        if (keyboard == nullptr)
         {
             mout << "Can't initialize Keyboard.\n";
         }
@@ -302,7 +302,7 @@ bool B_WinApp::Start()
     {
         B_WinMouse *mouse = new B_WinMouse(
             !this->noExclusiveMouse, this->module, this->window);
-        if (mouse == NULL)
+        if (mouse == nullptr)
         {
             mout << "Can't initialize mouse.\n";
         }
@@ -526,7 +526,7 @@ bool B_WinApp::GetCameraView(B_CameraView *cameraView)
 
 void B_WinApp::ReadLevel(const char *file_name)
 {
-    HCURSOR waitCursor = LoadCursor(NULL, IDC_WAIT);
+    HCURSOR waitCursor = LoadCursor(nullptr, IDC_WAIT);
     HCURSOR currentCursor = GetCursor();
     SetCursor(waitCursor);
     B_App::ReadLevel(file_name);
@@ -569,7 +569,7 @@ LRESULT B_WinApp::WindowProcedure(
             {
                 break;
             }
-            if ((B_3D_raster_device != NULL) &&
+            if ((B_3D_raster_device != nullptr) &&
                 (B_3D_raster_device->ClassId() == B_RASTER_CID_3DFX))
             {
                 break;
@@ -584,7 +584,7 @@ LRESULT B_WinApp::WindowProcedure(
             {
                 this->RestartTime();
             }
-            if (B_3D_raster_device != NULL)
+            if (B_3D_raster_device != nullptr)
             {
                 if (B_3D_raster_device->FullScreen())
                 {
@@ -651,12 +651,12 @@ void B_WinApp::Mouse(bool acquire)
         this->GetAttachedDevice("Mouse"));
     if (!acquire)
     {
-        if (mouse != NULL)
+        if (mouse != nullptr)
         {
             mouse->UnAcquire();
         }
     }
-    else if (mouse != NULL && !mouse->Acquire())
+    else if (mouse != nullptr && !mouse->Acquire())
     {
         this->mouseAcquired = false;
     }
@@ -727,7 +727,7 @@ LRESULT CALLBACK WindowProcedure(
 )
 {
     B_WinApp *App = GetWinApplication();
-    if (App != NULL)
+    if (App != nullptr)
     {
         return App->WindowProcedure(hwnd, uMsg, wParam, lParam);
     }
@@ -757,7 +757,7 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
     MarkNetMapSet();
     for(;;)
     {
-        if (PeekMessage(&msg, NULL, WM_NULL, WM_NULL, PM_REMOVE))
+        if (PeekMessage(&msg, nullptr, WM_NULL, WM_NULL, PM_REMOVE))
         {
             if (msg.message == WM_QUIT)
             {
@@ -791,17 +791,17 @@ int B_WinApp::LoadRasterDLL(const char *rasterDllName)
     static char getIniSettings[] = "";
     this->rasterLibraryName = vararg("Raster\\%s", rasterDllName);
     this->rasterLibrary = LoadLibrary(this->rasterLibraryName.String());
-    if (this->rasterLibrary != NULL)
+    if (this->rasterLibrary != nullptr)
     {
         this->createRasterCB = (B_3DRasterDevice *(*)(HWND, HMODULE, HMODULE))
             GetProcAddress(this->rasterLibrary, "CreateRaster");
         this->destroyRasterCB = (void (*)(B_3DRasterDevice *))
             GetProcAddress(this->rasterLibrary, "DestroyRaster");
-        if (this->createRasterCB != NULL)
+        if (this->createRasterCB != nullptr)
         {
             B_3D_raster_device = this->createRasterCB(
                 this->window, this->module, this->rasterLibrary);
-            if (B_3D_raster_device != NULL)
+            if (B_3D_raster_device != nullptr)
             {
                 B_3D_raster_device->SetRasterParameter(
                     "GetINISettings", getIniSettings);
@@ -858,7 +858,7 @@ int B_WinApp::SetDirMap(const char *map)
 
 const char *B_WinApp::GetInputMode(const char *device)
 {
-    return NULL;
+    return nullptr;
 }
 
 
@@ -874,7 +874,7 @@ int B_WinApp::SetInputMode(const char *device, const char *mode)
     {
         B_WinMouse *mouse = static_cast<B_WinMouse *>(
             this->GetAttachedDevice(device));
-        if (mouse != NULL)
+        if (mouse != nullptr)
         {
             if (strcmp(mode, "ACQUIRE") == 0)
             {
@@ -893,7 +893,7 @@ int B_WinApp::SetInputMode(const char *device, const char *mode)
     {
         B_DInputKeyb *keyboard = static_cast<B_DInputKeyb *>(
             this->GetAttachedDevice(device));
-        if (keyboard != NULL)
+        if (keyboard != nullptr)
         {
             if (strcmp(mode, "ACQUIRE") == 0)
             {

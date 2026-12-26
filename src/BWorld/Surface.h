@@ -37,7 +37,7 @@ public:
 
     virtual B_Polygon *GetPolygon()
     {
-        return NULL;
+        return nullptr;
     }
 
     virtual void GetPortals(B_Portal **portals, int *numPortals);

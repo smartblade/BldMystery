@@ -35,9 +35,9 @@ public:
         if (index != -1)
         {
             size--;
-            if (lastItem != NULL && lastItem->Id() == key)
+            if (lastItem != nullptr && lastItem->Id() == key)
             {
-                lastItem = NULL;
+                lastItem = nullptr;
             }
             hash[hashValue].Remove(index, deleteItem);
             return true;
@@ -47,7 +47,7 @@ public:
 
     T *Get(const char *key)
     {
-        if (lastItem != NULL && strcmp(lastItem->Id().String(), key) == 0)
+        if (lastItem != nullptr && strcmp(lastItem->Id().String(), key) == 0)
         {
             return lastItem;
         }
@@ -58,14 +58,14 @@ public:
             lastItem = hash[hashValue][index];
             return lastItem;
         }
-        return NULL;
+        return nullptr;
     }
 
     T *Get(unsigned int index)
     {
         if (size <= index)
         {
-            return NULL;
+            return nullptr;
         }
         unsigned int numItemsBefore = 0;
         unsigned int hashValue = 0;

@@ -46,7 +46,7 @@
 #ifndef BLD_NATIVE
 const char *ShowInputDialog(HINSTANCE module, HWND window, const char *text)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 
@@ -123,7 +123,7 @@ void JumpCB(const B_Name &action, float time, float, void *)
 #ifndef BLD_NATIVE
 light_t * read_light(B_IDataFile *file)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 

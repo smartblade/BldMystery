@@ -20,7 +20,7 @@
 */
 
 B_OpenGLRasterDevice::B_OpenGLRasterDevice(HWND window, HMODULE rasterModule)
-    : unknown0847B4(0), domeColor(255, 255, 255), fullScreenMode(NULL)
+    : unknown0847B4(0), domeColor(255, 255, 255), fullScreenMode(nullptr)
 {
     mout << "Initializing OpenGL device.\n";
     this->isFog = false;
@@ -32,7 +32,7 @@ B_OpenGLRasterDevice::B_OpenGLRasterDevice(HWND window, HMODULE rasterModule)
     devMode.dmSize = sizeof(devMode);
     this->currentDisplayHeight = -1;
     this->currentDisplayWidth = -1;
-    if (EnumDisplaySettings(NULL, ENUM_CURRENT_SETTINGS, &devMode))
+    if (EnumDisplaySettings(nullptr, ENUM_CURRENT_SETTINGS, &devMode))
     {
         this->currentDisplayWidth = devMode.dmPelsWidth;
         this->currentDisplayHeight = devMode.dmPelsHeight;
@@ -273,7 +273,7 @@ void B_OpenGLRasterDevice::SetFlags(long flags)
 void B_OpenGLRasterDevice::SetProjection(const B_CameraView &cameraView)
 {
     RECT clientRectangle;
-    if (this->FullScreen() && this->fullScreenMode != NULL)
+    if (this->FullScreen() && this->fullScreenMode != nullptr)
     {
         this->width = this->fullScreenMode->width;
         this->height = this->fullScreenMode->height;
@@ -930,7 +930,7 @@ void B_OpenGLRasterDevice::RasterParticles(
         this->DisableFog();
     }
     B_Particle *particle = particles;
-    B_ParticleElement *element = NULL;
+    B_ParticleElement *element = nullptr;
     this->SetActiveTexture(particleType->bmpHandle);
     glBegin(GL_QUADS);
     for (unsigned int i = 0; i < numParticles; i++)
@@ -1354,7 +1354,7 @@ int B_OpenGLRasterDevice::SetRasterParameter(
 #ifndef BLD_NATIVE
 const char *B_OpenGLRasterDevice::GetRasterParameter(const char *parameter)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 

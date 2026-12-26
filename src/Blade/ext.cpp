@@ -18,7 +18,7 @@
 #ifndef BLD_NATIVE
 int AddStepSound(const char *name, B_Sound *sound)
 {
-    int (*bld_proc)(const char *name, B_Sound *sound) = NULL;
+    int (*bld_proc)(const char *name, B_Sound *sound) = nullptr;
     return bld_proc(name, sound);
 }
 #endif
@@ -43,7 +43,7 @@ int AddMaterialStepSound(
 {
     int (*bld_proc)(
         const char *table, const char *material, const char *step_sound
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(table, material, step_sound);
 }
 #endif
@@ -62,7 +62,7 @@ int AddMaterialStepSound(
 #ifndef BLD_NATIVE
 int AddTextureMaterial(const char *texture, const char *material)
 {
-    int (*bld_proc)(const char *texture, const char *material) = NULL;
+    int (*bld_proc)(const char *texture, const char *material) = nullptr;
     return bld_proc(texture, material);
 }
 #endif
@@ -87,7 +87,7 @@ int AddActionStepSound(
 {
     int (*bld_proc)(
         const char *table, const char *action, const char *step_sound_table
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(table, action, step_sound_table);
 }
 #endif
@@ -106,7 +106,7 @@ int AddActionStepSound(
 #ifndef BLD_NATIVE
 int GetCharByName(const char *name, const char *short_name)
 {
-    int (*bld_proc)(const char *name, const char *short_name) = NULL;
+    int (*bld_proc)(const char *name, const char *short_name) = nullptr;
     return bld_proc(name, short_name);
 }
 #endif
@@ -125,7 +125,7 @@ int GetCharByName(const char *name, const char *short_name)
 #ifndef BLD_NATIVE
 int LoadAllAnimations(int charID)
 {
-    int (*bld_proc)(int charID) = NULL;
+    int (*bld_proc)(int charID) = nullptr;
     return bld_proc(charID);
 }
 #endif
@@ -150,7 +150,7 @@ int ChangeAnimation(
 {
     int (*bld_proc)(
         int charID, const char *old_anm_name, const char *new_anm_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, old_anm_name, new_anm_name);
 }
 #endif
@@ -169,7 +169,7 @@ int ChangeAnimation(
 #ifndef BLD_NATIVE
 int SetAnmDefaultPrefix(int charID, const char *prefix)
 {
-    int (*bld_proc)(int charID, const char *prefix) = NULL;
+    int (*bld_proc)(int charID, const char *prefix) = nullptr;
     return bld_proc(charID, prefix);
 }
 #endif
@@ -188,7 +188,7 @@ int SetAnmDefaultPrefix(int charID, const char *prefix)
 #ifndef BLD_NATIVE
 int AddAttack(int charID, const char *attack_name, const char *anm_name)
 {
-    int (*bld_proc)(int charID, const char *attack_name, const char *anm_name) = NULL;
+    int (*bld_proc)(int charID, const char *attack_name, const char *anm_name) = nullptr;
     return bld_proc(charID, attack_name, anm_name);
 }
 #endif
@@ -216,7 +216,7 @@ int AttackWindow(
     int (*bld_proc)(
         int charID, const char *anm_name, float window1, float window2,
         const char *window_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, anm_name, window1, window2, window_name);
 }
 #endif
@@ -237,7 +237,7 @@ int AttackLevels(int charID, const char *anm_name, float level1, float level2)
 {
     int (*bld_proc)(
         int charID, const char *anm_name, float level1, float level2
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, anm_name, level1, level2);
 }
 #endif
@@ -256,7 +256,7 @@ int AttackLevels(int charID, const char *anm_name, float level1, float level2)
 #ifndef BLD_NATIVE
 int AttackEnergyLevel(int charID, const char *anm_name, float level)
 {
-    int (*bld_proc)(int charID, const char *anm_name, float  level) = NULL;
+    int (*bld_proc)(int charID, const char *anm_name, float  level) = nullptr;
     return bld_proc(charID, anm_name, level);
 }
 #endif
@@ -276,7 +276,7 @@ int AttackEnergyLevel(int charID, const char *anm_name, float level)
 // TODO fix prototype
 void ForwardsOffset()
 {
-    assert("ForwardsOffset" == NULL);
+    assert("ForwardsOffset" == nullptr);
 }
 #endif
 
@@ -294,7 +294,7 @@ void ForwardsOffset()
 #ifndef BLD_NATIVE
 int AttackTypeFlag(int charID, const char *attack_name, int flag)
 {
-    int (*bld_proc)(int charID, const char *attack_name, int flag) = NULL;
+    int (*bld_proc)(int charID, const char *attack_name, int flag) = nullptr;
     return bld_proc(charID, attack_name, flag);
 }
 #endif
@@ -325,7 +325,7 @@ int AllowAttack(
         int charID, const char *attack_name, const char *keys,
         const char *previous, const char *previous_negative,
         const char *window_name, const char *weapon_kind
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, attack_name, keys, previous, previous_negative, window_name, weapon_kind);
 }
 #endif
@@ -350,7 +350,7 @@ int MetaAttack(
 {
     int (*bld_proc)(
         int charID, const char *meta_attack_name, const char *attack_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, meta_attack_name, attack_name);
 }
 #endif
@@ -377,7 +377,7 @@ int AssignTrail(
     int (*bld_proc)(
         int charID, const char *attack_name, const char *unknown,
         const char *trail_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(charID, attack_name, unknown, trail_name);
 }
 #endif
@@ -396,7 +396,7 @@ int AssignTrail(
 #ifndef BLD_NATIVE
 int SetNCDSpheres(int charID, int NCDSpheres)
 {
-    int (*bld_proc)(int charID, int NCDSpheres) = NULL;
+    int (*bld_proc)(int charID, int NCDSpheres) = nullptr;
     return bld_proc(charID, NCDSpheres);
 }
 #endif
@@ -415,7 +415,7 @@ int SetNCDSpheres(int charID, int NCDSpheres)
 #ifndef BLD_NATIVE
 int SetCDSphere(int charID, int index, double h, double r)
 {
-    int (*bld_proc)(int charID, int index, double h, double r) = NULL;
+    int (*bld_proc)(int charID, int index, double h, double r) = nullptr;
     return bld_proc(charID, index, h, r);
 }
 #endif
@@ -434,7 +434,7 @@ int SetCDSphere(int charID, int index, double h, double r)
 #ifndef BLD_NATIVE
 int GetCharIntProperty(int charID, int property_kind, int index, int *value)
 {
-    int (*bld_proc)(int charID, int property_kind, int index, int *value) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, int *value) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -453,7 +453,9 @@ int GetCharIntProperty(int charID, int property_kind, int index, int *value)
 #ifndef BLD_NATIVE
 int SetCharIntProperty(int charID, int property_kind, int index, int value)
 {
-    int (*bld_proc)(int charID, int property_kind, int index, int value) = NULL;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, int value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -477,7 +479,7 @@ int GetCharFloatProperty(
     double *value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, double *value) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, double *value) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -496,7 +498,7 @@ int GetCharFloatProperty(
 #ifndef BLD_NATIVE
 int SetCharFloatProperty(int charID, int property_kind, int index, double value)
 {
-    int (*bld_proc)(int charID, int property_kind, int index, double value) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, double value) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -520,7 +522,7 @@ int GetCharStringProperty(
     const char **value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, const char **value) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, const char **value) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -544,7 +546,7 @@ int SetCharStringProperty(
     const char *value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, const char *value) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, const char *value) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -568,7 +570,7 @@ int SetCharFuncProperty(
     PyObject *func
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, PyObject *func) = NULL;
+    int (*bld_proc)(int charID, int property_kind, int index, PyObject *func) = nullptr;
     return bld_proc(charID, property_kind, index, func);
 }
 #endif
@@ -587,7 +589,7 @@ int SetCharFuncProperty(
 #ifndef BLD_NATIVE
 int GetTrailByName(const char *name)
 {
-    int (*bld_proc)(const char *name) = NULL;
+    int (*bld_proc)(const char *name) = nullptr;
     return bld_proc(name);
 }
 #endif
@@ -607,7 +609,7 @@ int GetTrailByName(const char *name)
 // TODO fix prototype
 void GetTrailIntProperty()
 {
-    assert("GetTrailIntProperty" == NULL);
+    assert("GetTrailIntProperty" == nullptr);
 }
 #endif
 
@@ -626,7 +628,7 @@ void GetTrailIntProperty()
 // TODO fix prototype
 void SetTrailIntProperty()
 {
-    assert("SetTrailIntProperty" == NULL);
+    assert("SetTrailIntProperty" == nullptr);
 }
 #endif
 
@@ -651,7 +653,7 @@ int GetTrailFloatProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -677,7 +679,7 @@ int SetTrailFloatProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(trailID, property_kind, index, value);
 }
 #endif
@@ -697,7 +699,7 @@ int SetTrailFloatProperty(
 // TODO fix prototype
 void GetTrailStringProperty()
 {
-    assert("GetTrailStringProperty" == NULL);
+    assert("GetTrailStringProperty" == nullptr);
 }
 #endif
 
@@ -725,7 +727,7 @@ int GetTrailVectorProperty(
     int (*bld_proc)(
         int trailID, int property_kind, int index,
         double *x, double *y, double *z
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -745,7 +747,7 @@ int GetTrailVectorProperty(
 // TODO fix prototype
 void SetTrailFuncProperty()
 {
-    assert("SetTrailFuncProperty" == NULL);
+    assert("SetTrailFuncProperty" == nullptr);
 }
 #endif
 
@@ -772,7 +774,7 @@ int SetTrailVectorProperty(
 {
     int (*bld_proc)(
         int trailID, int property_kind, int index, double x, double y, double z
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(trailID, property_kind, index, x, y, z);
 }
 #endif
@@ -792,7 +794,7 @@ int SetTrailVectorProperty(
 // TODO fix prototype
 void GetInventory()
 {
-    assert("GetInventory" == NULL);
+    assert("GetInventory" == nullptr);
 }
 #endif
 
@@ -811,7 +813,7 @@ void GetInventory()
 // TODO fix prototype
 void GetInventoryFloatProperty()
 {
-    assert("GetInventoryFloatProperty" == NULL);
+    assert("GetInventoryFloatProperty" == nullptr);
 }
 #endif
 
@@ -830,7 +832,7 @@ void GetInventoryFloatProperty()
 // TODO fix prototype
 void SetInventoryFloatProperty()
 {
-    assert("SetInventoryFloatProperty" == NULL);
+    assert("SetInventoryFloatProperty" == nullptr);
 }
 #endif
 
@@ -854,7 +856,7 @@ int GetInventoryStringProperty(
 {
     int (*bld_proc)(
     const char *name, int property_kind, const char **value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -874,7 +876,7 @@ int GetInventoryStringProperty(
 // TODO fix prototype
 void SetInventoryStringProperty()
 {
-    assert("SetInventoryStringProperty" == NULL);
+    assert("SetInventoryStringProperty" == nullptr);
 }
 #endif
 
@@ -892,7 +894,7 @@ void SetInventoryStringProperty()
 #ifndef BLD_NATIVE
 int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 {
-    int (*bld_proc)(const char *name, int property_kind, int *value) = NULL;
+    int (*bld_proc)(const char *name, int property_kind, int *value) = nullptr;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -911,7 +913,7 @@ int GetInventoryIntProperty(const char *name, int property_kind, int *value)
 #ifndef BLD_NATIVE
 int SetInventoryIntProperty(const char *name, int property_kind, int value)
 {
-    int (*bld_proc)(const char *name, int property_kind, int value) = NULL;
+    int (*bld_proc)(const char *name, int property_kind, int value) = nullptr;
     return bld_proc(name, property_kind, value);
 }
 #endif
@@ -930,7 +932,7 @@ int SetInventoryIntProperty(const char *name, int property_kind, int value)
 #ifndef BLD_NATIVE
 int LinkRightHand(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -949,7 +951,7 @@ int LinkRightHand(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int LinkLeftHand(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -968,7 +970,7 @@ int LinkLeftHand(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int LinkLeftHand2(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -987,7 +989,7 @@ int LinkLeftHand2(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int LinkRightBack(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -1006,7 +1008,7 @@ int LinkRightBack(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int LinkLeftBack(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -1025,7 +1027,7 @@ int LinkLeftBack(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int LinkBack(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif
@@ -1044,7 +1046,7 @@ int LinkBack(const char *inv_name, const char *obj_name)
 #ifndef BLD_NATIVE
 int SetCurrentQuiver(const char *inv_name, const char *quiver_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *quiver_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *quiver_name) = nullptr;
     return bld_proc(inv_name, quiver_name);
 }
 #endif
@@ -1063,7 +1065,7 @@ int SetCurrentQuiver(const char *inv_name, const char *quiver_name)
 #ifndef BLD_NATIVE
 int AddWeapon(const char *inv_name, int flag, const char *weapon_name)
 {
-    int (*bld_proc)(const char *inv_name, int flag, const char *weapon_name) = NULL;
+    int (*bld_proc)(const char *inv_name, int flag, const char *weapon_name) = nullptr;
     return bld_proc(inv_name, flag, weapon_name);
 }
 #endif
@@ -1089,7 +1091,7 @@ int AddObject(
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, int unknown, const char *obj_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(inv_name, obj_type, unknown, obj_name);
 }
 #endif
@@ -1110,7 +1112,7 @@ int RemoveObject(const char *inv_name, int obj_type, const char *obj_name)
 {
     int (*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1129,7 +1131,7 @@ int RemoveObject(const char *inv_name, int obj_type, const char *obj_name)
 #ifndef BLD_NATIVE
 const char *GetObject(const char *inv_name, int obj_type, int index)
 {
-    const char *(*bld_proc)(const char *inv_name, int obj_type, int index) = NULL;
+    const char *(*bld_proc)(const char *inv_name, int obj_type, int index) = nullptr;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif
@@ -1154,7 +1156,7 @@ const char *GetObjectByName(
 {
     const char *(*bld_proc)(
         const char *inv_name, int obj_type, const char *obj_name
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(inv_name, obj_type, obj_name);
 }
 #endif
@@ -1173,7 +1175,7 @@ const char *GetObjectByName(
 #ifndef BLD_NATIVE
 const char *GetRightBack(const char *inv_name)
 {
-    const char *(*bld_proc)(const char *inv_name) = NULL;
+    const char *(*bld_proc)(const char *inv_name) = nullptr;
     return bld_proc(inv_name);
 }
 #endif
@@ -1192,7 +1194,7 @@ const char *GetRightBack(const char *inv_name)
 #ifndef BLD_NATIVE
 const char *GetLeftBack(const char *inv_name)
 {
-    const char *(*bld_proc)(const char *inv_name) = NULL;
+    const char *(*bld_proc)(const char *inv_name) = nullptr;
     return bld_proc(inv_name);
 }
 #endif
@@ -1211,7 +1213,7 @@ const char *GetLeftBack(const char *inv_name)
 #ifndef BLD_NATIVE
 const char *GetSelectedObject(const char *inv_name, int obj_type)
 {
-    const char *(*bld_proc)(const char *inv_name, int obj_type) = NULL;
+    const char *(*bld_proc)(const char *inv_name, int obj_type) = nullptr;
     return bld_proc(inv_name, obj_type);
 }
 #endif
@@ -1230,7 +1232,7 @@ const char *GetSelectedObject(const char *inv_name, int obj_type)
 #ifndef BLD_NATIVE
 const char *GetActiveShield(const char *inv_name)
 {
-    const char *(*bld_proc)(const char *inv_name) = NULL;
+    const char *(*bld_proc)(const char *inv_name) = nullptr;
     return bld_proc(inv_name);
 }
 #endif
@@ -1249,7 +1251,7 @@ const char *GetActiveShield(const char *inv_name)
 #ifndef BLD_NATIVE
 const char *GetActiveWeapon(const char *inv_name)
 {
-    const char *(*bld_proc)(const char *inv_name) = NULL;
+    const char *(*bld_proc)(const char *inv_name) = nullptr;
     return bld_proc(inv_name);
 }
 #endif
@@ -1269,7 +1271,7 @@ const char *GetActiveWeapon(const char *inv_name)
 // TODO fix prototype
 void ActiveWeaponActive()
 {
-    assert("ActiveWeaponActive" == NULL);
+    assert("ActiveWeaponActive" == nullptr);
 }
 #endif
 
@@ -1287,7 +1289,7 @@ void ActiveWeaponActive()
 #ifndef BLD_NATIVE
 const char *GetActiveQuiver(const char *inv_name)
 {
-    const char *(*bld_proc)(const char *inv_name) = NULL;
+    const char *(*bld_proc)(const char *inv_name) = nullptr;
     return bld_proc(inv_name);
 }
 #endif
@@ -1306,7 +1308,7 @@ const char *GetActiveQuiver(const char *inv_name)
 #ifndef BLD_NATIVE
 void Cycle(const char *inv_name, int obj_type)
 {
-    void (*bld_proc)(const char *inv_name, int obj_type) = NULL;
+    void (*bld_proc)(const char *inv_name, int obj_type) = nullptr;
     bld_proc(inv_name, obj_type);
 }
 #endif
@@ -1325,7 +1327,7 @@ void Cycle(const char *inv_name, int obj_type)
 #ifndef BLD_NATIVE
 int GetNumberObjectsAt(const char *inv_name, int obj_type, int index)
 {
-    int (*bld_proc)(const char *inv_name, int obj_type, int index) = NULL;
+    int (*bld_proc)(const char *inv_name, int obj_type, int index) = nullptr;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif
@@ -1344,7 +1346,7 @@ int GetNumberObjectsAt(const char *inv_name, int obj_type, int index)
 #ifndef BLD_NATIVE
 int GetMaxNumberObjectsAt(const char *inv_name, int obj_type, int index)
 {
-    int (*bld_proc)(const char *inv_name, int obj_type, int index) = NULL;
+    int (*bld_proc)(const char *inv_name, int obj_type, int index) = nullptr;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif
@@ -1363,7 +1365,9 @@ int GetMaxNumberObjectsAt(const char *inv_name, int obj_type, int index)
 #ifndef BLD_NATIVE
 int IsSelected(const char *inv_name, int obj_type, int obj_index)
 {
-    int (*bld_proc)(const char *inv_name, int obj_type, int obj_index) = NULL;
+    int (*bld_proc)(
+        const char *inv_name, int obj_type, int obj_index
+    ) = nullptr;
     return bld_proc(inv_name, obj_type, obj_index);
 }
 #endif
@@ -1382,7 +1386,7 @@ int IsSelected(const char *inv_name, int obj_type, int obj_index)
 #ifndef BLD_NATIVE
 int CarringObject(const char *inv_name, const char *obj_name)
 {
-    int (*bld_proc)(const char *inv_name, const char *obj_name) = NULL;
+    int (*bld_proc)(const char *inv_name, const char *obj_name) = nullptr;
     return bld_proc(inv_name, obj_name);
 }
 #endif

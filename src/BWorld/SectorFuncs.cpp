@@ -11,7 +11,7 @@
 #ifndef BLD_NATIVE
 int GetSectorByPosition(double x, double y, double z)
 {
-    int (*bld_proc)(double x, double y, double z) = NULL;
+    int (*bld_proc)(double x, double y, double z) = nullptr;
     return bld_proc(x, y, z);
 }
 #endif
@@ -23,7 +23,7 @@ int GetSectorByPosition(double x, double y, double z)
 #ifndef BLD_NATIVE
 int GetSectorByIndex(int index)
 {
-    int (*bld_proc)(int index) = NULL;
+    int (*bld_proc)(int index) = nullptr;
     return bld_proc(index);
 }
 #endif
@@ -36,7 +36,7 @@ int GetSectorByIndex(int index)
 // TODO fix prototype
 void GetNumberOfSectors()
 {
-    assert("GetNumberOfSectors" == NULL);
+    assert("GetNumberOfSectors" == nullptr);
 }
 #endif
 
@@ -66,7 +66,7 @@ int InitBreakSector(
         double x_vec2, double y_vec2, double z_vec2, double x_vec3,
         double y_vec3, double z_vec3, const char *s_unknown, double d_unknown,
         int i_unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, x_vec1, y_vec1, z_vec1, x_vec2, y_vec2, z_vec2, x_vec3, y_vec3, z_vec3, s_unknown, d_unknown, i_unknown);
 }
 #endif
@@ -93,7 +93,7 @@ int DoBreakSector(
         int sectorID, double x_impulse, double y_impulse, double z_impulse,
         double x, double y, double z, double x_unknown, double y_unknown,
         double z_unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, x_impulse, y_impulse, z_impulse, x, y, z, x_unknown, y_unknown, z_unknown);
 }
 #endif
@@ -107,7 +107,7 @@ int GetSectorIntProperty(int sectorID, int property_kind, int index, int *value)
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, int *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -121,7 +121,7 @@ int SetSectorIntProperty(int sectorID, int property_kind, int index, int value)
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, int value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -140,7 +140,7 @@ int GetSectorFloatProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -159,7 +159,7 @@ int SetSectorFloatProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -178,7 +178,7 @@ int GetSectorStringProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, const char **value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -204,7 +204,7 @@ int SetSectorStringProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, const char *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -226,7 +226,7 @@ int SetSectorVectorProperty(
     int (*bld_proc)(
         int sectorID, int property_kind, int index, double x,
         double y, double z
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, x, y, z);
 }
 #endif
@@ -248,7 +248,7 @@ int GetSectorVectorProperty(
     int (*bld_proc)(
         int sectorID, int property_kind, int index,
         double *x, double *y, double *z
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, x, y, z);
 }
 #endif
@@ -267,7 +267,7 @@ int SetSectorFuncProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, PyObject *value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif
@@ -286,7 +286,7 @@ int GetSectorFuncProperty(
 {
     int (*bld_proc)(
         int sectorID, int property_kind, int index, PyObject **value
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(sectorID, property_kind, index, value);
 }
 #endif

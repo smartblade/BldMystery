@@ -525,7 +525,7 @@ public:
 
     virtual int WriteText(const char *text)
     {
-        if (this->currentFont == NULL)
+        if (this->currentFont == nullptr)
         {
             return false;
         }
@@ -632,7 +632,7 @@ public:
 
     virtual const char *GetRasterParameter(const char *parameter)
     {
-        return NULL;
+        return nullptr;
     }
 
     virtual void GetSize(int &w, int &h)

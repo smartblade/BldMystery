@@ -11,7 +11,7 @@ B_Surface::B_Surface()
 :
     unknown024(0)
 {
-    unknown028 = NULL;
+    unknown028 = nullptr;
 }
 
 
@@ -34,7 +34,7 @@ B_Surface::~B_Surface()
 
 void B_Surface::GetPortals(B_Portal **portals, int *numPortals)
 {
-    *portals = NULL;
+    *portals = nullptr;
     *numPortals = 0;
 }
 
@@ -119,7 +119,7 @@ B_Surface *ReadSurface(B_IDataFile &file)
             file >> *static_cast<B_DomeSurface *>(surface);
             break;
         default:
-            surface = NULL;
+            surface = nullptr;
             break;
     }
     return surface;
@@ -433,8 +433,8 @@ B_IDataFile &operator >>(B_IDataFile &file, B_PortalPlanes &portalPlanes)
     }
     else
     {
-        portalPlanes.planes = NULL;
-        portalPlanes.unknown00C = NULL;
+        portalPlanes.planes = nullptr;
+        portalPlanes.unknown00C = nullptr;
     }
     return file;
 }

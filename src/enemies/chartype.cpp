@@ -58,7 +58,7 @@ double B_CharType::GetMinGrabDist()
 #ifndef BLD_NATIVE
 anim_t *LoadFromHDAnim(const char *anm_name)
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 

@@ -19,7 +19,7 @@
 
 B_Sound *CreateSound(const char *file_name, const char *sound_name)
 {
-    if (gbl_sound_device == NULL)
+    if (gbl_sound_device == nullptr)
     {
         return &no_sound;
     }
@@ -35,7 +35,7 @@ B_Sound *CreateSound(const char *file_name, const char *sound_name)
 #ifndef BLD_NATIVE
 B_Sound *CreateSoundS(B_Sound * sound)
 {
-    B_Sound *(*bld_proc)(B_Sound * sound) = NULL;
+    B_Sound *(*bld_proc)(B_Sound * sound) = nullptr;
     return bld_proc(sound);
 }
 #endif
@@ -47,7 +47,7 @@ B_Sound *CreateSoundS(B_Sound * sound)
 #ifndef BLD_NATIVE
 void DestroySound(B_Sound * sound)
 {
-    void (*bld_proc)(B_Sound * sound) = NULL;
+    void (*bld_proc)(B_Sound * sound) = nullptr;
     bld_proc(sound);
 }
 #endif
@@ -59,7 +59,7 @@ void DestroySound(B_Sound * sound)
 #ifndef BLD_NATIVE
 int SetSoundVolume(double volume)
 {
-    int (*bld_proc)(double volume) = NULL;
+    int (*bld_proc)(double volume) = nullptr;
     return bld_proc(volume);
 }
 #endif
@@ -71,7 +71,7 @@ int SetSoundVolume(double volume)
 #ifndef BLD_NATIVE
 double GetSoundVolume()
 {
-    double (*bld_proc)() = NULL;
+    double (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -83,7 +83,7 @@ double GetSoundVolume()
 #ifndef BLD_NATIVE
 int SoundSystemActive()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -95,7 +95,7 @@ int SoundSystemActive()
 #ifndef BLD_NATIVE
 int SetSSFrecuency(int frequency)
 {
-    int (*bld_proc)(int frequency) = NULL;
+    int (*bld_proc)(int frequency) = nullptr;
     return bld_proc(frequency);
 }
 #endif
@@ -107,7 +107,7 @@ int SetSSFrecuency(int frequency)
 #ifndef BLD_NATIVE
 int SetSS2dChannels(int num_ch)
 {
-    int (*bld_proc)(int num_ch) = NULL;
+    int (*bld_proc)(int num_ch) = nullptr;
     return bld_proc(num_ch);
 }
 #endif
@@ -119,7 +119,7 @@ int SetSS2dChannels(int num_ch)
 #ifndef BLD_NATIVE
 int SetSS3dChannels(int num_ch)
 {
-    int (*bld_proc)(int num_ch) = NULL;
+    int (*bld_proc)(int num_ch) = nullptr;
     return bld_proc(num_ch);
 }
 #endif
@@ -131,7 +131,7 @@ int SetSS3dChannels(int num_ch)
 #ifndef BLD_NATIVE
 int SetSSFilter(int filter_output)
 {
-    int (*bld_proc)(int filter_output) = NULL;
+    int (*bld_proc)(int filter_output) = nullptr;
     return bld_proc(filter_output);
 }
 #endif
@@ -143,7 +143,7 @@ int SetSSFilter(int filter_output)
 #ifndef BLD_NATIVE
 int KillMusic()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -155,7 +155,7 @@ int KillMusic()
 #ifndef BLD_NATIVE
 int ShutDownSoundChannels()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -167,7 +167,7 @@ int ShutDownSoundChannels()
 #ifndef BLD_NATIVE
 int PauseSoundSystem()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -179,7 +179,7 @@ int PauseSoundSystem()
 #ifndef BLD_NATIVE
 int PauseSoundSystemButMusic()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -191,7 +191,7 @@ int PauseSoundSystemButMusic()
 #ifndef BLD_NATIVE
 int ResumeSoundSystem()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -203,7 +203,7 @@ int ResumeSoundSystem()
 #ifndef BLD_NATIVE
 int SetMusicVolume(float volume)
 {
-    int (*bld_proc)(float volume) = NULL;
+    int (*bld_proc)(float volume) = nullptr;
     return bld_proc(volume);
 }
 #endif
@@ -215,7 +215,7 @@ int SetMusicVolume(float volume)
 #ifndef BLD_NATIVE
 double GetMusicVolume()
 {
-    double (*bld_proc)() = NULL;
+    double (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -227,7 +227,7 @@ double GetMusicVolume()
 #ifndef BLD_NATIVE
 int GetSSQuality()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -239,7 +239,7 @@ int GetSSQuality()
 #ifndef BLD_NATIVE
 int SetSSQuality(int SSQuality)
 {
-    int (*bld_proc)(int SSQuality) = NULL;
+    int (*bld_proc)(int SSQuality) = nullptr;
     return bld_proc(SSQuality);
 }
 #endif
@@ -251,7 +251,7 @@ int SetSSQuality(int SSQuality)
 #ifndef BLD_NATIVE
 int GetSSSpeakerConfig()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -263,7 +263,7 @@ int GetSSSpeakerConfig()
 #ifndef BLD_NATIVE
 int SetEAXOverride(int EAXOverride)
 {
-    int (*bld_proc)(int EAXOverride) = NULL;
+    int (*bld_proc)(int EAXOverride) = nullptr;
     return bld_proc(EAXOverride);
 }
 #endif
@@ -275,7 +275,7 @@ int SetEAXOverride(int EAXOverride)
 #ifndef BLD_NATIVE
 int GetEAXOverride()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -287,7 +287,7 @@ int GetEAXOverride()
 #ifndef BLD_NATIVE
 int SaveSSConfig()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -299,7 +299,7 @@ int SaveSSConfig()
 #ifndef BLD_NATIVE
 int SetSSSpeakerConfig(int config)
 {
-    int (*bld_proc)(int config) = NULL;
+    int (*bld_proc)(int config) = nullptr;
     return bld_proc(config);
 }
 #endif
@@ -322,7 +322,7 @@ int CreateGhostSector(
     const char *ghost_sector_name, const char *group_name,
     double floor_height, double roof_height, int num_points,
     point_2d_t *points
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(ghost_sector_name, group_name, floor_height, roof_height, num_points, points);
 }
 #endif
@@ -334,7 +334,7 @@ int CreateGhostSector(
 #ifndef BLD_NATIVE
 int SetEAX(int eax_flag)
 {
-    int (*bld_proc)(int eax_flag) = NULL;
+    int (*bld_proc)(int eax_flag) = nullptr;
     return bld_proc(eax_flag);
 }
 #endif
@@ -359,7 +359,7 @@ int SetGhostSectorSound(
         const char *aghost_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double v_max_dist,
         double scale
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(aghost_name, file_name, volume, base_volume, min_dist, max_dist, v_max_dist, scale);
 }
 #endif
@@ -371,7 +371,7 @@ int SetGhostSectorSound(
 #ifndef BLD_NATIVE
 B_Sound *GetGhostSectorSound(const char *gs_name)
 {
-    B_Sound *(*bld_proc)(const char *gs_name) = NULL;
+    B_Sound *(*bld_proc)(const char *gs_name) = nullptr;
     return bld_proc(gs_name);
 }
 #endif
@@ -396,7 +396,7 @@ int SetGhostSectorGroupSound(
         const char *group_name, const char *file_name, double volume,
         double base_volume, double min_dist, double max_dist, double unknown,
         double scale
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(group_name, file_name, volume, base_volume, min_dist, max_dist, unknown, scale);
 }
 #endif
@@ -408,7 +408,7 @@ int SetGhostSectorGroupSound(
 #ifndef BLD_NATIVE
 int SetShowSounds(int showSounds)
 {
-    int (*bld_proc)(int showSounds) = NULL;
+    int (*bld_proc)(int showSounds) = nullptr;
     return bld_proc(showSounds);
 }
 #endif
@@ -431,7 +431,7 @@ int GetSoundDevInstace()
 #ifndef BLD_NATIVE
 int nSounds()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -443,7 +443,7 @@ int nSounds()
 #ifndef BLD_NATIVE
 const char *GetSoundName(int soundId)
 {
-    const char *(*bld_proc)(int soundId) = NULL;
+    const char *(*bld_proc)(int soundId) = nullptr;
     return bld_proc(soundId);
 }
 #endif
@@ -455,7 +455,7 @@ const char *GetSoundName(int soundId)
 #ifndef BLD_NATIVE
 const char *GetSoundFileName(int soundId)
 {
-    const char *(*bld_proc)(int soundId) = NULL;
+    const char *(*bld_proc)(int soundId) = nullptr;
     return bld_proc(soundId);
 }
 #endif
@@ -467,7 +467,7 @@ const char *GetSoundFileName(int soundId)
 #ifndef BLD_NATIVE
 int PlaySoundM(B_Sound *sound, double x, double y, double z, int i_unknown)
 {
-    int (*bld_proc)(B_Sound *sound, double x, double y, double z, int i_unknown) = NULL;
+    int (*bld_proc)(B_Sound *sound, double x, double y, double z, int i_unknown) = nullptr;
     return bld_proc(sound, x, y, z, i_unknown);
 }
 #endif
@@ -479,7 +479,7 @@ int PlaySoundM(B_Sound *sound, double x, double y, double z, int i_unknown)
 #ifndef BLD_NATIVE
 int PlaySoundStereo(B_Sound *sound, int i_unknown)
 {
-    int (*bld_proc)(B_Sound *sound, int i_unknown) = NULL;
+    int (*bld_proc)(B_Sound *sound, int i_unknown) = nullptr;
     return bld_proc(sound, i_unknown);
 }
 #endif
@@ -491,7 +491,7 @@ int PlaySoundStereo(B_Sound *sound, int i_unknown)
 #ifndef BLD_NATIVE
 int StopSound(B_Sound *sound)
 {
-    int (*bld_proc)(B_Sound *sound) = NULL;
+    int (*bld_proc)(B_Sound *sound) = nullptr;
     return bld_proc(sound);
 }
 #endif
@@ -503,7 +503,7 @@ int StopSound(B_Sound *sound)
 #ifndef BLD_NATIVE
 double GetSoundFloatProperty(int property_kind, B_Sound *sound)
 {
-    double (*bld_proc)(int property_kind, B_Sound *sound) = NULL;
+    double (*bld_proc)(int property_kind, B_Sound *sound) = nullptr;
     return bld_proc(property_kind, sound);
 }
 #endif
@@ -515,7 +515,7 @@ double GetSoundFloatProperty(int property_kind, B_Sound *sound)
 #ifndef BLD_NATIVE
 void SetSoundFloatProperty(int property_kind, B_Sound *sound, double value)
 {
-    void (*bld_proc)(int property_kind, B_Sound *sound, double value) = NULL;
+    void (*bld_proc)(int property_kind, B_Sound *sound, double value) = nullptr;
     bld_proc(property_kind, sound, value);
 }
 #endif
@@ -527,7 +527,7 @@ void SetSoundFloatProperty(int property_kind, B_Sound *sound, double value)
 #ifndef BLD_NATIVE
 char *GetSoundStringProperty(int property_kind, B_Sound *sound)
 {
-    char *(*bld_proc)(int property_kind, B_Sound *sound) = NULL;
+    char *(*bld_proc)(int property_kind, B_Sound *sound) = nullptr;
     return bld_proc(property_kind, sound);
 }
 #endif
@@ -540,7 +540,7 @@ char *GetSoundStringProperty(int property_kind, B_Sound *sound)
 // TODO fix prototype
 void SetSoundStringProperty()
 {
-    assert("SetSoundStringProperty" == NULL);
+    assert("SetSoundStringProperty" == nullptr);
 }
 #endif
 
@@ -552,7 +552,7 @@ void SetSoundStringProperty()
 // TODO fix prototype
 void GetSoundIntProperty()
 {
-    assert("GetSoundIntProperty" == NULL);
+    assert("GetSoundIntProperty" == nullptr);
 }
 #endif
 
@@ -564,7 +564,7 @@ void GetSoundIntProperty()
 int SetSoundIntProperty(int property_kind, B_Sound *sound, int value)
 {
     assert(sound);
-    if (gbl_sound_device == NULL)
+    if (gbl_sound_device == nullptr)
     {
         return false;
     }
@@ -596,7 +596,7 @@ void SetSoundPitchVar(
     void (*bld_proc)(
         B_Sound *sound, int i_unknown, float f_unknown1, float f_unknown2,
         float f_unknown3, float f_unknown4
-    ) = NULL;
+    ) = nullptr;
     bld_proc(sound, i_unknown, f_unknown1, f_unknown2, f_unknown3, f_unknown4);
 }
 #endif
@@ -609,7 +609,7 @@ void SetSoundPitchVar(
 // TODO fix prototype
 void GetSoundFuncProperty()
 {
-    assert("GetSoundFuncProperty" == NULL);
+    assert("GetSoundFuncProperty" == nullptr);
 }
 #endif
 
@@ -621,7 +621,7 @@ void GetSoundFuncProperty()
 // TODO fix prototype
 void SetSoundFuncProperty()
 {
-    assert("SetSoundFuncProperty" == NULL);
+    assert("SetSoundFuncProperty" == nullptr);
 }
 #endif
 
@@ -632,7 +632,7 @@ void SetSoundFuncProperty()
 #ifndef BLD_NATIVE
 int dropDebugInfo()
 {
-    int (*bld_proc)() = NULL;
+    int (*bld_proc)() = nullptr;
     return bld_proc();
 }
 #endif
@@ -644,7 +644,7 @@ int dropDebugInfo()
 #ifndef BLD_NATIVE
 int GetMusicEventPriority(int unknown)
 {
-    int (*bld_proc)(int unknown) = NULL;
+    int (*bld_proc)(int unknown) = nullptr;
     return bld_proc(unknown);
 }
 #endif
@@ -656,7 +656,7 @@ int GetMusicEventPriority(int unknown)
 #ifndef BLD_NATIVE
 int getMusicEvent(const char *event_name)
 {
-    int (*bld_proc)(const char *event_name) = NULL;
+    int (*bld_proc)(const char *event_name) = nullptr;
     return bld_proc(event_name);
 }
 #endif
@@ -668,7 +668,7 @@ int getMusicEvent(const char *event_name)
 #ifndef BLD_NATIVE
 int exeMusicEvent(int unknown1, int unknown2)
 {
-    int (*bld_proc)(int unknown1, int unknown2) = NULL;
+    int (*bld_proc)(int unknown1, int unknown2) = nullptr;
     return bld_proc(unknown1, unknown2);
 }
 #endif
@@ -692,7 +692,7 @@ int addMusicEventCD(
     int (*bld_proc)(
         const char *lpszEventName, int iTrack, double dFIn, double dFOut,
         float fVolume, float fPriority, int bBackGround, int iNext
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(lpszEventName, iTrack, dFIn, dFOut, fVolume, fPriority, bBackGround, iNext);
 }
 #endif
@@ -718,7 +718,7 @@ int addMusicEventMP3(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif
@@ -744,7 +744,7 @@ int addMusicEventWAV(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int opened
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, opened);
 }
 #endif
@@ -770,7 +770,7 @@ int addMusicEventADPCM(
         const char *lpszEventName, const char *lpszFile, double dFIn,
         float fVolume, double dFOut, float fPriority, int bBackGround,
         int iNext, int unknown
-    ) = NULL;
+    ) = nullptr;
     return bld_proc(lpszEventName, lpszFile, dFIn, fVolume, dFOut, fPriority, bBackGround, iNext, unknown);
 }
 #endif
@@ -782,7 +782,7 @@ int addMusicEventADPCM(
 #ifndef BLD_NATIVE
 B_Sound *GetSound(const char *sound_name)
 {
-    B_Sound *(*bld_proc)(const char *sound_name) = NULL;
+    B_Sound *(*bld_proc)(const char *sound_name) = nullptr;
     return bld_proc(sound_name);
 }
 #endif
@@ -794,7 +794,7 @@ B_Sound *GetSound(const char *sound_name)
 #ifndef BLD_NATIVE
 int addSoundVar(B_Sound *sound, const char *alt_sound)
 {
-    int (*bld_proc)(B_Sound *sound, const char *alt_sound) = NULL;
+    int (*bld_proc)(B_Sound *sound, const char *alt_sound) = nullptr;
     return bld_proc(sound, alt_sound);
 }
 #endif
@@ -806,7 +806,7 @@ int addSoundVar(B_Sound *sound, const char *alt_sound)
 #ifndef BLD_NATIVE
 void saveSoundStats(const char *file_name)
 {
-    void (*bld_proc)(const char *file_name) = NULL;
+    void (*bld_proc)(const char *file_name) = nullptr;
     bld_proc(file_name);
 }
 #endif
@@ -818,7 +818,7 @@ void saveSoundStats(const char *file_name)
 #ifndef BLD_NATIVE
 int loadMusicState(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif
@@ -830,7 +830,7 @@ int loadMusicState(const char *file_name)
 #ifndef BLD_NATIVE
 int saveMusicState(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif
@@ -842,7 +842,7 @@ int saveMusicState(const char *file_name)
 #ifndef BLD_NATIVE
 int loadSoundDataBase(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif
@@ -854,7 +854,7 @@ int loadSoundDataBase(const char *file_name)
 #ifndef BLD_NATIVE
 int saveSoundDataBase(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif

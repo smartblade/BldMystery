@@ -9,7 +9,7 @@
 
 int B_OpenGLRasterDevice::FullScreen()
 {
-    return this->fullScreenMode != NULL;
+    return this->fullScreenMode != nullptr;
 }
 
 
@@ -22,7 +22,7 @@ void GetVideoModes(B_Array<B_VideoMode> &videoModes)
 {
     DEVMODE devMode;
     unsigned int i = 0;
-    while (EnumDisplaySettings(NULL, i, &devMode))
+    while (EnumDisplaySettings(nullptr, i, &devMode))
     {
         if (devMode.dmBitsPerPel >= 16)
         {

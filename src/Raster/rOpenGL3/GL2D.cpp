@@ -63,7 +63,7 @@ void B_OpenGLRasterDevice::DisplayText(
 #ifndef BLD_NATIVE
 B_BitMap24 *B_OpenGLRasterDevice::GetBitMap24()
 {
-    return NULL;
+    return nullptr;
 }
 #endif
 

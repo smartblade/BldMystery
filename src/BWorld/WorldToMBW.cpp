@@ -17,7 +17,7 @@
 #ifndef BLD_NATIVE
 int WorldToMBW(const char *world)
 {
-    int (*bld_proc)(const char *world) = NULL;
+    int (*bld_proc)(const char *world) = nullptr;
     return bld_proc(world);
 }
 #endif

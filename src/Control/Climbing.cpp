@@ -123,7 +123,8 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
     {
         return false;
     }
-    double climbH = personEntity->GetFloorHeight(NULL, NULL) - topFloorPos.y;
+    double climbH =
+        personEntity->GetFloorHeight(nullptr, nullptr) - topFloorPos.y;
     B_Vector leftHandPos, rightHandPos, topPersonPos;
     if (
         climbH >= personEntity->per.charType->GetMedGrabDist() &&
@@ -131,7 +132,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
     {
         B_BipedAction *highClmbAction = personEntity->data->actions.Find(
             "clmb_high_1h");
-        if (highClmbAction == NULL)
+        if (highClmbAction == nullptr)
         {
             return false;
         }
@@ -171,7 +172,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
             endPoint.y = position.y;
             if (
                 !B_world.IntersectSegment(
-                    startPoint, endPoint, intersectionPoint, 2, true, NULL))
+                    startPoint, endPoint, intersectionPoint, 2, true, nullptr))
             {
                 startPoint = endPoint = (position + rightHandPos) * 0.5;
                 startPoint.y = leftHandPos.y - 350.0;
@@ -179,7 +180,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
                 if (
                     !B_world.IntersectSegment(
                         startPoint, endPoint, intersectionPoint, 2, true,
-                        NULL))
+                        nullptr))
                 {
                     B_ClimbingData *climbingData = new B_ClimbingData();
                     climbingData->name = personEntity->name;
@@ -221,7 +222,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
     {
         B_BipedAction *medClmbAction = personEntity->data->actions.Find(
             "clmb_medium_1h");
-        if (medClmbAction == NULL)
+        if (medClmbAction == nullptr)
         {
             return false;
         }
@@ -288,7 +289,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
     {
         B_BipedAction *medLowClmbAction = personEntity->data->actions.Find(
             "clmb_medlow_1h");
-        if (medLowClmbAction == NULL)
+        if (medLowClmbAction == nullptr)
         {
             return false;
         }
@@ -323,7 +324,7 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
             return false;
         }
         topFloorPos = lowClmbTopFloorPos;
-        climbH = personEntity->GetFloorHeight(NULL, NULL) - topFloorPos.y;
+        climbH = personEntity->GetFloorHeight(nullptr, nullptr) - topFloorPos.y;
         if (
             climbH > personEntity->per.charType->maxStairDist &&
             climbH < personEntity->per.charType->GetMinGrabDist() &&

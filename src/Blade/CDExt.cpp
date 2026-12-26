@@ -12,7 +12,7 @@
 
 int PlayCDTrack(int ntrack)
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->PlayCDTrack(ntrack);
     }
@@ -27,7 +27,7 @@ int PlayCDTrack(int ntrack)
 
 int nCDTracks()
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->nCDTracks();
     }
@@ -42,7 +42,7 @@ int nCDTracks()
 
 int CDLenght()
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->CDLenght();
     }
@@ -57,7 +57,7 @@ int CDLenght()
 
 int CDTrackLenght(int ntrack)
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->CDTrackLenght(ntrack);
     }
@@ -72,7 +72,7 @@ int CDTrackLenght(int ntrack)
 
 int CDPresent()
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->CDPresent();
     }
@@ -87,7 +87,7 @@ int CDPresent()
 
 int CDStop()
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->CDStop();
     }
@@ -102,7 +102,7 @@ int CDStop()
 
 int CDPause()
 {
-    if (cdPlayer != NULL)
+    if (cdPlayer != nullptr)
     {
         return cdPlayer->CDPause();
     }
@@ -118,7 +118,7 @@ int CDPause()
 int CDSetCallBack(PyObject *func)
 {
     B_App *App = GetApplication();
-    if (App != NULL)
+    if (App != nullptr)
     {
         App->CDSetCallBack(func);
         return 1;

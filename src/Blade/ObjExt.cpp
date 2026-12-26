@@ -181,7 +181,7 @@ int LoadParticleSystemsData(const char *filename)
             delete p_type;
         }
         delete(gbl_particle_types.elements);
-        gbl_particle_types.elements = NULL;
+        gbl_particle_types.elements = nullptr;
         gbl_particle_types.size = 0;
         gbl_particle_types.num_alloc = 0;
     }
@@ -241,7 +241,7 @@ int LoadCombustionData(const char *file_name)
             delete comb;
         }
         delete(gbl_combustion_data.elements);
-        gbl_combustion_data.elements = NULL;
+        gbl_combustion_data.elements = nullptr;
         gbl_combustion_data.size = 0;
         gbl_combustion_data.num_alloc = 0;
     }
@@ -280,7 +280,7 @@ void ReassignCombustionData()
 #ifndef BLD_NATIVE
 int SaveAnmRaceData(const char *file_name, const char *race)
 {
-    int (*bld_proc)(const char *file_name, const char *race) = NULL;
+    int (*bld_proc)(const char *file_name, const char *race) = nullptr;
     return bld_proc(file_name, race);
 }
 #endif
@@ -292,7 +292,7 @@ int SaveAnmRaceData(const char *file_name, const char *race)
 #ifndef BLD_NATIVE
 int LoadAnmRaceData(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif
@@ -320,7 +320,7 @@ const char *GetRaceName(int index)
         B_BipedData *race = gbl_bipeds.elements[index];
         return race->Id().String();
     }
-    return NULL;
+    return nullptr;
 }
 
 
@@ -331,7 +331,7 @@ const char *GetRaceName(int index)
 #ifndef BLD_NATIVE
 int SaveAnmSoundData(const char *file_name, const char *race)
 {
-    int (*bld_proc)(const char *file_name, const char *race) = NULL;
+    int (*bld_proc)(const char *file_name, const char *race) = nullptr;
     return bld_proc(file_name, race);
 }
 #endif
@@ -343,7 +343,7 @@ int SaveAnmSoundData(const char *file_name, const char *race)
 #ifndef BLD_NATIVE
 int LoadAnmSoundData(const char *file_name)
 {
-    int (*bld_proc)(const char *file_name) = NULL;
+    int (*bld_proc)(const char *file_name) = nullptr;
     return bld_proc(file_name);
 }
 #endif
@@ -861,7 +861,7 @@ int SetDefaultMass(const char *entity_kind, double mass)
             goto after_search;
         }
     }
-    foundElement = NULL;
+    foundElement = nullptr;
 after_search:
     if (foundElement)
     {
@@ -920,7 +920,7 @@ int SetDefaultMaterial(const char *entity_kind, const char *material)
             goto after_search;
         }
     }
-    foundElement = NULL;
+    foundElement = nullptr;
 after_search:
     if (foundElement)
     {
@@ -1142,13 +1142,13 @@ void AnmAddEvent(const char *anm_name, const char *event_name, double event_fram
             goto after_search;
         }
     }
-    foundAnim = NULL;
+    foundAnim = nullptr;
 after_search:
-    if (foundAnim == NULL)
+    if (foundAnim == nullptr)
     {
         foundAnim = LoadFromHDAnim(anm_name);
     }
-    if (foundAnim != NULL)
+    if (foundAnim != nullptr)
     {
         foundAnim->AddEvent(event_name, event_frame);
     }
@@ -1172,9 +1172,9 @@ void AnmDelEvent(const char *anm_name, const char *event_name)
             goto after_search;
         }
     }
-    foundAnim = NULL;
+    foundAnim = nullptr;
 after_search:
-    if (foundAnim != NULL)
+    if (foundAnim != nullptr)
     {
         foundAnim->DelEvent(event_name);
     }
@@ -1198,9 +1198,9 @@ void AnmClearEvents(const char *anm_name)
             goto after_search;
         }
     }
-    foundAnim = NULL;
+    foundAnim = nullptr;
 after_search:
-    if (foundAnim != NULL)
+    if (foundAnim != nullptr)
     {
         foundAnim->ClearEvents();
     }
@@ -1224,9 +1224,9 @@ double AnmGetEventFrame(const char *anm_name, const char *event_name)
             goto after_search;
         }
     }
-    foundAnim = NULL;
+    foundAnim = nullptr;
 after_search:
-    if (foundAnim != NULL)
+    if (foundAnim != nullptr)
     {
         return foundAnim->GetEventFrame(event_name);
     }
@@ -1271,7 +1271,7 @@ after_search:
         parent_type,
         operation_type,
         duration);
-    if (newParticleType == NULL)
+    if (newParticleType == nullptr)
     {
         return 0;
     }
@@ -1338,11 +1338,11 @@ int SetParticleGVal(
                 goto after_search;
             }
         }
-        foundElement = NULL;
+        foundElement = nullptr;
 after_search:
         ;
     }
-    if (foundElement != NULL && (unsigned int)i < foundElement->a00C.size)
+    if (foundElement != nullptr && (unsigned int)i < foundElement->a00C.size)
     {
         foundElement->a00C.elements[i].r = r;
         foundElement->a00C.elements[i].g = g;
@@ -1417,11 +1417,11 @@ int GetParticleGVal(
                 goto after_search;
             }
         }
-        foundElement = NULL;
+        foundElement = nullptr;
 after_search:
         ;
     }
-    if (foundElement != NULL)
+    if (foundElement != nullptr)
     {
         *r = foundElement->a00C.elements[index].r;
         *g = foundElement->a00C.elements[index].g;
@@ -1527,7 +1527,7 @@ int SetActionCameraMovement(
     B_App *App = GetApplication();
     assert(App);
     B_CameraEntity *camera = App->camera;
-    if (camera != NULL)
+    if (camera != nullptr)
     {
         B_CameraMovement *movement = new B_CameraMovement(
             action_name, angle, start_pos, end_pos);
@@ -1618,9 +1618,9 @@ int AddCombustionDataFor(
                 goto after_search;
             }
         }
-        foundElement = NULL;
+        foundElement = nullptr;
 after_search:
-        notFound = (foundElement == NULL);
+        notFound = (foundElement == nullptr);
     }
     if (notFound)
     {
@@ -1681,7 +1681,7 @@ B_BitMap *RM_GetResource(const char *name)
     resource = static_cast<B_BitMapResource *>(
         B_resource_manager.GetResource(B_CID_BITMAP, name)
     );
-    if (resource != NULL)
+    if (resource != nullptr)
     {
         B_BitMap *bitMap = new B_BitMap((B_BitMap &)resource->data);
         B_resource_manager.FreeResource(resource);
@@ -1690,12 +1690,12 @@ B_BitMap *RM_GetResource(const char *name)
     resource = static_cast<B_BitMapResource *>(
         B_resource_manager.GetResource(B_CID_BMP, name)
     );
-    if (resource != NULL)
+    if (resource != nullptr)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
             B_BitMap::BitMapType4, bitMap24->width, bitMap24->height,
-            NULL);
+            nullptr);
         memcpy(
             bitMap->data, bitMap24->data,
             bitMap->dimension1 * bitMap->dimension2 * 3);
@@ -1705,12 +1705,12 @@ B_BitMap *RM_GetResource(const char *name)
     resource = static_cast<B_BitMapResource *>(
         B_resource_manager.GetResource(B_CID_ALPHABMP, name)
     );
-    if (resource != NULL)
+    if (resource != nullptr)
     {
         B_BitMap24 *bitMap24 = (B_BitMap24 *)&resource->data;
         B_BitMap *bitMap = new B_BitMap(
             B_BitMap::BitMapType2, bitMap24->width, bitMap24->height,
-            NULL);
+            nullptr);
         for(unsigned int i = 0; i < bitMap->dimension1 * bitMap->dimension2; i++)
         {
             ((byte *)bitMap->data)[i] = ((byte *)bitMap24->data)[i * 3];
@@ -1718,7 +1718,7 @@ B_BitMap *RM_GetResource(const char *name)
         B_resource_manager.FreeResource(resource);
         return bitMap;
     }
-    return NULL;
+    return nullptr;
 }
 
 
@@ -1742,13 +1742,13 @@ void UpdateAGTexture(long bmpHandle)
                 goto after_search;
             }
         }
-        texture = NULL;
+        texture = nullptr;
 after_search:
         ;
     }
     if (
-        (texture != NULL) &&
-        (texture->procTexture->data != NULL) &&
+        (texture != nullptr) &&
+        (texture->procTexture->data != nullptr) &&
         (texture->needUpdate))
     {
         texture->procTexture->Update();
@@ -1944,13 +1944,13 @@ int GetTextWH(const char *text, double *w, double *h)
     *h = 0;
     B_Name txt(text);
     B_Font *font = B_3D_raster_device->GetFont();
-    if (font == NULL)
+    if (font == nullptr)
     {
         mout << "WARNING: GetTextWH fails because Font can't be found.";
         return 0;
     }
     const B_Font::B_CharData *charData = font->GetChars();
-    if (font == NULL)/*FIXME should be charData*/
+    if (font == nullptr)/*FIXME should be charData*/
     {
         mout << "TERRIBLE WARNING: GetTextWH fails because CharData can't be found.";
         return 0;
@@ -2056,7 +2056,7 @@ int DrawBOD(
     B_ObjDscr *bod = static_cast<B_ObjDscr *>(
         B_resource_manager.GetResource(B_CID_OBJDSCR, BODName)
     );
-    if (bod == NULL)
+    if (bod == nullptr)
     {
         return 0;
     }
@@ -2081,7 +2081,7 @@ int CreateTriggerSector(
 {
     B_TriggerSector *TS = new B_TriggerSector(
         trigger_sector_name, group_name, floor_height, roof_height);
-    if (TS == NULL)
+    if (TS == nullptr)
     {
         return 0;
     }
@@ -2106,9 +2106,9 @@ int CreateTriggerSector(
                 goto after_search;
             }
         }
-        foundElement = NULL;
+        foundElement = nullptr;
 after_search:
-        found = (foundElement != NULL);
+        found = (foundElement != nullptr);
     }
     int code;
     if (!found)
@@ -2251,7 +2251,7 @@ const char *GetTriggerSectorName(int index)
 int GetModelPos(const char *person, double *x, double *y, double *z)
 {
     B_Entity *entity = B_world.GetEntity(person);
-    if (entity != NULL && entity->ClassId() == B_ENTITY_CID_PERSON)
+    if (entity != nullptr && entity->ClassId() == B_ENTITY_CID_PERSON)
     {
         B_PersonEntity *person = static_cast<B_PersonEntity *>(entity);
         Unknown0049A1EF *unknown = person->unknown01AC;
