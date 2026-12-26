@@ -19,6 +19,8 @@ Rules:
               follows its code
     newline   files end with a single newline
     trailing  lines don't end with spaces or tabs
+    length    lines are not longer than 80 characters, except the line of
+              the VC++ mangling of a metadata comment (only checked)
     wrap      a wrapped binary expression has the operator at the end of the
               line, not at the start of the next one (only checked)
     indent    lines are indented by 4 spaces for each level of braces,
@@ -57,10 +59,10 @@ Usage:
 
 Options:
     --rule RULE   the rule to check or apply: pointer, braces, body, blank,
-                  separation, stubs, newline, trailing, wrap, indent, once,
-                  label, assign, stream, string, join, void, nullptr or
+                  separation, stubs, newline, trailing, length, wrap, indent,
+                  once, label, assign, stream, string, join, void, nullptr or
                   parameters ('check' checks all rules without it, 'fix'
-                  requires it and doesn't apply wrap, indent and string)
+                  requires it and doesn't apply length, wrap, indent and string)
     --github      print violations as error annotations of GitHub Actions
                   ('::error file=FILE,line=LINE,title=RULE::MESSAGE')
 
@@ -101,8 +103,8 @@ REPEATED_HEADERS = [
 
 RULES = (
     "pointer", "braces", "body", "blank", "separation", "stubs", "newline",
-    "trailing", "wrap", "indent", "once", "label", "assign", "stream", "string",
-    "join", "void", "nullptr", "parameters")
+    "trailing", "length", "wrap", "indent", "once", "label", "assign", "stream",
+    "string", "join", "void", "nullptr", "parameters")
 
 # Words after which '*' and '&' are operators of expressions
 _EXPRESSION_KEYWORDS = {
@@ -711,6 +713,21 @@ _LEADING_OPERATOR_REGEXP = re.compile(
 # Ends of lines after which a line starts a new statement or an operand:
 # '*', '&', '-' and '+' at the start of an operand are unary operators
 _OPERAND_START_ENDINGS = (";", "{", "}", ":", ",", "(", "=", "[")
+
+
+# Rule 'length'
+
+_MANGLING_PREFIX = "* VC++ mangling:"
+
+
+def _check_length(lines):
+    for index, line in enumerate(lines):
+        if (
+            len(line.text) > _MAX_LINE_LENGTH and
+            not line.text.lstrip().startswith(_MANGLING_PREFIX)
+        ):
+            yield index, "line longer than {} characters".format(
+                _MAX_LINE_LENGTH)
 
 
 def _check_wrap(lines):
@@ -1618,6 +1635,7 @@ _CHECKS = {
     "stubs": _check_stubs,
     "newline": _check_newline,
     "trailing": _check_trailing,
+    "length": _check_length,
     "wrap": _check_wrap,
     "indent": _check_indent,
     "once": _check_once,

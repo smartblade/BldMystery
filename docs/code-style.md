@@ -206,9 +206,10 @@
 
 ## Long lines
 
-Lines are not longer than 80 characters. A statement, a declaration or a
-header of a definition or of a block which fits into a line is not
-wrapped. Long lines are wrapped this way:
+Lines are not longer than 80 characters, except the line of the VC++
+mangling of a metadata comment. A statement, a declaration or a header of a
+definition or of a block which fits into a line is not wrapped. Long lines are
+wrapped this way:
 
 - Parameters of a definition and of a declaration of a function are on
   separate lines, `)` is on its own line:
