@@ -85,38 +85,195 @@
 #define GL_REPLICATE_BORDER 0x8153
 #define GL_CONVOLUTION_BORDER_COLOR 0x8154
 
-typedef void (GLAPIENTRY *PFNGLCOLORSUBTABLEPROC) (GLenum target, GLsizei start, GLsizei count, GLenum format, GLenum type, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOLORTABLEPROC) (GLenum target, GLenum internalformat, GLsizei width, GLenum format, GLenum type, const void *table);
-typedef void (GLAPIENTRY *PFNGLCOLORTABLEPARAMETERFVPROC) (GLenum target, GLenum pname, const GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLCOLORTABLEPARAMETERIVPROC) (GLenum target, GLenum pname, const GLint *params);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONFILTER1DPROC) (GLenum target, GLenum internalformat, GLsizei width, GLenum format, GLenum type, const void *image);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONFILTER2DPROC) (GLenum target, GLenum internalformat, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *image);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERFPROC) (GLenum target, GLenum pname, GLfloat params);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERFVPROC) (GLenum target, GLenum pname, const GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERIPROC) (GLenum target, GLenum pname, GLint params);
-typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERIVPROC) (GLenum target, GLenum pname, const GLint *params);
-typedef void (GLAPIENTRY *PFNGLCOPYCOLORSUBTABLEPROC) (GLenum target, GLsizei start, GLint x, GLint y, GLsizei width);
-typedef void (GLAPIENTRY *PFNGLCOPYCOLORTABLEPROC) (GLenum target, GLenum internalformat, GLint x, GLint y, GLsizei width);
-typedef void (GLAPIENTRY *PFNGLCOPYCONVOLUTIONFILTER1DPROC) (GLenum target, GLenum internalformat, GLint x, GLint y, GLsizei width);
-typedef void (GLAPIENTRY *PFNGLCOPYCONVOLUTIONFILTER2DPROC) (GLenum target, GLenum internalformat, GLint x, GLint y, GLsizei width, GLsizei height);
-typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPROC) (GLenum target, GLenum format, GLenum type, void *table);
-typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPARAMETERFVPROC) (GLenum target, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPARAMETERIVPROC) (GLenum target, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONFILTERPROC) (GLenum target, GLenum format, GLenum type, void *image);
-typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONPARAMETERFVPROC) (GLenum target, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONPARAMETERIVPROC) (GLenum target, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPROC) (GLenum target, GLboolean reset, GLenum format, GLenum type, void *values);
-typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPARAMETERFVPROC) (GLenum target, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPARAMETERIVPROC) (GLenum target, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETMINMAXPROC) (GLenum target, GLboolean reset, GLenum format, GLenum types, void *values);
-typedef void (GLAPIENTRY *PFNGLGETMINMAXPARAMETERFVPROC) (GLenum target, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETMINMAXPARAMETERIVPROC) (GLenum target, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETSEPARABLEFILTERPROC) (GLenum target, GLenum format, GLenum type, void *row, void *column, void *span);
-typedef void (GLAPIENTRY *PFNGLHISTOGRAMPROC) (GLenum target, GLsizei width, GLenum internalformat, GLboolean sink);
-typedef void (GLAPIENTRY *PFNGLMINMAXPROC) (GLenum target, GLenum internalformat, GLboolean sink);
+typedef void (GLAPIENTRY *PFNGLCOLORSUBTABLEPROC) (
+    GLenum target,
+    GLsizei start,
+    GLsizei count,
+    GLenum format,
+    GLenum type,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOLORTABLEPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLsizei width,
+    GLenum format,
+    GLenum type,
+    const void *table
+);
+typedef void (GLAPIENTRY *PFNGLCOLORTABLEPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    const GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLCOLORTABLEPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    const GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONFILTER1DPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLsizei width,
+    GLenum format,
+    GLenum type,
+    const void *image
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONFILTER2DPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLsizei width,
+    GLsizei height,
+    GLenum format,
+    GLenum type,
+    const void *image
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERFPROC) (
+    GLenum target,
+    GLenum pname,
+    GLfloat params
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    const GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERIPROC) (
+    GLenum target,
+    GLenum pname,
+    GLint params
+);
+typedef void (GLAPIENTRY *PFNGLCONVOLUTIONPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    const GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLCOPYCOLORSUBTABLEPROC) (
+    GLenum target,
+    GLsizei start,
+    GLint x,
+    GLint y,
+    GLsizei width
+);
+typedef void (GLAPIENTRY *PFNGLCOPYCOLORTABLEPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLint x,
+    GLint y,
+    GLsizei width
+);
+typedef void (GLAPIENTRY *PFNGLCOPYCONVOLUTIONFILTER1DPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLint x,
+    GLint y,
+    GLsizei width
+);
+typedef void (GLAPIENTRY *PFNGLCOPYCONVOLUTIONFILTER2DPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLint x,
+    GLint y,
+    GLsizei width,
+    GLsizei height
+);
+typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPROC) (
+    GLenum target,
+    GLenum format,
+    GLenum type,
+    void *table
+);
+typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCOLORTABLEPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONFILTERPROC) (
+    GLenum target,
+    GLenum format,
+    GLenum type,
+    void *image
+);
+typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCONVOLUTIONPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPROC) (
+    GLenum target,
+    GLboolean reset,
+    GLenum format,
+    GLenum type,
+    void *values
+);
+typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETHISTOGRAMPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETMINMAXPROC) (
+    GLenum target,
+    GLboolean reset,
+    GLenum format,
+    GLenum types,
+    void *values
+);
+typedef void (GLAPIENTRY *PFNGLGETMINMAXPARAMETERFVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETMINMAXPARAMETERIVPROC) (
+    GLenum target,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETSEPARABLEFILTERPROC) (
+    GLenum target,
+    GLenum format,
+    GLenum type,
+    void *row,
+    void *column,
+    void *span
+);
+typedef void (GLAPIENTRY *PFNGLHISTOGRAMPROC) (
+    GLenum target,
+    GLsizei width,
+    GLenum internalformat,
+    GLboolean sink
+);
+typedef void (GLAPIENTRY *PFNGLMINMAXPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLboolean sink
+);
 typedef void (GLAPIENTRY *PFNGLRESETHISTOGRAMPROC) (GLenum target);
 typedef void (GLAPIENTRY *PFNGLRESETMINMAXPROC) (GLenum target);
-typedef void (GLAPIENTRY *PFNGLSEPARABLEFILTER2DPROC) (GLenum target, GLenum internalformat, GLsizei width, GLsizei height, GLenum format, GLenum type, const void *row, const void *column);
+typedef void (GLAPIENTRY *PFNGLSEPARABLEFILTER2DPROC) (
+    GLenum target,
+    GLenum internalformat,
+    GLsizei width,
+    GLsizei height,
+    GLenum format,
+    GLenum type,
+    const void *row,
+    const void *column
+);
 
 #endif /* GL_ARB_imaging */
 
@@ -163,38 +320,155 @@ typedef void (GLAPIENTRY *PFNGLSEPARABLEFILTER2DPROC) (GLenum target, GLenum int
 
 typedef void (GLAPIENTRY *PFNGLACTIVETEXTUREARBPROC) (GLenum texture);
 typedef void (GLAPIENTRY *PFNGLCLIENTACTIVETEXTUREARBPROC) (GLenum texture);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1DARBPROC) (GLenum target, GLdouble s);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1DVARBPROC) (GLenum target, const GLdouble *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1FARBPROC) (GLenum target, GLfloat s);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1FVARBPROC) (GLenum target, const GLfloat *v);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1DARBPROC) (
+    GLenum target,
+    GLdouble s
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1DVARBPROC) (
+    GLenum target,
+    const GLdouble *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1FARBPROC) (
+    GLenum target,
+    GLfloat s
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1FVARBPROC) (
+    GLenum target,
+    const GLfloat *v
+);
 typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1IARBPROC) (GLenum target, GLint s);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1IVARBPROC) (GLenum target, const GLint *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1SARBPROC) (GLenum target, GLshort s);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1SVARBPROC) (GLenum target, const GLshort *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2DARBPROC) (GLenum target, GLdouble s, GLdouble t);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2DVARBPROC) (GLenum target, const GLdouble *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2FARBPROC) (GLenum target, GLfloat s, GLfloat t);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2FVARBPROC) (GLenum target, const GLfloat *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2IARBPROC) (GLenum target, GLint s, GLint t);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2IVARBPROC) (GLenum target, const GLint *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2SARBPROC) (GLenum target, GLshort s, GLshort t);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2SVARBPROC) (GLenum target, const GLshort *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3DARBPROC) (GLenum target, GLdouble s, GLdouble t, GLdouble r);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3DVARBPROC) (GLenum target, const GLdouble *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3FARBPROC) (GLenum target, GLfloat s, GLfloat t, GLfloat r);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3FVARBPROC) (GLenum target, const GLfloat *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3IARBPROC) (GLenum target, GLint s, GLint t, GLint r);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3IVARBPROC) (GLenum target, const GLint *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3SARBPROC) (GLenum target, GLshort s, GLshort t, GLshort r);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3SVARBPROC) (GLenum target, const GLshort *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4DARBPROC) (GLenum target, GLdouble s, GLdouble t, GLdouble r, GLdouble q);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4DVARBPROC) (GLenum target, const GLdouble *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4FARBPROC) (GLenum target, GLfloat s, GLfloat t, GLfloat r, GLfloat q);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4FVARBPROC) (GLenum target, const GLfloat *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4IARBPROC) (GLenum target, GLint s, GLint t, GLint r, GLint q);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4IVARBPROC) (GLenum target, const GLint *v);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4SARBPROC) (GLenum target, GLshort s, GLshort t, GLshort r, GLshort q);
-typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4SVARBPROC) (GLenum target, const GLshort *v);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1IVARBPROC) (
+    GLenum target,
+    const GLint *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1SARBPROC) (
+    GLenum target,
+    GLshort s
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD1SVARBPROC) (
+    GLenum target,
+    const GLshort *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2DARBPROC) (
+    GLenum target,
+    GLdouble s,
+    GLdouble t
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2DVARBPROC) (
+    GLenum target,
+    const GLdouble *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2FARBPROC) (
+    GLenum target,
+    GLfloat s,
+    GLfloat t
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2FVARBPROC) (
+    GLenum target,
+    const GLfloat *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2IARBPROC) (
+    GLenum target,
+    GLint s,
+    GLint t
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2IVARBPROC) (
+    GLenum target,
+    const GLint *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2SARBPROC) (
+    GLenum target,
+    GLshort s,
+    GLshort t
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD2SVARBPROC) (
+    GLenum target,
+    const GLshort *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3DARBPROC) (
+    GLenum target,
+    GLdouble s,
+    GLdouble t,
+    GLdouble r
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3DVARBPROC) (
+    GLenum target,
+    const GLdouble *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3FARBPROC) (
+    GLenum target,
+    GLfloat s,
+    GLfloat t,
+    GLfloat r
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3FVARBPROC) (
+    GLenum target,
+    const GLfloat *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3IARBPROC) (
+    GLenum target,
+    GLint s,
+    GLint t,
+    GLint r
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3IVARBPROC) (
+    GLenum target,
+    const GLint *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3SARBPROC) (
+    GLenum target,
+    GLshort s,
+    GLshort t,
+    GLshort r
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD3SVARBPROC) (
+    GLenum target,
+    const GLshort *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4DARBPROC) (
+    GLenum target,
+    GLdouble s,
+    GLdouble t,
+    GLdouble r,
+    GLdouble q
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4DVARBPROC) (
+    GLenum target,
+    const GLdouble *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4FARBPROC) (
+    GLenum target,
+    GLfloat s,
+    GLfloat t,
+    GLfloat r,
+    GLfloat q
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4FVARBPROC) (
+    GLenum target,
+    const GLfloat *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4IARBPROC) (
+    GLenum target,
+    GLint s,
+    GLint t,
+    GLint r,
+    GLint q
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4IVARBPROC) (
+    GLenum target,
+    const GLint *v
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4SARBPROC) (
+    GLenum target,
+    GLshort s,
+    GLshort t,
+    GLshort r,
+    GLshort q
+);
+typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4SVARBPROC) (
+    GLenum target,
+    const GLshort *v
+);
 
 #endif /* GL_ARB_multitexture */
 
@@ -212,7 +486,11 @@ typedef void (GLAPIENTRY *PFNGLMULTITEXCOORD4SVARBPROC) (GLenum target, const GL
 #define GL_FOG_COORDINATE_ARRAY_POINTER_EXT 0x8456
 #define GL_FOG_COORDINATE_ARRAY_EXT 0x8457
 
-typedef void (GLAPIENTRY *PFNGLFOGCOORDPOINTEREXTPROC) (GLenum type, GLsizei stride, const void *pointer);
+typedef void (GLAPIENTRY *PFNGLFOGCOORDPOINTEREXTPROC) (
+    GLenum type,
+    GLsizei stride,
+    const void *pointer
+);
 typedef void (GLAPIENTRY *PFNGLFOGCOORDDEXTPROC) (GLdouble coord);
 typedef void (GLAPIENTRY *PFNGLFOGCOORDDVEXTPROC) (const GLdouble *coord);
 typedef void (GLAPIENTRY *PFNGLFOGCOORDFEXTPROC) (GLfloat coord);
@@ -232,9 +510,23 @@ typedef void (GLAPIENTRY *PFNGLFOGCOORDFVEXTPROC) (const GLfloat *coord);
 
 typedef GLuint(GLAPIENTRY *PFNGLBUFFERREGIONENABLEDPROC) ();
 typedef void (GLAPIENTRY *PFNGLDELETEBUFFERREGIONPROC) (GLenum region);
-typedef void (GLAPIENTRY *PFNGLDRAWBUFFERREGIONPROC) (GLuint region, GLint x, GLint y, GLsizei width, GLsizei height, GLint xDest, GLint yDest);
+typedef void (GLAPIENTRY *PFNGLDRAWBUFFERREGIONPROC) (
+    GLuint region,
+    GLint x,
+    GLint y,
+    GLsizei width,
+    GLsizei height,
+    GLint xDest,
+    GLint yDest
+);
 typedef GLuint(GLAPIENTRY *PFNGLNEWBUFFERREGIONPROC) (GLenum region);
-typedef void (GLAPIENTRY *PFNGLREADBUFFERREGIONPROC) (GLuint region, GLint x, GLint y, GLsizei width, GLsizei height);
+typedef void (GLAPIENTRY *PFNGLREADBUFFERREGIONPROC) (
+    GLuint region,
+    GLint x,
+    GLint y,
+    GLsizei width,
+    GLsizei height
+);
 
 #endif /* GL_KTX_buffer_region */
 
@@ -255,13 +547,74 @@ typedef void (GLAPIENTRY *PFNGLREADBUFFERREGIONPROC) (GLuint region, GLint x, GL
 #define GL_NUM_COMPRESSED_TEXTURE_FORMATS_ARB 0x86A2
 #define GL_COMPRESSED_TEXTURE_FORMATS_ARB 0x86A3
 
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE1DARBPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLint border, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE2DARBPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLint border, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE3DARBPROC) (GLenum target, GLint level, GLenum internalformat, GLsizei width, GLsizei height, GLsizei depth, GLint border, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE1DARBPROC) (GLenum target, GLint level, GLint xoffset, GLsizei width, GLenum format, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE2DARBPROC) (GLenum target, GLint level, GLint xoffset, GLint yoffset, GLsizei width, GLsizei height, GLenum format, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE3DARBPROC) (GLenum target, GLint level, GLint xoffset, GLint yoffset, GLint zoffset, GLsizei width, GLsizei height, GLsizei depth, GLenum format, GLsizei imageSize, const void *data);
-typedef void (GLAPIENTRY *PFNGLGETCOMPRESSEDTEXIMAGEARBPROC) (GLenum target, GLint lod, void *img);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE1DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLenum internalformat,
+    GLsizei width,
+    GLint border,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE2DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLenum internalformat,
+    GLsizei width,
+    GLsizei height,
+    GLint border,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXIMAGE3DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLenum internalformat,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLint border,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE1DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLint xoffset,
+    GLsizei width,
+    GLenum format,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE2DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLsizei width,
+    GLsizei height,
+    GLenum format,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLCOMPRESSEDTEXSUBIMAGE3DARBPROC) (
+    GLenum target,
+    GLint level,
+    GLint xoffset,
+    GLint yoffset,
+    GLint zoffset,
+    GLsizei width,
+    GLsizei height,
+    GLsizei depth,
+    GLenum format,
+    GLsizei imageSize,
+    const void *data
+);
+typedef void (GLAPIENTRY *PFNGLGETCOMPRESSEDTEXIMAGEARBPROC) (
+    GLenum target,
+    GLint lod,
+    void *img
+);
 
 #endif /* GL_ARB_texture_compression */
 
@@ -322,19 +675,84 @@ typedef void (GLAPIENTRY *PFNGLGETCOMPRESSEDTEXIMAGEARBPROC) (GLenum target, GLi
 #define GL_COMBINER6_NV 0x8556
 #define GL_COMBINER7_NV 0x8557
 
-typedef void (GLAPIENTRY *PFNGLCOMBINERINPUTNVPROC) (GLenum stage, GLenum portion, GLenum variable, GLenum input, GLenum mapping, GLenum componentUsage);
-typedef void (GLAPIENTRY *PFNGLCOMBINEROUTPUTNVPROC) (GLenum stage, GLenum portion, GLenum abOutput, GLenum cdOutput, GLenum sumOutput, GLenum scale, GLenum bias, GLboolean abDotProduct, GLboolean cdDotProduct, GLboolean muxSum);
-typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERFNVPROC) (GLenum pname, GLfloat param);
-typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERFVNVPROC) (GLenum pname, const GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERINVPROC) (GLenum pname, GLint param);
-typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERIVNVPROC) (GLenum pname, const GLint *params);
-typedef void (GLAPIENTRY *PFNGLFINALCOMBINERINPUTNVPROC) (GLenum variable, GLenum input, GLenum mapping, GLenum componentUsage);
-typedef void (GLAPIENTRY *PFNGLGETCOMBINERINPUTPARAMETERFVNVPROC) (GLenum stage, GLenum portion, GLenum variable, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETCOMBINERINPUTPARAMETERIVNVPROC) (GLenum stage, GLenum portion, GLenum variable, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETCOMBINEROUTPUTPARAMETERFVNVPROC) (GLenum stage, GLenum portion, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETCOMBINEROUTPUTPARAMETERIVNVPROC) (GLenum stage, GLenum portion, GLenum pname, GLint *params);
-typedef void (GLAPIENTRY *PFNGLGETFINALCOMBINERINPUTPARAMETERFVNVPROC) (GLenum variable, GLenum pname, GLfloat *params);
-typedef void (GLAPIENTRY *PFNGLGETFINALCOMBINERINPUTPARAMETERIVNVPROC) (GLenum variable, GLenum pname, GLint *params);
+typedef void (GLAPIENTRY *PFNGLCOMBINERINPUTNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum variable,
+    GLenum input,
+    GLenum mapping,
+    GLenum componentUsage
+);
+typedef void (GLAPIENTRY *PFNGLCOMBINEROUTPUTNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum abOutput,
+    GLenum cdOutput,
+    GLenum sumOutput,
+    GLenum scale,
+    GLenum bias,
+    GLboolean abDotProduct,
+    GLboolean cdDotProduct,
+    GLboolean muxSum
+);
+typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERFNVPROC) (
+    GLenum pname,
+    GLfloat param
+);
+typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERFVNVPROC) (
+    GLenum pname,
+    const GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERINVPROC) (
+    GLenum pname,
+    GLint param
+);
+typedef void (GLAPIENTRY *PFNGLCOMBINERPARAMETERIVNVPROC) (
+    GLenum pname,
+    const GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLFINALCOMBINERINPUTNVPROC) (
+    GLenum variable,
+    GLenum input,
+    GLenum mapping,
+    GLenum componentUsage
+);
+typedef void (GLAPIENTRY *PFNGLGETCOMBINERINPUTPARAMETERFVNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum variable,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCOMBINERINPUTPARAMETERIVNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum variable,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCOMBINEROUTPUTPARAMETERFVNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETCOMBINEROUTPUTPARAMETERIVNVPROC) (
+    GLenum stage,
+    GLenum portion,
+    GLenum pname,
+    GLint *params
+);
+typedef void (GLAPIENTRY *PFNGLGETFINALCOMBINERINPUTPARAMETERFVNVPROC) (
+    GLenum variable,
+    GLenum pname,
+    GLfloat *params
+);
+typedef void (GLAPIENTRY *PFNGLGETFINALCOMBINERINPUTPARAMETERIVNVPROC) (
+    GLenum variable,
+    GLenum pname,
+    GLint *params
+);
 
 #endif /* GL_NV_register_combiners */
 
