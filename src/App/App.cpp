@@ -616,9 +616,19 @@ bool B_App::ProcessEvents()
             this->rootWidget->SetSize(w, h);
             B_3D_raster_device->SetTransformation();
             int clipX, clipY, clipWidth, clipHeight;
-            B_3D_raster_device->GetClipWindow(clipX, clipY, clipWidth, clipHeight);
+            B_3D_raster_device->GetClipWindow(
+                clipX,
+                clipY,
+                clipWidth,
+                clipHeight
+            );
             this->rootWidget->Draw(0, 0, this->clock2->GetTime());
-            B_3D_raster_device->SetClipWindow(clipX, clipY, clipWidth, clipHeight);
+            B_3D_raster_device->SetClipWindow(
+                clipX,
+                clipY,
+                clipWidth,
+                clipHeight
+            );
             B_3D_raster_device->ResetTransformation();
         }
         if (this->saveToBmp != 0.0f)
@@ -919,7 +929,8 @@ void B_App::StoreCombustionParticleNames()
     gbl_combustion_particle_names = new B_Name[gbl_combustion_data.size];
     for(unsigned int i = 0; i < gbl_combustion_data.size; i++)
     {
-        gbl_combustion_particle_names[i] = gbl_combustion_data.elements[i]->particleType->name;
+        gbl_combustion_particle_names[i] =
+            gbl_combustion_data.elements[i]->particleType->name;
     }
 }
 

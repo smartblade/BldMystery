@@ -178,7 +178,9 @@ void AddAnmEvent(
     double event_frame
 )
 {
-    void (*bld_proc)(const char *anm_name, const char *event_name, double event_frame) = nullptr;
+    void (*bld_proc)(
+        const char *anm_name, const char *event_name, double event_frame
+    ) = nullptr;
     bld_proc(anm_name, event_name, event_frame);
 }
 #endif

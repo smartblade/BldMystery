@@ -161,7 +161,11 @@ B_ParticleGType::B_ParticleGType(
     unsigned long operation_type,
     unsigned int duration
 )
-    : B_NamedObj(new_type), duration(duration), bmpHandle(-1), operation_type(operation_type)
+:
+    B_NamedObj(new_type),
+    duration(duration),
+    bmpHandle(-1),
+    operation_type(operation_type)
 {
 }
 #endif

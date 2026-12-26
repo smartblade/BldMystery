@@ -96,7 +96,8 @@ B_IDataFile &operator >>(B_IDataFile &file, array_t<TYPE> &arr)
         arr.Clear();
     }
     file >> arr.size;
-    arr.num_alloc = ((arr.size + arr.increment - 1) / arr.increment) * arr.increment;
+    arr.num_alloc =
+        ((arr.size + arr.increment - 1) / arr.increment) * arr.increment;
     if (arr.num_alloc != 0)
     {
         arr.elements = new TYPE[arr.num_alloc];
@@ -287,7 +288,8 @@ B_IDataFile &operator >>(B_IDataFile &file, B_Array<TYPE> &arr)
         arr.num_alloc = 0;
     }
     file >> arr.size;
-    arr.num_alloc = ((arr.increment + arr.size - 1) / arr.increment) * arr.increment;
+    arr.num_alloc =
+        ((arr.increment + arr.size - 1) / arr.increment) * arr.increment;
     if (arr.num_alloc != 0)
     {
         arr.elements = new TYPE *[arr.num_alloc];

@@ -188,7 +188,9 @@ int SetAnmDefaultPrefix(int charID, const char *prefix)
 #ifndef BLD_NATIVE
 int AddAttack(int charID, const char *attack_name, const char *anm_name)
 {
-    int (*bld_proc)(int charID, const char *attack_name, const char *anm_name) = nullptr;
+    int (*bld_proc)(
+        int charID, const char *attack_name, const char *anm_name
+    ) = nullptr;
     return bld_proc(charID, attack_name, anm_name);
 }
 #endif
@@ -326,7 +328,15 @@ int AllowAttack(
         const char *previous, const char *previous_negative,
         const char *window_name, const char *weapon_kind
     ) = nullptr;
-    return bld_proc(charID, attack_name, keys, previous, previous_negative, window_name, weapon_kind);
+    return bld_proc(
+        charID,
+        attack_name,
+        keys,
+        previous,
+        previous_negative,
+        window_name,
+        weapon_kind
+    );
 }
 #endif
 
@@ -434,7 +444,9 @@ int SetCDSphere(int charID, int index, double h, double r)
 #ifndef BLD_NATIVE
 int GetCharIntProperty(int charID, int property_kind, int index, int *value)
 {
-    int (*bld_proc)(int charID, int property_kind, int index, int *value) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, int *value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -479,7 +491,9 @@ int GetCharFloatProperty(
     double *value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, double *value) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, double *value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -498,7 +512,9 @@ int GetCharFloatProperty(
 #ifndef BLD_NATIVE
 int SetCharFloatProperty(int charID, int property_kind, int index, double value)
 {
-    int (*bld_proc)(int charID, int property_kind, int index, double value) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, double value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -522,7 +538,9 @@ int GetCharStringProperty(
     const char **value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, const char **value) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, const char **value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -546,7 +564,9 @@ int SetCharStringProperty(
     const char *value
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, const char *value) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, const char *value
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, value);
 }
 #endif
@@ -570,7 +590,9 @@ int SetCharFuncProperty(
     PyObject *func
 )
 {
-    int (*bld_proc)(int charID, int property_kind, int index, PyObject *func) = nullptr;
+    int (*bld_proc)(
+        int charID, int property_kind, int index, PyObject *func
+    ) = nullptr;
     return bld_proc(charID, property_kind, index, func);
 }
 #endif
@@ -1065,7 +1087,9 @@ int SetCurrentQuiver(const char *inv_name, const char *quiver_name)
 #ifndef BLD_NATIVE
 int AddWeapon(const char *inv_name, int flag, const char *weapon_name)
 {
-    int (*bld_proc)(const char *inv_name, int flag, const char *weapon_name) = nullptr;
+    int (*bld_proc)(
+        const char *inv_name, int flag, const char *weapon_name
+    ) = nullptr;
     return bld_proc(inv_name, flag, weapon_name);
 }
 #endif
@@ -1131,7 +1155,9 @@ int RemoveObject(const char *inv_name, int obj_type, const char *obj_name)
 #ifndef BLD_NATIVE
 const char *GetObject(const char *inv_name, int obj_type, int index)
 {
-    const char *(*bld_proc)(const char *inv_name, int obj_type, int index) = nullptr;
+    const char *(*bld_proc)(
+        const char *inv_name, int obj_type, int index
+    ) = nullptr;
     return bld_proc(inv_name, obj_type, index);
 }
 #endif

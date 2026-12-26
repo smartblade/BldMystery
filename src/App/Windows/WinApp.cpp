@@ -25,7 +25,12 @@
 * VC++ mangling:          ??0B_WinApp@@QAE@PAUHINSTANCE__@@HPADP6GJPAUHWND__@@IIJ@Z@Z
 */
 
-B_WinApp::B_WinApp(HINSTANCE module, int nCmdShow, char *cmdLine, WNDPROC winProc)
+B_WinApp::B_WinApp(
+    HINSTANCE module,
+    int nCmdShow,
+    char *cmdLine,
+    WNDPROC winProc
+)
 :
 B_App(cmdLine)
 {
@@ -741,7 +746,12 @@ LRESULT CALLBACK WindowProcedure(
 * VC++ mangling:          _WinMain@16
 */
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
+int WINAPI WinMain(
+    HINSTANCE hInstance,
+    HINSTANCE hPrevInstance,
+    LPSTR lpCmdLine,
+    int nCmdShow
+)
 {
     B_App *App;
     char *cmd;

@@ -139,8 +139,16 @@ public:
     LeafNode();
     virtual int GetTypeID() override;
     virtual ~LeafNode() override;
-    virtual void CollectSectorsInBox(const B_BoundingBox &, B_OctTreeSectorsList *, double) override;
-    virtual void CollectSectorsAtPoint(const B_Vector &localPos, B_OctTreeSectorsList *outList, double halfSize) override;
+    virtual void CollectSectorsInBox(
+        const B_BoundingBox &,
+        B_OctTreeSectorsList *,
+        double
+    ) override;
+    virtual void CollectSectorsAtPoint(
+        const B_Vector &localPos,
+        B_OctTreeSectorsList *outList,
+        double halfSize
+    ) override;
 
     B_MapSector *sectors;
 };
@@ -154,8 +162,16 @@ public:
 
     virtual int GetTypeID() override;
     virtual ~B_SectorListNode();
-    virtual void CollectSectorsInBox(const B_BoundingBox &, B_OctTreeSectorsList *, double) override;
-    virtual void CollectSectorsAtPoint(const B_Vector &, B_OctTreeSectorsList *, double) override;
+    virtual void CollectSectorsInBox(
+        const B_BoundingBox &,
+        B_OctTreeSectorsList *,
+        double
+    ) override;
+    virtual void CollectSectorsAtPoint(
+        const B_Vector &,
+        B_OctTreeSectorsList *,
+        double
+    ) override;
 };
 
 
@@ -171,8 +187,14 @@ public:
 
     void Build(const B_Map &, double);
 
-    virtual void FindSectorsInBox(const B_BoundingBox &bb, B_OctTreeSectorsList *out) const;
-    virtual void FindSectorsAtPoint(const B_Vector &, B_OctTreeSectorsList *) const;
+    virtual void FindSectorsInBox(
+        const B_BoundingBox &bb,
+        B_OctTreeSectorsList *out
+    ) const;
+    virtual void FindSectorsAtPoint(
+        const B_Vector &,
+        B_OctTreeSectorsList *
+    ) const;
 
     B_Vector m_center;
     double m_halfSize;

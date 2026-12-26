@@ -156,13 +156,27 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
             (leftHandLeanPos.x - leanPos.x) * (leftHandLeanPos.x - leanPos.x) +
             (leftHandLeanPos.y - leanPos.y) * (leftHandLeanPos.y - leanPos.y));
         double rightHandDist = sqrt(
-            (rightHandLeanPos.x - leanPos.x) * (rightHandLeanPos.x - leanPos.x) +
-            (rightHandLeanPos.y - leanPos.y) * (rightHandLeanPos.y - leanPos.y));
+            (
+                (rightHandLeanPos.x - leanPos.x) *
+                (rightHandLeanPos.x - leanPos.x)
+            ) +
+                (
+                    (rightHandLeanPos.y - leanPos.y) *
+                    (rightHandLeanPos.y - leanPos.y)
+                )
+        );
         if (
             FindLeanPos(
                 position, topFloorPos, leftHandDist, rightHandDist,
                 &leftHandPos, &rightHandPos) &&
-            !FindEndPos(personEntity, highClmbAction, leftHandPos, rightHandPos, &topPersonPos))
+            !FindEndPos(
+                personEntity,
+                highClmbAction,
+                leftHandPos,
+                rightHandPos,
+                &topPersonPos
+            )
+        )
         {
             B_Vector startPoint;
             B_Vector endPoint;
@@ -246,8 +260,15 @@ int TestClimb(B_Entity *entity, unsigned int eventIndex)
             (leftHandLeanPos.x - leanPos.x) * (leftHandLeanPos.x - leanPos.x) +
             (leftHandLeanPos.y - leanPos.y) * (leftHandLeanPos.y - leanPos.y));
         double rightHandDist = sqrt(
-            (rightHandLeanPos.x - leanPos.x) * (rightHandLeanPos.x - leanPos.x) +
-            (rightHandLeanPos.y - leanPos.y) * (rightHandLeanPos.y - leanPos.y));
+            (
+                (rightHandLeanPos.x - leanPos.x) *
+                (rightHandLeanPos.x - leanPos.x)
+            ) +
+                (
+                    (rightHandLeanPos.y - leanPos.y) *
+                    (rightHandLeanPos.y - leanPos.y)
+                )
+        );
         if (
             FindLeanPos(
                 position, topFloorPos, leftHandDist, rightHandDist,

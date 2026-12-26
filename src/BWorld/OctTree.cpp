@@ -367,9 +367,17 @@ void B_OctTree::Build(const B_Map &map, double minNodeSize)
         this->m_center.y = (maxY + minY) * 0.5;
         this->m_center.z = (maxZ + minZ) * 0.5;
         bb.minCoords =
-            this->m_center - 0.5 * B_Vector(this->m_halfSize, this->m_halfSize, this->m_halfSize);
+            this->m_center -
+            (
+                0.5 *
+                B_Vector(this->m_halfSize, this->m_halfSize, this->m_halfSize)
+            );
         bb.maxCoords =
-            this->m_center + 0.5 * B_Vector(this->m_halfSize, this->m_halfSize, this->m_halfSize);
+            this->m_center +
+            (
+                0.5 *
+                B_Vector(this->m_halfSize, this->m_halfSize, this->m_halfSize)
+            );
     }
     this->m_root = BuildNode(map, minNodeSize, bb);
     mout << vararg("OctTree with %d nodes.\n", gbl_node_count);
@@ -393,7 +401,8 @@ void LeafNode::CollectSectorsAtPoint(
         this->sectors->isActive != 0
     )
     {
-        this->sectors->lastQueryId = gbl_oct_tree_query_id; // mark as "processed"
+        // mark as "processed"
+        this->sectors->lastQueryId = gbl_oct_tree_query_id;
         if (outList->size < 0x200)
         {
             outList->sectors[outList->size] = this->sectors;
@@ -558,12 +567,20 @@ void B_OctantNode::CollectSectorsAtPoint(
             if (localPos.z < 10.0 && this->children[0] != nullptr)
             {
                 B_Vector childCenter(-childOffset, -childOffset, -childOffset);
-                this->children[0]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[0]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
             if (localPos.z > -10.0 && this->children[1] != nullptr)
             {
                 B_Vector childCenter(-childOffset, -childOffset, childOffset);
-                this->children[1]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[1]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
         }
         if (localPos.y > -10.0)
@@ -571,12 +588,20 @@ void B_OctantNode::CollectSectorsAtPoint(
             if (localPos.z < 10.0 && this->children[2] != nullptr)
             {
                 B_Vector childCenter(-childOffset, childOffset, -childOffset);
-                this->children[2]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[2]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
             if (localPos.z > -10.0 && this->children[3] != nullptr)
             {
                 B_Vector childCenter(-childOffset, childOffset, childOffset);
-                this->children[3]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[3]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
         }
     }
@@ -587,12 +612,20 @@ void B_OctantNode::CollectSectorsAtPoint(
             if (localPos.z < 10.0 && this->children[4] != nullptr)
             {
                 B_Vector childCenter(childOffset, -childOffset, -childOffset);
-                this->children[4]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[4]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
             if (localPos.z > -10.0 && this->children[5] != nullptr)
             {
                 B_Vector childCenter(childOffset, -childOffset, childOffset);
-                this->children[5]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[5]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
         }
         if (localPos.y > -10.0)
@@ -600,12 +633,20 @@ void B_OctantNode::CollectSectorsAtPoint(
             if (localPos.z < 10.0 && this->children[6] != nullptr)
             {
                 B_Vector childCenter(childOffset, childOffset, -childOffset);
-                this->children[6]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[6]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
             if (localPos.z > -10.0 && this->children[7] != nullptr)
             {
                 B_Vector childCenter(childOffset, childOffset, childOffset);
-                this->children[7]->CollectSectorsAtPoint(localPos - childCenter, outList, childHalfSize);
+                this->children[7]->CollectSectorsAtPoint(
+                    localPos - childCenter,
+                    outList,
+                    childHalfSize
+                );
             }
         }
     }
@@ -636,10 +677,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[0] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(-childOffset, -childOffset, -childOffset);
+                        bb.minCoords -
+                        B_Vector(-childOffset, -childOffset, -childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(-childOffset, -childOffset, -childOffset);
-                    this->children[0]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(-childOffset, -childOffset, -childOffset);
+                    this->children[0]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
             if (bb.maxCoords.z > -10.0)
@@ -647,10 +694,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[1] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(-childOffset, -childOffset, childOffset);
+                        bb.minCoords -
+                        B_Vector(-childOffset, -childOffset, childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(-childOffset, -childOffset, childOffset);
-                    this->children[1]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(-childOffset, -childOffset, childOffset);
+                    this->children[1]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
         }
@@ -661,10 +714,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[2] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(-childOffset, childOffset, -childOffset);
+                        bb.minCoords -
+                        B_Vector(-childOffset, childOffset, -childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(-childOffset, childOffset, -childOffset);
-                    this->children[2]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(-childOffset, childOffset, -childOffset);
+                    this->children[2]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
             if (bb.maxCoords.z > -10.0)
@@ -672,10 +731,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[3] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(-childOffset, childOffset, childOffset);
+                        bb.minCoords -
+                        B_Vector(-childOffset, childOffset, childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(-childOffset, childOffset, childOffset);
-                    this->children[3]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(-childOffset, childOffset, childOffset);
+                    this->children[3]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
         }
@@ -689,10 +754,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[4] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(childOffset, -childOffset, -childOffset);
+                        bb.minCoords -
+                        B_Vector(childOffset, -childOffset, -childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(childOffset, -childOffset, -childOffset);
-                    this->children[4]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(childOffset, -childOffset, -childOffset);
+                    this->children[4]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
             if (bb.maxCoords.z > -10.0)
@@ -700,10 +771,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[5] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(childOffset, -childOffset, childOffset);
+                        bb.minCoords -
+                        B_Vector(childOffset, -childOffset, childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(childOffset, -childOffset, childOffset);
-                    this->children[5]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(childOffset, -childOffset, childOffset);
+                    this->children[5]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
         }
@@ -714,10 +791,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[6] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(childOffset, childOffset, -childOffset);
+                        bb.minCoords -
+                        B_Vector(childOffset, childOffset, -childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(childOffset, childOffset, -childOffset);
-                    this->children[6]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(childOffset, childOffset, -childOffset);
+                    this->children[6]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
             if (bb.maxCoords.z > -10.0)
@@ -725,10 +808,16 @@ void B_OctantNode::CollectSectorsInBox(
                 if (this->children[7] != nullptr)
                 {
                     childBox.minCoords =
-                        bb.minCoords - B_Vector(childOffset, childOffset, childOffset);
+                        bb.minCoords -
+                        B_Vector(childOffset, childOffset, childOffset);
                     childBox.maxCoords =
-                        bb.maxCoords - B_Vector(childOffset, childOffset, childOffset);
-                    this->children[7]->CollectSectorsInBox(childBox, outList, childHalfSize);
+                        bb.maxCoords -
+                        B_Vector(childOffset, childOffset, childOffset);
+                    this->children[7]->CollectSectorsInBox(
+                        childBox,
+                        outList,
+                        childHalfSize
+                    );
                 }
             }
         }
@@ -766,7 +855,11 @@ void B_OctTree::FindSectorsAtPoint(
             fabs(localPos.z) < this->m_halfSize + 10.0
         )
         {
-            this->m_root->CollectSectorsAtPoint(localPos, outList, this->m_halfSize);
+            this->m_root->CollectSectorsAtPoint(
+                localPos,
+                outList,
+                this->m_halfSize
+            );
         }
     }
 }
@@ -786,7 +879,10 @@ void B_OctTree::FindSectorsInBox(
     out->size = 0;
     gbl_oct_tree_query_id++;
     gbl_current_query_box = &bb;
-    B_BoundingBox localBB(bb.minCoords - this->m_center, bb.maxCoords - this->m_center);
+    B_BoundingBox localBB(
+        bb.minCoords - this->m_center,
+        bb.maxCoords - this->m_center
+    );
     if (this->m_root != nullptr)
     {
         if (
@@ -839,8 +935,12 @@ int B_OctTreeSectorsList::BuildSurfaceCache(
         for (j = 0; j < current_sector->size; j++)
         {
             B_Surface *current_surface = current_sector->elements[j];
-            double distance = sphere->center.z * current_surface->normal.z +
-                (sphere->center.y * current_surface->normal.y + sphere->center.x * current_surface->normal.x) +
+            double distance =
+                sphere->center.z * current_surface->normal.z +
+                (
+                    sphere->center.y * current_surface->normal.y +
+                    sphere->center.x * current_surface->normal.x
+                ) +
                 current_surface->p;
             if (-sphere->radius > distance)
             {
@@ -849,7 +949,9 @@ int B_OctTreeSectorsList::BuildSurfaceCache(
             }
             else if (distance < sphere->radius)
             {
-                cache->elements[cache->count].surfaces[cache->elements[cache->count].numSurfaces] = current_sector->elements[j];
+                cache->elements[cache->count].surfaces[
+                    cache->elements[cache->count].numSurfaces
+                ] = current_sector->elements[j];
                 cache->elements[cache->count].numSurfaces++;
             }
         }
@@ -857,7 +959,8 @@ int B_OctTreeSectorsList::BuildSurfaceCache(
         {
             if (cache->elements[cache->count].numSurfaces == 0)
             {
-                // the sphere is inside of the sector and touches none of its surfaces
+                // the sphere is inside of the sector and touches none of its
+                // surfaces
                 cache->elements[cache->count].hasNoIntersections = 1;
                 cache->count++;
                 return 1;

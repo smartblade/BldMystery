@@ -247,7 +247,8 @@ void B_OpenGLRasterDevice::SwapBuffers()
     if (!::SwapBuffers(this->deviceContext))
     {
         OutputWin32Error("Error in SwapBuffers().");
-        mout << "B_OpenGLRasterDevice::SwapBuffers() -> Fallo en SwapBuffers().\n";
+        mout <<
+            "B_OpenGLRasterDevice::SwapBuffers() -> Fallo en SwapBuffers().\n";
     }
 }
 
@@ -647,7 +648,9 @@ int B_OpenGLRasterDevice::LoadExtensions()
         mout << "  Found GL_KTX_buffer_region.\n";
         if (glBufferRegionEnabled())
         {
-            mout << "  Driver supports GL_KTX_buffer_region in an efficient manner.\n";
+            mout <<
+                "  Driver supports GL_KTX_buffer_region in an efficient "
+                    "manner.\n";
         }
     }
     if (this->HasExtension("GL_ARB_texture_compression"))
@@ -685,20 +688,32 @@ int B_OpenGLRasterDevice::LoadExtensions()
             wglGetProcAddress("glCombinerOutputNV");
         glFinalCombinerInputNV = (PFNGLFINALCOMBINERINPUTNVPROC)
             wglGetProcAddress("glFinalCombinerInputNV");
-        glGetCombinerInputParameterfvNV = (PFNGLGETCOMBINERINPUTPARAMETERFVNVPROC)
-            wglGetProcAddress("glGetCombinerInputParameterfvNV");
-        glGetCombinerInputParameterivNV = (PFNGLGETCOMBINERINPUTPARAMETERIVNVPROC)
-            wglGetProcAddress("glGetCombinerInputParameterivNV");
-        glGetCombinerOutputParameterfvNV = (PFNGLGETCOMBINEROUTPUTPARAMETERFVNVPROC)
-            wglGetProcAddress("glGetCombinerOutputParameterfvNV");
-        glGetCombinerOutputParameterivNV = (PFNGLGETCOMBINEROUTPUTPARAMETERIVNVPROC)
-            wglGetProcAddress("glGetCombinerOutputParameterivNV");
+        glGetCombinerInputParameterfvNV =
+            (PFNGLGETCOMBINERINPUTPARAMETERFVNVPROC)wglGetProcAddress(
+                "glGetCombinerInputParameterfvNV"
+            );
+        glGetCombinerInputParameterivNV =
+            (PFNGLGETCOMBINERINPUTPARAMETERIVNVPROC)wglGetProcAddress(
+                "glGetCombinerInputParameterivNV"
+            );
+        glGetCombinerOutputParameterfvNV =
+            (PFNGLGETCOMBINEROUTPUTPARAMETERFVNVPROC)wglGetProcAddress(
+                "glGetCombinerOutputParameterfvNV"
+            );
+        glGetCombinerOutputParameterivNV =
+            (PFNGLGETCOMBINEROUTPUTPARAMETERIVNVPROC)wglGetProcAddress(
+                "glGetCombinerOutputParameterivNV"
+            );
         /* FIXME Incorrect name. Should be GetFinalCombinerInputParameterfvNV*/
-        glGetFinalCombinerInputfvNV = (PFNGLGETFINALCOMBINERINPUTPARAMETERFVNVPROC)
-            wglGetProcAddress("glGetFinalCombinerInputfvNV");
+        glGetFinalCombinerInputfvNV =
+            (PFNGLGETFINALCOMBINERINPUTPARAMETERFVNVPROC)wglGetProcAddress(
+                "glGetFinalCombinerInputfvNV"
+            );
          /* FIXME Incorrect name. Should be GetFinalCombinerInputParameterivNV*/
-        glGetFinalCombinerInputivNV = (PFNGLGETFINALCOMBINERINPUTPARAMETERIVNVPROC)
-            wglGetProcAddress("glGetFinalCombinerInputivNV");
+        glGetFinalCombinerInputivNV =
+            (PFNGLGETFINALCOMBINERINPUTPARAMETERIVNVPROC)wglGetProcAddress(
+                "glGetFinalCombinerInputivNV"
+            );
         this->hasNVRegisterCombiners = true;
         mout << "  Found GL_NV_register_combiners\n";
     }

@@ -67,7 +67,21 @@ int InitBreakSector(
         double y_vec3, double z_vec3, const char *s_unknown, double d_unknown,
         int i_unknown
     ) = nullptr;
-    return bld_proc(sectorID, x_vec1, y_vec1, z_vec1, x_vec2, y_vec2, z_vec2, x_vec3, y_vec3, z_vec3, s_unknown, d_unknown, i_unknown);
+    return bld_proc(
+        sectorID,
+        x_vec1,
+        y_vec1,
+        z_vec1,
+        x_vec2,
+        y_vec2,
+        z_vec2,
+        x_vec3,
+        y_vec3,
+        z_vec3,
+        s_unknown,
+        d_unknown,
+        i_unknown
+    );
 }
 #endif
 
@@ -94,7 +108,18 @@ int DoBreakSector(
         double x, double y, double z, double x_unknown, double y_unknown,
         double z_unknown
     ) = nullptr;
-    return bld_proc(sectorID, x_impulse, y_impulse, z_impulse, x, y, z, x_unknown, y_unknown, z_unknown);
+    return bld_proc(
+        sectorID,
+        x_impulse,
+        y_impulse,
+        z_impulse,
+        x,
+        y,
+        z,
+        x_unknown,
+        y_unknown,
+        z_unknown
+    );
 }
 #endif
 

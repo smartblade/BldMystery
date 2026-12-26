@@ -399,7 +399,12 @@ boolean StartServer(
 )
 {
     bool status;
-    status = gbl_net->start_server(game_name, player_name, max_players, TCP != FALSE);
+    status = gbl_net->start_server(
+        game_name,
+        player_name,
+        max_players,
+        TCP != FALSE
+    );
     strcpy(net_game_name, (game_name + 3));
     gbl_net_max_players = max_players - 1;
     return status;

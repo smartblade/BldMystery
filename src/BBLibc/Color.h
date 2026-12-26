@@ -68,7 +68,11 @@ public:
 #ifndef BLD_NATIVE
     B_Color operator *(float coef) const
     {
-        return B_Color(static_cast<byte>(r * coef), static_cast<byte>(g * coef), static_cast<byte>(b * coef));
+        return B_Color(
+            static_cast<byte>(r * coef),
+            static_cast<byte>(g * coef),
+            static_cast<byte>(b * coef)
+        );
     }
 #else
     B_Color operator *(float coef) const;

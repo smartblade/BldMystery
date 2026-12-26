@@ -975,7 +975,16 @@ int Rel2AbsVectorN(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         const char *anchor_name, double *x_abs, double *y_abs, double *z_abs
     ) = nullptr;
-    return bld_proc(entity_name, x_rel, y_rel, z_rel, anchor_name, x_abs, y_abs, z_abs);
+    return bld_proc(
+        entity_name,
+        x_rel,
+        y_rel,
+        z_rel,
+        anchor_name,
+        x_abs,
+        y_abs,
+        z_abs
+    );
 }
 #endif
 
@@ -999,7 +1008,16 @@ int Rel2AbsPointN(
         const char *entity_name, double x_rel, double y_rel, double z_rel,
         const char *anchor_name, double *x_abs, double *y_abs, double *z_abs
     ) = nullptr;
-    return bld_proc(entity_name, x_rel, y_rel, z_rel, anchor_name, x_abs, y_abs, z_abs);
+    return bld_proc(
+        entity_name,
+        x_rel,
+        y_rel,
+        z_rel,
+        anchor_name,
+        x_abs,
+        y_abs,
+        z_abs
+    );
 }
 #endif
 
@@ -1069,7 +1087,16 @@ int Abs2RelVectorN(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         const char *anchor_name, double *x_rel, double *y_rel, double *z_rel
     ) = nullptr;
-    return bld_proc(entity_name, x_abs, y_abs, z_abs, anchor_name, x_rel, y_rel, z_rel);
+    return bld_proc(
+        entity_name,
+        x_abs,
+        y_abs,
+        z_abs,
+        anchor_name,
+        x_rel,
+        y_rel,
+        z_rel
+    );
 }
 #endif
 
@@ -1093,7 +1120,16 @@ int Abs2RelPointN(
         const char *entity_name, double x_abs, double y_abs, double z_abs,
         const char *anchor_name, double *x_rel, double *y_rel, double *z_rel
     ) = nullptr;
-    return bld_proc(entity_name, x_abs, y_abs, z_abs, anchor_name, x_rel, y_rel, z_rel);
+    return bld_proc(
+        entity_name,
+        x_abs,
+        y_abs,
+        z_abs,
+        anchor_name,
+        x_rel,
+        y_rel,
+        z_rel
+    );
 }
 #endif
 
@@ -1104,7 +1140,9 @@ int Abs2RelPointN(
 #ifndef BLD_NATIVE
 double SQDistance2(const char *entity_name1, const char *entity_name2)
 {
-    double (*bld_proc)(const char *entity_name1, const char *entity_name2) = nullptr;
+    double (*bld_proc)(
+        const char *entity_name1, const char *entity_name2
+    ) = nullptr;
     return bld_proc(entity_name1, entity_name2);
 }
 #endif
@@ -1265,7 +1303,15 @@ int GetEntityQuatProperty(
         const char *entity_name, int property_kind, int index, double *quat1,
         double *quat2, double *quat3, double *quat4
     ) = nullptr;
-    return bld_proc(entity_name, property_kind, index, quat1, quat2, quat3, quat4);
+    return bld_proc(
+        entity_name,
+        property_kind,
+        index,
+        quat1,
+        quat2,
+        quat3,
+        quat4
+    );
 }
 #endif
 
@@ -1387,7 +1433,15 @@ int SetEntityQuatProperty(
         const char *entity_name, int property_kind, int index, double quat1,
         double quat2, double quat3, double quat4
     ) = nullptr;
-    return bld_proc(entity_name, property_kind, index, quat1, quat2, quat3, quat4);
+    return bld_proc(
+        entity_name,
+        property_kind,
+        index,
+        quat1,
+        quat2,
+        quat3,
+        quat4
+    );
 }
 #endif
 
@@ -1475,7 +1529,8 @@ int AddSoundAnim(
 )
 {
     int (*bld_proc)(
-        const char *entity_name, const char *anm_event, double time, B_Sound *sound
+        const char *entity_name, const char *anm_event, double time,
+        B_Sound *sound
     ) = nullptr;
     return bld_proc(entity_name, anm_event, time, sound);
 }
@@ -1595,7 +1650,17 @@ int EntityRotateAbs(
         const char *entity_name, double x, double y, double z, double x_dir,
         double y_dir, double z_dir, double angle, int i_unknown
     ) = nullptr;
-    return bld_proc(entity_name, x, y, z, x_dir, y_dir, z_dir, angle, i_unknown);
+    return bld_proc(
+        entity_name,
+        x,
+        y,
+        z,
+        x_dir,
+        y_dir,
+        z_dir,
+        angle,
+        i_unknown
+    );
 }
 #endif
 
@@ -1620,7 +1685,17 @@ int EntityRotateRel(
         const char *entity_name, double x, double y, double z, double x_dir,
         double y_dir, double z_dir, double angle, int i_unknown
     ) = nullptr;
-    return bld_proc(entity_name, x, y, z, x_dir, y_dir, z_dir, angle, i_unknown);
+    return bld_proc(
+        entity_name,
+        x,
+        y,
+        z,
+        x_dir,
+        y_dir,
+        z_dir,
+        angle,
+        i_unknown
+    );
 }
 #endif
 
@@ -2026,7 +2101,9 @@ int Stop(const char *entity_name)
 #ifndef BLD_NATIVE
 int StopAt(const char *entity_name, double x, double y, double z)
 {
-    int (*bld_proc)(const char *entity_name, double x, double y, double z) = nullptr;
+    int (*bld_proc)(
+        const char *entity_name, double x, double y, double z
+    ) = nullptr;
     return bld_proc(entity_name, x, y, z);
 }
 #endif
@@ -2276,7 +2353,13 @@ int LinkAnchors(
         const char *entity_name, const char *entity_anchor_name,
         const char *child_name, const char *child_anchor_name, void *unknown
     ) = nullptr;
-    return bld_proc(entity_name, entity_anchor_name, child_name, child_anchor_name, unknown);
+    return bld_proc(
+        entity_name,
+        entity_anchor_name,
+        child_name,
+        child_anchor_name,
+        unknown
+    );
 }
 #endif
 
@@ -2358,7 +2441,16 @@ int SetTmpAnmFlags(
         const char *entity_name, int wuea, int mod_y, int solf, int copy_rot,
         int bng_mov, int headf, int unknown
     ) = nullptr;
-    return bld_proc(entity_name, wuea, mod_y, solf, copy_rot, bng_mov, headf, unknown);
+    return bld_proc(
+        entity_name,
+        wuea,
+        mod_y,
+        solf,
+        copy_rot,
+        bng_mov,
+        headf,
+        unknown
+    );
 }
 #endif
 
@@ -2382,7 +2474,16 @@ int SetAnmFlags(
         const char *entity_name, const char *anm_name, int wuea, int mod_y,
         int solf, int copy_rot, int bng_mov, int headf
     ) = nullptr;
-    return bld_proc(entity_name, anm_name, wuea, mod_y, solf, copy_rot, bng_mov, headf);
+    return bld_proc(
+        entity_name,
+        anm_name,
+        wuea,
+        mod_y,
+        solf,
+        copy_rot,
+        bng_mov,
+        headf
+    );
 }
 #endif
 
@@ -2665,7 +2766,17 @@ int GetDummyAxis(
         double y_dir, double z_dir, double *x_dummy_axis, double *y_dummy_axis,
         double *z_dummy_axis, int unknown
     ) = nullptr;
-    return bld_proc(entity_name, anchor_name, x_dir, y_dir, z_dir, x_dummy_axis, y_dummy_axis, z_dummy_axis, unknown);
+    return bld_proc(
+        entity_name,
+        anchor_name,
+        x_dir,
+        y_dir,
+        z_dir,
+        x_dummy_axis,
+        y_dummy_axis,
+        z_dummy_axis,
+        unknown
+    );
 }
 #endif
 
@@ -2762,7 +2873,9 @@ int CreateBipedData(const char *biped_name, const char *kind)
     B_BipedData *biped = gbl_bipeds.Find(biped_name);
     if (biped != nullptr)
     {
-        mout << "EntityFuncs.cpp->CreateBipeData. Biped already created. Skipped... \n";
+        mout <<
+            "EntityFuncs.cpp->CreateBipeData. Biped already created. "
+                "Skipped... \n";
         return 1;
     }
     B_BipedData *newBiped = new B_BipedData(biped_name, kind);
@@ -2798,7 +2911,14 @@ int AddBipedAction(
         const char *animation_name, double d_unknown1, double d_unknown2,
         int i_unknown
     ) = nullptr;
-    return bld_proc(char_name, action_name, animation_name, d_unknown1, d_unknown2, i_unknown);
+    return bld_proc(
+        char_name,
+        action_name,
+        animation_name,
+        d_unknown1,
+        d_unknown2,
+        i_unknown
+    );
 }
 #endif
 
@@ -2843,7 +2963,15 @@ int AddBipedActionC(
         const char *animation_name, const char *s_unknown, double d_unknown1,
         double d_unknown2, int i_unknown
     ) = nullptr;
-    return bld_proc(char_name, action_name, animation_name, s_unknown, d_unknown1, d_unknown2, i_unknown);
+    return bld_proc(
+        char_name,
+        action_name,
+        animation_name,
+        s_unknown,
+        d_unknown1,
+        d_unknown2,
+        i_unknown
+    );
 }
 #endif
 
@@ -2877,9 +3005,11 @@ int SetActionEventTable(
     else
     {
         mout << vararg(
-            "SetActionEventTable() -> Error: Trying to access non-existent biped_data: %s for action: %s.\n",
+            "SetActionEventTable() -> Error: Trying to access non-existent "
+                "biped_data: %s for action: %s.\n",
             race_name,
-            action_name);
+            action_name
+        );
     }
     return -1;
 }
@@ -3090,8 +3220,10 @@ int EntityRemoveFromWorld(const char *entity_name)
     if (entity == nullptr)
     {
         mout << vararg(
-            "EntityRemoveFromWorld() -> Error: Trying to access non-existent entity:%s.\n",
-            entity_name);
+            "EntityRemoveFromWorld() -> Error: Trying to access non-existent "
+                "entity:%s.\n",
+            entity_name
+        );
         return false;
     }
     entity->RemoveFromWorld();
@@ -3110,8 +3242,10 @@ int EntityRemoveFromWorldWithChilds(const char *entity_name)
     if (entity == nullptr)
     {
         mout << vararg(
-            "EntityRemoveFromWorldWithChilds() -> Error: Trying to access non-existent entity:%s.\n",
-            entity_name);
+            "EntityRemoveFromWorldWithChilds() -> Error: Trying to access "
+                "non-existent entity:%s.\n",
+            entity_name
+        );
         return false;
     }
     entity->RemoveFromWorldWithChilds();
@@ -3166,8 +3300,10 @@ int SetAuraActive(const char *entity_name, int is_active)
     if (entity == nullptr)
     {
         mout << vararg(
-            "EntitySetPosition() -> Error: Trying to access non-existent entity:%s.\n",
-            entity_name);
+            "EntitySetPosition() -> Error: Trying to access non-existent "
+                "entity:%s.\n",
+            entity_name
+        );
         return -1;
     }
     if (entity->IsClassOf(B_ENTITY_CID_AURA))
@@ -3199,8 +3335,10 @@ int SetAuraParams(
     if (entity == nullptr)
     {
         mout << vararg(
-            "EntitySetPosition() -> Error: Trying to access non-existent entity:%s.\n",
-            entity_name);
+            "EntitySetPosition() -> Error: Trying to access non-existent "
+                "entity:%s.\n",
+            entity_name
+        );
         return -1;
     }
     if (entity->IsClassOf(B_ENTITY_CID_AURA))
@@ -3241,8 +3379,10 @@ int SetAuraGradient(
     if (entity == nullptr)
     {
         mout << vararg(
-            "EntitySetPosition() -> Error: Trying to access non-existent entity:%s.\n",
-            entity_name);
+            "EntitySetPosition() -> Error: Trying to access non-existent "
+                "entity:%s.\n",
+            entity_name
+        );
         return -1;
     }
     if (entity->IsClassOf(B_ENTITY_CID_AURA))

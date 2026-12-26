@@ -186,10 +186,16 @@ int LoadParticleSystemsData(const char *filename)
         gbl_particle_types.num_alloc = 0;
     }
     file >> gbl_particle_types.size;
-    gbl_particle_types.num_alloc = ((gbl_particle_types.increment + gbl_particle_types.size - 1) / gbl_particle_types.increment) * gbl_particle_types.increment;
+    gbl_particle_types.num_alloc =
+        (
+            (gbl_particle_types.increment + gbl_particle_types.size - 1) /
+            gbl_particle_types.increment
+        ) *
+        gbl_particle_types.increment;
     if (gbl_particle_types.num_alloc != 0)
     {
-        gbl_particle_types.elements = new B_ParticleGType *[gbl_particle_types.num_alloc];
+        gbl_particle_types.elements =
+            new B_ParticleGType *[gbl_particle_types.num_alloc];
         for(unsigned int i = 0; i < gbl_particle_types.size; i++)
         {
             gbl_particle_types.elements[i] = new B_ParticleGType();
@@ -246,10 +252,16 @@ int LoadCombustionData(const char *file_name)
         gbl_combustion_data.num_alloc = 0;
     }
     file >> gbl_combustion_data.size;
-    gbl_combustion_data.num_alloc = ((gbl_combustion_data.increment + gbl_combustion_data.size - 1) / gbl_combustion_data.increment) * gbl_combustion_data.increment;
+    gbl_combustion_data.num_alloc =
+        (
+            (gbl_combustion_data.increment + gbl_combustion_data.size - 1) /
+            gbl_combustion_data.increment
+        ) *
+        gbl_combustion_data.increment;
     if (gbl_combustion_data.num_alloc != 0)
     {
-        gbl_combustion_data.elements = new B_Combustion *[gbl_combustion_data.num_alloc];
+        gbl_combustion_data.elements =
+            new B_Combustion *[gbl_combustion_data.num_alloc];
         for(unsigned int i = 0; i < gbl_combustion_data.size; i++)
         {
             gbl_combustion_data.elements[i] = new B_Combustion();
@@ -1130,7 +1142,11 @@ int GetMutilationLevel()
 * Entry point:            0x0042A175
 */
 
-void AnmAddEvent(const char *anm_name, const char *event_name, double event_frame)
+void AnmAddEvent(
+    const char *anm_name,
+    const char *event_name,
+    double event_frame
+)
 {
     anim_t *foundAnim;
     B_Name name(anm_name);
@@ -1293,7 +1309,8 @@ after_search:
         gbl_particle_types.num_alloc += gbl_particle_types.increment;
         if (gbl_particle_types.size != 0)
         {
-            B_ParticleGType **elements = new B_ParticleGType *[gbl_particle_types.num_alloc];
+            B_ParticleGType **elements =
+                new B_ParticleGType *[gbl_particle_types.num_alloc];
             for (unsigned int i = 0; i < gbl_particle_types.size; i++)
             {
                 elements[i] = gbl_particle_types.elements[i];
@@ -1303,7 +1320,8 @@ after_search:
         }
         else
         {
-            gbl_particle_types.elements = new B_ParticleGType *[gbl_particle_types.num_alloc];
+            gbl_particle_types.elements =
+                new B_ParticleGType *[gbl_particle_types.num_alloc];
         }
         gbl_particle_types.elements[gbl_particle_types.size] = newParticleType;
         gbl_particle_types.size++;
@@ -1542,7 +1560,8 @@ int SetActionCameraMovement(
             array->num_alloc += array->increment;
             if (array->size != 0)
             {
-                B_CameraMovement **elements = new B_CameraMovement *[array->num_alloc];
+                B_CameraMovement **elements =
+                    new B_CameraMovement *[array->num_alloc];
                 for (unsigned int i = 0; i < array->size; i++)
                 {
                     elements[i] = array->elements[i];
@@ -1711,7 +1730,11 @@ B_BitMap *RM_GetResource(const char *name)
         B_BitMap *bitMap = new B_BitMap(
             B_BitMap::BitMapType2, bitMap24->width, bitMap24->height,
             nullptr);
-        for(unsigned int i = 0; i < bitMap->dimension1 * bitMap->dimension2; i++)
+        for (
+            unsigned int i = 0;
+            i < bitMap->dimension1 * bitMap->dimension2;
+            i++
+        )
         {
             ((byte *)bitMap->data)[i] = ((byte *)bitMap24->data)[i * 3];
         }
@@ -1952,7 +1975,9 @@ int GetTextWH(const char *text, double *w, double *h)
     const B_Font::B_CharData *charData = font->GetChars();
     if (font == nullptr)/*FIXME should be charData*/
     {
-        mout << "TERRIBLE WARNING: GetTextWH fails because CharData can't be found.";
+        mout <<
+            "TERRIBLE WARNING: GetTextWH fails because CharData can't be "
+                "found.";
         return 0;
     }
     for(unsigned int i = 0; i < txt.Length(); i++)
@@ -2261,7 +2286,10 @@ int GetModelPos(const char *person, double *x, double *y, double *z)
         *z = position.z;
         return 1;
     }
-    mout << vararg("La entidad %s no existe o no es un person_entity\n", person);
+    mout << vararg(
+        "La entidad %s no existe o no es un person_entity\n",
+        person
+    );
     return 0;
 }
 
