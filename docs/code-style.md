@@ -240,6 +240,17 @@ wrapped. Long lines are wrapped this way:
   )
   ```
 
+- A long header of `for` is between `(` and `)` on their own lines, its
+  initialization, condition and increment are on separate lines:
+
+  ```cpp
+  for (
+      unsigned int i = 0;
+      i < bitMap->dimension1 * bitMap->dimension2;
+      i++
+  )
+  ```
+
 - A long assignment is broken after `=`, the value is indented:
 
   ```cpp

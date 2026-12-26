@@ -1491,6 +1491,12 @@ def _join_parts(parts):
     return joined
 
 
+def _bracket_depth(code):
+    """The number of brackets opened by the code and not closed by it."""
+    return (
+        code.count("(") + code.count("[") - code.count(")") - code.count("]"))
+
+
 def _wrapped_statements(lines):
     """(first, last, joined) of the statements and headers wrapped into
     several lines which fit into one line: the lines after the first one
@@ -1499,11 +1505,16 @@ def _wrapped_statements(lines):
     k = 0
     while k < len(code_lines):
         start = k
+        # A line inside brackets not closed yet continues the statement:
+        # the parts of a wrapped header of 'for' end with ';'
+        depth = _bracket_depth(code_lines[k][1])
         while k + 1 < len(code_lines) and (
+            depth > 0 or
             _WRAP_END_REGEXP.search(code_lines[k][1]) or
             code_lines[k + 1][1].startswith((")", "]"))
         ):
             k += 1
+            depth += _bracket_depth(code_lines[k][1])
         first, last = code_lines[start][0], code_lines[k][0]
         k += 1
         if (
